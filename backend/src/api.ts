@@ -24,6 +24,14 @@ export class ApiController {
       lastName: 'Mustermann'
     });
   }
+  
+  public getMattesKrausInfo(req: Request, resp: Response): void {
+    resp.status(200);
+    resp.send({
+      firstName: 'Mattes',
+      lastName: 'Kraus'
+    });
+  }
 
   public postNameInfo(request: Request, response: Response): void {
     console.log(request.params.id);

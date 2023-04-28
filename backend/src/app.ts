@@ -51,10 +51,13 @@ app.use(cors({ origin: '*' }));
  *  - REST Architektur: https://de.wikipedia.org/wiki/Representational_State_Transfer
  * 
  *  Bitte schaut euch das Tutorial zur Backend-Entwicklung an für mehr Infos bzgl. REST
+ * 
+ * Für DB: Datenbank dem APIController Konstruktor mitgeben
  */
 const api = new ApiController();
 app.get('/api', api.getInfo);
 app.get('/api/name', api.getNameInfo);
+app.get('/api/mattes-kraus', api.getMattesKrausInfo);
 app.post('/api/name/:id', api.postNameInfo);
 
 

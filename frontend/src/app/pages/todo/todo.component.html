@@ -12,7 +12,8 @@
 
         <ul>
             <li *ngFor="let link of links">
-                <a target="_blank" href="{{ link.url }}">
+                <!-- schön zu sehen, wie variablen in html eingebunden werden können -->
+                <a target="_blank" [href]="link.url"> 
                     {{ link.name }}
                 </a>
             </li>
