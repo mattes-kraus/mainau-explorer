@@ -1,21 +1,17 @@
-<div>
-    <!--das wird von unserer mattes-kraus.ts datei holen Mattes Kraus -->
-    {{ mattesName?.firstName }} {{mattesName?.lastName}}
-</div>
 
 <div class="about-me">
 
-        <div>
-            <div class="picture">
-                <img class="picture" src="/assets/mattesKraus.png">
-            </div>
+        <div class="picture">
+            <img class="picture" src="/assets/male-brownhair.png">
         </div>
         
         <div>
-            <ul>
-                <li>Scrum Master / Developer</li>
-                <li>University of Konstanz</li>
-                <li>Come watch me play soccer every wednesday 5pm! </li>
-            </ul>
+            <span class="name-tag">{{ mattesName?.firstName }} {{mattesName?.lastName}}</span>
+            <br>
+            <span class="developer-text">Student | 4tes Semester <br> B.Sc. Computer Science</span>
+            <br>
+            <span class="caption"><a href="mailto:mattes.kraus@uni-konstanz.de" target="_blank" rel="noopener noreferrer">
+                mattes.kraus@uni-konstanz.de
+            </a></span>
         </div>
 </div>
