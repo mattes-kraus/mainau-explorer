@@ -58,6 +58,7 @@ const api = new ApiController();
 app.get('/api', api.getInfo);
 app.get('/api/name', api.getNameInfo);
 app.get('/api/mattes-kraus', api.getMattesKrausInfo);
+app.get('/api/arissa-powell-terao', api.getArissaPowellTeraoInfo);
 app.post('/api/name/:id', api.postNameInfo);
 
 
