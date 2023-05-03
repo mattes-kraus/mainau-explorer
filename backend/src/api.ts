@@ -41,6 +41,14 @@ export class ApiController {
     });
   }
 
+  public getArissaPowellTeraoInfo(request: Request, response: Response): void {
+    response.status(200);
+    response.send({
+      firstName: 'Arissa',
+      lastName: 'Powell Terao'
+    });
+  }
+
   public postNameInfo(request: Request, response: Response): void {
     console.log(request.params.id);
     console.log(request.body.requestedName);
