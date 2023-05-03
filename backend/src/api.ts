@@ -33,6 +33,14 @@ export class ApiController {
     });
   }
 
+  public getBjarneKlarInfo(req: Request, resp: Response): void {
+    resp.status(200);
+    resp.send({
+      firstName: 'Bjarne',
+      lastName: 'Klar'
+    });
+  }
+
   public getArissaPowellTeraoInfo(request: Request, response: Response): void {
     response.status(200);
     response.send({
