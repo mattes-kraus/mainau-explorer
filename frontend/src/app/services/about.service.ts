@@ -54,4 +54,8 @@ export class AboutService {
     public getArissaPowellTeraoInfo(): Observable<NameInfo> {
         return this.http.get<NameInfo>('/api/arissa-powell-terao');
     }
+
+    public getHelenMagelInfo(): Observable<NameInfo> {
+        return this.http.get<NameInfo>('/api/helen-magel');
+    }
 }

@@ -49,6 +49,15 @@ export class ApiController {
     });
   }
 
+  public getHelenMagelInfo(request: Request, response: Response): void {
+    response.status(200);
+    response.send({
+      firstName: 'Helen',
+      lastName: 'Magel',
+      optionalAttribut: 'Informatikstudent | 5tes Semester'
+    });
+  }
+
   public postNameInfo(request: Request, response: Response): void {
     console.log(request.params.id);
     console.log(request.body.requestedName);
