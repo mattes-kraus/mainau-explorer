@@ -6,6 +6,8 @@
     border-color: rgb(154, 183, 189);
     border-width: 5px;
     border-radius: 10px;
+    padding: 8px;
+    margin: 8px;
 }
 
 .picture {
