@@ -60,6 +60,7 @@ app.get('/api/name', api.getNameInfo);
 app.get('/api/mattes-kraus', api.getMattesKrausInfo);
 app.get('/api/bjarne-klar', api.getBjarneKlarInfo);
 app.get('/api/arissa-powell-terao', api.getArissaPowellTeraoInfo);
+app.get('/api/jonas-schmidt', api.getJonasSchmidtInfo);
 app.post('/api/name/:id', api.postNameInfo);
 
 

@@ -24,6 +24,7 @@ import { BackButtonComponent } from './components/back-button/back-button.compon
 import { MattesKrausComponent } from './components/mattes-kraus/mattes-kraus.component';
 import { BjarneKlarComponent } from './components/bjarne-klar/bjarne-klar.component';
 import { ArissaPowellTeraoComponent } from './components/arissa-powell-terao/arissa-powell-terao.component';
+import { JonasSchmidtComponent } from './components/jonas-schmidt/jonas-schmidt.component';
 
 
 /**
@@ -114,7 +115,8 @@ const routes: Routes = [
         BackButtonComponent,
         MattesKrausComponent,
         BjarneKlarComponent,
-        ArissaPowellTeraoComponent
+        ArissaPowellTeraoComponent,
+        JonasSchmidtComponent
     ],
     imports: [
         RouterModule.forRoot(routes),

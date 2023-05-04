@@ -1,0 +1,91 @@
+.picture {
+    max-width: 80px;
+    margin-right: 20px;
+    background-size: cover;
+    display: grid;
+    place-items: center;
+}
+
+.about-me {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    font-size: 16px;
+    padding: 8px;
+    margin: 8px;
+    border-style: solid;
+    border-width: thin;
+    border-radius: 16px;
+}
+
+.name-tag {
+    width: 142px;
+    height: 21px;
+
+    /* Button-Text */
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 550;
+    font-size: 16px;
+    line-height: 21px;
+
+    /* Beige Dunkel */
+    color: #F7EBD4;
+
+    /* Inside auto layout */
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+}
+
+.developer-text {
+    /* ✏️ Body 2 */
+
+    width: 179px;
+    height: 57px;
+
+    /* Field-Text */
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 21px;
+
+    /* or 131% */
+    letter-spacing: -0.32px;
+
+    /* Beige Dunkel */
+    color: #F7EBD4;
+
+
+    /* Inside auto layout */
+    flex: none;
+    order: 1;
+    flex-grow: 0;
+}
+
+.caption {
+    /* ✏️ Body 3 */
+
+    width: 179px;
+    height: 57px;
+
+    /* Field-Text */
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+
+    /* or 131% */
+    letter-spacing: +0.4px;
+
+    /* Beige Dunkel */
+    color: #F7EBD4;
+
+
+    /* Inside auto layout */
+    flex: none;
+    order: 2;
+    flex-grow: 0;
+}
