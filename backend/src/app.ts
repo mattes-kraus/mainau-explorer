@@ -62,6 +62,7 @@ app.get('/api/bjarne-klar', api.getBjarneKlarInfo);
 app.get('/api/arissa-powell-terao', api.getArissaPowellTeraoInfo);
 app.get('/api/helen-magel', api.getHelenMagelInfo);
 app.get('/api/annalena-gerweck', api.getAnnalenaGerweckInfo);
+app.get('/api/jonas-schmidt', api.getJonasSchmidtInfo);
 app.post('/api/name/:id', api.postNameInfo);
 
 

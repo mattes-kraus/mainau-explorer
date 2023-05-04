@@ -26,6 +26,7 @@ import { BjarneKlarComponent } from './components/bjarne-klar/bjarne-klar.compon
 import { ArissaPowellTeraoComponent } from './components/arissa-powell-terao/arissa-powell-terao.component';
 import { HelenMagelComponent } from './components/helen-magel/helen-magel.component';
 import { AnnalenaGerweckComponent } from './components/annalena-gerweck/annalena-gerweck.component';
+import { JonasSchmidtComponent } from './components/jonas-schmidt/jonas-schmidt.component';
 
 
 /**
@@ -118,7 +119,8 @@ const routes: Routes = [
         BjarneKlarComponent,
         ArissaPowellTeraoComponent,
         HelenMagelComponent,
-        AnnalenaGerweckComponent
+        AnnalenaGerweckComponent,
+        JonasSchmidtComponent
     ],
     imports: [
         RouterModule.forRoot(routes),

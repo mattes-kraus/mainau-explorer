@@ -60,6 +60,9 @@ export class AboutService {
     }
 
     public getAnnalenaGerweckInfo(): Observable<NameInfo> {
-        return this.http.get<NameInfo>('/api/annalena-gerweck');
+        return this.http.get<NameInfo>('/api/annalena-gerweck');}
+
+    public getJonasSchmidtInfo(): Observable<NameInfo> {
+        return this.http.get<NameInfo>('/api/jonas-schmidt');
     }
 }
