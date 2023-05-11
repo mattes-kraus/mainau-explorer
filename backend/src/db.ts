@@ -157,6 +157,15 @@ export class MyDatabase {
         }
     };
 
+    public getEvents = async (req: Request, res: Response) => {
+        try {
+            const events = await this.Event.findAll();
+            res.send(events);
+        } catch (error) {
+            console.error('Unable to query to the database:', error);
+        }
+    };
+
     public getUser = async (req: Request, res: Response) => {
         try {
             const user = await this.User.findAll();
