@@ -13,6 +13,7 @@ import path from 'path';
 import cors from 'cors';
 
 import { ApiController } from './api';
+import { MyDatabase } from './db';
 
 // Express server instanziieren
 const app = express();
@@ -57,6 +58,7 @@ app.use(cors({ origin: '*' }));
 const api = new ApiController();
 app.get('/api', api.getInfo);
 app.get('/api/name', api.getNameInfo);
+/* about us */
 app.get('/api/mattes-kraus', api.getMattesKrausInfo);
 app.get('/api/bjarne-klar', api.getBjarneKlarInfo);
 app.get('/api/arissa-powell-terao', api.getArissaPowellTeraoInfo);
@@ -65,6 +67,9 @@ app.get('/api/annalena-gerweck', api.getAnnalenaGerweckInfo);
 app.get('/api/jonas-schmidt', api.getJonasSchmidtInfo);
 app.post('/api/name/:id', api.postNameInfo);
 
+/* database */
+const db = new MyDatabase();
+app.get('/api/locations', db.getLocations);
 
 // Falls ein Fehler auftritt, gib den Stack trace aus
 if (process.env.NODE_ENV === 'development') {
