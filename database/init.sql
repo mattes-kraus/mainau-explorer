@@ -8,17 +8,38 @@ CREATE TABLE locations (
     description_html text NOT NULL
 );
 
-CREATE TABLE events (
-    id serial NOT NULL,
-    title character varying(255) PRIMARY KEY,
-    start_date date NOT NULL,
-    end_date date NOT NULL,
-    location character varying(255) NOT NULL REFERENCES public.locations (name),
-    picture text NOT NULL,
-    price money NOT NULL,
-    description text NOT NULL,
-    description_html text NOT NULL
+-- CREATE TABLE events (
+--     id serial NOT NULL,
+--     title character varying(255) PRIMARY KEY,
+--     start_date date NOT NULL,
+--     end_date date NOT NULL,
+--     location character varying(255) NOT NULL REFERENCES public.locations (name),
+--     picture text NOT NULL,
+--     price money NOT NULL,
+--     description text NOT NULL,
+--     description_html text NOT NULL
+-- );
+
+CREATE TABLE sessions (
+    session_id uuid PRIMARY KEY,
+    email character varying(255) NOT NULL,
+    start_date date,
+    end_date date
 );
+
+CREATE TABLE users (
+    email text PRIMARY KEY,
+    password text NOT NULL ,
+    first_name text ,
+    last_name text,
+    street text,
+    house_number text,
+    city text,
+    postal_number integer,
+    country text,
+);
+
+INSERT INTO users VALUES ('t@est.de', 'myPw', 'mattes', 'kraus', 'superstreet', '1a', 'Kn', 78462, 'GER');
 
 INSERT INTO locations (name, coordinates_lat, coordinates_lng, picture, description, description_html)
 VALUES

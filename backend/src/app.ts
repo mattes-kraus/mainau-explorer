@@ -70,6 +70,7 @@ app.post('/api/name/:id', api.postNameInfo);
 /* database */
 const db = new MyDatabase();
 app.get('/api/locations', db.getLocations);
+app.get('/api/users', db.getUser);
 
 // Falls ein Fehler auftritt, gib den Stack trace aus
 if (process.env.NODE_ENV === 'development') {
