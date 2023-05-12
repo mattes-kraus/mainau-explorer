@@ -25,8 +25,9 @@ import { MattesKrausComponent } from './components/mattes-kraus/mattes-kraus.com
 import { BjarneKlarComponent } from './components/bjarne-klar/bjarne-klar.component';
 import { ArissaPowellTeraoComponent } from './components/arissa-powell-terao/arissa-powell-terao.component';
 import { HelenMagelComponent } from './components/helen-magel/helen-magel.component';
+import { AnnalenaGerweckComponent } from './components/annalena-gerweck/annalena-gerweck.component';
+import { JonasSchmidtComponent } from './components/jonas-schmidt/jonas-schmidt.component';
 import { RegisterComponent } from './pages/register/register.component';
-
 
 /**
  *  Hier definieren wir eine Funktion, die wir später (Zeile 43ff) dem Router übergeben.
@@ -118,6 +119,8 @@ const routes: Routes = [
         BjarneKlarComponent,
         ArissaPowellTeraoComponent,
         HelenMagelComponent,
+        AnnalenaGerweckComponent,
+        JonasSchmidtComponent,
         RegisterComponent
     ],
     imports: [

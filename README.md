@@ -3,8 +3,8 @@
 ## Team
 ### Gruppenmitglieder
 
-- [Mattes Kraus](mailto:mattes.kraus@uni-konstanz.de): Scrum Master (sollte nach jedem Sprint wechseln)
-- [Arissa Powell Terao](mailto:arissa.powell-terao@uni-konstanz.de)
+- [Mattes Kraus](mailto:mattes.kraus@uni-konstanz.de): war bis zum ersten Sprintmeeting Scrum Master
+- [Arissa Powell Terao](mailto:arissa.powell-terao@uni-konstanz.de): Scrum Master (sollte nach jedem Sprint wechseln)
 - [Helen Magel](mailto:helen.magel@uni.kn)
 - [Jonas Schmidt](mailto:jonas.2.schmidt@uni-konstanz.de)
 - [Leiv Bjarne Klar](mailto:leiv.klar@uni-konstanz.de)
