@@ -25,6 +25,7 @@ import { MattesKrausComponent } from './components/mattes-kraus/mattes-kraus.com
 import { BjarneKlarComponent } from './components/bjarne-klar/bjarne-klar.component';
 import { ArissaPowellTeraoComponent } from './components/arissa-powell-terao/arissa-powell-terao.component';
 import { HelenMagelComponent } from './components/helen-magel/helen-magel.component';
+import { RegisterComponent } from './pages/register/register.component';
 
 
 /**
@@ -59,7 +60,7 @@ const routes: Routes = [
     // Die hier angegebenen Routen sind ein Beispiel; die "TodoComponent"
     // sollten über den Lauf des Projektes ausgetauscht werden
     { path: 'login', component: LoginComponent },
-    { path: 'register', component: TodoComponent },
+    { path: 'register', component: RegisterComponent },
     { path: 'about', component: AboutComponent },
 
     // Durch 'canActive' können wir festlegen, ob eine Route aktiviert werden kann - z.B. können wir
@@ -116,7 +117,8 @@ const routes: Routes = [
         MattesKrausComponent,
         BjarneKlarComponent,
         ArissaPowellTeraoComponent,
-        HelenMagelComponent
+        HelenMagelComponent,
+        RegisterComponent
     ],
     imports: [
         RouterModule.forRoot(routes),

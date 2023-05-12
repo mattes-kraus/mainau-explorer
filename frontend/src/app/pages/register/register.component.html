@@ -1,0 +1,24 @@
+<div class="page-container">
+    <app-back-button></app-back-button>
+
+    <h1>Registrierung</h1>
+
+    <div class="scrollable-container">
+        <br />
+        <hr />
+        <br />
+
+        <p>
+            Hier ein weiteres Beispiel von einem <code>Input</code> Element, das Daten mittels einem Service speichert (bis
+            die Seite neu geladen wird):
+        </p>
+
+        <app-user-input label="Global synchronisierter Input" [(text)]="text"></app-user-input>
+        <br />
+        <button class="register-btn" mat-flat-button color="accent" (click)="register()">Registrieren</button>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        
+        <button class="register-btn" mat-flat-button color="accent" (click)="login()">Login</button>
+
+    </div>
+</div>
