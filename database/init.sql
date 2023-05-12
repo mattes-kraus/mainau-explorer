@@ -21,16 +21,16 @@ CREATE TABLE events (
 );
 
 CREATE TABLE sessions (
-    session_id uuid PRIMARY KEY,
-    email character varying(255) NOT NULL,
+    session_id uuid NOT NULL,
+    email character varying(255) PRIMARY KEY,
     start_date date,
     end_date date
 );
 
 CREATE TABLE users (
-    email text PRIMARY KEY,
-    password text NOT NULL ,
-    first_name text ,
+    email character varying(255) PRIMARY KEY,
+    password text NOT NULL,
+    first_name text,
     last_name text,
     street text,
     house_number text,
