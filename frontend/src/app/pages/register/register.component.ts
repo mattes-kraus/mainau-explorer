@@ -33,6 +33,7 @@ export class RegisterComponent implements OnInit {
   }
 
   register(): void {
+    // if
     this.loginService.loggedIn=true;
     this.router.navigateByUrl('/map');
   }

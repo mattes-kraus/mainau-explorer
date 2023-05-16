@@ -1,7 +1,7 @@
 <div class="page-container">
     <app-back-button></app-back-button>
 
-    <h1>Registrierung</h1>
+    <h1>Neues Kundenkonto</h1>
 
     <div class="scrollable-container">
         <br />
@@ -13,12 +13,30 @@
             die Seite neu geladen wird):
         </p>
 
-        <app-user-input label="Global synchronisierter Input" [(text)]="text"></app-user-input>
+        <app-user-input label="Vorname"></app-user-input>
+        <app-user-input label="Nachname"></app-user-input>
+        <app-user-input label="Straße"></app-user-input>
+        <app-user-input label="Nummer"></app-user-input>
+        <app-user-input label="Postleitzahl"></app-user-input>
+        <app-user-input label="Ort"></app-user-input>
+        <app-user-input label="Email"></app-user-input>
+        <app-user-input label="Passwort"></app-user-input>
+        <app-user-input label="Passwort Wiederholen"></app-user-input>
         <br />
-        <button class="register-btn" mat-flat-button color="accent" (click)="register()">Registrieren</button>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
         
-        <button class="register-btn" mat-flat-button color="accent" (click)="login()">Login</button>
+        <button class="register-btn" mat-flat-button color="accent" (click)="register()">Registrieren</button>
+       
+        
+        <div class="info">
+            Konto vorhanden?
+            <a routerLink="/login">Zum Login</a>
+        </div>
+
+        <!-- <button class="register-btn" mat-flat-button color="accent" (click)="login()">Login</button> -->
+        
+        <div class="info about">
+            Mehr Informationen <a routerLink="/about">über uns</a>
+        </div>
 
     </div>
 </div>
