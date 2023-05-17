@@ -70,7 +70,7 @@ app.post('/api/name/:id', api.postNameInfo);
 /* database */
 const db = new MyDatabase();
 app.get('/api/locations', db.getLocations);
-app.get('/api/users', db.getUser);
+app.get('/api/users', db.getUser); // [TODO] major poo code. endpoint brauch verifizierung d. users und selection!!!
 app.get('/api/events', db.getEvents);
 app.post('/api/login/:email/:pw', api.postLoginInfo);
 app.post('/api/verify/:email/:session_id', api.postVerifySession);

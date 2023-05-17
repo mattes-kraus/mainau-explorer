@@ -83,7 +83,7 @@ export class ApiController {
     response.send('ok');
   }
 
-  public postRegisterInfo(request: Request, response: Response): void {
+  public async postRegisterInfo(request: Request, response: Response): Promise<void> {
     // body wird mitgegeben
     // wir rufen db.insertUser mit body info auf
 
@@ -144,5 +144,5 @@ export class ApiController {
       response.status(500).json({ valid: false, "error": { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
     }
   }
-  
+
 }

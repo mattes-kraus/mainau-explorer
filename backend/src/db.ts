@@ -200,7 +200,7 @@ export class MyDatabase {
     };
 
     /** generates a new SessionToken and stores it in the database
-     *  if valid session to that user does not exist.
+     *  if valid session to that user does not already exist.
      * 
      * @param email 
      * @returns 
@@ -208,13 +208,13 @@ export class MyDatabase {
     public async generateNewSessionID(email: string): Promise<SessionToken> | null {
         const token = new SessionToken(email);
         try {
-            // create session if valid session with that email doesnt exist already
+            // create session if valid session with that email doesnt already exist
             const count_of_tokens = await this.Session.count({
                 where: {
                     email: token.getEmail()
                 },
             });
-            console.log(`There have been ${count_of_tokens} tokens.`);
+
             if (count_of_tokens === 0) {
                 this.Session.create({ session_id: token.getSession_id(), email: token.getEmail() });
             } else {
@@ -272,12 +272,13 @@ export class MyDatabase {
                 return false;
             }
         } catch (error) {
+            console.log(error);
             return false;
         }
     }
 
     public async validateLogin(email: string, password: string): Promise<boolean> {
-        // check database for combi of email and password
+        // check database for combination of email and password
         try {
             const { count, rows } = await this.User.findAndCountAll({
                 where: {
@@ -337,7 +338,7 @@ export class MyDatabase {
     public async getUserinfos(email: string): Promise<JSON> {
         try {
             const user = await this.User.findByPk(email);
-            return user.toJSON();    
+            return user.toJSON();
         } catch (error) {
             console.log(error);
             return null;
