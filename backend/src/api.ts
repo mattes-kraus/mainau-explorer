@@ -127,7 +127,7 @@ export class ApiController {
   }
 
 
-  public async postVerifySession(request: Request, response: Response): Promise<void> {
+  public async getVerifySession(request: Request, response: Response): Promise<void> {
     try {
       const db = new MyDatabase();
       const email = request.params.email;
@@ -144,5 +144,6 @@ export class ApiController {
       response.status(500).json({ valid: false, "error": { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
     }
   }
+
 
 }

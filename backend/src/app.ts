@@ -68,13 +68,31 @@ app.get('/api/jonas-schmidt', api.getJonasSchmidtInfo);
 app.post('/api/name/:id', api.postNameInfo);
 
 /* database */
+// [TODO] mehrere error codes können bei login / register auftreten (html form)
+// format for response json
+// {
+//   "valid":false,
+//   "error":[
+//      {
+//         "code":"invalid_password",
+//         "message":"The password was invalid."
+//      },
+//      {
+//         "error":"example_code",
+//         "message":"example msg."
+//      }
+//   ]
+// }
 const db = new MyDatabase();
-app.get('/api/locations', db.getLocations);
-app.get('/api/users', db.getUser); // [TODO] major poo code. endpoint brauch verifizierung d. users und selection!!!
+app.get('/api/locations', db.getLocations); 
+app.get('/api/users', db.getUser); // [TODO] major poo code. endpoint braucht verifizierung d. users und selection!!!
 app.get('/api/events', db.getEvents);
+app.get('/api/verify/:email/:session_id', api.getVerifySession);
+app.get('/api/users/:email/:session_id', api.getUserInfo); // [TODO]
+app.post('/api/users/:email/:session_id', api.updateUserInfo); // [TODO]
 app.post('/api/login/:email/:pw', api.postLoginInfo);
-app.post('/api/verify/:email/:session_id', api.postVerifySession);
-app.post('/api/register', db.getEvents); // [TODO]
+app.post('/api/logout/:email/:session_id', api.postLogout); // [TODO]
+app.post('/api/register', api.postRegisterUser); // [TODO]
 
 // Falls ein Fehler auftritt, gib den Stack trace aus
 if (process.env.NODE_ENV === 'development') {
