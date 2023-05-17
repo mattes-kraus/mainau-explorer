@@ -6,7 +6,7 @@ import { DataTypes, Sequelize, Op, Model } from 'sequelize';
 import { Request, Response } from 'express';
 import { v4 as uuidv4 } from 'uuid';
 import { SessionToken } from './session';
-import bcrypt from 'bcrypt';
+//import bcrypt from 'bcrypt';
 
 export class MyDatabase {
     sequelize: Sequelize;

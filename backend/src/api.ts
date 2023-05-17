@@ -11,7 +11,7 @@
  */
 import { Request, Response } from 'express';
 import { MyDatabase } from './db';
-import bcrypt from 'bcrypt';
+// import bcrypt from 'bcrypt';
 
 export class ApiController {
   public getInfo(request: Request, response: Response): void {
@@ -83,10 +83,42 @@ export class ApiController {
     response.send('ok');
   }
 
-  public async postRegisterInfo(request: Request, response: Response): Promise<void> {
-    // body wird mitgegeben
-    // wir rufen db.insertUser mit body info auf
+  public async updateUserInfo(request: Request, response: Response): Promise<void>{
+    // Man holt sich alle daten mit getUserInfo
+    // dann updated man den datensatz mit der gegebenen email adresse
+    // alle alten werte === null bleiben gleich, die anderen werden überschrieben
+  }
+  
+  /*
+   * gibt einfach json aus der db zurück
+   */
+  public async getUserInfo(request: Request, response: Response): Promise<void>{
+    try{
+      const db = new MyDatabase();
+      const userinfos = await db.getUserinfos(request.params.email);
+      if(userinfos !== null){
+        response.status(200);
+        response.send(userinfos);
+      } else {
+        response.status(400);
+        response.send('no data to given email');
+        
+      }
+    } catch (error) {
+      console.log(error);
+      response.status(500);
+      response.send('database error');
+    }
+  }
 
+  public async postLogout(request: Request, response: Response): Promise<void> {
+    // wir nehmen aus den Parametern die Email
+    // und deleten alle sessions mit dieser email
+  }
+
+  public async postRegisterUser(request: Request, response: Response): Promise<void> {
+    // body wird mitgegeben, weil das einach viel zu viele parameter wären
+    // wir rufen db.insertUser mit body info auf
   }
 
   /**
@@ -134,14 +166,14 @@ export class ApiController {
       const session_id = request.params.session_id;
 
       if (await db.validateSessionID(email, session_id)) {
-        response.status(200).json({ valid: true, "error": {} });
+        response.status(200).json({ valid: true, 'error': {} });
 
       } else {
-        response.status(401).json({ valid: false, "error": { code: 'invalid_session', message: 'Session token is invalid or has expired.' } });
+        response.status(401).json({ valid: false, 'error': { code: 'invalid_session', message: 'Session token is invalid or has expired.' } });
       }
     } catch (error) {
       console.log(error);
-      response.status(500).json({ valid: false, "error": { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
+      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
     }
   }
 

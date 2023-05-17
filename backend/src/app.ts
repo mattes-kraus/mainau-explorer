@@ -85,11 +85,13 @@ app.post('/api/name/:id', api.postNameInfo);
 // }
 const db = new MyDatabase();
 app.get('/api/locations', db.getLocations); 
+// Anmerkung Mattes: ist api/user nicht übel unnötig wofür braucht man das 
+// außerdem: die parameter sind doof, das geht über url. besser: über body senden
 app.get('/api/users', db.getUser); // [TODO] major poo code. endpoint braucht verifizierung d. users und selection!!!
 app.get('/api/events', db.getEvents);
 app.get('/api/verify/:email/:session_id', api.getVerifySession);
-app.get('/api/users/:email/:session_id', api.getUserInfo); // [TODO]
-app.post('/api/users/:email/:session_id', api.updateUserInfo); // [TODO]
+app.post('/api/usersGetInfo/:email', api.getUserInfo);
+app.post('/api/users/update', api.updateUserInfo); // [TODO]
 app.post('/api/login/:email/:pw', api.postLoginInfo);
 app.post('/api/logout/:email/:session_id', api.postLogout); // [TODO]
 app.post('/api/register', api.postRegisterUser); // [TODO]
