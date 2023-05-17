@@ -43,3 +43,7 @@ app-user-input {
     position: absolute;
     bottom: 20px;
 }
+
+.error {
+    color: red;
+}

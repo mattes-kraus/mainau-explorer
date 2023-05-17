@@ -1,42 +1,38 @@
-<div class="page-container">
-    <app-back-button></app-back-button>
+<app-back-button></app-back-button>
+<div class="start">
+    <h1 class="title">Neues Kundenkonto</h1>
+</div>
 
-    <h1>Neues Kundenkonto</h1>
+<div class="scrollable-container">
 
-    <div class="scrollable-container">
-        <br />
-        <hr />
-        <br />
-
-        <p>
-            Hier ein weiteres Beispiel von einem <code>Input</code> Element, das Daten mittels einem Service speichert (bis
-            die Seite neu geladen wird):
-        </p>
-
-        <app-user-input label="Vorname"></app-user-input>
-        <app-user-input label="Nachname"></app-user-input>
-        <app-user-input label="Straße"></app-user-input>
-        <app-user-input label="Nummer"></app-user-input>
-        <app-user-input label="Postleitzahl"></app-user-input>
-        <app-user-input label="Ort"></app-user-input>
-        <app-user-input label="Email"></app-user-input>
-        <app-user-input label="Passwort"></app-user-input>
-        <app-user-input label="Passwort Wiederholen"></app-user-input>
-        <br />
-        
-        <button class="register-btn" mat-flat-button color="accent" (click)="register()">Registrieren</button>
-       
-        
-        <div class="info">
-            Konto vorhanden?
-            <a routerLink="/login">Zum Login</a>
-        </div>
-
-        <!-- <button class="register-btn" mat-flat-button color="accent" (click)="login()">Login</button> -->
-        
-        <div class="info about">
-            Mehr Informationen <a routerLink="/about">über uns</a>
-        </div>
-
+    <div class="flex-container">
+        <app-user-input style="width: 49%" label="Vorname" type = "text" [(text)]="first_name"></app-user-input>
+        <app-user-input style="width: 49%" label="Nachname" type = "text" [(text)]="last_name"></app-user-input>
     </div>
+    <br />
+    <div class="flex-container">
+        <app-user-input style="width: 69%" label="Straße" type = "text" [(text)]="street"></app-user-input>
+        <app-user-input style="width: 29%" label="Nummer" type = "number" [(text)]="house_number"></app-user-input>
+    </div>
+
+    <app-user-input label="Postleitzahl" type = "number" [(text)]="postal_number"></app-user-input>
+    <app-user-input label="Ort" type = "text" [(text)]="city"></app-user-input>
+    <br />
+    <app-user-input label="Email" type = "text" [(text)]="email"></app-user-input>
+    <app-user-input label="Passwort" type = "password" [(text)]="password"></app-user-input>
+    <app-user-input label="Passwort Wiederholen" type = "password" [(text)]="password_again"></app-user-input>
+    <br />
+
+    <div class="center">
+        <button class="register-btn" mat-flat-button color="accent" (click)="register()">Registrieren</button>
+
+
+        <div class="info">
+            Konto vorhanden? <a routerLink="/login">Zum Login</a>
+        </div>
+    </div>
+</div>
+
+<div class="info about">
+    Mehr Informationen <a routerLink="/about">über uns</a>
 </div>

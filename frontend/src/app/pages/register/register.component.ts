@@ -8,10 +8,16 @@ import { LoginService } from 'src/app/services/login.service';
 })
 
 export class RegisterComponent implements OnInit {
-  /**
-   *  Damit der Text in der HTML Komponente bereitsteht, legen wir den Text als 'public' fest.
-   */
-  public text = 'Dieser Text wird zwischen zwei Komponenten synchronisiert!';
+  public first_name = '';
+  public last_name = '';
+  public street = '';
+  public house_number = '';
+  public postal_number = '';
+  public city = '';
+  public email = '';
+  public password = '';
+  public password_again = '';
+  public errorMessage?= '';
 
 
 
@@ -41,6 +47,4 @@ export class RegisterComponent implements OnInit {
   login(): void {
     this.router.navigateByUrl('/login');
   }
-
-
 }
