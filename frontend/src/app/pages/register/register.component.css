@@ -75,3 +75,7 @@ button .icon {
 .error {
     color: red;
 }
+
+input.error {
+    border-color: red;
+}

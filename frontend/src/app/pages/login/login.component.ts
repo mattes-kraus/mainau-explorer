@@ -16,11 +16,13 @@ export class LoginComponent {
   login():  void {
    const log = this.loginService.login(this.email, this.password);
     if (log === false) {
-      const errors = document.querySelectorAll('.input .label'); 
-      errors.forEach((error) => {
-        error.classList.add('error');
-        return;
-      });
+      document.querySelector('[label="Email"]')?.classList.add('error');
+      if((document.querySelector('[label="Email"]')) !== null)
+      document.querySelector('[label="Email"]')?.querySelector('input')?.classList.add('error');
+      document.querySelector('[label="Passwort"]')?.classList.add('error');
+      if((document.querySelector('[label="Passwort"]')) !== null)
+      document.querySelector('[label="Passwort"]')?.querySelector('input')?.classList.add('error');
+    }
       this.router.navigateByUrl('/map');
     }
   }
@@ -39,4 +41,4 @@ export class LoginComponent {
   //     }
   //   });
   // }
-}
+// }

@@ -23,7 +23,15 @@ export class LoginService {
   public login(email: string, password: string): boolean{
     this.loggedIn = false;
     return false;
-  }}
+  }
+
+  public register(first_name: string, last_name: string, street: string,
+    house_number: string, postal_number: string, city: string, email: string,
+    password: string, password_again: string) : boolean {
+      this.loggedIn = false;
+      return false;
+    }
+}
 
 //   public checkAuth(): Observable<boolean> {
 //     const authObservable: Observable<boolean> = this.http.get<boolean>('/api/auth').pipe(shareReplay());
