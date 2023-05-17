@@ -72,6 +72,9 @@ const db = new MyDatabase();
 app.get('/api/locations', db.getLocations);
 app.get('/api/users', db.getUser);
 app.get('/api/events', db.getEvents);
+app.post('/api/login/:email/:pw', api.postLoginInfo);
+app.post('/api/verify/:email/:session_id', api.postVerifySession);
+app.post('/api/register', db.getEvents); // [TODO]
 
 // Falls ein Fehler auftritt, gib den Stack trace aus
 if (process.env.NODE_ENV === 'development') {
