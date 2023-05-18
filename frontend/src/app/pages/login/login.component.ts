@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { UserInputComponent } from 'src/app/components/user-input/user-input.component';
 import { LoginService } from 'src/app/services/login.service';
 
 @Component({
