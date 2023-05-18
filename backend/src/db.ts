@@ -1,0 +1,373 @@
+/**
+ * Hier wollen wir später alle Datenbank-Requests abhandeln
+ */
+
+import { DataTypes, Sequelize, Op, Model } from 'sequelize';
+import { Request, Response } from 'express';
+import { v4 as uuidv4 } from 'uuid';
+import { SessionToken } from './session';
+
+export class MyDatabase {
+    sequelize: Sequelize;
+    Event;
+    Location;
+    Session;
+    User;
+
+    constructor() {
+        this.sequelize = new Sequelize('postgres://admin:CHOOSE_A_PASSWORD@localhost:5432/postgres');
+
+        this.Session = this.sequelize.define('sessions', {
+            session_id: {
+                type: DataTypes.UUIDV4,
+                allowNull: false,
+                // validate: {
+                //     isUUID: 4
+                // }
+            },
+            email: {
+                type: DataTypes.STRING,
+                allowNull: false,
+                primaryKey: true,
+                validate: {
+                    isEmail: {
+                        msg: 'email address is not valid'
+                    }
+                },
+                references: {
+                    model: this.User,
+                    key: 'email'
+                }
+            },
+            start_date: {
+                type: DataTypes.DATEONLY,
+                allowNull: true
+            },
+            end_date: {
+                type: DataTypes.DATEONLY,
+                allowNull: true
+            }
+        }, {
+            // Other model options go here
+            createdAt: false,
+            updatedAt: false
+        });
+
+        this.User = this.sequelize.define('users', {
+            email: {
+                type: DataTypes.STRING,
+                primaryKey: true,
+                validate: {
+                    isEmail: {
+                        msg: 'Please enter a valid email address'
+                    }
+                }
+            },
+            password: {
+                type: DataTypes.TEXT,
+                allowNull: false
+            },
+            first_name: {
+                type: DataTypes.TEXT,
+                allowNull: true
+            },
+            last_name: {
+                type: DataTypes.TEXT,
+                allowNull: true
+            },
+            street: {
+                type: DataTypes.TEXT,
+                allowNull: true
+            },
+            house_number: {
+                type: DataTypes.TEXT,
+                allowNull: true
+            },
+            city: {
+                type: DataTypes.TEXT,
+                allowNull: true
+            },
+            postal_number: {
+                type: DataTypes.INTEGER,
+                allowNull: true
+            },
+            country: {
+                type: DataTypes.TEXT,
+                allowNull: true
+            }
+        }, {
+            // Other model options go here
+            createdAt: false,
+            updatedAt: false
+        });
+
+        this.Event = this.sequelize.define('events', {
+            // Model attributes are defined here
+            title: {
+                type: DataTypes.STRING,
+                allowNull: false
+            },
+            start_date: {
+                type: DataTypes.DATEONLY,
+                allowNull: false
+            },
+            end_date: {
+                type: DataTypes.DATEONLY,
+                allowNull: false
+            },
+            picture: {
+                type: DataTypes.STRING,
+                allowNull: false
+            },
+            description: {
+                type: DataTypes.STRING,
+                allowNull: false
+            },
+            description_html: {
+                type: DataTypes.STRING,
+                allowNull: false
+            }
+        }, {
+            // Other model options go here
+            createdAt: false,
+            updatedAt: false
+        });
+
+        this.Location = this.sequelize.define('locations', {
+            // Model attributes are defined here
+            name: {
+                type: DataTypes.STRING,
+                allowNull: false
+            },
+            picture: {
+                type: DataTypes.STRING,
+                allowNull: false
+            },
+            coordinates_lat: {
+                type: DataTypes.REAL,
+                allowNull: false
+            },
+            coordinates_lng: {
+                type: DataTypes.REAL,
+                allowNull: false
+            },
+            description: {
+                type: DataTypes.STRING,
+                allowNull: false
+            },
+            description_html: {
+                type: DataTypes.STRING,
+                allowNull: false
+            }
+        }, {
+            // Other model options go here
+            createdAt: false,
+            updatedAt: false
+        });
+        //this.generateNewSessionID('foo@bars.de');
+        //this.deleteSessionID('foo@bars.de', '3257c493-a974-45ac-aaf0-0f3a17cab6ef');
+        //this.validateLogin('t@est.de', 'myPw');
+        //this.getUserinfos('max.mustermann@gmail.com');
+        this.initDb();
+    }
+
+    public getLocations = async (req: Request, res: Response) => {
+        try {
+            const locations = await this.Location.findAll();
+            res.send(locations);
+        } catch (error) {
+            console.error('Unable to query to the database:', error);
+        }
+    };
+
+    public getEvents = async (req: Request, res: Response) => {
+        try {
+            const events = await this.Event.findAll();
+            res.send(events);
+        } catch (error) {
+            console.error('Unable to query to the database:', error);
+        }
+    };
+
+    public getUser = async (req: Request, res: Response) => {
+        try {
+            const user = await this.User.findAll();
+            res.send(user);
+        } catch (error) {
+            console.error('Unable to query to the database:', error);
+        }
+    };
+
+// Info-Gruppe: Versuch, email des eingeloggten Users zu holen (funktioniert nicht)
+/*
+    public getEmail = async (req: Request, res: Response) {
+        try {
+            const email = await this.Session.email;
+            res.send(email);
+        } catch (error) {
+            console.log(error);
+        }
+    }
+*/
+
+    /** generates a new SessionToken and stores it in the database
+     *  if valid session to that user does not exist.
+     * 
+     * @param email 
+     * @returns 
+     */
+    public async generateNewSessionID(email: string): Promise<SessionToken> | null {
+        const token = new SessionToken(email);
+        try {
+            // create session if valid session with that email doesnt exist already
+            const count_of_tokens = await this.Session.count({
+                where: {
+                    email: token.getEmail()
+                },
+            });
+            console.log(`There have been ${count_of_tokens} tokens.`);
+            if (count_of_tokens === 0) {
+                this.Session.create({ session_id: token.getSession_id(), email: token.getEmail() });
+            } else {
+                return null;
+            }
+        } catch (error) {
+            console.log(error);
+            return null;
+        }
+        return token;
+    }
+
+    public async deleteSessionID(email: string, session_id?: string): Promise<boolean> {
+        try {
+            const count_of_tokens = await this.Session.count({
+                where: {
+                    [Op.or]: [{ email: email }, { session_id: session_id }]
+                },
+            });
+            if (count_of_tokens === 1) {
+                this.Session.destroy({
+                    where: {
+                        [Op.or]: [{ email: email }, { session_id: session_id }]
+                    },
+                });
+                return true;
+            } else {
+                return false;
+            }
+        } catch (error) {
+            console.log(error);
+            return false;
+        }
+    } //
+
+    /** check if a valid session exists to that user
+     *  
+     * 
+     * @param email 
+     * @param session_id 
+     * @returns 
+     */
+    public async validateSessionID(email: string, session_id?: string): Promise<boolean> {
+        try {
+            const count_of_tokens = await this.Session.count({
+                where: {
+                    [Op.or]: [{ email: email }, { session_id: session_id }]
+                },
+            });
+            if (count_of_tokens === 1) {
+                return true;
+            } else {
+                return false;
+            }
+        } catch (error) {
+            return false;
+        }
+    }
+
+    public async validateLogin(email: string, password: string): Promise<boolean> {
+        // check database for combi of email and password
+        try {
+            const { count, rows } = await this.User.findAndCountAll({
+                where: {
+                    email: email,
+                    password: password
+                }
+            });
+            if (count === 1) {
+                console.log('user login ok');
+                return true;
+            } else {
+                console.log('user login rejected: wrong combination');
+                return false;
+            }
+        }
+        catch (error) {
+            console.log(error);
+            return false;
+        }
+    }
+
+    /**
+     * Achtung: Eingabe wird nicht geprüft (z.B. pw länge)! 
+     * Email eindeutigkeit wird von der db sicher gestellt, gibt dann false
+     * zurück. Muss man sich noch anschauen [TODO]
+     */
+    public async insertUser(email: string, pw: string, f_name?: string, l_name?: string,
+        street?: string, house_number?: number, city?: string, postal_number?: number,
+        country?: string): Promise<boolean> {
+        try {
+            const out = await this.User.create({
+                email: email,
+                password: pw,
+                first_name: f_name,
+                last_name: l_name,
+                street: street,
+                house_number: house_number,
+                city: city,
+                postal_number: postal_number,
+                country: country
+            });
+            if (out)
+                return true;
+            else
+                return false;
+
+        } catch (error) {
+            console.log(error);
+            return false;
+        }
+    }
+
+    /**
+     * JSON File auf null prüfen! wenn alles gut -> return JSON file
+     * mit allen user properties also street, city, email, ...
+     */
+    public async getUserinfos(email: string): Promise<JSON> {
+        try {
+            const user = await this.User.findByPk(email);
+            const out = user.toJSON();
+            console.log(out);
+            return out; 
+        } catch (error) {
+            console.log(error);
+            return null;
+        }
+    }
+
+    private initDb = async () => {
+        // Bitte Doku durchlesen: https://sequelize.org/docs/v6/
+        try {
+            await this.sequelize.authenticate();
+            console.log('Connection has been established successfully.');
+            console.log((await this.Event.findAll()).length);
+            console.log((await this.Location.findAll()).length);
+
+        } catch (error) {
+            console.error('Unable to connect to the database:', error);
+        }
+    };
+}
+
+/* --------------------- Hier endet db --------------------------------------------- */
+

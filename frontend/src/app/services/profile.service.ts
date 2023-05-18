@@ -1,0 +1,35 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+
+export type ProfileInfo = {
+    email: string,
+    passwort: string,
+    first_name: string,
+    last_name: string,
+    street: string,
+    house_number: string,
+    city: string,
+    postal_number: number,
+    country: string
+}
+
+@Injectable({
+    providedIn: 'root'
+})
+
+export class ProfileService {
+
+    constructor(private http: HttpClient) { }
+
+    // Email des eingeloggten Users holen ('/api/profile/user' noch nicht vollständig)
+    public getEmail(): Observable<ProfileInfo> {
+        return this.http.get<ProfileInfo>('/api/profile/user');
+    }
+
+    // Info des users anhand des emails holen
+    public getProfileInfo(email:string): Observable<ProfileInfo> {
+        return this.http.get<ProfileInfo>('/api/profile/user/' + email);
+    }
+
+}

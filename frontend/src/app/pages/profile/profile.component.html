@@ -5,16 +5,20 @@
     <div class="scrollable-container">
 
         <div class="profile-info">
-            Hier können beispielsweise die Profil-Informationen geändert werden.
+            
+            <div> {{ info?.first_name }} {{ info?.last_name }} <br> 
+                {{ info?.email }} <br> 
+                {{ info?.street }} {{ info?.house_number }} <br>
+                {{ info?.postal_number }} {{ info?.city }} <br>
+                {{ info?.country }} <br></div>
 
-            <!-- Router Links sind generell relativ -- da diese Komponente auf der /profile Route erscheint, -->
+        </div>
+        <!-- Router Links sind generell relativ -- da diese Komponente auf der /profile Route erscheint, -->
             <!-- leitet folgender Link auf die /profile/about Seite. Falls ein "absoluter" Link gewünscht ist, -->
             <!-- sollte der Link mit "/" beginnen, z.b. "/map" -->
-            <button class="btn edit-btn" routerLink="edit">
-                <mat-icon>edit</mat-icon>
-            </button>
-        </div>
-
+        <button class="btn edit-btn" routerLink="edit">
+            <mat-icon>edit</mat-icon>
+        </button>
 
         <button class="btn logout-btn" (click)="logout()">
 
