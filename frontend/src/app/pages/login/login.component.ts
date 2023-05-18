@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
+import { UserInputComponent } from 'src/app/components/user-input/user-input.component';
 import { LoginService } from 'src/app/services/login.service';
 
 @Component({
@@ -9,6 +10,7 @@ import { LoginService } from 'src/app/services/login.service';
 export class LoginComponent {
   public email = '';
   public password = '';
+  public error_status = [false, false];
   public errorMessage?= '';
 
   constructor(private router: Router, private loginService: LoginService) { }
@@ -16,12 +18,8 @@ export class LoginComponent {
   login():  void {
    const log = this.loginService.login(this.email, this.password);
     if (log === false) {
-      document.querySelector('[label="Email"]')?.classList.add('error');
-      if((document.querySelector('[label="Email"]')) !== null)
-      document.querySelector('[label="Email"]')?.querySelector('input')?.classList.add('error');
-      document.querySelector('[label="Passwort"]')?.classList.add('error');
-      if((document.querySelector('[label="Passwort"]')) !== null)
-      document.querySelector('[label="Passwort"]')?.querySelector('input')?.classList.add('error');
+      this.error_status = [true, true];
+      return;
     }
       this.router.navigateByUrl('/map');
     }

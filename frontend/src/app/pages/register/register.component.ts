@@ -17,6 +17,7 @@ export class RegisterComponent implements OnInit {
   public email = '';
   public password = '';
   public password_again = '';
+  public error_status = [false, false, false, false, false, false, false, false, false];
   public errorMessage?= '';
 
 
@@ -43,19 +44,7 @@ export class RegisterComponent implements OnInit {
       this.house_number, this.postal_number, this.city, this.email, this.password,
       this.password_again);
     if (reg === false) {
-      document.querySelector('[label="Vorname"]')?.classList.add('error');
-      document.querySelector('[label="Nachname"]')?.classList.add('error');
-      document.querySelector('[label="Straße"]')?.classList.add('error');
-      document.querySelector('[label="Nummer"]')?.classList.add('error');
-      document.querySelector('[label="Postleitzahl"]')?.classList.add('error');
-      document.querySelector('[label="Ort"]')?.classList.add('error');
-      document.querySelector('[label="Email"]')?.classList.add('error');
-
-      document.querySelector('[label="Passwort"]')?.classList.add('error');
-      if((document.querySelector('[label="Passwort"]')) !== null)
-      document.querySelector('[label="Passwort"]')?.querySelector('input')?.classList.add('error');
-
-      document.querySelector('[label="Passwort Wiederholen"]')?.classList.add('error');
+      this.error_status = [true, true, true, true, true, true, true, true, true];
     }
     else
       this.router.navigateByUrl('/map');

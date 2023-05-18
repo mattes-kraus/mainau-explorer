@@ -71,11 +71,3 @@ button .icon {
     justify-content: space-between;
     width: 100%;
 }
-
-.error {
-    color: red;
-}
-
-input.error {
-    border-color: red;
-}
