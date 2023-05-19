@@ -11,8 +11,8 @@ type ResponseMessage = {
   providedIn: 'root'
 })
 export class LoginService {
-  public loggedIn = false;
-  public authChecked = false;
+  public loggedIn = true;
+  public authChecked = true;
 
   constructor(private http: HttpClient) { }
   
@@ -21,15 +21,15 @@ export class LoginService {
   }
 
   public login(email: string, password: string): boolean{
-    this.loggedIn = false;
-    return false;
+    this.loggedIn = true;
+    return true;
   }
 
   public register(first_name: string, last_name: string, street: string,
     house_number: string, postal_number: string, city: string, email: string,
     password: string, password_again: string) : boolean {
-      this.loggedIn = false;
-      return false;
+      this.loggedIn = true;
+      return true;
     }
 }
 

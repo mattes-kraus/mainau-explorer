@@ -60,9 +60,10 @@ const routes: Routes = [
     // die beim Laden der Route instanziiert und angezeigt wird.
     // Die hier angegebenen Routen sind ein Beispiel; die "TodoComponent"
     // sollten über den Lauf des Projektes ausgetauscht werden
-    { path: 'login', component: LoginComponent },
-    { path: 'register', component: RegisterComponent },
+    { path: 'login', component: LoginComponent, canDeactivate:[loginGuard]},
+    { path: 'register', component: RegisterComponent, canDeactivate:[loginGuard]},
     { path: 'about', component: AboutComponent },
+    
 
     // Durch 'canActive' können wir festlegen, ob eine Route aktiviert werden kann - z.B. können wir
     // die Route sperren, falls der Benutzer nicht eingeloggt ist.
@@ -94,6 +95,7 @@ const routes: Routes = [
     // z.B. wollen wir bei Seitenaufruf (wenn keine 'route' festgelegt ist)
     // sofort auf die Login Route weiterleiten
     { path: '**', redirectTo: '/map' }
+    
 ];
 
 
