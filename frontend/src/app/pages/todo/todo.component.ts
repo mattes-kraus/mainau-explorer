@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { SampleService } from 'src/app/services/sample.service';
+import { Router } from '@angular/router';
 
 @Component({
   templateUrl: './todo.component.html',
@@ -31,7 +32,7 @@ export class TodoComponent implements OnInit {
    *  D.h. wir können hier verschiedene Services spezifizieren, auf die wir Zugriff haben möchten, welche
    *  automatisch durch "Dependency injection" hier instanziiert werden.
    */
-  constructor(public sampleService: SampleService) { }
+  constructor(public sampleService: SampleService, private router: Router) { }
 
   /**
    *  Da unsere Komponente das "OnInit" Interface implementiert müssen wir eine "ngOnInit" Methhode implementieren.
@@ -43,5 +44,8 @@ export class TodoComponent implements OnInit {
     console.log('LandingPage initialized!');
   }
 
+  safe(): void {
+    //
+  }
 
 }

@@ -28,7 +28,6 @@ import { HelenMagelComponent } from './components/helen-magel/helen-magel.compon
 import { AnnalenaGerweckComponent } from './components/annalena-gerweck/annalena-gerweck.component';
 import { JonasSchmidtComponent } from './components/jonas-schmidt/jonas-schmidt.component';
 import { RegisterComponent } from './pages/register/register.component';
-
 /**
  *  Hier definieren wir eine Funktion, die wir später (Zeile 43ff) dem Router übergeben.
  *  Damit fangen wir ab, falls ein Benutzer nicht eingeloggt ist,
@@ -121,7 +120,7 @@ const routes: Routes = [
         HelenMagelComponent,
         AnnalenaGerweckComponent,
         JonasSchmidtComponent,
-        RegisterComponent
+        RegisterComponent,
     ],
     imports: [
         RouterModule.forRoot(routes),
@@ -138,4 +137,4 @@ const routes: Routes = [
     ],
     bootstrap: [RootComponent]
 })
-export class AppModule { }
+export class AppModule { } 

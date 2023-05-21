@@ -6,8 +6,41 @@
 }
 
 .profile-info {
-    border: 1px solid var(--foreground);
-    padding: 20px;
+    display: flex;
+    flex-direction: row;
+    width: 98%;
+    font-size: 17px;
+    padding: 8px;
+    margin: 8px;
+    border-style: none;
+    border-radius: 20px;
+    background-color: rgb(22, 92, 37);
+    align-items: center;
+}
+
+.profile-info2 {
+    display: flex;
+    flex-direction: row;
+    width: fit-content;
+    font-size: 15px;
+    padding: 7px;
+    margin: 7px;
+    border-style: solid;
+    border-width: thin;
+    border-radius: 14px;
+}
+
+.profile-info3 {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    font-size: 17px;
+    padding: 8px;
+    margin: 8px;
+    border-style: none;
+    border-radius: 20px;
+    background-color: rgb(19, 82, 32);
+    
 }
 
 .btn {
