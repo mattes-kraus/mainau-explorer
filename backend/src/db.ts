@@ -6,6 +6,7 @@ import { DataTypes, Sequelize, Op, Model } from 'sequelize';
 import { Request, Response } from 'express';
 import { v4 as uuidv4 } from 'uuid';
 import { SessionToken } from './session';
+//import bcrypt from 'bcrypt';
 
 export class MyDatabase {
     sequelize: Sequelize;
@@ -167,7 +168,7 @@ export class MyDatabase {
         //this.generateNewSessionID('foo@bars.de');
         //this.deleteSessionID('foo@bars.de', '3257c493-a974-45ac-aaf0-0f3a17cab6ef');
         //this.validateLogin('t@est.de', 'myPw');
-        this.getUserinfos('mattes.kraus@uni-konstanz.de');
+        //this.getUserinfos('mattes.kraus@uni-konstanz.de');
         this.initDb();
     }
 
@@ -199,7 +200,7 @@ export class MyDatabase {
     };
 
     /** generates a new SessionToken and stores it in the database
-     *  if valid session to that user does not exist.
+     *  if valid session to that user does not already exist.
      * 
      * @param email 
      * @returns 
@@ -207,17 +208,19 @@ export class MyDatabase {
     public async generateNewSessionID(email: string): Promise<SessionToken> | null {
         const token = new SessionToken(email);
         try {
-            // create session if valid session with that email doesnt exist already
+            // create session if valid session with that email doesnt already exist
             const count_of_tokens = await this.Session.count({
                 where: {
                     email: token.getEmail()
                 },
             });
-            console.log(`There have been ${count_of_tokens} tokens.`);
+
             if (count_of_tokens === 0) {
                 this.Session.create({ session_id: token.getSession_id(), email: token.getEmail() });
             } else {
-                return null;
+                this.deleteSessionID(token.getEmail());
+                this.Session.create({ session_id: token.getSession_id(), email: token.getEmail() });
+
             }
         } catch (error) {
             console.log(error);
@@ -226,17 +229,17 @@ export class MyDatabase {
         return token;
     }
 
-    public async deleteSessionID(email: string, session_id?: string): Promise<boolean> {
+    public async deleteSessionID(email: string): Promise<boolean> {
         try {
             const count_of_tokens = await this.Session.count({
                 where: {
-                    [Op.or]: [{ email: email }, { session_id: session_id }]
+                    [Op.or]: [{ email: email }]
                 },
             });
-            if (count_of_tokens === 1) {
+            if (count_of_tokens > 0) { // === 1
                 this.Session.destroy({
                     where: {
-                        [Op.or]: [{ email: email }, { session_id: session_id }]
+                        [Op.or]: [{ email: email }]
                     },
                 });
                 return true;
@@ -247,7 +250,7 @@ export class MyDatabase {
             console.log(error);
             return false;
         }
-    } //
+    }
 
     /** check if a valid session exists to that user
      *  
@@ -269,12 +272,13 @@ export class MyDatabase {
                 return false;
             }
         } catch (error) {
+            console.log(error);
             return false;
         }
     }
 
     public async validateLogin(email: string, password: string): Promise<boolean> {
-        // check database for combi of email and password
+        // check database for combination of email and password
         try {
             const { count, rows } = await this.User.findAndCountAll({
                 where: {
@@ -334,7 +338,7 @@ export class MyDatabase {
     public async getUserinfos(email: string): Promise<JSON> {
         try {
             const user = await this.User.findByPk(email);
-            return user.toJSON();    
+            return user.toJSON();
         } catch (error) {
             console.log(error);
             return null;
@@ -347,8 +351,8 @@ export class MyDatabase {
         try {
             await this.sequelize.authenticate();
             console.log('Connection has been established successfully.');
-            console.log((await this.Event.findAll()).length);
-            console.log((await this.Location.findAll()).length);
+            //console.log((await this.Event.findAll()).length);
+            //console.log((await this.Location.findAll()).length);
 
         } catch (error) {
             console.error('Unable to connect to the database:', error);
