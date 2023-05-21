@@ -14,28 +14,18 @@ export class LoginComponent {
 
   constructor(private router: Router, private loginService: LoginService) { }
 
-  login():  void {
-   const log = this.loginService.login(this.email, this.password);
-    if (log === false) {
-      this.error_status = [true, true];
-      return;
-    }
-      this.router.navigateByUrl('/map');
-    }
+
+  login(): void {
+    this.loginService.login(this.email, this.password).subscribe({
+      next: () => {
+        this.errorMessage = undefined;
+        this.router.navigateByUrl('/map');
+      },
+      error: (err) => {
+        this.error_status = [true, true];
+        this.errorMessage = err.error.message;
+        console.error(err);
+      }
+    });
   }
-
-
-
-  // login(): void {
-  //   this.loginService.login(this.email, this.password).subscribe({
-  //     next: () => {
-  //       this.errorMessage = undefined;
-  //       this.router.navigateByUrl('/map');
-  //     },
-  //     error: (err) => {
-  //       this.errorMessage = err.error.message;
-  //       console.error(err);
-  //     }
-  //   });
-  // }
-// }
+}
