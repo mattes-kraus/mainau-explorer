@@ -4,34 +4,15 @@
 
     <div class="scrollable-container">
 
-        <div class="profile-info3">
         <div class="profile-info">
-            <div class="profile-info2"> Name </div>
-            {{ info?.first_name }} {{ info?.last_name }} 
-        </div>
+            
+            <div> {{ info?.first_name }} {{ info?.last_name }} <br> 
+                {{ info?.email }} <br> 
+                {{ info?.street }} {{ info?.house_number }} <br>
+                {{ info?.postal_number }} {{ info?.city }} <br>
+                {{ info?.country }} <br></div>
 
-        <div class="profile-info">
-            <div class="profile-info2"> Adresse </div>
-            {{ info?.postal_number }} {{ info?.city }} 
         </div>
-
-        <div class="profile-info">
-            <div class="profile-info2"> Straße </div>
-            {{ info?.street }} {{ info?.house_number }}
-        </div>
-
-        <div class="profile-info">
-            <div class="profile-info2"> Land </div>
-            {{ info?.country }} 
-        </div>
-
-        <div class="profile-info">
-            <div class="profile-info2"> Email </div>
-            {{ info?.email }}
-        </div>
-        </div>
-        
-        
         <!-- Router Links sind generell relativ -- da diese Komponente auf der /profile Route erscheint, -->
             <!-- leitet folgender Link auf die /profile/about Seite. Falls ein "absoluter" Link gewünscht ist, -->
             <!-- sollte der Link mit "/" beginnen, z.b. "/map" -->
