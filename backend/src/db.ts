@@ -6,7 +6,7 @@ import { DataTypes, Sequelize, Op, Model } from 'sequelize';
 import { Request, Response } from 'express';
 import { v4 as uuidv4 } from 'uuid';
 import { SessionToken } from './session';
-//import bcrypt from 'bcrypt';
+import bcrypt from 'bcrypt';
 
 export class MyDatabase {
     sequelize: Sequelize;
@@ -70,31 +70,27 @@ export class MyDatabase {
             },
             first_name: {
                 type: DataTypes.TEXT,
-                allowNull: true
+                allowNull: false
             },
             last_name: {
                 type: DataTypes.TEXT,
-                allowNull: true
+                allowNull: false
             },
             street: {
                 type: DataTypes.TEXT,
-                allowNull: true
+                allowNull: false
             },
             house_number: {
                 type: DataTypes.TEXT,
-                allowNull: true
+                allowNull: false
             },
             city: {
                 type: DataTypes.TEXT,
-                allowNull: true
+                allowNull: false
             },
             postal_number: {
                 type: DataTypes.INTEGER,
-                allowNull: true
-            },
-            country: {
-                type: DataTypes.TEXT,
-                allowNull: true
+                allowNull: false
             }
         }, {
             // Other model options go here
@@ -190,7 +186,7 @@ export class MyDatabase {
         }
     };
 
-    public getUser = async (req: Request, res: Response) => {
+    public getAllUsers = async (req: Request, res: Response) => {
         try {
             const user = await this.User.findAll();
             res.send(user);
@@ -198,6 +194,24 @@ export class MyDatabase {
             console.error('Unable to query to the database:', error);
         }
     };
+
+    // public getUser = async (email: string) => {
+    //     try {
+    //         const count_of_tokens = await this.Session.count({
+    //             where: {
+    //                 [Op.or]: [{ email: email }, { session_id: session_id }]
+    //             },
+    //         });
+    //         if (count_of_tokens === 1) {
+    //             return true;
+    //         } else {
+    //             return false;
+    //         }
+    //     } catch (error) {
+    //         console.log(error);
+    //         return false;
+    //     }
+    // };
 
     /** generates a new SessionToken and stores it in the database
      *  if valid session to that user does not already exist.
@@ -305,9 +319,8 @@ export class MyDatabase {
      * Email eindeutigkeit wird von der db sicher gestellt, gibt dann false
      * zurück. Muss man sich noch anschauen [TODO]
      */
-    public async insertUser(email: string, pw: string, f_name?: string, l_name?: string,
-        street?: string, house_number?: number, city?: string, postal_number?: number,
-        country?: string): Promise<boolean> {
+    public async insertUser(email: string, pw: string, f_name: string, l_name: string,
+        street: string, house_number: number, city: string, postal_number: number): Promise<boolean> {
         try {
             const out = await this.User.create({
                 email: email,
@@ -317,8 +330,7 @@ export class MyDatabase {
                 street: street,
                 house_number: house_number,
                 city: city,
-                postal_number: postal_number,
-                country: country
+                postal_number: postal_number
             });
             if (out)
                 return true;

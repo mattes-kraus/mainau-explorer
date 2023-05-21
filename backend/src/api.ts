@@ -11,7 +11,7 @@
  */
 import { Request, Response } from 'express';
 import { MyDatabase } from './db';
-// import bcrypt from 'bcrypt';
+import bcrypt from 'bcrypt';
 
 export class ApiController {
   public getInfo(request: Request, response: Response): void {
@@ -83,42 +83,93 @@ export class ApiController {
     response.send('ok');
   }
 
-  public async updateUserInfo(request: Request, response: Response): Promise<void>{
+  public async updateUserInfo(request: Request, response: Response): Promise<void> {
     // Man holt sich alle daten mit getUserInfo
     // dann updated man den datensatz mit der gegebenen email adresse
     // alle alten werte === null bleiben gleich, die anderen werden überschrieben
   }
-  
+
   /*
    * gibt einfach json aus der db zurück
    */
-  public async getUserInfo(request: Request, response: Response): Promise<void>{
-    try{
+  public async getUserInfo(request: Request, response: Response): Promise<void> {
+    try {
       const db = new MyDatabase();
-      const userinfos = await db.getUserinfos(request.params.email);
-      if(userinfos !== null){
-        response.status(200);
-        response.send(userinfos);
+      const s_id = request.params.session_id;
+      const email = request.params.email;
+
+      if (await db.validateSessionID(email, s_id)) {
+
+        const userinfos = await db.getUserinfos(email);
+        if (userinfos !== null) {
+          response.status(200);
+          response.send(userinfos);
+        } else {
+          response.status(400);
+          //string durch error json ersetzen
+          response.send('no data to given email');
+
+        }
       } else {
-        response.status(400);
-        response.send('no data to given email');
-        
+        //error json
       }
     } catch (error) {
       console.log(error);
-      response.status(500);
-      response.send('database error');
+      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
     }
   }
 
   public async postLogout(request: Request, response: Response): Promise<void> {
-    // wir nehmen aus den Parametern die Email
-    // und deleten alle sessions mit dieser email
+    try {
+      const db = new MyDatabase();
+      const s_id = request.params.session_id;
+      const email = request.params.email;
+
+      if (await db.validateSessionID(email, s_id)) {
+
+        const resp = await db.deleteSessionID(email);
+        if (resp) {
+          response.status(200);
+
+        } else {
+          response.status(400);
+          // respond error json
+        }
+      } else {
+        //error json
+      }
+    } catch (error) {
+      console.log(error);
+      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
+    }
   }
 
   public async postRegisterUser(request: Request, response: Response): Promise<void> {
     // body wird mitgegeben, weil das einach viel zu viele parameter wären
-    // wir rufen db.insertUser mit body info auf
+    const email = request.body.email;
+    const pw = request.body.pw;
+    const f_name = request.body.f_name;
+    const l_name = request.body.l_name;
+    const street = request.body.street;
+    const house_number = request.body.house_number;
+    const city = request.body.city;
+    const postal_number = request.body.postal_number;
+
+    //assume all userInfo is correct
+    try {
+      const db = new MyDatabase();
+      const out = await db.insertUser(email, pw, f_name, l_name, street, house_number, city, postal_number);
+      if(out)
+        response.status(200);
+      else {
+        response.status(500);
+        // respond.sent JSON mit 'Datenbankfehler'
+      }
+    } catch (error) {
+      console.log(error);
+      response.status(500);
+      // respond.sent JSON mit 'couldnt connect to db'
+    }
   }
 
   /**
@@ -153,8 +204,7 @@ export class ApiController {
       }
     } catch (error) {
       console.log(error);
-      response.status(500);
-      response.send('login failed, server didn\'t respond');
+      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
     }
   }
 
