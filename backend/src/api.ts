@@ -77,7 +77,7 @@ export class ApiController {
   }
 
   public postNameInfo(request: Request, response: Response): void {
-    console.log(request.params.id);
+    console.log(request.body.id);
     console.log(request.body.requestedName);
     response.status(200);
     response.send('ok');
@@ -117,8 +117,8 @@ export class ApiController {
   public async getUserInfo(request: Request, response: Response): Promise<void> {
     try {
       const db = new MyDatabase();
-      const s_id = request.params.session_id;
-      const email = request.params.email;
+      const s_id = request.body.session_id;
+      const email = request.body.email;
 
       if (await db.validateSessionID(email, s_id)) {
 
@@ -144,8 +144,8 @@ export class ApiController {
   public async postLogout(request: Request, response: Response): Promise<void> {
     try {
       const db = new MyDatabase();
-      const s_id = request.params.session_id;
-      const email = request.params.email;
+      const s_id = request.body.session_id;
+      const email = request.body.email;
 
       if (await db.validateSessionID(email, s_id)) {
 
@@ -234,8 +234,8 @@ export class ApiController {
   public async getVerifySession(request: Request, response: Response): Promise<void> {
     try {
       const db = new MyDatabase();
-      const email = request.params.email;
-      const session_id = request.params.session_id;
+      const email = request.body.email;
+      const session_id = request.body.session_id;
 
       if (await db.validateSessionID(email, session_id)) {
         response.status(200).json({ valid: true, 'error': {} });
