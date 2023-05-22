@@ -152,10 +152,11 @@ export class ApiController {
         const resp = await db.deleteSessionID(email);
         if (resp) {
           response.status(200);
-
+          response.send('supi');
         } else {
           response.status(500);
           // respond error json
+          response.send('delete did not work');
         }
       } else {
         response.status(401).json({ valid: false, 'error': { code: 'invalid_session', message: 'Session token is invalid or has expired.' } });
