@@ -30,23 +30,15 @@ CREATE TABLE sessions (
 CREATE TABLE users (
     email character varying(255) PRIMARY KEY,
     password text NOT NULL,
-    first_name text,
-    last_name text,
-    street text,
-    house_number text,
-    city text,
-    postal_number integer,
-    country text
+    first_name text NOT NULL,
+    last_name text NOT NULL,
+    street text NOT NULL,
+    house_number text NOT NULL,
+    city text NOT NULL,
+    postal_number integer NOT NULL
 );
 
--- START TEST FÜR PROFILE PAGE
-
-INSERT INTO users
-VALUES ('max.mustermann@gmail.com', 'passwort', 'Max', 'Mustermann', 'Musterstrasse', '69', 'Musterstadt', 123456, 'Musterland');
-
--- ENDE TEST FÜR PROFILE PAGE
-
-INSERT INTO users VALUES ('t@est.de', 'myPw', 'mattes', 'kraus', 'superstreet', '1a', 'Kn', 78462, 'GER');
+INSERT INTO users VALUES ('t@est.de', 'myPw', 'mattes', 'kraus', 'superstreet', '1a', 'Kn', 78462);
 
 INSERT INTO locations (name, coordinates_lat, coordinates_lng, picture, description, description_html)
 VALUES

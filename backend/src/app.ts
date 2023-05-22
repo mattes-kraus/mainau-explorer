@@ -68,23 +68,35 @@ app.get('/api/jonas-schmidt', api.getJonasSchmidtInfo);
 app.post('/api/name/:id', api.postNameInfo);
 
 /* database */
+
+// [TODO] mehrere error codes können bei login / register auftreten (html form)
+// format for response json
+// {
+//   "valid":false,
+//   "error":[
+//      {
+//         "code":"invalid_password",
+//         "message":"The password was invalid."
+//      },
+//      {
+//         "error":"example_code",
+//         "message":"example msg."
+//      }
+//   ]
+// }
+
 const db = new MyDatabase();
 app.get('/api/locations', db.getLocations);
-app.get('/api/users', db.getUser);
+// Anmerkung Mattes: ist api/user nicht übel unnötig wofür braucht man das 
+// außerdem: die parameter sind doof, das geht über url. besser: über body senden
 app.get('/api/events', db.getEvents);
-// Informationen-Gruppe: email des eingeloggten users holen (getEmail gibts noch nicht)
-//app.get('/api/profile/user', db.getEmail);
-// Informationen-Gruppe: Infos des users mit email als Parameter holen
-app.get('/api/profile/user/:email', async (req, res) => {
-  try {
-    const userInfo = await db.getUserinfos(req.params.email);
-    res.status(200);
-    res.send(userInfo);
-  } catch (error) {
-    console.log(error);
-  }
-});
-// Informationen-Gruppe: Beim bearbeiten: mit app.post?
+app.get('/api/verify/:email/:session_id', api.getVerifySession);
+app.post('/api/usersGetInfo/:email/:session_id', api.getUserInfo);
+app.post('/api/users/update', api.updateUserInfo);
+app.post('/api/login/:email/:pw', api.postLoginInfo);
+app.post('/api/logout/:email/:session_id', api.postLogout);
+app.post('/api/register', api.postRegisterUser); // implemented but no verify of input data and sessionId, frontend!
+
 
 // Falls ein Fehler auftritt, gib den Stack trace aus
 if (process.env.NODE_ENV === 'development') {

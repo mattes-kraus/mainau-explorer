@@ -7,6 +7,8 @@ import { Request, Response } from 'express';
 import { v4 as uuidv4 } from 'uuid';
 import { SessionToken } from './session';
 
+// import bcrypt from 'bcrypt';
+
 export class MyDatabase {
     sequelize: Sequelize;
     Event;
@@ -69,31 +71,28 @@ export class MyDatabase {
             },
             first_name: {
                 type: DataTypes.TEXT,
-                allowNull: true
+
+                allowNull: false
             },
             last_name: {
                 type: DataTypes.TEXT,
-                allowNull: true
+                allowNull: false
             },
             street: {
                 type: DataTypes.TEXT,
-                allowNull: true
+                allowNull: false
             },
             house_number: {
                 type: DataTypes.TEXT,
-                allowNull: true
+                allowNull: false
             },
             city: {
                 type: DataTypes.TEXT,
-                allowNull: true
+                allowNull: false
             },
             postal_number: {
                 type: DataTypes.INTEGER,
-                allowNull: true
-            },
-            country: {
-                type: DataTypes.TEXT,
-                allowNull: true
+                allowNull: false
             }
         }, {
             // Other model options go here
@@ -167,7 +166,7 @@ export class MyDatabase {
         //this.generateNewSessionID('foo@bars.de');
         //this.deleteSessionID('foo@bars.de', '3257c493-a974-45ac-aaf0-0f3a17cab6ef');
         //this.validateLogin('t@est.de', 'myPw');
-        //this.getUserinfos('max.mustermann@gmail.com');
+        //this.getUserinfos('mattes.kraus@uni-konstanz.de');
         this.initDb();
     }
 
@@ -189,7 +188,8 @@ export class MyDatabase {
         }
     };
 
-    public getUser = async (req: Request, res: Response) => {
+    public getAllUsers = async (req: Request, res: Response) => {
+
         try {
             const user = await this.User.findAll();
             res.send(user);
@@ -198,20 +198,27 @@ export class MyDatabase {
         }
     };
 
-// Info-Gruppe: Versuch, email des eingeloggten Users zu holen (funktioniert nicht)
-/*
-    public getEmail = async (req: Request, res: Response) {
-        try {
-            const email = await this.Session.email;
-            res.send(email);
-        } catch (error) {
-            console.log(error);
-        }
-    }
-*/
+
+    // public getUser = async (email: string) => {
+    //     try {
+    //         const count_of_tokens = await this.Session.count({
+    //             where: {
+    //                 [Op.or]: [{ email: email }, { session_id: session_id }]
+    //             },
+    //         });
+    //         if (count_of_tokens === 1) {
+    //             return true;
+    //         } else {
+    //             return false;
+    //         }
+    //     } catch (error) {
+    //         console.log(error);
+    //         return false;
+    //     }
+    // };
 
     /** generates a new SessionToken and stores it in the database
-     *  if valid session to that user does not exist.
+     *  if valid session to that user does not already exist.
      * 
      * @param email 
      * @returns 
@@ -219,17 +226,20 @@ export class MyDatabase {
     public async generateNewSessionID(email: string): Promise<SessionToken> | null {
         const token = new SessionToken(email);
         try {
-            // create session if valid session with that email doesnt exist already
+            // create session if valid session with that email doesnt already exist
             const count_of_tokens = await this.Session.count({
                 where: {
                     email: token.getEmail()
                 },
             });
-            console.log(`There have been ${count_of_tokens} tokens.`);
+
+
             if (count_of_tokens === 0) {
                 this.Session.create({ session_id: token.getSession_id(), email: token.getEmail() });
             } else {
-                return null;
+                this.deleteSessionID(token.getEmail());
+                this.Session.create({ session_id: token.getSession_id(), email: token.getEmail() });
+
             }
         } catch (error) {
             console.log(error);
@@ -238,17 +248,18 @@ export class MyDatabase {
         return token;
     }
 
-    public async deleteSessionID(email: string, session_id?: string): Promise<boolean> {
+
+    public async deleteSessionID(email: string): Promise<boolean> {
         try {
             const count_of_tokens = await this.Session.count({
                 where: {
-                    [Op.or]: [{ email: email }, { session_id: session_id }]
+                    [Op.or]: [{ email: email }]
                 },
             });
-            if (count_of_tokens === 1) {
+            if (count_of_tokens > 0) { // === 1
                 this.Session.destroy({
                     where: {
-                        [Op.or]: [{ email: email }, { session_id: session_id }]
+                        [Op.or]: [{ email: email }]
                     },
                 });
                 return true;
@@ -259,7 +270,8 @@ export class MyDatabase {
             console.log(error);
             return false;
         }
-    } //
+
+    }
 
     /** check if a valid session exists to that user
      *  
@@ -281,12 +293,14 @@ export class MyDatabase {
                 return false;
             }
         } catch (error) {
+
+            console.log(error);
             return false;
         }
     }
 
     public async validateLogin(email: string, password: string): Promise<boolean> {
-        // check database for combi of email and password
+        // check database for combination of email and password
         try {
             const { count, rows } = await this.User.findAndCountAll({
                 where: {
@@ -313,9 +327,8 @@ export class MyDatabase {
      * Email eindeutigkeit wird von der db sicher gestellt, gibt dann false
      * zurück. Muss man sich noch anschauen [TODO]
      */
-    public async insertUser(email: string, pw: string, f_name?: string, l_name?: string,
-        street?: string, house_number?: number, city?: string, postal_number?: number,
-        country?: string): Promise<boolean> {
+    public async insertUser(email: string, pw: string, f_name: string, l_name: string,
+        street: string, house_number: number, city: string, postal_number: number): Promise<boolean> {
         try {
             const out = await this.User.create({
                 email: email,
@@ -325,8 +338,8 @@ export class MyDatabase {
                 street: street,
                 house_number: house_number,
                 city: city,
-                postal_number: postal_number,
-                country: country
+                postal_number: postal_number
+
             });
             if (out)
                 return true;
@@ -340,15 +353,46 @@ export class MyDatabase {
     }
 
     /**
+     * Achtung: Eingabe wird nicht geprüft (z.B. pw länge)! 
+     * Email eindeutigkeit wird von der db sicher gestellt, gibt dann false
+     * zurück. Muss man sich noch anschauen [TODO]
+     * 
+     * Eingabeformat von user_infos:
+     * {
+     *    email: "t@est.de", //diese Zeile ist verpflichtend!! 
+     *    l_name: "Doe",     // das hier wurde geändert
+     *    house_number: 9      // das hier auch   
+     * }
+     */
+
+    /**
+     * Bsp. aufruf: await this.updateUser('t@ester.de', 'first_name', 'Julia'));
+     * @param key spalte die geändert werden soll
+     * @param data data die dort reinegschrieben werden soll
+     * @returns true wenn update durchgeführt wurde. Bei 0 datensätzen bei where trzdm true. 
+     */    
+    public async updateUser<T>(email: string, key: keyof T, data: any): Promise<boolean> {
+        try {
+          const updateObj = { [key]: data }; // Verwende die eckigen Klammern, um die Property-Dynamik zu ermöglichen
+          await this.User.update(updateObj, { where: { email: email } });
+          return true;
+        } catch (error) {
+          console.error('Error updating user:', error);
+          return false;
+        }
+    }
+    
+
+    
+
+    /**
      * JSON File auf null prüfen! wenn alles gut -> return JSON file
      * mit allen user properties also street, city, email, ...
      */
     public async getUserinfos(email: string): Promise<JSON> {
         try {
             const user = await this.User.findByPk(email);
-            const out = user.toJSON();
-            console.log(out);
-            return out; 
+            return user.toJSON();
         } catch (error) {
             console.log(error);
             return null;
@@ -360,8 +404,9 @@ export class MyDatabase {
         try {
             await this.sequelize.authenticate();
             console.log('Connection has been established successfully.');
-            console.log((await this.Event.findAll()).length);
-            console.log((await this.Location.findAll()).length);
+
+            //console.log(await this.insertUser('t@ester.de', 'pw1', 'mattesios', 'krausos', 'street1', 1, 'tue', 78462));
+            //console.log((await this.Location.findAll()).length);
 
         } catch (error) {
             console.error('Unable to connect to the database:', error);

@@ -12,16 +12,8 @@
 
         <div class="profile-info">
             <div class="profile-info2"> Adresse </div>
-            {{ info?.postal_number }} {{ info?.city }} 
-        </div>
-
-        <div class="profile-info">
-            <div class="profile-info2"> Straße </div>
-            {{ info?.street }} {{ info?.house_number }}
-        </div>
-
-        <div class="profile-info">
-            <div class="profile-info2"> Land </div>
+            {{ info?.postal_number }} {{ info?.city }}  <br>
+            {{ info?.street }} {{ info?.house_number }} <br>
             {{ info?.country }} 
         </div>
 
@@ -29,6 +21,12 @@
             <div class="profile-info2"> Email </div>
             {{ info?.email }}
         </div>
+
+        <div class="profile-info">
+            <div class="profile-info2"> Passwort </div>
+            {{ info?.passwort }} 
+        </div>
+
         </div>
         
         
