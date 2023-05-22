@@ -371,7 +371,7 @@ export class MyDatabase {
      * @param data data die dort reinegschrieben werden soll
      * @returns true wenn update durchgeführt wurde. Bei 0 datensätzen bei where trzdm true. 
      */    
-    public async updateUser<T>(email: string, key: keyof T, data: any): Promise<boolean> {
+    public async updateUserfield<T>(email: string, key: keyof T, data: any): Promise<boolean> {
         try {
           const updateObj = { [key]: data }; // Verwende die eckigen Klammern, um die Property-Dynamik zu ermöglichen
           await this.User.update(updateObj, { where: { email: email } });

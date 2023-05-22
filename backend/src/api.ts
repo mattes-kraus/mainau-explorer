@@ -88,7 +88,7 @@ export class ApiController {
   }
 
   public postNameInfo(request: Request, response: Response): void {
-    console.log(request.params.id);
+    console.log(request.body.id);
     console.log(request.body.requestedName);
     response.status(200);
     response.send('ok');
@@ -101,21 +101,21 @@ export class ApiController {
     try {
       // init
       const db = new MyDatabase();
-      let queryString = 'email: ' + request.body.email + ','; 
-      const pw = request.body.pw;
-      const f_name = request.body.f_name;
-      const l_name = request.body.l_name;
-      const street = request.body.street;
-      const house_number = request.body.house_number;
-      const city = request.body.city;
-      const postal_number = request.body.postal_number;
 
-      // logik
-      if(pw) queryString += 'pw: ' + pw + ',';
+      // validate session
+      const s_id = request.body.session_id;
+      const email = request.body.email;
 
-      // ausführen der query
-
-
+      // update user field
+      if (await db.validateSessionID(email, s_id)) {
+        await db.updateUserfield(email, String(request.body.key), request.body.data);
+        response.status(200);
+        response.send('supi');
+      } else {
+        //error json
+        response.status(401);
+        response.send('unauthorized');
+      }
     } catch (error) {
       console.log(error);
       response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
@@ -128,8 +128,8 @@ export class ApiController {
   public async getUserInfo(request: Request, response: Response): Promise<void> {
     try {
       const db = new MyDatabase();
-      const s_id = request.params.session_id;
-      const email = request.params.email;
+      const s_id = request.body.session_id;
+      const email = request.body.email;
 
       if (await db.validateSessionID(email, s_id)) {
 
@@ -155,8 +155,8 @@ export class ApiController {
   public async postLogout(request: Request, response: Response): Promise<void> {
     try {
       const db = new MyDatabase();
-      const s_id = request.params.session_id;
-      const email = request.params.email;
+      const s_id = request.body.session_id;
+      const email = request.body.email;
 
       if (await db.validateSessionID(email, s_id)) {
 
@@ -211,8 +211,8 @@ export class ApiController {
   public async postLoginInfo(request: Request, response: Response): Promise<void> {
     try {
       const db = new MyDatabase();
-      const email = request.params.email;
-      const pw = request.params.pw;
+      const email = request.body.email;
+      const pw = request.body.pw;
 
       if (await db.validateLogin(email, pw)) {
         // wenn login ok, gebe den token zurück    
@@ -245,8 +245,8 @@ export class ApiController {
   public async getVerifySession(request: Request, response: Response): Promise<void> {
     try {
       const db = new MyDatabase();
-      const email = request.params.email;
-      const session_id = request.params.session_id;
+      const email = request.body.email;
+      const session_id = request.body.session_id;
 
       if (await db.validateSessionID(email, session_id)) {
         response.status(200).json({ valid: true, 'error': {} });
