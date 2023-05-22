@@ -133,7 +133,7 @@ export class ApiController {
 
         }
       } else {
-        //error json
+        response.status(401).json({ valid: false, 'error': { code: 'invalid_session', message: 'Session token is invalid or has expired.' } });
       }
     } catch (error) {
       console.log(error);
@@ -154,11 +154,11 @@ export class ApiController {
           response.status(200);
 
         } else {
-          response.status(400);
+          response.status(500);
           // respond error json
         }
       } else {
-        //error json
+        response.status(401).json({ valid: false, 'error': { code: 'invalid_session', message: 'Session token is invalid or has expired.' } });
       }
     } catch (error) {
       console.log(error);
@@ -201,9 +201,9 @@ export class ApiController {
     try {
       const db = new MyDatabase();
       const email = request.body.email;
-      const pw = request.body.pw;
+      const password = request.body.password;
 
-      if (await db.validateLogin(email, pw)) {
+      if (await db.validateLogin(email, password)) {
         // wenn login ok, gebe den token zurück    
         response.status(200);
         const sessionToken = await db.generateNewSessionID(email);

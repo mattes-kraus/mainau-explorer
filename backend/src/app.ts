@@ -86,12 +86,10 @@ app.post('/api/name/:id', api.postNameInfo);
 
 const db = new MyDatabase();
 app.get('/api/locations', db.getLocations);
-// Anmerkung Mattes: ist api/user nicht übel unnötig wofür braucht man das 
-// außerdem: die parameter sind doof, das geht über url. besser: über body senden
 app.get('/api/events', db.getEvents);
 app.get('/api/verify', api.getVerifySession);     // :email/:session_id
 app.post('/api/usersGetInfo', api.getUserInfo);   // :email/:session_id
-app.post('/api/users/update', api.updateUserInfo);
+app.post('/api/users/update', api.updateUserInfo); //:email/:session_id
 app.post('/api/login', api.postLoginInfo);        // :email/:pw
 app.post('/api/logout', api.postLogout);          // :email/:session_id
 app.post('/api/register', api.postRegisterUser); // implemented but no verify of input data and sessionId, frontend!
