@@ -63,9 +63,9 @@ export class LoginService {
 
   // No real functionality yet
   public logout(): boolean {
-    this.loggedIn = false;
-    this.authChecked = false;
-    return false;
+    this.loggedIn = true;
+    this.authChecked = true;
+    return true;
   }
 }
 //   public checkAuth(): Observable<boolean> {

@@ -52,17 +52,15 @@ const loginGuard = (): boolean => {
     const router = inject(Router);
 
     if (loginService.authChecked) {
-        return loginService.isLoggedIn();
+        return true;
     }
 
     loginService.checkAuth().subscribe({
-        next: (result) => {
-            console.log(result);
+        next: () => {
             loginService.authChecked = true;
             return true;
         },
         error: () => {
-            loginService.authChecked = false;
             router.navigate(['/login']);
             return false;
         }
@@ -75,26 +73,17 @@ const notLoggedInGuard = (): boolean => {
     const loginService = inject(LoginService);
     const router = inject(Router);
 
-    if (!loginService.authChecked) {
-        if (!loginService.isLoggedIn()) {
-            return true;
-        }
+    if (loginService.authChecked) {
+        router.navigate(['/map']);
+        return false;
     }
-
     loginService.checkAuth().subscribe({
-        next: (result) => {
-            console.log(result);
+        next: () => {
             loginService.authChecked = true;
-            if (!loginService.isLoggedIn()) {
-                return true;
-            }
-            else {
-                router.navigate(['/map']);
-                return false;
-            }
+            router.navigate(['/map']);
+            return false;
         },
         error: () => {
-            loginService.authChecked = false;
             return true;
         }
     });
