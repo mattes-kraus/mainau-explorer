@@ -41,12 +41,17 @@ import { RegisterComponent } from './pages/register/register.component';
  *  (Siehe 'canActivate' Attribut bei den 'routes')
  */
 const loginGuard = (): boolean => {
-    if (!inject(LoginService).isLoggedIn()) {
-        inject(Router).navigate(['/login']);
+    const loginService = inject(LoginService);
+    const router = inject(Router);
+
+    if (loginService.isLoggedIn() === false) {
+        router.navigate(['/login']);
         return false;
     }
+    router.navigate([]);
     return true;
 };
+
 
 /**
  *  Hier können die verschiedenen Routen definiert werden.
@@ -60,16 +65,16 @@ const routes: Routes = [
     // die beim Laden der Route instanziiert und angezeigt wird.
     // Die hier angegebenen Routen sind ein Beispiel; die "TodoComponent"
     // sollten über den Lauf des Projektes ausgetauscht werden
-    { path: 'login', component: LoginComponent, canDeactivate:[loginGuard]},
-    { path: 'register', component: RegisterComponent, canDeactivate:[loginGuard]},
+    { path: 'login', component: LoginComponent, canDeactivate: [loginGuard] },
+    { path: 'register', component: RegisterComponent },
     { path: 'about', component: AboutComponent },
-    
+
 
     // Durch 'canActive' können wir festlegen, ob eine Route aktiviert werden kann - z.B. können wir
     // die Route sperren, falls der Benutzer nicht eingeloggt ist.
     { path: 'map', component: MapComponent, canActivate: [loginGuard] },
-    { path: 'events', component: TodoComponent, canActivate: [loginGuard]  },
-    { path: 'tickets', component: TodoComponent, canActivate: [loginGuard]  },
+    { path: 'events', component: TodoComponent, canActivate: [loginGuard] },
+    { path: 'tickets', component: TodoComponent, canActivate: [loginGuard] },
 
     // Routen können auch geschachtelt werden, indem der "Child" Eigenschaft der
     // Route nochmals ein paar Routen übergeben werden.
@@ -95,7 +100,7 @@ const routes: Routes = [
     // z.B. wollen wir bei Seitenaufruf (wenn keine 'route' festgelegt ist)
     // sofort auf die Login Route weiterleiten
     { path: '**', redirectTo: '/map' }
-    
+
 ];
 
 

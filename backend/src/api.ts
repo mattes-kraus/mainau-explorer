@@ -83,26 +83,26 @@ export class ApiController {
     response.send('ok');
   }
 
-  public async updateUserInfo(request: Request, response: Response): Promise<void>{
+  public async updateUserInfo(request: Request, response: Response): Promise<void> {
     // Man holt sich alle daten mit getUserInfo
     // dann updated man den datensatz mit der gegebenen email adresse
     // alle alten werte === null bleiben gleich, die anderen werden überschrieben
   }
-  
+
   /*
    * gibt einfach json aus der db zurück
    */
-  public async getUserInfo(request: Request, response: Response): Promise<void>{
-    try{
+  public async getUserInfo(request: Request, response: Response): Promise<void> {
+    try {
       const db = new MyDatabase();
       const userinfos = await db.getUserinfos(request.params.email);
-      if(userinfos !== null){
+      if (userinfos !== null) {
         response.status(200);
         response.send(userinfos);
       } else {
         response.status(400);
         response.send('no data to given email');
-        
+
       }
     } catch (error) {
       console.log(error);
@@ -127,8 +127,10 @@ export class ApiController {
   public async postLoginInfo(request: Request, response: Response): Promise<void> {
     try {
       const db = new MyDatabase();
-      const email = request.params.email;
-      const pw = request.params.pw;
+      // THIS CHANGE WAS MADE BY FRONT END FOR STUFF TO WORK, UP FOR DEBATE!
+      // (changed params to body)
+      const email = request.body.email;
+      const pw = request.body.pw;
 
       if (await db.validateLogin(email, pw)) {
         // wenn login ok, gebe den token zurück    

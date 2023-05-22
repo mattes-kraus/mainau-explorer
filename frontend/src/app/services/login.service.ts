@@ -21,7 +21,7 @@ export class LoginService {
   }
 
   public login(email: string, password: string): Observable<ResponseMessage> {
-    const loginObservable = this.http.post<ResponseMessage>('/api/login/:email/:pw', {
+    const loginObservable = this.http.post<ResponseMessage>('/api/login', {
       email: email,
       pw: password
     }).pipe(shareReplay());
@@ -41,6 +41,14 @@ export class LoginService {
     password: string, password_again: string): boolean {
     this.loggedIn = true;
     return true;
+  }
+
+
+  // No real functionality yet
+  public logout(): boolean {
+    this.loggedIn = false;
+    this.authChecked = false;
+    return false;
   }
 }
 

@@ -15,6 +15,8 @@ export class LoginComponent {
   constructor(private router: Router, private loginService: LoginService) { }
 
 
+  // works with changed backend
+  // TODO: what caused error?
   login(): void {
     this.loginService.login(this.email, this.password).subscribe({
       next: () => {

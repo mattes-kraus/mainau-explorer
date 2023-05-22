@@ -39,6 +39,8 @@ export class RegisterComponent implements OnInit {
     console.log('LandingPage initialized!');
   }
 
+  // not working with backend
+  // TODO: what caused error?
   register(): void {
     const reg = this.loginService.register(this.first_name, this.last_name, this.street,
       this.house_number, this.postal_number, this.city, this.email, this.password,
