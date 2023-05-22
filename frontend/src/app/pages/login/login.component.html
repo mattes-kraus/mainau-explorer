@@ -7,8 +7,8 @@
     </div>
 
     <div class="container scrollable-container">
-        <app-user-input [error] = "error_status[0]" label="Email" type = "text" [(text)]="email"></app-user-input>
-        <app-user-input [error] = "error_status[1]" label="Passwort" type="password" [(text)]="password"></app-user-input>
+        <app-user-input [error]="error_status[0]" label="Email" type="text" [(text)]="email"></app-user-input>
+        <app-user-input [error]="error_status[1]" label="Passwort" type="password" [(text)]="password"></app-user-input>
 
         <button class="login-btn" mat-flat-button color="accent" (click)="login()">Login</button>
 

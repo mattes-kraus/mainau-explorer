@@ -89,7 +89,7 @@ app.get('/api/locations', db.getLocations);
 // außerdem: die parameter sind doof, das geht über url. besser: über body senden
 app.get('/api/users', db.getUser); // [TODO] major poo code. endpoint braucht verifizierung d. users und selection!!!
 app.get('/api/events', db.getEvents);
-app.get('/api/verify/:email/:session_id', api.getVerifySession);
+app.post('/api/verify', api.getVerifySession);
 app.post('/api/usersGetInfo/:email', api.getUserInfo);
 app.post('/api/users/update', api.updateUserInfo); // [TODO]
 app.post('/api/login', api.postLoginInfo);

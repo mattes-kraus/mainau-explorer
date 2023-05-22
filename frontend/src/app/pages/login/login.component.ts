@@ -10,6 +10,7 @@ export class LoginComponent {
   public email = '';
   public password = '';
   public error_status = [false, false];
+  public session_id?= '';
   public errorMessage?= '';
 
   constructor(private router: Router, private loginService: LoginService) { }

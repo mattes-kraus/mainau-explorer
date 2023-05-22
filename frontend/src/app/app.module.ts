@@ -16,7 +16,7 @@ import { MapComponent } from './pages/map/map.component';
 import { TodoComponent } from './pages/todo/todo.component';
 import { ProfileComponent } from './pages/profile/profile.component';
 import { UserInputComponent } from './components/user-input/user-input.component';
-import { Router, RouterModule, Routes } from '@angular/router';
+import { Router, RouterModule, Routes, } from '@angular/router';
 import { ExampleComponent } from './components/example/example.component';
 import { LoginComponent } from './pages/login/login.component';
 import { LoginService } from './services/login.service';
@@ -28,6 +28,7 @@ import { HelenMagelComponent } from './components/helen-magel/helen-magel.compon
 import { AnnalenaGerweckComponent } from './components/annalena-gerweck/annalena-gerweck.component';
 import { JonasSchmidtComponent } from './components/jonas-schmidt/jonas-schmidt.component';
 import { RegisterComponent } from './pages/register/register.component';
+import { Observable, map, of } from 'rxjs';
 
 /**
  *  Hier definieren wir eine Funktion, die wir später (Zeile 43ff) dem Router übergeben.
@@ -40,18 +41,65 @@ import { RegisterComponent } from './pages/register/register.component';
  * 
  *  (Siehe 'canActivate' Attribut bei den 'routes')
  */
+
+
+// return component.canDeactivate && nextState.url === '/users' ? component.canDeactivate() : true;
+
+
+
 const loginGuard = (): boolean => {
     const loginService = inject(LoginService);
     const router = inject(Router);
 
-    if (loginService.isLoggedIn() === false) {
-        router.navigate(['/login']);
-        return false;
+    if (loginService.authChecked) {
+        return loginService.isLoggedIn();
     }
-    router.navigate([]);
+
+    loginService.checkAuth().subscribe({
+        next: (result) => {
+            console.log(result);
+            loginService.authChecked = true;
+            return true;
+        },
+        error: () => {
+            loginService.authChecked = false;
+            router.navigate(['/login']);
+            return false;
+        }
+    });
     return true;
 };
 
+
+const notLoggedInGuard = (): boolean => {
+    const loginService = inject(LoginService);
+    const router = inject(Router);
+
+    if (!loginService.authChecked) {
+        if (!loginService.isLoggedIn()) {
+            return true;
+        }
+    }
+
+    loginService.checkAuth().subscribe({
+        next: (result) => {
+            console.log(result);
+            loginService.authChecked = true;
+            if (!loginService.isLoggedIn()) {
+                return true;
+            }
+            else {
+                router.navigate(['/map']);
+                return false;
+            }
+        },
+        error: () => {
+            loginService.authChecked = false;
+            return true;
+        }
+    });
+    return true;
+};
 
 /**
  *  Hier können die verschiedenen Routen definiert werden.
@@ -65,9 +113,9 @@ const routes: Routes = [
     // die beim Laden der Route instanziiert und angezeigt wird.
     // Die hier angegebenen Routen sind ein Beispiel; die "TodoComponent"
     // sollten über den Lauf des Projektes ausgetauscht werden
-    { path: 'login', component: LoginComponent, canDeactivate: [loginGuard] },
-    { path: 'register', component: RegisterComponent },
-    { path: 'about', component: AboutComponent },
+    { path: 'login', component: LoginComponent, canActivate: [notLoggedInGuard] },
+    { path: 'register', component: RegisterComponent, canActivate: [notLoggedInGuard] },
+    { path: 'about', component: AboutComponent, },
 
 
     // Durch 'canActive' können wir festlegen, ob eine Route aktiviert werden kann - z.B. können wir

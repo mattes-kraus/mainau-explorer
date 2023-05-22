@@ -164,8 +164,8 @@ export class ApiController {
   public async getVerifySession(request: Request, response: Response): Promise<void> {
     try {
       const db = new MyDatabase();
-      const email = request.params.email;
-      const session_id = request.params.session_id;
+      const email = request.body.email;
+      const session_id = request.body.session_id;
 
       if (await db.validateSessionID(email, session_id)) {
         response.status(200).json({ valid: true, 'error': {} });
