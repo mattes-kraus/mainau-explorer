@@ -92,9 +92,9 @@ app.get('/api/events', db.getEvents);
 app.get('/api/verify/:email/:session_id', api.getVerifySession);
 app.post('/api/usersGetInfo/:email/:session_id', api.getUserInfo);
 app.post('/api/users/update', api.updateUserInfo);
-app.post('/api/login/:email/:pw', api.postLoginInfo);
+app.post('/api/login/', api.postLoginInfo);
 app.post('/api/logout/:email/:session_id', api.postLogout);
-app.post('/api/register', api.postRegisterUser); // implemented but no verify of input data and sessionId, frontend!
+app.post('/api/register', api.postRegisterUser); // implemented but no verify of input data, frontend!
 
 // Falls ein Fehler auftritt, gib den Stack trace aus
 if (process.env.NODE_ENV === 'development') {
