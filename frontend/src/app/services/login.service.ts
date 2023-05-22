@@ -6,16 +6,12 @@ import { HttpClient } from '@angular/common/http';
   providedIn: 'root'
 })
 export class LoginService {
-  public loggedIn = false;
   public authChecked = false;
   public email = '';
   public session_id = '';
 
   constructor(private http: HttpClient) { }
 
-  public isLoggedIn(): boolean {
-    return this.loggedIn;
-  }
   // .pipe(shareReplay()) verhindert dass mehrere subscribe Aufrufe mehrere Request auslöst.
   public checkAuth(): Observable<JSON> {
     const authResult = this.http.post<JSON>('/api/verify', {
@@ -41,12 +37,11 @@ export class LoginService {
     }).pipe(shareReplay());
     loginResult.subscribe({
       next: (session) => {
-        this.loggedIn = true;
         this.session_id = Object.values(session)[0];
         this.email = Object.values(session)[1];
       },
-      error: () => {
-        this.loggedIn = false;
+      error: (err) => {
+        console.log(err);
       }
     });
     return loginResult;
@@ -56,33 +51,16 @@ export class LoginService {
   public register(first_name: string, last_name: string, street: string,
     house_number: string, postal_number: string, city: string, email: string,
     password: string, password_again: string): boolean {
-    this.loggedIn = false;
     return false;
   }
 
 
   // No real functionality yet
   public logout(): boolean {
-    this.loggedIn = true;
     this.authChecked = true;
     return true;
   }
 }
-//   public checkAuth(): Observable<boolean> {
-//     const authObservable: Observable<boolean> = this.http.get<boolean>('/api/auth').pipe(shareReplay());
-//     authObservable.subscribe({
-//       next: (val) => {
-//         this.loggedIn = val;
-//         this.authChecked = true;
-//       },
-//       error: (err) => {
-//         this.loggedIn = false;
-//         console.error(err);
-//       }
-//     });
-//     return authObservable;
-//   }
-
 
 //   public logout(): Observable<ResponseMessage> {
 //     const logoutObservable: Observable<ResponseMessage> = this.http.delete<ResponseMessage>('/api/logout').pipe(shareReplay());

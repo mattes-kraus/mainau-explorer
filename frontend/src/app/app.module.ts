@@ -28,7 +28,6 @@ import { HelenMagelComponent } from './components/helen-magel/helen-magel.compon
 import { AnnalenaGerweckComponent } from './components/annalena-gerweck/annalena-gerweck.component';
 import { JonasSchmidtComponent } from './components/jonas-schmidt/jonas-schmidt.component';
 import { RegisterComponent } from './pages/register/register.component';
-import { Observable, map, of } from 'rxjs';
 
 /**
  *  Hier definieren wir eine Funktion, die wir später (Zeile 43ff) dem Router übergeben.
@@ -57,7 +56,6 @@ const loginGuard = (): boolean => {
 
     loginService.checkAuth().subscribe({
         next: () => {
-            loginService.authChecked = true;
             return true;
         },
         error: () => {
@@ -79,7 +77,6 @@ const notLoggedInGuard = (): boolean => {
     }
     loginService.checkAuth().subscribe({
         next: () => {
-            loginService.authChecked = true;
             router.navigate(['/map']);
             return false;
         },
