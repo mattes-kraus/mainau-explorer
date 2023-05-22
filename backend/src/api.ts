@@ -77,7 +77,7 @@ export class ApiController {
   }
 
   public postNameInfo(request: Request, response: Response): void {
-    console.log(request.params.id);
+    console.log(request.body.id);
     console.log(request.body.requestedName);
     response.status(200);
     response.send('ok');
@@ -87,6 +87,28 @@ export class ApiController {
     // Man holt sich alle daten mit getUserInfo
     // dann updated man den datensatz mit der gegebenen email adresse
     // alle alten werte === null bleiben gleich, die anderen werden überschrieben
+    try {
+      // init
+      const db = new MyDatabase();
+
+      // validate session
+      const s_id = request.body.session_id;
+      const email = request.body.email;
+
+      // update user field
+      if (await db.validateSessionID(email, s_id)) {
+        await db.updateUserfield(email, String(request.body.key), request.body.data);
+        response.status(200);
+        response.send('supi');
+      } else {
+        //error json
+        response.status(401);
+        response.send('unauthorized');
+      }
+    } catch (error) {
+      console.log(error);
+      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
+    }
   }
 
   /*
@@ -95,30 +117,85 @@ export class ApiController {
   public async getUserInfo(request: Request, response: Response): Promise<void> {
     try {
       const db = new MyDatabase();
-      const userinfos = await db.getUserinfos(request.params.email);
-      if (userinfos !== null) {
-        response.status(200);
-        response.send(userinfos);
-      } else {
-        response.status(400);
-        response.send('no data to given email');
+      const s_id = request.body.session_id;
+      const email = request.body.email;
 
+      if (await db.validateSessionID(email, s_id)) {
+
+        const userinfos = await db.getUserinfos(email);
+        if (userinfos !== null) {
+          response.status(200);
+          response.send(userinfos);
+        } else {
+          response.status(400);
+          //string durch error json ersetzen
+          response.send('no data to given email');
+
+        }
+      } else {
+        response.status(401).json({ valid: false, 'error': { code: 'invalid_session', message: 'Session token is invalid or has expired.' } });
       }
     } catch (error) {
       console.log(error);
-      response.status(500);
-      response.send('database error');
+      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
     }
   }
 
   public async postLogout(request: Request, response: Response): Promise<void> {
-    // wir nehmen aus den Parametern die Email
-    // und deleten alle sessions mit dieser email
+    try {
+      const db = new MyDatabase();
+      const s_id = request.body.session_id;
+      const email = request.body.email;
+
+      if (await db.validateSessionID(email, s_id)) {
+
+        const resp = await db.deleteSessionID(email);
+        if (resp) {
+          response.status(200);
+          response.send('supi');
+        } else {
+          response.status(500);
+          // respond error json
+          response.send('delete did not work');
+        }
+      } else {
+        response.status(401).json({ valid: false, 'error': { code: 'invalid_session', message: 'Session token is invalid or has expired.' } });
+      }
+    } catch (error) {
+      console.log(error);
+      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
+    }
   }
 
   public async postRegisterUser(request: Request, response: Response): Promise<void> {
-    // body wird mitgegeben, weil das einach viel zu viele parameter wären
-    // wir rufen db.insertUser mit body info auf
+    // body wird mitgegeben, weil das einfach viel zu viele parameter wären
+    const email = request.body.email;
+    const password = request.body.password;
+    const f_name = request.body.f_name;
+    const l_name = request.body.l_name;
+    const street = request.body.street;
+    const house_number = request.body.house_number;
+    const city = request.body.city;
+    const postal_number = request.body.postal_number;
+
+    //assume all userInfo is correct
+    try {
+      const db = new MyDatabase();
+      const out = await db.insertUser(email, password, f_name, l_name, street, house_number, city, postal_number);
+      if (out) {
+        response.status(200);
+        response.send('supi');
+      } else {
+        response.status(500);
+        // respond.sent JSON mit 'Datenbankfehler'
+        response.send('insert didnt work');
+      }
+    } catch (error) {
+      console.log(error);
+      response.status(500);
+      // respond.sent JSON mit 'couldnt connect to db'
+      response.send('couldnt connect to db');
+    }
   }
 
   /**
@@ -127,12 +204,10 @@ export class ApiController {
   public async postLoginInfo(request: Request, response: Response): Promise<void> {
     try {
       const db = new MyDatabase();
-      // THIS CHANGE WAS MADE BY FRONT END FOR STUFF TO WORK, UP FOR DEBATE!
-      // (changed params to body)
       const email = request.body.email;
-      const pw = request.body.pw;
+      const password = request.body.password;
 
-      if (await db.validateLogin(email, pw)) {
+      if (await db.validateLogin(email, password)) {
         // wenn login ok, gebe den token zurück    
         response.status(200);
         const sessionToken = await db.generateNewSessionID(email);
@@ -155,8 +230,7 @@ export class ApiController {
       }
     } catch (error) {
       console.log(error);
-      response.status(500);
-      response.send('login failed, server didn\'t respond');
+      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
     }
   }
 

@@ -83,18 +83,16 @@ app.post('/api/name/:id', api.postNameInfo);
 //      }
 //   ]
 // }
+
 const db = new MyDatabase();
 app.get('/api/locations', db.getLocations);
-// Anmerkung Mattes: ist api/user nicht übel unnötig wofür braucht man das 
-// außerdem: die parameter sind doof, das geht über url. besser: über body senden
-app.get('/api/users', db.getUser); // [TODO] major poo code. endpoint braucht verifizierung d. users und selection!!!
 app.get('/api/events', db.getEvents);
-app.post('/api/verify', api.getVerifySession);
-app.post('/api/usersGetInfo/:email', api.getUserInfo);
-app.post('/api/users/update', api.updateUserInfo); // [TODO]
-app.post('/api/login', api.postLoginInfo);
-app.post('/api/logout/:email/:session_id', api.postLogout); // [TODO]
-app.post('/api/register', api.postRegisterUser); // [TODO]
+app.post('/api/verify', api.getVerifySession);     // :email/:session_id
+app.post('/api/usersGetInfo', api.getUserInfo);   // :email/:session_id
+app.post('/api/users/update', api.updateUserInfo); //:email/:session_id
+app.post('/api/login', api.postLoginInfo);        // :email/:pw
+app.post('/api/logout', api.postLogout);          // :email/:session_id
+app.post('/api/register', api.postRegisterUser); // implemented but no verify of input data and sessionId, frontend!
 
 // Falls ein Fehler auftritt, gib den Stack trace aus
 if (process.env.NODE_ENV === 'development') {
