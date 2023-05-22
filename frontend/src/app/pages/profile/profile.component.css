@@ -54,6 +54,8 @@
 
 .edit-btn {
     margin-top: 20px;
+    margin-left: auto;
+    top: 50%;
 }
 
 .logout-btn {

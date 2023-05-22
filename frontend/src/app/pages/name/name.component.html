@@ -1,0 +1,14 @@
+<div class="page-container">
+    <app-back-button></app-back-button>
+
+    <h1>Profil bearbeiten</h1>
+
+    <div class="scrollable-container">
+        
+        <app-user-input label="Vorname" [(text)]="firstName"></app-user-input>
+        <app-user-input label="Nachname" [(text)]="lastName"></app-user-input>
+
+        <button class="btn" (click)="save()">Speichern</button>
+
+    </div>
+</div>

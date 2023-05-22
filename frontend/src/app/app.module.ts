@@ -15,6 +15,9 @@ import { NavigationBarComponent } from './components/navigation-bar/navigation-b
 import { MapComponent } from './pages/map/map.component';
 import { TodoComponent } from './pages/todo/todo.component';
 import { ProfileComponent } from './pages/profile/profile.component';
+import { NameComponent } from './pages/name/name.component';
+import { AddressComponent } from './pages/address/address.component';
+import { PasswordComponent } from './pages/password/password.component';
 import { UserInputComponent } from './components/user-input/user-input.component';
 import { Router, RouterModule, Routes } from '@angular/router';
 import { ExampleComponent } from './components/example/example.component';
@@ -62,6 +65,9 @@ const routes: Routes = [
     { path: 'login', component: LoginComponent },
     { path: 'register', component: RegisterComponent },
     { path: 'about', component: AboutComponent },
+    { path: 'name', component: NameComponent },
+    { path: 'address', component: AddressComponent },
+    { path: 'password', component: PasswordComponent },
 
     // Durch 'canActive' können wir festlegen, ob eine Route aktiviert werden kann - z.B. können wir
     // die Route sperren, falls der Benutzer nicht eingeloggt ist.
@@ -110,6 +116,9 @@ const routes: Routes = [
         MapComponent,
         TodoComponent,
         ProfileComponent,
+        NameComponent,
+        AddressComponent,
+        PasswordComponent,
         UserInputComponent,
         ExampleComponent,
         LoginComponent,

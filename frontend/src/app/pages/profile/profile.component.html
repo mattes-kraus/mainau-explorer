@@ -5,16 +5,23 @@
     <div class="scrollable-container">
 
         <div class="profile-info3">
+            
         <div class="profile-info">
             <div class="profile-info2"> Name </div>
             {{ info?.first_name }} {{ info?.last_name }} 
+            <button class="btn edit-btn" routerLink="/name">
+                <mat-icon>edit</mat-icon>
+            </button>
         </div>
 
         <div class="profile-info">
             <div class="profile-info2"> Adresse </div>
-            {{ info?.postal_number }} {{ info?.city }}  <br>
             {{ info?.street }} {{ info?.house_number }} <br>
+            {{ info?.postal_number }} {{ info?.city }}  <br>
             {{ info?.country }} 
+            <button class="btn edit-btn" routerLink="/address">
+                <mat-icon>edit</mat-icon>
+            </button>
         </div>
 
         <div class="profile-info">
@@ -25,17 +32,13 @@
         <div class="profile-info">
             <div class="profile-info2"> Passwort </div>
             {{ info?.passwort }} 
+            <button class="btn edit-btn" routerLink="/password">
+                <mat-icon>edit</mat-icon>
+            </button>
         </div>
 
         </div>
-        
-        
-        <!-- Router Links sind generell relativ -- da diese Komponente auf der /profile Route erscheint, -->
-            <!-- leitet folgender Link auf die /profile/about Seite. Falls ein "absoluter" Link gewünscht ist, -->
-            <!-- sollte der Link mit "/" beginnen, z.b. "/map" -->
-        <button class="btn edit-btn" routerLink="edit">
-            <mat-icon>edit</mat-icon>
-        </button>
+
 
         <button class="btn logout-btn" (click)="logout()">
 
