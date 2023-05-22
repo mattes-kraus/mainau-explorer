@@ -11,7 +11,7 @@
  */
 import { Request, Response } from 'express';
 import { MyDatabase } from './db';
-import bcrypt from 'bcrypt';
+// import bcrypt from 'bcrypt';
 
 export class ApiController {
   public getInfo(request: Request, response: Response): void {
@@ -87,6 +87,28 @@ export class ApiController {
     // Man holt sich alle daten mit getUserInfo
     // dann updated man den datensatz mit der gegebenen email adresse
     // alle alten werte === null bleiben gleich, die anderen werden überschrieben
+    try {
+      // init
+      const db = new MyDatabase();
+      let queryString = 'email: ' + request.body.email + ','; 
+      const pw = request.body.pw;
+      const f_name = request.body.f_name;
+      const l_name = request.body.l_name;
+      const street = request.body.street;
+      const house_number = request.body.house_number;
+      const city = request.body.city;
+      const postal_number = request.body.postal_number;
+
+      // logik
+      if(pw) queryString += 'pw: ' + pw + ',';
+
+      // ausführen der query
+
+
+    } catch (error) {
+      console.log(error);
+      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
+    }
   }
 
   /*
@@ -145,7 +167,7 @@ export class ApiController {
   }
 
   public async postRegisterUser(request: Request, response: Response): Promise<void> {
-    // body wird mitgegeben, weil das einach viel zu viele parameter wären
+    // body wird mitgegeben, weil das einfach viel zu viele parameter wären
     const email = request.body.email;
     const pw = request.body.pw;
     const f_name = request.body.f_name;

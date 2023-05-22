@@ -6,7 +6,7 @@ import { DataTypes, Sequelize, Op, Model } from 'sequelize';
 import { Request, Response } from 'express';
 import { v4 as uuidv4 } from 'uuid';
 import { SessionToken } from './session';
-import bcrypt from 'bcrypt';
+// import bcrypt from 'bcrypt';
 
 export class MyDatabase {
     sequelize: Sequelize;
@@ -344,6 +344,39 @@ export class MyDatabase {
     }
 
     /**
+     * Achtung: Eingabe wird nicht geprüft (z.B. pw länge)! 
+     * Email eindeutigkeit wird von der db sicher gestellt, gibt dann false
+     * zurück. Muss man sich noch anschauen [TODO]
+     * 
+     * Eingabeformat von user_infos:
+     * {
+     *    email: "t@est.de", //diese Zeile ist verpflichtend!! 
+     *    l_name: "Doe",     // das hier wurde geändert
+     *    house_number: 9      // das hier auch   
+     * }
+     */
+
+    /**
+     * Bsp. aufruf: await this.updateUser('t@ester.de', 'first_name', 'Julia'));
+     * @param key spalte die geändert werden soll
+     * @param data data die dort reinegschrieben werden soll
+     * @returns true wenn update durchgeführt wurde. Bei 0 datensätzen bei where trzdm true. 
+     */    
+    public async updateUser<T>(email: string, key: keyof T, data: any): Promise<boolean> {
+        try {
+          const updateObj = { [key]: data }; // Verwende die eckigen Klammern, um die Property-Dynamik zu ermöglichen
+          await this.User.update(updateObj, { where: { email: email } });
+          return true;
+        } catch (error) {
+          console.error('Error updating user:', error);
+          return false;
+        }
+    }
+    
+
+    
+
+    /**
      * JSON File auf null prüfen! wenn alles gut -> return JSON file
      * mit allen user properties also street, city, email, ...
      */
@@ -363,7 +396,7 @@ export class MyDatabase {
         try {
             await this.sequelize.authenticate();
             console.log('Connection has been established successfully.');
-            //console.log((await this.Event.findAll()).length);
+            //console.log(await this.insertUser('t@ester.de', 'pw1', 'mattesios', 'krausos', 'street1', 1, 'tue', 78462));
             //console.log((await this.Location.findAll()).length);
 
         } catch (error) {
