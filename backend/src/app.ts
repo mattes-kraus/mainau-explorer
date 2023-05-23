@@ -11,6 +11,7 @@ import errorHandler from 'errorhandler';
 import express from 'express';
 import path from 'path';
 import cors from 'cors';
+import cookieParser from 'cookie-parser';
 
 import { ApiController } from './api';
 import { MyDatabase } from './db';
@@ -28,6 +29,8 @@ app.use(express.urlencoded({ extended: true }));
 // Wir erlauben alle "Cross-Origin Requests". Normalerweise ist man hier etwas strikter, aber für den Softwareprojekt Kurs
 // erlauben wir alles um eventuelle Fehler zu vermeiden.
 app.use(cors({ origin: '*' }));
+// erlaube cookie parsing
+app.use(cookieParser());
 
 /**
  *  API Routen festlegen
@@ -88,7 +91,7 @@ app.post('/api/name/:id', api.postNameInfo);
 const db = new MyDatabase();
 app.get('/api/locations', db.getLocations);
 app.get('/api/events', db.getEvents);
-app.post('/api/verify', api.getVerifySession);     // :email/:session_id
+app.get('/api/verify', api.getVerifySession);     // :email/:session_id
 app.get('/api/verifyPassword', api.postVerifyPassword); // :email/:password/:session_id
 app.post('/api/usersGetInfo', api.getUserInfo);   // :email/:session_id
 app.post('/api/users/update', api.updateUserInfo); //:email/:session_id // huge issue: passwords

@@ -19,10 +19,10 @@ export class LoginService {
 
   // .pipe(shareReplay()) verhindert dass mehrere subscribe Aufrufe mehrere Request auslöst.
   public checkAuth(): Observable<JSON> {
-    const authResult = this.http.post<JSON>('/api/verify', {
+    const authResult = this.http.get<JSON>('/api/verify', /*{
       email: this.email,
       session_id: this.session_id
-    }).pipe(shareReplay());
+    }*/).pipe(shareReplay());
     authResult.subscribe({
       next: () => {
         this.loggedIn = true;

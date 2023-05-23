@@ -117,8 +117,8 @@ export class ApiController {
   public async getUserInfo(request: Request, response: Response): Promise<void> {
     try {
       const db = new MyDatabase();
-      const s_id = request.body.session_id;
-      const email = request.body.email;
+      const s_id = request.cookies.session_id;
+      const email = request.cookies.email;
 
       if (await db.validateSessionID(email, s_id)) {
 
@@ -142,8 +142,8 @@ export class ApiController {
   public async postLogout(request: Request, response: Response): Promise<void> {
     try {
       const db = new MyDatabase();
-      const s_id = request.body.session_id;
-      const email = request.body.email;
+      const s_id = request.cookies.session_id;
+      const email = request.cookies.email;
 
       if (await db.validateSessionID(email, s_id)) {
 
@@ -235,10 +235,9 @@ export class ApiController {
         const sessionToken = await db.generateNewSessionID(email);
         if (sessionToken !== null) {
           JSON.stringify(sessionToken);
-          // Setze den Content-Type-Header auf application/json
-          response.setHeader('Content-Type', 'application/json');
-
-          // Sende den JSON-String als Antwort
+          response.cookie('session_id', sessionToken.getSession_id(), { httpOnly: true});
+          response.cookie('email', sessionToken.getEmail(), { httpOnly: true});
+          response.status(200);
           response.send(sessionToken);
         } else {
           // login unerfolgreich
@@ -260,8 +259,8 @@ export class ApiController {
   public async getVerifySession(request: Request, response: Response): Promise<void> {
     try {
       const db = new MyDatabase();
-      const email = request.body.email;
-      const session_id = request.body.session_id;
+      const email = request.cookies.email;
+      const session_id = request.cookies.session_id;
 
       if (await db.validateSessionID(email, session_id)) {
         response.status(200).json({ valid: true, 'error': {} });
