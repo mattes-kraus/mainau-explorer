@@ -144,7 +144,7 @@ export class ApiController {
 
         }
       } else {
-        //error json
+        response.status(401).json({ valid: false, 'error': { code: 'invalid_session', message: 'Session token is invalid or has expired.' } });
       }
     } catch (error) {
       console.log(error);
@@ -163,13 +163,14 @@ export class ApiController {
         const resp = await db.deleteSessionID(email);
         if (resp) {
           response.status(200);
-
+          response.send('supi');
         } else {
-          response.status(400);
+          response.status(500);
           // respond error json
+          response.send('delete did not work');
         }
       } else {
-        //error json
+        response.status(401).json({ valid: false, 'error': { code: 'invalid_session', message: 'Session token is invalid or has expired.' } });
       }
     } catch (error) {
       console.log(error);
@@ -180,7 +181,7 @@ export class ApiController {
   public async postRegisterUser(request: Request, response: Response): Promise<void> {
     // body wird mitgegeben, weil das einfach viel zu viele parameter wären
     const email = request.body.email;
-    const pw = request.body.pw;
+    const password = request.body.password;
     const f_name = request.body.f_name;
     const l_name = request.body.l_name;
     const street = request.body.street;
@@ -191,17 +192,20 @@ export class ApiController {
     //assume all userInfo is correct
     try {
       const db = new MyDatabase();
-      const out = await db.insertUser(email, pw, f_name, l_name, street, house_number, city, postal_number);
-      if(out)
+      const out = await db.insertUser(email, password, f_name, l_name, street, house_number, city, postal_number);
+      if(out){
         response.status(200);
-      else {
+        response.send('supi');
+      } else {
         response.status(500);
         // respond.sent JSON mit 'Datenbankfehler'
+        response.send('insert didnt work');
       }
     } catch (error) {
       console.log(error);
       response.status(500);
       // respond.sent JSON mit 'couldnt connect to db'
+      response.send('couldnt connect to db');
     }
   }
 
@@ -212,9 +216,9 @@ export class ApiController {
     try {
       const db = new MyDatabase();
       const email = request.body.email;
-      const pw = request.body.pw;
+      const password = request.body.password;
 
-      if (await db.validateLogin(email, pw)) {
+      if (await db.validateLogin(email, password)) {
         // wenn login ok, gebe den token zurück    
         response.status(200);
         const sessionToken = await db.generateNewSessionID(email);
