@@ -274,11 +274,11 @@ export class MyDatabase {
      * @param session_id 
      * @returns 
      */
-    public async validateSessionID(email: string, session_id?: string): Promise<boolean> {
+    public async validateSessionID(email: string, session_id: string): Promise<boolean> {
         try {
             const count_of_tokens = await this.Session.count({
                 where: {
-                    [Op.or]: [{ email: email }, { session_id: session_id }]
+                    [Op.and]: [{ email: email }, { session_id: session_id }]
                 },
             });
             if (count_of_tokens === 1) {
