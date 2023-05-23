@@ -8,16 +8,17 @@ import { LoginService } from 'src/app/services/login.service';
 })
 
 export class RegisterComponent implements OnInit {
+  public button_enabled = false;
   public first_name = '';
   public last_name = '';
   public street = '';
   public house_number = '';
-  public postal_number = '';
+  public postal_number = NaN;
   public city = '';
   public email = '';
   public password = '';
   public password_again = '';
-  public error_status = [false, false, false, false, false, false, false, false, false];
+  public error_status = [true, true, true, true, true, true, true, true, true];
   public errorMessage?= '';
 
 
@@ -42,11 +43,7 @@ export class RegisterComponent implements OnInit {
   // not working with backend
   // TODO: what caused error?
   register(): void {
-    if (this.password !== this.password_again) {
-      // password red border
-      this.error_status[7] = true;
-      this.error_status[8] = true;
-    }
+    
     this.loginService.register(this.first_name, this.last_name, this.street,
       this.house_number, this.postal_number, this.city, this.email, this.password,
       this.password_again).subscribe({
@@ -72,6 +69,48 @@ export class RegisterComponent implements OnInit {
           console.error(err);
         }
       });
+  }
+
+  plzChanged(value: any):void{
+    this.postal_number = value;
+    if(value) this.error_status[4] = false;
+  }
+
+  checkReadyToRegister(): void{
+    this.passwordCheck();
+    this.checkAllForNull();
+
+    // check whether everything is fine
+    let error_sum = false;
+
+    this.error_status.forEach((value) => {
+      error_sum = error_sum || value;
+      console.log(value);
+    });
+
+    this.button_enabled = error_sum;
+  }
+
+  passwordCheck(): void {
+    this.error_status[7] = false;
+    this.error_status[8] = false;
+
+    if(this.password.length < 8){
+      this.error_status[7] = true;
+    }
+    
+    if ((this.password !== this.password_again) || this.error_status[7]) {
+      this.error_status[8] = true;
+    }
+  }
+
+  checkAllForNull():void {
+    if(this.first_name === '') this.error_status[0] = true; else this.error_status[0] = false;
+    if(this.last_name === '') this.error_status[1] = true; else this.error_status[1] = false;
+    if(this.street === '') this.error_status[2] = true; else this.error_status[2] = false;
+    if(this.house_number === '') this.error_status[3] = true; else this.error_status[3] = false;
+    if(this.city === '') this.error_status[5] = true; else this.error_status[5] = false;
+    if(this.email === '') this.error_status[6] = true; else this.error_status[6] = false;
   }
 
 }
