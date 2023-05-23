@@ -6,7 +6,6 @@ import { DataTypes, Sequelize, Op, Model } from 'sequelize';
 import { Request, Response } from 'express';
 import { v4 as uuidv4 } from 'uuid';
 import { SessionToken } from './session';
-
 // import bcrypt from 'bcrypt';
 
 export class MyDatabase {
@@ -71,28 +70,47 @@ export class MyDatabase {
             },
             first_name: {
                 type: DataTypes.TEXT,
-
-                allowNull: false
+                allowNull: false,
+                validate: {
+                    len: [1,50]
+                  }
             },
             last_name: {
                 type: DataTypes.TEXT,
-                allowNull: false
+                allowNull: false,
+                validate: {
+                    len: [1,50]
+                  }
             },
             street: {
                 type: DataTypes.TEXT,
-                allowNull: false
+                allowNull: false,
+                validate: {
+                    len: [1,50]
+                  }
             },
             house_number: {
                 type: DataTypes.TEXT,
-                allowNull: false
+                allowNull: false,
+                validate: {
+                    isAlphanumeric: true
+                  }
             },
             city: {
                 type: DataTypes.TEXT,
-                allowNull: false
+                allowNull: false,
+                validate: {
+                    len: [1,50]
+                  }
             },
             postal_number: {
                 type: DataTypes.INTEGER,
-                allowNull: false
+                allowNull: false,
+                validate: {
+                    isInt: true,
+                    min: 1,
+                    max: 99999
+                  }
             }
         }, {
             // Other model options go here
@@ -382,7 +400,9 @@ export class MyDatabase {
         }
     }
 
-
+    public passwordChecker(pw: string): boolean {
+        return pw.length >= 8;
+    }
 
 
     /**
