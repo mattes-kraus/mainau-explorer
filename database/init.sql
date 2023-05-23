@@ -23,8 +23,8 @@ CREATE TABLE events (
 CREATE TABLE sessions (
     session_id uuid NOT NULL,
     email character varying(255) PRIMARY KEY,
-    start_date date,
-    end_date date
+    start_date TIMESTAMP,
+    end_date TIMESTAMP
 );
 
 CREATE TABLE users (

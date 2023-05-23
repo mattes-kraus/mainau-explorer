@@ -42,11 +42,11 @@ export class MyDatabase {
                 }
             },
             start_date: {
-                type: DataTypes.DATEONLY,
+                type: DataTypes.DATE,
                 allowNull: true
             },
             end_date: {
-                type: DataTypes.DATEONLY,
+                type: DataTypes.DATE,
                 allowNull: true
             }
         }, {
@@ -234,10 +234,11 @@ export class MyDatabase {
 
 
             if (count_of_tokens === 0) {
-                this.Session.create({ session_id: token.getSession_id(), email: token.getEmail() });
+                this.Session.create({ session_id: token.getSession_id(), email: token.getEmail(), start_date: token.getStart_date() });
+                // delete old session if new one is requested
             } else {
                 this.deleteSessionID(token.getEmail());
-                this.Session.create({ session_id: token.getSession_id(), email: token.getEmail() });
+                this.Session.create({ session_id: token.getSession_id(), email: token.getEmail(), start_date: token.getStart_date() });
 
             }
         } catch (error) {
@@ -369,20 +370,20 @@ export class MyDatabase {
      * @param key spalte die geändert werden soll
      * @param data data die dort reinegschrieben werden soll
      * @returns true wenn update durchgeführt wurde. Bei 0 datensätzen bei where trzdm true. 
-     */    
+     */
     public async updateUserfield<T>(email: string, key: keyof T, data: any): Promise<boolean> {
         try {
-          const updateObj = { [key]: data }; // Verwende die eckigen Klammern, um die Property-Dynamik zu ermöglichen
-          await this.User.update(updateObj, { where: { email: email } });
-          return true;
+            const updateObj = { [key]: data }; // Verwende die eckigen Klammern, um die Property-Dynamik zu ermöglichen
+            await this.User.update(updateObj, { where: { email: email } });
+            return true;
         } catch (error) {
-          console.error('Error updating user:', error);
-          return false;
+            console.error('Error updating user:', error);
+            return false;
         }
     }
-    
 
-    
+
+
 
     /**
      * JSON File auf null prüfen! wenn alles gut -> return JSON file

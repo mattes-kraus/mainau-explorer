@@ -127,9 +127,7 @@ export class ApiController {
           response.status(200);
           response.send(userinfos);
         } else {
-          response.status(400);
-          //string durch error json ersetzen
-          response.send('no data to given email');
+          response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
 
         }
       } else {
@@ -151,12 +149,10 @@ export class ApiController {
 
         const resp = await db.deleteSessionID(email);
         if (resp) {
-          response.status(200);
-          response.send('supi');
+          response.status(200).json({ valid: true, 'error': { } });
         } else {
-          response.status(500);
-          // respond error json
-          response.send('delete did not work');
+          // respond error json, delete didnt work
+          response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
         }
       } else {
         response.status(401).json({ valid: false, 'error': { code: 'invalid_session', message: 'Session token is invalid or has expired.' } });
@@ -195,6 +191,32 @@ export class ApiController {
       response.status(500);
       // respond.sent JSON mit 'couldnt connect to db'
       response.send('couldnt connect to db');
+    }
+  }
+
+  public async postVerifyPassword(request: Request, response: Response): Promise<Boolean> {
+    try {
+      const db = new MyDatabase();
+      const session_id = request.body.session_id;
+      const email = request.body.email;
+      const password = request.body.password;
+
+      if (await db.validateSessionID(email, session_id)) {
+        if (await db.validateLogin(email, password)) {
+          // session exists and password is valid -> return true
+        response.status(200).json({ valid: true, 'error': { } });
+          return true;
+        } else {
+        response.status(401).json({ valid: false, 'error': { code: 'password_invalid', message: 'password invalid.' } });
+        }
+
+      } else {
+        response.status(401).json({ valid: false, 'error': { code: 'session_invalid', message: 'session invalid.' } });
+        return false;
+      }
+    } catch (error) {
+      console.log(error);
+      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
     }
   }
 
