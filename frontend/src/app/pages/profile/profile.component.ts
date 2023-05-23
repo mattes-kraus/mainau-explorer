@@ -15,7 +15,13 @@ export class ProfileComponent implements OnInit {
   }
 
   logout(): void {
-    this.loginService.loggedIn=false;
-    this.router.navigateByUrl('/login');
+    this.loginService.logout().subscribe({
+      next: () => {
+        this.router.navigateByUrl('/login');
+      },
+      error: (err) => {
+        console.error(err);
+      }
+    });
   }
 }

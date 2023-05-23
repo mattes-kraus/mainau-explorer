@@ -50,7 +50,7 @@ const loginGuard = (): boolean => {
     const loginService = inject(LoginService);
     const router = inject(Router);
 
-    if (loginService.authChecked) {
+    if (loginService.authChecked && loginService.isLoggedIn()) {
         return true;
     }
 
@@ -71,7 +71,7 @@ const notLoggedInGuard = (): boolean => {
     const loginService = inject(LoginService);
     const router = inject(Router);
 
-    if (loginService.authChecked) {
+    if (loginService.authChecked && loginService.isLoggedIn()) {
         router.navigate(['/map']);
         return false;
     }

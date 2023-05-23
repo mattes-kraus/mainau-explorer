@@ -7,10 +7,15 @@ import { HttpClient } from '@angular/common/http';
 })
 export class LoginService {
   public authChecked = false;
+  public loggedIn = false;
   public email = '';
   public session_id = '';
 
   constructor(private http: HttpClient) { }
+
+  public isLoggedIn(): boolean {
+    return this.loggedIn;
+  }
 
   // .pipe(shareReplay()) verhindert dass mehrere subscribe Aufrufe mehrere Request auslöst.
   public checkAuth(): Observable<JSON> {
@@ -20,9 +25,11 @@ export class LoginService {
     }).pipe(shareReplay());
     authResult.subscribe({
       next: () => {
+        this.loggedIn = true;
         this.authChecked = true;
       },
       error: (err) => {
+        this.loggedIn = false;
         this.authChecked = false;
         console.error(err);
       }
@@ -33,10 +40,11 @@ export class LoginService {
   public login(email: string, password: string): Observable<JSON> {
     const loginResult = this.http.post<JSON>('/api/login', {
       email: email,
-      pw: password
+      password: password
     }).pipe(shareReplay());
     loginResult.subscribe({
       next: (session) => {
+        this.loggedIn = true;
         this.session_id = Object.values(session)[0];
         this.email = Object.values(session)[1];
       },
@@ -55,24 +63,21 @@ export class LoginService {
   }
 
 
-  // No real functionality yet
-  public logout(): boolean {
-    this.authChecked = true;
-    return true;
+  // probably works?
+  public logout(): Observable<JSON> {
+    const logoutResult = this.http.post<JSON>('/api/logout', {
+      session_id: this.session_id,
+      email: this.email
+    }).pipe(shareReplay());
+    logoutResult.subscribe({
+      next: () => {
+        this.loggedIn = false;
+        this.authChecked = false;
+      },
+      error: (err) => {
+        console.log(err);
+      }
+    });
+    return logoutResult;
   }
 }
-
-//   public logout(): Observable<ResponseMessage> {
-//     const logoutObservable: Observable<ResponseMessage> = this.http.delete<ResponseMessage>('/api/logout').pipe(shareReplay());
-//     logoutObservable.subscribe({
-//       next: () => {
-//         this.loggedIn = false;
-//       },
-//       error: (err) => {
-//         this.checkAuth();
-//         console.error(err);
-//       }
-//     });
-//     return logoutObservable;
-//   }
-// }
