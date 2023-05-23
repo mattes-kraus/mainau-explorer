@@ -76,17 +76,6 @@ export class ApiController {
     });
   }
 
-  // generate a session_id (UUID4) and store it in the db. afterwards return session info.
-  //should only work if no other valid session bound to the email exist.
-  public getNewSessionID(req: Request, resp: Response): void {
-    resp.status(200);
-    console.log(req);
-    resp.send({
-      session_id: '15b6c0ba-18cb-4e28-9069-a550c716b42f',
-      email: 'test@example.com'
-    });
-  }
-
   public postNameInfo(request: Request, response: Response): void {
     console.log(request.body.id);
     console.log(request.body.requestedName);
@@ -193,7 +182,7 @@ export class ApiController {
     try {
       const db = new MyDatabase();
       const out = await db.insertUser(email, password, f_name, l_name, street, house_number, city, postal_number);
-      if(out){
+      if (out) {
         response.status(200);
         response.send('supi');
       } else {

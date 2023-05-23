@@ -8,10 +8,17 @@ import { LoginService } from 'src/app/services/login.service';
 })
 
 export class RegisterComponent implements OnInit {
-  /**
-   *  Damit der Text in der HTML Komponente bereitsteht, legen wir den Text als 'public' fest.
-   */
-  public text = 'Dieser Text wird zwischen zwei Komponenten synchronisiert!';
+  public first_name = '';
+  public last_name = '';
+  public street = '';
+  public house_number = '';
+  public postal_number = '';
+  public city = '';
+  public email = '';
+  public password = '';
+  public password_again = '';
+  public error_status = [false, false, false, false, false, false, false, false, false];
+  public errorMessage?= '';
 
 
 
@@ -32,14 +39,16 @@ export class RegisterComponent implements OnInit {
     console.log('LandingPage initialized!');
   }
 
+  // not working with backend
+  // TODO: what caused error?
   register(): void {
-    this.loginService.loggedIn=true;
-    this.router.navigateByUrl('/map');
+    const reg = this.loginService.register(this.first_name, this.last_name, this.street,
+      this.house_number, this.postal_number, this.city, this.email, this.password,
+      this.password_again);
+    if (reg === false) {
+      this.error_status = [true, true, true, true, true, true, true, true, true];
+    }
+    else
+      this.router.navigateByUrl('/map');
   }
-
-  login(): void {
-    this.router.navigateByUrl('/login');
-  }
-
-
 }

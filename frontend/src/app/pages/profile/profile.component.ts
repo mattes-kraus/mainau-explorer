@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { LoginService } from 'src/app/services/login.service';
-import { ProfileService, ProfileInfo } from 'src/app/services/profile.service';
 
 @Component({
   templateUrl: './profile.component.html',
@@ -9,28 +8,19 @@ import { ProfileService, ProfileInfo } from 'src/app/services/profile.service';
 })
 export class ProfileComponent implements OnInit {
 
-  public info?: ProfileInfo;
-
-  constructor(private router: Router, private loginService: LoginService, private profileService: ProfileService) { }
+  constructor(private router: Router, private loginService: LoginService) { }
 
   ngOnInit(): void {
+    console.log('LandingPage initialized!');
+  }
 
-  // Bei 'src/app/services/login.service' soll es einen Weg geben, die email des eingeloggten 
-  // Users zu bekommen. Hier provisorisch als Funktion "getUserEmail()" genannt
-  // Die Funktion soll die email des users holen
-/*    
-    this.loginService.getUserEmail().subscribe( {
-
-      // next: Der Wert kam erfolgreich an!
-      next: (serverEmail) => {
-        this.email = serverEmail;
+  logout(): void {
+    this.loginService.logout().subscribe({
+      next: () => {
+        this.router.navigateByUrl('/login');
       },
-
-      // error: Es gab einen Fehler
       error: (err) => {
         console.error(err);
-        this.email
-        = null;
       }
     });
 */
@@ -81,6 +71,4 @@ export class ProfileComponent implements OnInit {
     this.loginService.loggedIn=false;
     this.router.navigateByUrl('/login');
   }
-
-
 }

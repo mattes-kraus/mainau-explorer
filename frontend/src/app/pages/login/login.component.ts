@@ -9,13 +9,26 @@ import { LoginService } from 'src/app/services/login.service';
 export class LoginComponent {
   public email = '';
   public password = '';
+  public error_status = [false, false];
+  public session_id?= '';
+  public errorMessage?= '';
 
-  constructor(private router: Router, private loginService: LoginService) {}
+  constructor(private router: Router, private loginService: LoginService) { }
 
+
+  // works with backend
+  // TODO: what caused error?
   login(): void {
-    // Diese Funktion muss in Sprint 1 selbst implementiert werden!
-    // Die jetztige implementierug ist nur ein Beispiel damit der Prototyp interaktiv funktioniert.
-    this.loginService.loggedIn = true;
-    this.router.navigateByUrl('/map');
+    this.loginService.login(this.email, this.password).subscribe({
+      next: () => {
+        this.errorMessage = undefined;
+        this.router.navigateByUrl('/map');
+      },
+      error: (err) => {
+        this.error_status = [true, true];
+        this.errorMessage = err.error.message;
+        console.error(err);
+      }
+    });
   }
 }

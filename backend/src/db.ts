@@ -198,7 +198,6 @@ export class MyDatabase {
         }
     };
 
-
     // public getUser = async (email: string) => {
     //     try {
     //         const count_of_tokens = await this.Session.count({
