@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { LoginService } from 'src/app/services/login.service';
+import { ProfileService, ProfileInfo } from 'src/app/services/profile.service';
 
 @Component({
   templateUrl: './profile.component.html',
@@ -8,27 +9,15 @@ import { LoginService } from 'src/app/services/login.service';
 })
 export class ProfileComponent implements OnInit {
 
-  constructor(private router: Router, private loginService: LoginService) { }
+  public info?: ProfileInfo;
+
+  constructor(private router: Router, private loginService: LoginService, private profileService: ProfileService) { }
 
   ngOnInit(): void {
     console.log('LandingPage initialized!');
-  }
-
-  logout(): void {
-    this.loginService.logout().subscribe({
-      next: () => {
-        this.router.navigateByUrl('/login');
-      },
-      error: (err) => {
-        console.error(err);
-      }
-    });
-*/
-
-    // Daten des Users holen
 
     // Hier: statt 't@est.de' die email des users als Parameter mitgeben (funktioniert es einfach mit "email"?)
-    this.profileService.getProfileInfo('t@est.de', '9f6c1cdc-2ec8-4371-83a9-c0128860b170').subscribe( {
+    this.profileService.getProfileInfo('t@est.de', '9f6c1cdc-2ec8-4371-83a9-c0128860b170').subscribe({
 
       // next: Der Wert kam erfolgreich an!
       next: (serverInfo) => {
@@ -42,16 +31,14 @@ export class ProfileComponent implements OnInit {
           house_number: JSON.parse(JSON.stringify(serverInfo)).house_number,
           city: JSON.parse(JSON.stringify(serverInfo)).city,
           postal_number: JSON.parse(JSON.stringify(serverInfo)).postal_number
-
         };
-        console.log(JSON.parse(JSON.stringify(serverInfo)).email);
-      },
 
-      // error: Es gab einen Fehler
+      },
       error: (err) => {
         console.error(err);
+
         this.info
-        = {
+          = {
           email: 'error',
           password: 'error',
           first_name: 'error',
@@ -61,14 +48,18 @@ export class ProfileComponent implements OnInit {
           city: 'error',
           postal_number: 0
         };
-      }
 
+      }
     });
 
   }
 
   logout(): void {
-    this.loginService.loggedIn=false;
-    this.router.navigateByUrl('/login');
+    this.loginService.logout().subscribe({
+      next: () => {
+        this.router.navigateByUrl('/login');
+      }
+    });
   }
+
 }

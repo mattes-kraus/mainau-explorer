@@ -104,9 +104,9 @@ const routes: Routes = [
     { path: 'login', component: LoginComponent, canActivate: [notLoggedInGuard] },
     { path: 'register', component: RegisterComponent, canActivate: [notLoggedInGuard] },
     { path: 'about', component: AboutComponent, },
-    { path: 'name', component: NameComponent },
-    { path: 'address', component: AddressComponent },
-    { path: 'password', component: PasswordComponent },
+    { path: 'name', component: NameComponent, canActivate: [loginGuard]},
+    { path: 'address', component: AddressComponent, canActivate: [loginGuard] },
+    { path: 'password', component: PasswordComponent, canActivate: [loginGuard] },
 
 
     // Durch 'canActive' können wir festlegen, ob eine Route aktiviert werden kann - z.B. können wir

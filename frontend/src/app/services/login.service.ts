@@ -65,10 +65,12 @@ export class LoginService {
 
   // probably works?
   public logout(): Observable<JSON> {
+    
     const logoutResult = this.http.post<JSON>('/api/logout', {
       session_id: this.session_id,
       email: this.email
     }).pipe(shareReplay());
+
     logoutResult.subscribe({
       next: () => {
         this.loggedIn = false;
@@ -78,6 +80,7 @@ export class LoginService {
         console.log(err);
       }
     });
+
     return logoutResult;
   }
 }
