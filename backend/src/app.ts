@@ -88,12 +88,12 @@ const db = new MyDatabase();
 app.get('/api/locations', db.getLocations);
 app.get('/api/events', db.getEvents);
 app.get('/api/verify', api.getVerifySession);     // :email/:session_id
+app.get('/api/verifyPassword', api.postVerifyPassword); // :email/:password/:session_id
 app.post('/api/usersGetInfo', api.getUserInfo);   // :email/:session_id
-app.post('/api/users/update', api.updateUserInfo); //:email/:session_id
+app.post('/api/users/update', api.updateUserInfo); //:email/:session_id // huge issue: passwords
 app.post('/api/login', api.postLoginInfo);        // :email/:password
 app.post('/api/logout', api.postLogout);          // :email/:session_id
 app.post('/api/register', api.postRegisterUser); // implemented but no verify of input data and sessionId, frontend!
-app.post('/api/verifyPassword', api.postVerifyPassword); // :email/:password/:session_id
 
 // Falls ein Fehler auftritt, gib den Stack trace aus
 if (process.env.NODE_ENV === 'development') {

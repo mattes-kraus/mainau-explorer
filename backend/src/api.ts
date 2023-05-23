@@ -127,9 +127,7 @@ export class ApiController {
           response.status(200);
           response.send(userinfos);
         } else {
-          response.status(400);
-          //string durch error json ersetzen
-          response.send('no data to given email');
+          response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
 
         }
       } else {
