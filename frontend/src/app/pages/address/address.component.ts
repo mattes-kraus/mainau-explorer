@@ -13,7 +13,6 @@ export class AddressComponent implements OnInit {
     public houseNr = '';
     public postalNr = '';
     public city = '';
-    public country = '';
 
   constructor(public sampleService: SampleService, private router: Router) { }
 

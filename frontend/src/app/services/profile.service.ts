@@ -4,14 +4,13 @@ import { Observable } from 'rxjs';
 
 export type ProfileInfo = {
     email: string,
-    passwort: string,
+    password: string,
     first_name: string,
     last_name: string,
     street: string,
     house_number: string,
     city: string,
-    postal_number: number,
-    country: string
+    postal_number: number
 }
 
 @Injectable({
@@ -29,8 +28,8 @@ export class ProfileService {
 */
 
     // Info des users anhand des emails holen (outdated)
-    public getProfileInfo(email:string): Observable<ProfileInfo> {
-        return this.http.get<ProfileInfo>('/api/profile/user/' + email);
+    public getProfileInfo(email:string, session_id:string): Observable<JSON> {
+        return this.http.post<JSON>('/api/usersGetInfo', {'email':email, 'session_id':session_id});
     }
 
 

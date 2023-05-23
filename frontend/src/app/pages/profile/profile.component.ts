@@ -38,11 +38,23 @@ export class ProfileComponent implements OnInit {
     // Daten des Users holen
 
     // Hier: statt 't@est.de' die email des users als Parameter mitgeben (funktioniert es einfach mit "email"?)
-    this.profileService.getProfileInfo('t@est.de').subscribe( {
+    this.profileService.getProfileInfo('t@est.de', '9f6c1cdc-2ec8-4371-83a9-c0128860b170').subscribe( {
 
       // next: Der Wert kam erfolgreich an!
       next: (serverInfo) => {
-        this.info = serverInfo;
+        //this.info = serverInfo;
+        this.info = {
+          email: JSON.parse(JSON.stringify(serverInfo)).email,
+          password: JSON.parse(JSON.stringify(serverInfo)).password,
+          first_name: JSON.parse(JSON.stringify(serverInfo)).first_name,
+          last_name: JSON.parse(JSON.stringify(serverInfo)).last_name,
+          street: JSON.parse(JSON.stringify(serverInfo)).street,
+          house_number: JSON.parse(JSON.stringify(serverInfo)).house_number,
+          city: JSON.parse(JSON.stringify(serverInfo)).city,
+          postal_number: JSON.parse(JSON.stringify(serverInfo)).postal_number
+
+        };
+        console.log(JSON.parse(JSON.stringify(serverInfo)).email);
       },
 
       // error: Es gab einen Fehler
@@ -51,14 +63,13 @@ export class ProfileComponent implements OnInit {
         this.info
         = {
           email: 'error',
-          passwort: 'error',
+          password: 'error',
           first_name: 'error',
           last_name: 'error',
           street: 'error',
           house_number: 'error',
           city: 'error',
-          postal_number: 0,
-          country: 'error'
+          postal_number: 0
         };
       }
 

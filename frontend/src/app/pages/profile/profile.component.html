@@ -17,8 +17,7 @@
         <div class="profile-info">
             <div class="profile-info2"> Adresse </div>
             {{ info?.street }} {{ info?.house_number }} <br>
-            {{ info?.postal_number }} {{ info?.city }}  <br>
-            {{ info?.country }} 
+            {{ info?.postal_number }} {{ info?.city }} 
             <button class="btn edit-btn" routerLink="/address">
                 <mat-icon>edit</mat-icon>
             </button>
@@ -31,7 +30,7 @@
 
         <div class="profile-info">
             <div class="profile-info2"> Passwort </div>
-            {{ info?.passwort }} 
+            {{ info?.password }} 
             <button class="btn edit-btn" routerLink="/password">
                 <mat-icon>edit</mat-icon>
             </button>
