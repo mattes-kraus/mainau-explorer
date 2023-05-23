@@ -15,7 +15,7 @@
         <app-user-input [error] = "error_status[3]" style="width: 29%" label="Nummer" type = "text" [(text)]="house_number" (change)= "checkReadyToRegister()"></app-user-input>
     </div>
 
-    <app-user-input [error] = "error_status[4]" label="Postleitzahl" type = "number" (change)= "plzChanged($event)"></app-user-input>
+    <app-user-input [error] = "error_status[4]" label="Postleitzahl" type = "number" [(text)]="postal_number" (change)= "checkReadyToRegister()"></app-user-input>
     <app-user-input [error] = "error_status[5]" label="Ort" type = "text" [(text)]="city" (change)= "checkReadyToRegister()"></app-user-input>
     <br />
     <app-user-input [error] = "error_status[6]" label="Email" type = "text" [(text)]="email" (change)= "checkReadyToRegister()"></app-user-input>

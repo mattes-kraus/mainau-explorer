@@ -13,7 +13,7 @@ export class RegisterComponent implements OnInit {
   public last_name = '';
   public street = '';
   public house_number = '';
-  public postal_number = NaN;
+  public postal_number = '';
   public city = '';
   public email = '';
   public password = '';
@@ -43,9 +43,8 @@ export class RegisterComponent implements OnInit {
   // not working with backend
   // TODO: what caused error?
   register(): void {
-    
     this.loginService.register(this.first_name, this.last_name, this.street,
-      this.house_number, this.postal_number, this.city, this.email, this.password,
+      this.house_number, Number(this.postal_number), this.city, this.email, this.password,
       this.password_again).subscribe({
         next: () => {
           this.errorMessage = undefined;
@@ -71,11 +70,6 @@ export class RegisterComponent implements OnInit {
       });
   }
 
-  plzChanged(value: any):void{
-    this.postal_number = value;
-    if(value) this.error_status[4] = false;
-  }
-
   checkReadyToRegister(): void{
     this.passwordCheck();
     this.checkAllForNull();
@@ -85,7 +79,6 @@ export class RegisterComponent implements OnInit {
 
     this.error_status.forEach((value) => {
       error_sum = error_sum || value;
-      console.log(value);
     });
 
     this.button_enabled = error_sum;
@@ -109,6 +102,7 @@ export class RegisterComponent implements OnInit {
     if(this.last_name === '') this.error_status[1] = true; else this.error_status[1] = false;
     if(this.street === '') this.error_status[2] = true; else this.error_status[2] = false;
     if(this.house_number === '') this.error_status[3] = true; else this.error_status[3] = false;
+    if(this.postal_number === '') this.error_status[4] = true; else this.error_status[4] = false;
     if(this.city === '') this.error_status[5] = true; else this.error_status[5] = false;
     if(this.email === '') this.error_status[6] = true; else this.error_status[6] = false;
   }
