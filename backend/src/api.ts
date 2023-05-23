@@ -92,10 +92,11 @@ export class ApiController {
       const db = new MyDatabase();
 
       // validate session
-      const s_id = request.body.session_id;
-      const email = request.body.email;
+      const s_id = request.cookies.session_id;
+      const email = request.cookies.email;
 
       // update user field
+      console.log('isValid' + await db.validateSessionID(email, s_id));
       if (await db.validateSessionID(email, s_id)) {
         await db.updateUserfield(email, String(request.body.key), request.body.data);
         response.status(200).json({ valid: true, 'error': { } });
@@ -189,11 +190,11 @@ export class ApiController {
     }
   }
 
-  public async postVerifyPassword(request: Request, response: Response): Promise<Boolean> {
+  public async postVerifyPassword(request: Request, response: Response): Promise<boolean> {
     try {
       const db = new MyDatabase();
-      const session_id = request.body.session_id;
-      const email = request.body.email;
+      const session_id = request.cookies.session_id;
+      const email = request.cookies.email;
       const password = request.body.password;
 
       if (await db.validateSessionID(email, session_id)) {

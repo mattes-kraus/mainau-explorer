@@ -5,8 +5,8 @@
 
     <div class="scrollable-container">
         
-        <app-user-input label="Vorname" [(text)]="firstName"></app-user-input>
-        <app-user-input label="Nachname" [(text)]="lastName"></app-user-input>
+        <app-user-input [error]="error_status[0]" label="Vorname" [(text)]="firstName"></app-user-input>
+        <app-user-input [error]="error_status[1]" label="Nachname" [(text)]="lastName"></app-user-input>
 
         <button class="btn" (click)="save()">Speichern</button>
 
