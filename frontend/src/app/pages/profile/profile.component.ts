@@ -17,7 +17,7 @@ export class ProfileComponent implements OnInit {
     console.log('LandingPage initialized!');
 
     // Hier: statt 't@est.de' die email des users als Parameter mitgeben (funktioniert es einfach mit "email"?)
-    this.profileService.getProfileInfo('t@est.de', '9f6c1cdc-2ec8-4371-83a9-c0128860b170').subscribe({
+    this.profileService.getProfileInfo().subscribe({
 
       // next: Der Wert kam erfolgreich an!
       next: (serverInfo) => {

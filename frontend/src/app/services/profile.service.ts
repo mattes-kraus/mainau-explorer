@@ -28,8 +28,8 @@ export class ProfileService {
 */
 
     // Info des users anhand des emails holen (outdated)
-    public getProfileInfo(email:string, session_id:string): Observable<JSON> {
-        return this.http.post<JSON>('/api/usersGetInfo', {'email':email, 'session_id':session_id});
+    public getProfileInfo(): Observable<JSON> {
+        return this.http.post<JSON>('/api/usersGetInfo', {});
     }
 
 
