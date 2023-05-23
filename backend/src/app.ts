@@ -88,7 +88,7 @@ app.post('/api/name/:id', api.postNameInfo);
 const db = new MyDatabase();
 app.get('/api/locations', db.getLocations);
 app.get('/api/events', db.getEvents);
-app.get('/api/verify', api.getVerifySession);     // :email/:session_id
+app.post('/api/verify', api.getVerifySession);     // :email/:session_id
 app.get('/api/verifyPassword', api.postVerifyPassword); // :email/:password/:session_id
 app.post('/api/usersGetInfo', api.getUserInfo);   // :email/:session_id
 app.post('/api/users/update', api.updateUserInfo); //:email/:session_id // huge issue: passwords
