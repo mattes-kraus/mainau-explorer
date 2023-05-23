@@ -230,11 +230,11 @@ export class MyDatabase {
             });
 
             if (count_of_tokens === 0) {
-                this.Session.create({ session_id: token.getSession_id(), email: token.getEmail(), start_date: token.getStart_date() });
+                await this.Session.create({ session_id: token.getSession_id(), email: token.getEmail(), start_date: token.getStart_date() });
                 // delete old session if new one is requested
             } else {
-                this.deleteSessionID(token.getEmail());
-                this.Session.create({ session_id: token.getSession_id(), email: token.getEmail(), start_date: token.getStart_date() });
+                await this.deleteSessionID(token.getEmail());
+                await this.Session.create({ session_id: token.getSession_id(), email: token.getEmail(), start_date: token.getStart_date() });
 
             }
         } catch (error) {
@@ -252,7 +252,7 @@ export class MyDatabase {
                 },
             });
             if (count_of_tokens > 0) { // === 1
-                this.Session.destroy({
+                await this.Session.destroy({
                     where: {
                         [Op.or]: [{ email: email }]
                     },
