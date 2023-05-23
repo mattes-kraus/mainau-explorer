@@ -98,12 +98,10 @@ export class ApiController {
       // update user field
       if (await db.validateSessionID(email, s_id)) {
         await db.updateUserfield(email, String(request.body.key), request.body.data);
-        response.status(200);
-        response.send('supi');
+        response.status(200).json({ valid: true, 'error': { } });
       } else {
         //error json
-        response.status(401);
-        response.send('unauthorized');
+        response.status(401).json({ valid: false, 'error': { code: 'invalid_session', message: 'Session token is invalid or has expired.' } });
       }
     } catch (error) {
       console.log(error);
@@ -179,18 +177,15 @@ export class ApiController {
       const db = new MyDatabase();
       const out = await db.insertUser(email, password, f_name, l_name, street, house_number, city, postal_number);
       if (out) {
-        response.status(200);
-        response.send('supi');
+        response.status(200).json({ valid: true, 'error': {} });
       } else {
-        response.status(500);
-        // respond.sent JSON mit 'Datenbankfehler'
-        response.send('insert didnt work');
+        //datenbankfehler
+        response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
       }
     } catch (error) {
       console.log(error);
-      response.status(500);
-      // respond.sent JSON mit 'couldnt connect to db'
-      response.send('couldnt connect to db');
+      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
+
     }
   }
 
@@ -241,13 +236,11 @@ export class ApiController {
           response.send(sessionToken);
         } else {
           // login unerfolgreich
-          response.status(401);
-          response.send('login didn\'t work');
+          response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
         }
       } else {
         // login unerfolgreich
-        response.status(401);
-        response.send('login didn\'t work');
+        response.status(401).json({ valid: false, 'error': { code: 'credentials_invalid', message: 'credentials are invalid.' } });
       }
     } catch (error) {
       console.log(error);

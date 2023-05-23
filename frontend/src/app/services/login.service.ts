@@ -58,8 +58,28 @@ export class LoginService {
 
   public register(first_name: string, last_name: string, street: string,
     house_number: string, postal_number: string, city: string, email: string,
-    password: string, password_again: string): boolean {
-    return false;
+    password: string, password_again: string): Observable<JSON> {
+    
+      const registerResult = this.http.post<JSON>('/api/register', {
+        email: email,
+        password: password,
+        f_name: first_name,
+        l_name: last_name,
+        street: street,
+        house_number: house_number,
+        city: city,
+        postal_number: postal_number
+      }).pipe(shareReplay());
+
+      registerResult.subscribe({
+        next: (session) => {
+          this.loggedIn = false;
+        },
+        error: (err) => {
+          console.log(err);
+        }
+      });
+      return registerResult;
   }
 
 

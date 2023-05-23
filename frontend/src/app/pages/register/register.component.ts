@@ -42,13 +42,24 @@ export class RegisterComponent implements OnInit {
   // not working with backend
   // TODO: what caused error?
   register(): void {
-    const reg = this.loginService.register(this.first_name, this.last_name, this.street,
-      this.house_number, this.postal_number, this.city, this.email, this.password,
-      this.password_again);
-    if (reg === false) {
-      this.error_status = [true, true, true, true, true, true, true, true, true];
+    if (this.password !== this.password_again) {
+      // password red border
+      this.error_status[7] = true;
+      this.error_status[8] = true;
     }
-    else
-      this.router.navigateByUrl('/map');
+    this.loginService.register(this.first_name, this.last_name, this.street,
+      this.house_number, this.postal_number, this.city, this.email, this.password,
+      this.password_again).subscribe({
+        next: () => {
+          this.errorMessage = undefined;
+          this.router.navigateByUrl('/map'); // -> login
+        },
+        error: (err) => {
+          this.error_status = [true, true, true, true, true, true, true, true, true];
+          this.errorMessage = err.error.message;
+          console.error(err);
+        }
+      });
   }
+
 }
