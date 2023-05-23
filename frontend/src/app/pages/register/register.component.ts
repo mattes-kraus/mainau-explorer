@@ -52,7 +52,19 @@ export class RegisterComponent implements OnInit {
       this.password_again).subscribe({
         next: () => {
           this.errorMessage = undefined;
-          this.router.navigateByUrl('/map'); // -> login
+          
+          // after successful registration -> login
+          this.loginService.login(this.email, this.password).subscribe({
+            next: () => {
+              this.errorMessage = undefined;
+              this.router.navigateByUrl('/map');
+            },
+            error: (err) => {
+              this.error_status = [true, true];
+              this.errorMessage = err.error.message;
+              console.error(err);
+            }
+          });
         },
         error: (err) => {
           this.error_status = [true, true, true, true, true, true, true, true, true];
