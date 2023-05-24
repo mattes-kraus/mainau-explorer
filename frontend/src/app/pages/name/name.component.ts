@@ -76,6 +76,8 @@ export class NameComponent implements OnInit {
         }
       });
 
+      this.router.navigate(['/profile']);
+
     } else {
 
       this.error_status = [false, false];

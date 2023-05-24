@@ -13,10 +13,10 @@ import { ProfileService, ProfileInfo } from 'src/app/services/profile.service';
 export class AddressComponent implements OnInit {
 
     public info?: ProfileInfo;
-    public street = 'error';
-    public houseNr = 'error';
-    public postalNr = 'error';
-    public city = 'error';
+    public street = '';
+    public houseNr = '';
+    public postalNr = '';
+    public city = '';
     public error_status = [false, false, false, false];
     public allFilled = false;
 
@@ -103,6 +103,7 @@ export class AddressComponent implements OnInit {
         }
       });
 
+      this.router.navigate(['/profile']);
 
     } else {
 

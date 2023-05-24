@@ -42,6 +42,7 @@ export class PasswordComponent implements OnInit {
                     });
                     this.error_status[1] = false;
                     this.error_status[2] = false;
+                    this.router.navigate(['/profile']);
                 } else {
                     this.error_status[1] = true;
                     this.error_status[2] = true;
