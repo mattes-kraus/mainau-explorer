@@ -8,7 +8,7 @@ import { LoginService } from 'src/app/services/login.service';
 })
 
 export class RegisterComponent implements OnInit {
-  public button_enabled = false;
+  public button_disabled = true;
   public first_name = '';
   public last_name = '';
   public street = '';
@@ -19,7 +19,7 @@ export class RegisterComponent implements OnInit {
   public password = '';
   public password_again = '';
   public error_status = [true, true, true, true, true, true, true, true, true];
-  public errorMessage?= '';
+  public errorMessage= '';
 
 
 
@@ -47,12 +47,12 @@ export class RegisterComponent implements OnInit {
       this.house_number, Number(this.postal_number), this.city, this.email, this.password,
       this.password_again).subscribe({
         next: () => {
-          this.errorMessage = undefined;
+          this.errorMessage = '';
 
           // after successful registration -> login
           this.loginService.login(this.email, this.password).subscribe({
             next: () => {
-              this.errorMessage = undefined;
+              this.errorMessage = '';
               this.router.navigateByUrl('/map');
             },
             error: (err) => {
@@ -70,18 +70,23 @@ export class RegisterComponent implements OnInit {
       });
   }
 
+  
   checkReadyToRegister(): void{
-    this.passwordCheck();
     this.checkAllForNull();
-
+    this.passwordCheck();
+    this.emailCheck();
+    this.plzCheck();
+    this.houseNumberCheck();
+    
     // check whether everything is fine
     let error_sum = false;
-
+    
     this.error_status.forEach((value) => {
       error_sum = error_sum || value;
     });
 
-    this.button_enabled = error_sum;
+    if(!error_sum) this.errorMessage = '';
+    this.button_disabled = error_sum;
   }
 
   passwordCheck(): void {
@@ -90,21 +95,42 @@ export class RegisterComponent implements OnInit {
 
     if(this.password.length < 8){
       this.error_status[7] = true;
+      this.errorMessage = 'Passwortlänge muss >7 sein';
     }
     
     if ((this.password !== this.password_again) || this.error_status[7]) {
       this.error_status[8] = true;
+      this.errorMessage = 'Passwörter stimmen nicht überein';
     }
+  }
+
+  plzCheck():void {
+    this.error_status[4] = false;
+    if(this.postal_number.length !== 5) {
+      this.error_status[4] = true;
+      this.errorMessage = 'PLZ muss 5 Zeichen haben';
+    }
+  }
+  
+  emailCheck(): void {
+    this.error_status[6] = false;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    this.error_status[6] = !emailRegex.test(this.email);
+    if(this.error_status[6]) this.errorMessage = 'Email muss Format aaa@bb.c matchen';
+  }
+
+  houseNumberCheck():void {
+    this.error_status[3] = false;
+    const houseNumberRegex = /^[0-9][a-zA-Z0-9]*$/;
+    this.error_status[3] = !houseNumberRegex.test(this.house_number);
+    if(this.error_status[3]) this.errorMessage = 'Hausnummer muss mit Zahl anfangen und darf keine Leerzeichen enthalten';
   }
 
   checkAllForNull():void {
     if(this.first_name === '') this.error_status[0] = true; else this.error_status[0] = false;
     if(this.last_name === '') this.error_status[1] = true; else this.error_status[1] = false;
     if(this.street === '') this.error_status[2] = true; else this.error_status[2] = false;
-    if(this.house_number === '') this.error_status[3] = true; else this.error_status[3] = false;
-    if(this.postal_number === '') this.error_status[4] = true; else this.error_status[4] = false;
     if(this.city === '') this.error_status[5] = true; else this.error_status[5] = false;
-    if(this.email === '') this.error_status[6] = true; else this.error_status[6] = false;
   }
 
 }
