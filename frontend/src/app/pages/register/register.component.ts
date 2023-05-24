@@ -18,7 +18,7 @@ export class RegisterComponent implements OnInit {
   public email = '';
   public password = '';
   public password_again = '';
-  public error_status = [true, true, true, true, true, true, true, true, true];
+  public error_status = [false, false, false, false, false, false, false, false, false];
   public errorMessage= '';
 
 
@@ -70,67 +70,111 @@ export class RegisterComponent implements OnInit {
       });
   }
 
-  
-  checkReadyToRegister(): void{
-    this.checkAllForNull();
-    this.passwordCheck();
-    this.emailCheck();
-    this.plzCheck();
-    this.houseNumberCheck();
-    
-    // check whether everything is fine
-    let error_sum = false;
-    
-    this.error_status.forEach((value) => {
-      error_sum = error_sum || value;
-    });
+  firstNameCheck(): void {
 
-    if(!error_sum) this.errorMessage = '';
-    this.button_disabled = error_sum;
+    const firstNameRegex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
+    this.error_status[0] = !firstNameRegex.test(this.first_name);
+    this.checkReadyToRegister();
   }
 
-  passwordCheck(): void {
-    this.error_status[7] = false;
-    this.error_status[8] = false;
-
-    if(this.password.length < 8){
-      this.error_status[7] = true;
-      this.errorMessage = 'Passwortlänge muss >7 sein';
-    }
-    
-    if ((this.password !== this.password_again) || this.error_status[7]) {
-      this.error_status[8] = true;
-      this.errorMessage = 'Passwörter stimmen nicht überein';
-    }
+  lastNameCheck(): void {
+    const lastNameRegexRegex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
+    this.error_status[1] = !lastNameRegexRegex.test(this.last_name);
+    this.checkReadyToRegister();
   }
 
-  plzCheck():void {
-    this.error_status[4] = false;
-    if(this.postal_number.length !== 5) {
-      this.error_status[4] = true;
-      this.errorMessage = 'PLZ muss 5 Zeichen haben';
-    }
-  }
-  
-  emailCheck(): void {
-    this.error_status[6] = false;
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    this.error_status[6] = !emailRegex.test(this.email);
-    if(this.error_status[6]) this.errorMessage = 'Email muss Format aaa@bb.c matchen';
+  streetCheck(): void {
+    const streetRegex = /^[a-zA-Z0-9àáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
+    this.error_status[2] = !streetRegex.test(this.street);
+    this.checkReadyToRegister();
   }
 
   houseNumberCheck():void {
-    this.error_status[3] = false;
-    const houseNumberRegex = /^[0-9][a-zA-Z0-9]*$/;
+    const houseNumberRegex = /^[1-9][a-zA-Z0-9]*$/;
     this.error_status[3] = !houseNumberRegex.test(this.house_number);
-    if(this.error_status[3]) this.errorMessage = 'Hausnummer muss mit Zahl anfangen und darf keine Leerzeichen enthalten';
+    this.checkReadyToRegister();
   }
 
-  checkAllForNull():void {
-    if(this.first_name === '') this.error_status[0] = true; else this.error_status[0] = false;
-    if(this.last_name === '') this.error_status[1] = true; else this.error_status[1] = false;
-    if(this.street === '') this.error_status[2] = true; else this.error_status[2] = false;
-    if(this.city === '') this.error_status[5] = true; else this.error_status[5] = false;
+  plzCheck():void {
+    this.error_status[4] = this.postal_number.length !== 5;
+    this.checkReadyToRegister();
+    }
+
+
+  cityCheck(): void {
+    const cityRegex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
+    this.error_status[5]=!cityRegex.test(this.city);
+    this.checkReadyToRegister();
   }
 
+
+  emailCheck(): void {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    this.error_status[6] = !emailRegex.test(this.email);
+    this.checkReadyToRegister();
+  }
+
+  passwordCheck(): void {
+    this.error_status[7] = (this.password.length < 8)||(this.password_again !== '' && this.password !== this.password_again);
+    this.error_status[8] = (this.password_again !== '' && this.password !== this.password_again);
+    this.checkReadyToRegister();
+}
+
+
+  passwordAgainCheck(): void {
+    this.error_status[7] = (this.password !== this.password_again)||!(this.password.length > 7);
+    this.error_status[8] = (this.password !== this.password_again);
+    this.checkReadyToRegister();
+  }
+
+  checkReadyToRegister(): void{
+    //first checking, if there are any errors left.
+    if(this.error_status[0]){
+      this.errorMessage = 'Vorname nicht valide.';
+      this.button_disabled = true;
+    }
+    else if(this.error_status[1]){
+      this.errorMessage = 'Nachname nicht valide.';
+      this.button_disabled = true;
+    }
+    else if(this.error_status[2]){
+      this.errorMessage = 'Straße nicht valide.';
+      this.button_disabled = true;
+    }
+    else if(this.error_status[3]){
+      this.errorMessage = 'Hausnummer muss mit Zahl anfangen und darf keine Leerzeichen enthalten';
+      this.button_disabled = true;
+    }
+    else if(this.error_status[4]){
+      this.errorMessage = 'PLZ muss 5 Zahlen haben';
+      this.button_disabled = true;
+    }
+    else if(this.error_status[5]){
+      this.errorMessage = 'Ort nicht valide.';
+      this.button_disabled = true;
+    }
+    else if(this.error_status[6]){
+      this.errorMessage = 'Email muss Format aaa@bb.c matchen';
+      this.button_disabled = true;
+    }
+    else if(this.error_status[7]&&this.error_status[8]){
+      this.errorMessage = 'Passwörter stimmen nicht überein';
+      this.button_disabled = true;
+    }
+    else if(this.error_status[7]){
+      this.errorMessage = 'Passwortlänge muss >7 sein';
+      this.button_disabled = true;
+    }
+     // checks if all fields are filled in
+    else if((this.first_name === '')||(this.last_name === '')||(this.street === '')||(this.house_number === '')||(this.postal_number === '')
+    ||(this.city === '')||(this.email === '')||(this.password === '')||(this.password_again === '')){
+      this.errorMessage = '';
+      this.button_disabled = true;
+    }
+    else {
+      this.errorMessage = '';
+      this.button_disabled = false;
+    }
+
+}
 }
