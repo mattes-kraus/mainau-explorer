@@ -57,7 +57,7 @@ export class LoginService {
 
 
   public register(first_name: string, last_name: string, street: string,
-    house_number: string, postal_number: string, city: string, email: string,
+    house_number: string, postal_number: number, city: string, email: string,
     password: string, password_again: string): Observable<JSON> {
     
       const registerResult = this.http.post<JSON>('/api/register', {

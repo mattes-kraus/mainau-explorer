@@ -10,6 +10,7 @@ import { ProfileService, ProfileInfo } from 'src/app/services/profile.service';
 export class ProfileComponent implements OnInit {
 
   public info?: ProfileInfo;
+  public censoredPw?: string;
 
   constructor(private router: Router, private loginService: LoginService, private profileService: ProfileService) { }
 
@@ -32,6 +33,7 @@ export class ProfileComponent implements OnInit {
           city: JSON.parse(JSON.stringify(serverInfo)).city,
           postal_number: JSON.parse(JSON.stringify(serverInfo)).postal_number
         };
+        this.censoredPw = '●'.repeat(this.info.password.length);
 
       },
       error: (err) => {

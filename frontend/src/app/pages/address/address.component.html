@@ -5,11 +5,12 @@
 
     <div class="scrollable-container">
         
-        <app-user-input label="Straße" [(text)]="street"></app-user-input>
-        <app-user-input label="Hausnummer" [(text)]="houseNr"></app-user-input>
-        <app-user-input label="Postleitzahl" [(text)]="postalNr"></app-user-input>
-        <app-user-input label="Stadt" [(text)]="city"></app-user-input>
+        <app-user-input [error]="error_status[0]" label="Straße" [(text)]="street"> </app-user-input>
+        <app-user-input [error]="error_status[1]" label="Hausnummer" [(text)]="houseNr"></app-user-input>
+        <app-user-input [error]="error_status[2]" label="Postleitzahl" [(text)]="postalNr"></app-user-input>
+        <app-user-input [error]="error_status[3]" label="Stadt" [(text)]="city"></app-user-input>
 
+        <button class="btn" (click)="cancel()">Abbrechen</button>
         <button class="btn" (click)="save()">Speichern</button>
 
     </div>
