@@ -75,7 +75,7 @@ export class AddressComponent implements OnInit {
       this.allFilled = false;
     }
 
-    if (!isNaN(Number(this.postalNr)) && this.allFilled) { // if user input of postalNr is a number and nothing is empty
+    if (!isNaN(Number(this.postalNr)) && this.postalNr.length === 5 && this.allFilled) { // if user input of postalNr is a number and nothing is empty
 
       this.error_status = [false, false, false, false];
 
@@ -118,11 +118,18 @@ export class AddressComponent implements OnInit {
       if (this.postalNr === '' || isNaN(Number(this.postalNr))) {
         this.error_status[2] = true;
       }
+      if (this.postalNr.length !== 5) {
+        this.error_status[2] = true;
+      }
       if (this.city === '') {
         this.error_status[3] = true;
       }
 
     }
+  }
+
+  cancel(): void {
+    this.router.navigate(['/profile']);
   }
 
 }

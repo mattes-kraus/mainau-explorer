@@ -61,6 +61,10 @@ export class PasswordComponent implements OnInit {
         
     }
 
+    cancel(): void {
+        this.router.navigate(['/profile']);
+      }
+
 }
 
 
