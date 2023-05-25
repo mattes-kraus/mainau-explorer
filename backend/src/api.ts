@@ -92,13 +92,13 @@ export class ApiController {
       const db = new MyDatabase();
 
       // validate session
-      const s_id = request.body.session_id;
-      const email = request.body.email;
+      const s_id = request.cookies.session_id;
+      const email = request.cookies.email;
 
       // update user field
       if (await db.validateSessionID(email, s_id)) {
         await db.updateUserfield(email, String(request.body.key), request.body.data);
-        response.status(200).json({ valid: true, 'error': { } });
+        response.status(200).json({ valid: true, 'error': {} });
       } else {
         //error json
         response.status(401).json({ valid: false, 'error': { code: 'invalid_session', message: 'Session token is invalid or has expired.' } });
@@ -147,7 +147,7 @@ export class ApiController {
 
         const resp = await db.deleteSessionID(email);
         if (resp) {
-          response.status(200).json({ valid: true, 'error': { } });
+          response.status(200).json({ valid: true, 'error': {} });
         } else {
           // respond error json, delete didnt work
           response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
@@ -199,10 +199,10 @@ export class ApiController {
       if (await db.validateSessionID(email, session_id)) {
         if (await db.validateLogin(email, password)) {
           // session exists and password is valid -> return true
-        response.status(200).json({ valid: true, 'error': { } });
+          response.status(200).json({ valid: true, 'error': {} });
           return true;
         } else {
-        response.status(401).json({ valid: false, 'error': { code: 'password_invalid', message: 'password invalid.' } });
+          response.status(401).json({ valid: false, 'error': { code: 'password_invalid', message: 'password invalid.' } });
         }
 
       } else {
@@ -230,8 +230,8 @@ export class ApiController {
         const sessionToken = await db.generateNewSessionID(email);
         if (sessionToken !== null) {
           JSON.stringify(sessionToken);
-          response.cookie('session_id', sessionToken.getSession_id(), { httpOnly: true});
-          response.cookie('email', sessionToken.getEmail(), { httpOnly: true});
+          response.cookie('session_id', sessionToken.getSession_id(), { httpOnly: true });
+          response.cookie('email', sessionToken.getEmail(), { httpOnly: true });
           response.status(200);
           response.send(sessionToken);
         } else {
@@ -255,11 +255,16 @@ export class ApiController {
       const email = request.cookies.email;
       const session_id = request.cookies.session_id;
 
-      if (await db.validateSessionID(email, session_id)) {
-        response.status(200).json({ valid: true, 'error': {} });
-
-      } else {
+      if (!email && !session_id) {
+        // mail & id are not passed to request -> cannot verify
         response.status(401).json({ valid: false, 'error': { code: 'invalid_session', message: 'Session token is invalid or has expired.' } });
+      } else {
+        if (await db.validateSessionID(email, session_id)) {
+          response.status(200).json({ valid: true, 'error': {} });
+
+        } else {
+          response.status(401).json({ valid: false, 'error': { code: 'invalid_session', message: 'Session token is invalid or has expired.' } });
+        }
       }
     } catch (error) {
       console.log(error);
