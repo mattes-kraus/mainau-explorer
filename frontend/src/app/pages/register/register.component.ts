@@ -19,7 +19,7 @@ export class RegisterComponent implements OnInit {
   public password = '';
   public password_again = '';
   public error_status = [false, false, false, false, false, false, false, false, false];
-  public errorMessage= '';
+  public errorMessage = '';
 
 
 
@@ -63,8 +63,8 @@ export class RegisterComponent implements OnInit {
           });
         },
         error: (err) => {
-          this.error_status = [true, true, true, true, true, true, true, true, true];
-          this.errorMessage = err.error.message;
+          this.error_status[6] = true;
+          this.errorMessage = 'Emailadresse bereits vergeben';
           console.error(err);
         }
       });
@@ -89,21 +89,21 @@ export class RegisterComponent implements OnInit {
     this.checkReadyToRegister();
   }
 
-  houseNumberCheck():void {
+  houseNumberCheck(): void {
     const houseNumberRegex = /^[1-9][a-zA-Z0-9]*$/;
     this.error_status[3] = !houseNumberRegex.test(this.house_number);
     this.checkReadyToRegister();
   }
 
-  plzCheck():void {
+  plzCheck(): void {
     this.error_status[4] = this.postal_number.length !== 5;
     this.checkReadyToRegister();
-    }
+  }
 
 
   cityCheck(): void {
     const cityRegex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
-    this.error_status[5]=!cityRegex.test(this.city);
+    this.error_status[5] = !cityRegex.test(this.city);
     this.checkReadyToRegister();
   }
 
@@ -115,59 +115,59 @@ export class RegisterComponent implements OnInit {
   }
 
   passwordCheck(): void {
-    this.error_status[7] = (this.password.length < 8)||(this.password_again !== '' && this.password !== this.password_again);
+    this.error_status[7] = (this.password.length < 8) || (this.password_again !== '' && this.password !== this.password_again);
     this.error_status[8] = (this.password_again !== '' && this.password !== this.password_again);
     this.checkReadyToRegister();
-}
+  }
 
 
   passwordAgainCheck(): void {
-    this.error_status[7] = (this.password !== this.password_again)||!(this.password.length > 7);
+    this.error_status[7] = (this.password !== this.password_again) || !(this.password.length > 7);
     this.error_status[8] = (this.password !== this.password_again);
     this.checkReadyToRegister();
   }
 
-  checkReadyToRegister(): void{
+  checkReadyToRegister(): void {
     //first checking, if there are any errors left.
-    if(this.error_status[0]){
+    if (this.error_status[0]) {
       this.errorMessage = 'Vorname nicht valide.';
       this.button_disabled = true;
     }
-    else if(this.error_status[1]){
+    else if (this.error_status[1]) {
       this.errorMessage = 'Nachname nicht valide.';
       this.button_disabled = true;
     }
-    else if(this.error_status[2]){
+    else if (this.error_status[2]) {
       this.errorMessage = 'Straße nicht valide.';
       this.button_disabled = true;
     }
-    else if(this.error_status[3]){
+    else if (this.error_status[3]) {
       this.errorMessage = 'Hausnummer muss mit Zahl anfangen und darf keine Leerzeichen enthalten';
       this.button_disabled = true;
     }
-    else if(this.error_status[4]){
+    else if (this.error_status[4]) {
       this.errorMessage = 'PLZ muss 5 Zahlen haben';
       this.button_disabled = true;
     }
-    else if(this.error_status[5]){
+    else if (this.error_status[5]) {
       this.errorMessage = 'Ort nicht valide.';
       this.button_disabled = true;
     }
-    else if(this.error_status[6]){
+    else if (this.error_status[6]) {
       this.errorMessage = 'Email muss Format aaa@bb.c matchen';
       this.button_disabled = true;
     }
-    else if(this.error_status[7]&&this.error_status[8]){
+    else if (this.error_status[7] && this.error_status[8]) {
       this.errorMessage = 'Passwörter stimmen nicht überein';
       this.button_disabled = true;
     }
-    else if(this.error_status[7]){
+    else if (this.error_status[7]) {
       this.errorMessage = 'Passwortlänge muss >7 sein';
       this.button_disabled = true;
     }
-     // checks if all fields are filled in
-    else if((this.first_name === '')||(this.last_name === '')||(this.street === '')||(this.house_number === '')||(this.postal_number === '')
-    ||(this.city === '')||(this.email === '')||(this.password === '')||(this.password_again === '')){
+    // checks if all fields are filled in
+    else if ((this.first_name === '') || (this.last_name === '') || (this.street === '') || (this.house_number === '') || (this.postal_number === '')
+      || (this.city === '') || (this.email === '') || (this.password === '') || (this.password_again === '')) {
       this.errorMessage = '';
       this.button_disabled = true;
     }
@@ -176,5 +176,5 @@ export class RegisterComponent implements OnInit {
       this.button_disabled = false;
     }
 
-}
+  }
 }
