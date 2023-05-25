@@ -7,29 +7,29 @@
 
     <div class="flex-container">
         <app-user-input [error]="error_status[0]" style="width: 49%" label="Vorname" type="text" [(text)]="first_name"
-            (change)="firstNameCheck()"></app-user-input>
+            (input)="firstNameCheck()"></app-user-input>
         <app-user-input [error]="error_status[1]" style="width: 49%" label="Nachname" type="text" [(text)]="last_name"
-            (change)="lastNameCheck()"></app-user-input>
+            (input)="lastNameCheck()"></app-user-input>
     </div>
     <br />
     <div class="flex-container">
         <app-user-input [error]="error_status[2]" style="width: 69%" label="Straße" type="text" [(text)]="street"
-            (change)="streetCheck()"></app-user-input>
+            (input)="streetCheck()"></app-user-input>
         <app-user-input [error]="error_status[3]" style="width: 29%" label="Nummer" type="text" [(text)]="house_number"
-            (change)="houseNumberCheck()"></app-user-input>
+            (input)="houseNumberCheck()"></app-user-input>
     </div>
 
     <app-user-input [error]="error_status[4]" label="Postleitzahl" type="number" [(text)]="postal_number"
-        (change)="plzCheck()"></app-user-input>
+        (input)="plzCheck()"></app-user-input>
     <app-user-input [error]="error_status[5]" label="Ort" type="text" [(text)]="city"
-        (change)="cityCheck()"></app-user-input>
+        (input)="cityCheck()"></app-user-input>
     <br />
     <app-user-input [error]="error_status[6]" label="Email" type="text" [(text)]="email"
-        (change)="emailCheck()"></app-user-input>
+        (input)="emailCheck()"></app-user-input>
     <app-user-input [error]="error_status[7]" label="Passwort" type="password" [(text)]="password"
-        (change)="passwordCheck()"></app-user-input>
+        (input)="passwordCheck()"></app-user-input>
     <app-user-input [error]="error_status[8]" label="Passwort Wiederholen" type="password" [(text)]="password_again"
-        (change)="passwordAgainCheck()"></app-user-input>
+        (input)="passwordAgainCheck()"></app-user-input>
     <br />
 
     <div class="center">
