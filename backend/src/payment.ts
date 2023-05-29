@@ -20,6 +20,9 @@ export class Hcipal {
 
     public getCountry(): string {
         // query country
+        // write country to this.country
+
+        //return
         return this.country;
     }
 
@@ -33,25 +36,83 @@ export class Hcipal {
 }
 
 export class Swpsafe {
-    private email: string;
+    private code: string;
+    private country: string;
+    private amount: number;
 
-    constructor(email: string) {
-        this.email = email;
+    constructor(code: string, amount: number) {
+        this.code = code;
+        this.amount = amount;
     }
 
-    public getEmail(): string {
-        return this.email;
+    public getCode(): string {
+        return this.code;
+    }
+
+    public getAmount(): number {
+        return this.amount;
+    }
+
+    public getCountry(): string {
+        // query country
+        return this.country;
+    }
+
+    public validate() {
+        // validate with swp api, return object created from csv
+    }
+
+    public pay(token: string) {
+        // call payment api with token and return object response created from csv
     }
 }
 
 export class Bachelorcard {
-    private email: string;
+    private fullname: string;
+    private cardnumber: string;
+    private securtity: number;
+    private expdate: string;
+    private amount: number;
+    private country: string;
 
-    constructor(email: string) {
-        this.email = email;
+    constructor(fullname: string, cardnumber: string, security: number, expdate: string, amount: number) {
+        this.fullname = fullname;
+        this.cardnumber = cardnumber;
+        this.securtity = security;
+        this.expdate = expdate;
+        this.amount = amount;
     }
 
-    public getEmail(): string {
-        return this.email;
+    public getFullname(): string {
+        return this.fullname;
+    }
+
+    public getCardNumber(): string {
+        return this.cardnumber;
+    }
+
+    public getSecurity(): number {
+        return this.securtity;
+    }
+
+    public getExpiryDate(): string {
+        return this.expdate;
+    }
+
+    public getAmount(): number {
+        return this.amount;
+    }
+
+    public getCountry(): string {
+        // query country
+        return this.country;
+    }
+
+    public validate() {
+        // validate with swp api, return object created from csv
+    }
+
+    public pay(token: string) {
+        // call payment api with token and return object response created from csv
     }
 }

@@ -123,6 +123,11 @@ export class MyDatabase {
 
         this.Event = this.sequelize.define('events', {
             // Model attributes are defined here
+            id: {
+                type: DataTypes.INTEGER,
+                primaryKey: true,
+                autoIncrement: true,
+            },
             title: {
                 type: DataTypes.STRING,
                 allowNull: false
@@ -138,6 +143,10 @@ export class MyDatabase {
             picture: {
                 type: DataTypes.STRING,
                 allowNull: false
+            },
+            price: {
+                type: DataTypes.DECIMAL(10, 2), // or DataTypes.MONEY if supported by the database dialect
+                allowNull: false,
             },
             description: {
                 type: DataTypes.STRING,
@@ -423,6 +432,19 @@ export class MyDatabase {
         try {
             const user = await this.User.findByPk(email_cf);
             return user.toJSON();
+        } catch (error) {
+            console.log(error);
+            return null;
+        }
+    }
+
+    public async getPrice(id: number): Promise<number | null> {
+        try {
+            const event = await this.Event.findByPk(id);
+            if (event) {
+                return Number(event.toJSON().price);
+            }
+            return null;
         } catch (error) {
             console.log(error);
             return null;
