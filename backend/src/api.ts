@@ -205,6 +205,7 @@ export class ApiController {
           return true;
         } else {
           response.status(401).json({ valid: false, 'error': { code: 'password_invalid', message: 'password invalid.' } });
+          return false;
         }
 
       } else {
