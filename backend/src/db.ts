@@ -208,7 +208,15 @@ export class MyDatabase {
             },
             email: {
                 type: DataTypes.STRING,
-                allowNull: false
+                allowNull: false,
+                validate: {
+                    isEmail: {
+                        msg: 'Please enter a valid email address'
+                    }
+                },
+                set(value: string) {
+                    this.setDataValue('email', value.toLowerCase()); // Convert email to lowercase
+                },
             },
             event_id: {
                 type: DataTypes.INTEGER,
@@ -245,6 +253,7 @@ export class MyDatabase {
         }
     };
 
+    // this should never be used!!!
     public getAllUsers = async (req: Request, res: Response) => {
 
         try {
@@ -363,19 +372,15 @@ export class MyDatabase {
         const email_cf = email.toLowerCase();
         // check database for combination of email and password
         try {
-            const { count, rows } = await this.User.findAndCountAll({
-                where: {
-                    email: email_cf,
-                    password: password
-                }
-            });
-            if (count === 1) {
-                console.log('user login ok');
-                return true;
-            } else {
-                console.log('user login rejected: wrong combination');
+            const user = await this.User.findOne({ where: { email: email_cf } });
+            if (!user) {
+                // User not found
                 return false;
             }
+
+            // Compare the provided password with the hashed password stored in the database
+            const isPasswordValid = await bcrypt.compareSync(password, user.toJSON().password);
+            return isPasswordValid;
         }
         catch (error) {
             console.log(error);
@@ -391,10 +396,14 @@ export class MyDatabase {
     public async insertUser(email: string, pw: string, f_name: string, l_name: string,
         street: string, house_number: number, city: string, postal_number: number): Promise<boolean> {
         const email_cf = email.toLowerCase();
+        const hash = bcrypt.hashSync(pw, 10); // hash the password
+        if (!this.passwordChecker(pw)) {
+            return false; // dont insert if password is invalid
+        }
         try {
             const out = await this.User.create({
                 email: email_cf,
-                password: pw,
+                password: hash,
                 first_name: f_name,
                 last_name: l_name,
                 street: street,
@@ -435,8 +444,15 @@ export class MyDatabase {
      */
     public async updateUserfield<T>(email: string, key: keyof T, data: any): Promise<boolean> {
         const email_cf = email.toLowerCase();
+        let updateObj = {};
+        if (key.toString() === 'password') {
+            // we need to hash the data
+            const hash = bcrypt.hashSync(data, 10); // hash the password
+            updateObj = { [key]: hash };
+        } else {
+            updateObj = { [key]: data }; // Verwende die eckigen Klammern, um die Property-Dynamik zu ermöglichen
+        }
         try {
-            const updateObj = { [key]: data }; // Verwende die eckigen Klammern, um die Property-Dynamik zu ermöglichen
             await this.User.update(updateObj, { where: { email: email_cf } });
             return true;
         } catch (error) {
@@ -457,8 +473,16 @@ export class MyDatabase {
     public async getUserinfos(email: string): Promise<JSON> {
         const email_cf = email.toLowerCase();
         try {
-            const user = await this.User.findByPk(email_cf);
-            return user.toJSON();
+            const user = await this.User.findByPk(email_cf, { attributes: { exclude: ['password'] } });
+            if (user) {
+                // Create a new object with the password set to 'dummy'
+                const userWithoutPassword = {
+                  ...user.toJSON(),
+                  password: 'dummy'
+                };
+                return userWithoutPassword;
+              }
+              return null;
         } catch (error) {
             console.log(error);
             return null;
@@ -478,7 +502,7 @@ export class MyDatabase {
         }
     }
 
-    public async insertOrder(email: string, eventID: number): Promise<boolean>  {
+    public async insertOrder(email: string, eventID: number): Promise<boolean> {
         const email_cf = email.toLowerCase();
         const cur_date = new Date();
         try {
@@ -491,7 +515,7 @@ export class MyDatabase {
                 return true;
             else
                 return false;
-        }catch (error) {
+        } catch (error) {
             console.log(error);
             return false;
         }
