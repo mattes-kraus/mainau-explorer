@@ -451,6 +451,25 @@ export class MyDatabase {
         }
     }
 
+    public async insertOrder(email: string, eventID: number): Promise<boolean>  {
+        const email_cf = email.toLowerCase();
+        const cur_date = new Date();
+        try {
+            const out = await this.Orders.create({
+                email: email_cf,
+                eventID: eventID,
+                date: cur_date
+            });
+            if (out)
+                return true;
+            else
+                return false;
+        }catch (error) {
+            console.log(error);
+            return false;
+        }
+    }
+
     private initDb = async () => {
         // Bitte Doku durchlesen: https://sequelize.org/docs/v6/
         try {

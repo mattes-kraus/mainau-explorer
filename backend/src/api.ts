@@ -302,6 +302,7 @@ export class ApiController {
           // if resp success true
           var resp_pay = hci.pay(resp.token)
           // if final response ok
+          db.insertOrder(email, eventID);
           response.status(200).json({ success: true, status: "200", error: '' });
         } else {
           response.status(401).json({ success: false, status: "401", error: 'Session token is invalid or has expired.' });
