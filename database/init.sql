@@ -38,6 +38,12 @@ CREATE TABLE users (
     postal_number integer NOT NULL
 );
 
+-- Setze die geografische Region auf Europa
+SET timezone = 'Europe/Berlin';
+
+-- Setze die Währung auf Euro
+SET lc_monetary = 'de_DE';
+
 INSERT INTO users VALUES ('t@est.de', 'myPw', 'mattes', 'kraus', 'superstreet', '1a', 'Kn', 78462);
 
 INSERT INTO locations (name, coordinates_lat, coordinates_lng, picture, description, description_html)

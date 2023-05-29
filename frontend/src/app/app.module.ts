@@ -15,9 +15,9 @@ import { NavigationBarComponent } from './components/navigation-bar/navigation-b
 import { MapComponent } from './pages/map/map.component';
 import { TodoComponent } from './pages/todo/todo.component';
 import { ProfileComponent } from './pages/profile/profile.component';
-import { NameComponent } from './pages/name/name.component';
-import { AddressComponent } from './pages/address/address.component';
-import { PasswordComponent } from './pages/password/password.component';
+import { NameComponent } from './pages/changeProfileData/name/name.component';
+import { AddressComponent } from './pages/changeProfileData/address/address.component';
+import { PasswordComponent } from './pages/changeProfileData/password/password.component';
 import { UserInputComponent } from './components/user-input/user-input.component';
 import { Router, RouterModule, Routes, } from '@angular/router';
 import { ExampleComponent } from './components/example/example.component';
@@ -31,6 +31,8 @@ import { HelenMagelComponent } from './components/helen-magel/helen-magel.compon
 import { AnnalenaGerweckComponent } from './components/annalena-gerweck/annalena-gerweck.component';
 import { JonasSchmidtComponent } from './components/jonas-schmidt/jonas-schmidt.component';
 import { RegisterComponent } from './pages/register/register.component';
+import { EventsComponent } from './pages/eventPage/events/events.component';
+import { EventDetailsComponent } from './pages/eventPage/event-details/event-details.component';
 /**
  *  Hier definieren wir eine Funktion, die wir später (Zeile 43ff) dem Router übergeben.
  *  Damit fangen wir ab, falls ein Benutzer nicht eingeloggt ist,
@@ -112,8 +114,19 @@ const routes: Routes = [
     // Durch 'canActive' können wir festlegen, ob eine Route aktiviert werden kann - z.B. können wir
     // die Route sperren, falls der Benutzer nicht eingeloggt ist.
     { path: 'map', component: MapComponent, canActivate: [loginGuard] },
-    { path: 'events', component: TodoComponent, canActivate: [loginGuard] },
+    
+    { 
+        path: 'events', component: EventsComponent, 
+        canActivate: [loginGuard], 
+        children: [
+            // Falls kein Pfad angegeben ist, wird diese Komponente automatisch geladen
+            // (z.B. bei Aufruf von /profile/ )
+            { path: 'details', component: EventDetailsComponent },
+        ]
+    },
+
     { path: 'tickets', component: TodoComponent, canActivate: [loginGuard] },
+    { path: 'event-details', component: EventDetailsComponent, canActivate: [loginGuard] },
 
     // Routen können auch geschachtelt werden, indem der "Child" Eigenschaft der
     // Route nochmals ein paar Routen übergeben werden.
@@ -171,6 +184,8 @@ const routes: Routes = [
         AnnalenaGerweckComponent,
         JonasSchmidtComponent,
         RegisterComponent,
+        EventsComponent,
+        EventDetailsComponent,
     ],
     imports: [
         RouterModule.forRoot(routes),

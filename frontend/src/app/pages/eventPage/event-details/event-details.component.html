@@ -1,0 +1,7 @@
+<div class="page-container">
+    <div class="scrollable-container">
+        <h1 [innerHTML]="this.event['title']"> </h1>
+        <img src="/img/events/{{ event['picture'] }}" /> 
+        <div id="desc" [innerHTML]="this.event['description_html']"></div>
+    </div>
+</div>

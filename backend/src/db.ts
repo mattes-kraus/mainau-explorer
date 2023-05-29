@@ -139,6 +139,10 @@ export class MyDatabase {
                 type: DataTypes.STRING,
                 allowNull: false
             },
+            price: {
+                type: DataTypes.DECIMAL,
+                allowNull: false
+            },
             description: {
                 type: DataTypes.STRING,
                 allowNull: false
@@ -203,6 +207,7 @@ export class MyDatabase {
     public getEvents = async (req: Request, res: Response) => {
         try {
             const events = await this.Event.findAll();
+            console.log(events);
             res.send(events);
         } catch (error) {
             console.error('Unable to query to the database:', error);

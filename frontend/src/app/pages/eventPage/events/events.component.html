@@ -1,0 +1,32 @@
+<div class="page-container">
+ 
+<h1>Events</h1>
+
+<div class="scrollable-container">
+    <!-- <ul>
+        <li *ngFor="let item of events">{{ item['price'], item['title'] }}</li>
+        *ngIf="upToDate(item['end_date'])"
+        display="upToDate(item['end_date'])"
+    </ul> -->
+
+    <div class="event-list" *ngFor="let item of events">
+        <div *ngIf="upToDate(item['end_date'])">
+        <div class="event" (click)="goToDetail(item)">
+        
+            <img src="/img/events/{{ item['picture'] }}" />
+            
+            <div class="eventContent">
+                <u [innerHTML]="filterTitle(item['title'])"></u>
+                <span [innerHTML]="changeEndDate(item['end_date'], item['start_date'])"></span> <br>
+                {{ item['price'] }} 
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+
+  
+
+
+
