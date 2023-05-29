@@ -62,7 +62,10 @@ export class MyDatabase {
                     isEmail: {
                         msg: 'Please enter a valid email address'
                     }
-                }
+                },
+                set(value: string) {
+                    this.setDataValue('email', value.toLowerCase()); // Convert email to lowercase
+                },
             },
             password: {
                 type: DataTypes.TEXT,
@@ -72,36 +75,36 @@ export class MyDatabase {
                 type: DataTypes.TEXT,
                 allowNull: false,
                 validate: {
-                    len: [1,50]
-                  }
+                    len: [1, 50]
+                }
             },
             last_name: {
                 type: DataTypes.TEXT,
                 allowNull: false,
                 validate: {
-                    len: [1,50]
-                  }
+                    len: [1, 50]
+                }
             },
             street: {
                 type: DataTypes.TEXT,
                 allowNull: false,
                 validate: {
-                    len: [1,50]
-                  }
+                    len: [1, 50]
+                }
             },
             house_number: {
                 type: DataTypes.TEXT,
                 allowNull: false,
                 validate: {
                     isAlphanumeric: true
-                  }
+                }
             },
             city: {
                 type: DataTypes.TEXT,
                 allowNull: false,
                 validate: {
-                    len: [1,50]
-                  }
+                    len: [1, 50]
+                }
             },
             postal_number: {
                 type: DataTypes.INTEGER,
@@ -110,7 +113,7 @@ export class MyDatabase {
                     isInt: true,
                     min: 1,
                     max: 99999
-                  }
+                }
             }
         }, {
             // Other model options go here
@@ -241,7 +244,8 @@ export class MyDatabase {
      * @returns 
      */
     public async generateNewSessionID(email: string): Promise<SessionToken> | null {
-        const token = new SessionToken(email);
+        const email_cf = email.toLowerCase();
+        const token = new SessionToken(email_cf);
         try {
             // create session if valid session with that email doesnt already exist
             const count_of_tokens = await this.Session.count({
@@ -268,16 +272,17 @@ export class MyDatabase {
 
 
     public async deleteSessionID(email: string): Promise<boolean> {
+        const email_cf = email.toLowerCase();
         try {
             const count_of_tokens = await this.Session.count({
                 where: {
-                    [Op.or]: [{ email: email }]
+                    [Op.or]: [{ email: email_cf }]
                 },
             });
             if (count_of_tokens > 0) { // === 1
                 await this.Session.destroy({
                     where: {
-                        [Op.or]: [{ email: email }]
+                        [Op.or]: [{ email: email_cf }]
                     },
                 });
                 return true;
@@ -299,10 +304,11 @@ export class MyDatabase {
      * @returns 
      */
     public async validateSessionID(email: string, session_id: string): Promise<boolean> {
+        const email_cf = email.toLowerCase();
         try {
             const count_of_tokens = await this.Session.count({
                 where: {
-                    [Op.and]: [{ email: email }, { session_id: session_id }]
+                    [Op.and]: [{ email: email_cf }, { session_id: session_id }]
                 },
             });
             if (count_of_tokens === 1) {
@@ -318,11 +324,12 @@ export class MyDatabase {
     }
 
     public async validateLogin(email: string, password: string): Promise<boolean> {
+        const email_cf = email.toLowerCase();
         // check database for combination of email and password
         try {
             const { count, rows } = await this.User.findAndCountAll({
                 where: {
-                    email: email,
+                    email: email_cf,
                     password: password
                 }
             });
@@ -347,9 +354,10 @@ export class MyDatabase {
      */
     public async insertUser(email: string, pw: string, f_name: string, l_name: string,
         street: string, house_number: number, city: string, postal_number: number): Promise<boolean> {
+        const email_cf = email.toLowerCase();
         try {
             const out = await this.User.create({
-                email: email,
+                email: email_cf,
                 password: pw,
                 first_name: f_name,
                 last_name: l_name,
@@ -390,9 +398,10 @@ export class MyDatabase {
      * @returns true wenn update durchgeführt wurde. Bei 0 datensätzen bei where trzdm true. 
      */
     public async updateUserfield<T>(email: string, key: keyof T, data: any): Promise<boolean> {
+        const email_cf = email.toLowerCase();
         try {
             const updateObj = { [key]: data }; // Verwende die eckigen Klammern, um die Property-Dynamik zu ermöglichen
-            await this.User.update(updateObj, { where: { email: email } });
+            await this.User.update(updateObj, { where: { email: email_cf } });
             return true;
         } catch (error) {
             console.error('Error updating user:', error);
@@ -410,8 +419,9 @@ export class MyDatabase {
      * mit allen user properties also street, city, email, ...
      */
     public async getUserinfos(email: string): Promise<JSON> {
+        const email_cf = email.toLowerCase();
         try {
-            const user = await this.User.findByPk(email);
+            const user = await this.User.findByPk(email_cf);
             return user.toJSON();
         } catch (error) {
             console.log(error);
