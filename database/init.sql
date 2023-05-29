@@ -38,6 +38,13 @@ CREATE TABLE users (
     postal_number integer NOT NULL
 );
 
+CREATE TABLE orders (
+    id serial NOT NULL PRIMARY KEY,
+    email character varying(255),
+    event_id NOT NULL,
+    date TIMESTAMP
+);
+
 INSERT INTO users VALUES ('t@est.de', 'myPw', 'mattes', 'kraus', 'superstreet', '1a', 'Kn', 78462);
 
 INSERT INTO locations (name, coordinates_lat, coordinates_lng, picture, description, description_html)

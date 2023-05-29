@@ -14,6 +14,7 @@ export class MyDatabase {
     Location;
     Session;
     User;
+    Orders;
 
     constructor() {
         this.sequelize = new Sequelize('postgres://admin:CHOOSE_A_PASSWORD@localhost:5432/postgres');
@@ -197,6 +198,32 @@ export class MyDatabase {
         //this.deleteSessionID('foo@bars.de', '3257c493-a974-45ac-aaf0-0f3a17cab6ef');
         //this.validateLogin('t@est.de', 'myPw');
         //this.getUserinfos('mattes.kraus@uni-konstanz.de');
+
+        this.Orders = this.sequelize.define('orders', {
+            // Model attributes are defined here
+            id: {
+                type: DataTypes.INTEGER,
+                primaryKey: true,
+                autoIncrement: true,
+            },
+            email: {
+                type: DataTypes.STRING,
+                allowNull: false
+            },
+            event_id: {
+                type: DataTypes.INTEGER,
+                allowNull: false
+            },
+            date: {
+                type: DataTypes.DATEONLY,
+                allowNull: false
+            }
+        }, {
+            // Other model options go here
+            createdAt: false,
+            updatedAt: false
+        });
+
         this.initDb();
     }
 
