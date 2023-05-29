@@ -99,6 +99,11 @@ app.post('/api/login', api.postLoginInfo);        // :email/:password
 app.post('/api/logout', api.postLogout);          // :email/:session_id
 app.post('/api/register', api.postRegisterUser); // implemented but no verify of input data and sessionId, frontend!
 
+/* payments */
+app.post('/api/pay/hcipal', api.postHcipal); // accountName, accountPassword, amount
+app.post('/api/pay/swpsafe', api.postSwpsafe); // cardCode, amount
+app.post('/api/pay/bachelorcard', api.postBachelorcard); // cardNumber, FullName, ecurityCode, expDate, amount
+
 
 // Falls ein Fehler auftritt, gib den Stack trace aus
 if (process.env.NODE_ENV === 'development') {

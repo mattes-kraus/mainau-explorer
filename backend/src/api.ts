@@ -11,7 +11,8 @@
  */
 import { Request, Response } from 'express';
 import { MyDatabase } from './db';
-// import bcrypt from 'bcrypt';
+import { Hcipal, Bachelorcard, Swpsafe } from './payment';
+import bcrypt from 'bcrypt';
 
 export class ApiController {
   public getInfo(request: Request, response: Response): void {
@@ -274,4 +275,48 @@ export class ApiController {
   }
 
 
+  public async postHcipal(request: Request, response: Response): Promise<void> {
+    try {
+      const db = new MyDatabase();
+      const email = request.cookies.email;
+      const session_id = request.cookies.session_id;
+
+      if (!email && !session_id) {
+        // mail & id are not passed to request -> cannot do anything
+        response.status(401).json({success: false, status: "401", error: 'Session token is invalid or has expired.'});
+      } else {
+        if (await db.validateSessionID(email, session_id)) {
+          // valid session -> proceed with payment
+          const hci = new Hcipal();
+          hci.getCountry()
+          // if DE
+          var resp = hci.validate(accname, accpass, amount)
+          // if resp success true
+          var resp_pay = hci.pay(resp.token)
+          // if final response ok
+          response.status(200).json({success: true, status: "200", error: ''});
+        } else {
+          response.status(401).json({success: false, status: "401", error: 'Session token is invalid or has expired.'});
+        }
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
+  public async postSwpsafe(request: Request, response: Response): Promise<void> {
+    try {
+
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
+  public async postBachelorcard(request: Request, response: Response): Promise<void> {
+    try {
+
+    } catch (error) {
+      console.log(error);
+    }
+  }
 }

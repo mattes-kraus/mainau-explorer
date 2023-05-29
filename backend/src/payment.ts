@@ -1,4 +1,4 @@
-export class hcipal {
+export class Hcipal {
     private email: string;
     
     constructor(email: string) { 
@@ -10,7 +10,7 @@ export class hcipal {
     }
 }
 
-export class swpsafe {
+export class Swpsafe {
     private email: string;
     
     constructor(email: string) { 
@@ -22,7 +22,7 @@ export class swpsafe {
     }
 }
 
-export class bachelorcard {
+export class Bachelorcard {
     private email: string;
     
     constructor(email: string) { 
