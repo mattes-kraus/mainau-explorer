@@ -3,7 +3,13 @@
         <h1 [innerHTML]="this.event.title"> </h1>
         <img src="/img/events/{{ this.event.picture }}" />
         <div id="desc" [innerHTML]="this.event['description_html']"></div>
+        <button class="back-btn" mat-flat-button routerLink="/events">Zurück</button>
+
+        <!-- [TODO] sobald Buchungsseite da ist, muss Button dorthin führen! -->
+        <button class="book-btn" mat-flat-button routerLink="/events">Ticket buchen</button>
+
         <h2>Standort auf der Insel</h2>
         <div class="map" leaflet [leafletOptions]="options" [leafletLayers]="layers">
         </div>
+
     </div>
