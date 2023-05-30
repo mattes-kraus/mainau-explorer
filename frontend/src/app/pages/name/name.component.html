@@ -5,9 +5,11 @@
 
     <div class="scrollable-container">
         
-        <app-user-input [error]="error_status[0]" label="Vorname" [(text)]="firstName"></app-user-input>
-        <app-user-input [error]="error_status[1]" label="Nachname" [(text)]="lastName"></app-user-input>
-
+        <div class ="flex-container">
+            <app-user-input [error]="error_status[0]" style="width: 49%" label="Vorname" type="text" [(text)]="firstName" (input)="firstNameCheck()"></app-user-input>
+            <app-user-input [error]="error_status[1]" style="width: 49%" label="Nachname" type="text" [(text)]="lastName" (input)="lastNameCheck()"></app-user-input>
+        </div>
+        
         <button class="btn" (click)="cancel()">Abbrechen</button>
         <button class="btn" (click)="save()">Speichern</button>
 

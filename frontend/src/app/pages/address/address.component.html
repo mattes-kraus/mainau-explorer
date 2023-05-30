@@ -5,10 +5,15 @@
 
     <div class="scrollable-container">
         
-        <app-user-input [error]="error_status[0]" label="Straße" [(text)]="street"> </app-user-input>
-        <app-user-input [error]="error_status[1]" label="Hausnummer" [(text)]="houseNr"></app-user-input>
-        <app-user-input [error]="error_status[2]" label="Postleitzahl" [(text)]="postalNr"></app-user-input>
-        <app-user-input [error]="error_status[3]" label="Stadt" [(text)]="city"></app-user-input>
+        <div class="flex-container">
+            <app-user-input [error]="error_status[0]" style="width: 69%" label="Straße" type="text" [(text)]="street" (input)="streetCheck()"> </app-user-input>
+            <app-user-input [error]="error_status[1]" style="width: 29%" label="Hausnummer" type="text" [(text)]="houseNr" (input)="houseNumberCheck()"></app-user-input>
+        </div>
+
+        <div class="flex-container">
+            <app-user-input [error]="error_status[2]" style="width: 29%" label="Postleitzahl" type="number" [(text)]="postalNr" (input)="plzCheck()"></app-user-input>
+            <app-user-input [error]="error_status[3]" style="width: 69%" label="Stadt" type="text" [(text)]="city" (input)="cityCheck()"></app-user-input>
+        </div>
 
         <button class="btn" (click)="cancel()">Abbrechen</button>
         <button class="btn" (click)="save()">Speichern</button>

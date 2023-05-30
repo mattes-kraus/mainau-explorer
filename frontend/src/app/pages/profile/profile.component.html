@@ -3,40 +3,45 @@
     <h1>Profil</h1>
 
     <div class="scrollable-container">
-        <div class="profile-info3">
-            
-        <div class="profile-info">
-            <div class="profile-info2"> Name </div>
-            {{ info?.first_name }} {{ info?.last_name }} 
-            <button class="btn edit-btn" routerLink="/name">
-                <mat-icon>edit</mat-icon>
-            </button>
-        </div>
 
-        <div class="profile-info">
-            <div class="profile-info2"> Adresse </div>
-            {{ info?.street }} {{ info?.house_number }} <br>
-            {{ info?.postal_number }} {{ info?.city }} 
-            <button class="btn edit-btn" routerLink="/address">
-                <mat-icon>edit</mat-icon>
-            </button>
-        </div>
+        <div class="border">
 
-        <div class="profile-info">
-            <div class="profile-info2"> Email </div>
-            {{ info?.email }}
-        </div>
+            <table class="profile" style="width:100%">
+                <tr class="bottomLine">
+                    <td style="font-weight: 550">Name</td>
+                    <td>{{ info?.first_name }} {{ info?.last_name }}</td>
+                    <td>
+                        <button class="btn edit-btn" routerLink="/name">
+                            <mat-icon>edit</mat-icon>
+                        </button>
+                    </td>
+                </tr>
+                <tr class="bottomLine">
+                    <td style="font-weight: 550">Adresse</td>
+                    <td>{{ info?.street }} {{ info?.house_number }}<br>{{ info?.postal_number }} {{ info?.city }}</td>
+                    <td>
+                        <button class="btn edit-btn" routerLink="/address">
+                            <mat-icon>edit</mat-icon>
+                        </button>
+                    </td>
+                </tr>
+                <tr class="bottomLine">
+                    <td style="font-weight: 550">Email</td>
+                    <td>{{ info?.email }}</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 550">Passwort</td>
+                    <td>{{ censoredPw }}</td>
+                    <td>
+                        <button class="btn edit-btn" routerLink="/password">
+                            <mat-icon>edit</mat-icon>
+                        </button>
+                    </td>
+                </tr>
+            </table>
 
-        <div class="profile-info">
-            <div class="profile-info2"> Passwort </div>
-            {{ censoredPw }}
-            <button class="btn edit-btn" routerLink="/password">
-                <mat-icon>edit</mat-icon>
-            </button>
         </div>
-
-        </div>
-
 
         <button class="btn logout-btn" (click)="logout()">
 
@@ -54,6 +59,7 @@
         <div class="about">
             Mehr Informationen <a routerLink="about">über uns</a>
         </div>
+
 
     </div>
 </div>
