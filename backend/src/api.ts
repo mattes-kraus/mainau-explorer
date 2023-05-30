@@ -291,6 +291,13 @@ export class ApiController {
       } else {
         response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
 
+      }
+    } catch (error) {
+      console.log(error);
+      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
+    }
+  }
+
   public async postHcipal(request: Request, response: Response): Promise<void> {
     try {
       const db = new MyDatabase();
