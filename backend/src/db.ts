@@ -14,6 +14,7 @@ export class MyDatabase {
     Location;
     Session;
     User;
+    Orders;
 
     constructor() {
         this.sequelize = new Sequelize('postgres://admin:CHOOSE_A_PASSWORD@localhost:5432/postgres');
@@ -123,6 +124,11 @@ export class MyDatabase {
 
         this.Event = this.sequelize.define('events', {
             // Model attributes are defined here
+            id: {
+                type: DataTypes.INTEGER,
+                primaryKey: true,
+                autoIncrement: true,
+            },
             title: {
                 type: DataTypes.STRING,
                 allowNull: false
@@ -148,8 +154,8 @@ export class MyDatabase {
                 allowNull: false
             },
             price: {
-                type: DataTypes.DECIMAL,
-                allowNull: false
+                type: DataTypes.DECIMAL(10, 2), // or DataTypes.MONEY if supported by the database dialect
+                allowNull: false,
             },
             description: {
                 type: DataTypes.STRING,
@@ -201,6 +207,40 @@ export class MyDatabase {
         //this.deleteSessionID('foo@bars.de', '3257c493-a974-45ac-aaf0-0f3a17cab6ef');
         //this.validateLogin('t@est.de', 'myPw');
         //this.getUserinfos('mattes.kraus@uni-konstanz.de');
+
+        this.Orders = this.sequelize.define('orders', {
+            // Model attributes are defined here
+            id: {
+                type: DataTypes.INTEGER,
+                primaryKey: true,
+                autoIncrement: true,
+            },
+            email: {
+                type: DataTypes.STRING,
+                allowNull: false,
+                validate: {
+                    isEmail: {
+                        msg: 'Please enter a valid email address'
+                    }
+                },
+                set(value: string) {
+                    this.setDataValue('email', value.toLowerCase()); // Convert email to lowercase
+                },
+            },
+            event_id: {
+                type: DataTypes.INTEGER,
+                allowNull: false
+            },
+            date: {
+                type: DataTypes.DATEONLY,
+                allowNull: false
+            }
+        }, {
+            // Other model options go here
+            createdAt: false,
+            updatedAt: false
+        });
+
         this.initDb();
     }
 
@@ -223,6 +263,7 @@ export class MyDatabase {
         }
     };
 
+    // this should never be used!!!
     public getAllUsers = async (req: Request, res: Response) => {
 
         try {
@@ -341,19 +382,15 @@ export class MyDatabase {
         const email_cf = email.toLowerCase();
         // check database for combination of email and password
         try {
-            const { count, rows } = await this.User.findAndCountAll({
-                where: {
-                    email: email_cf,
-                    password: password
-                }
-            });
-            if (count === 1) {
-                console.log('user login ok');
-                return true;
-            } else {
-                console.log('user login rejected: wrong combination');
+            const user = await this.User.findOne({ where: { email: email_cf } });
+            if (!user) {
+                // User not found
                 return false;
             }
+
+            // Compare the provided password with the hashed password stored in the database
+            const isPasswordValid = await bcrypt.compareSync(password, user.toJSON().password);
+            return isPasswordValid;
         }
         catch (error) {
             console.log(error);
@@ -369,10 +406,14 @@ export class MyDatabase {
     public async insertUser(email: string, pw: string, f_name: string, l_name: string,
         street: string, house_number: number, city: string, postal_number: number): Promise<boolean> {
         const email_cf = email.toLowerCase();
+        const hash = bcrypt.hashSync(pw, 10); // hash the password
+        if (!this.passwordChecker(pw)) {
+            return false; // dont insert if password is invalid
+        }
         try {
             const out = await this.User.create({
                 email: email_cf,
-                password: pw,
+                password: hash,
                 first_name: f_name,
                 last_name: l_name,
                 street: street,
@@ -413,8 +454,15 @@ export class MyDatabase {
      */
     public async updateUserfield<T>(email: string, key: keyof T, data: any): Promise<boolean> {
         const email_cf = email.toLowerCase();
+        let updateObj = {};
+        if (key.toString() === 'password') {
+            // we need to hash the data
+            const hash = bcrypt.hashSync(data, 10); // hash the password
+            updateObj = { [key]: hash };
+        } else {
+            updateObj = { [key]: data }; // Verwende die eckigen Klammern, um die Property-Dynamik zu ermöglichen
+        }
         try {
-            const updateObj = { [key]: data }; // Verwende die eckigen Klammern, um die Property-Dynamik zu ermöglichen
             await this.User.update(updateObj, { where: { email: email_cf } });
             return true;
         } catch (error) {
@@ -435,8 +483,29 @@ export class MyDatabase {
     public async getUserinfos(email: string): Promise<JSON> {
         const email_cf = email.toLowerCase();
         try {
-            const user = await this.User.findByPk(email_cf);
-            return user.toJSON();
+            const user = await this.User.findByPk(email_cf, { attributes: { exclude: ['password'] } });
+            if (user) {
+                // Create a new object with the password set to 'dummy'
+                const userWithoutPassword = {
+                    ...user.toJSON(),
+                    password: 'dummy'
+                };
+                return userWithoutPassword;
+            }
+            return null;
+        } catch (error) {
+            console.log(error);
+            return null;
+        }
+    }
+
+    public async getPrice(id: number): Promise<number | null> {
+        try {
+            const event = await this.Event.findByPk(id);
+            if (event) {
+                return Number(event.toJSON().price);
+            }
+            return null;
         } catch (error) {
             console.log(error);
             return null;
@@ -454,6 +523,25 @@ export class MyDatabase {
         }
     }
 
+
+    public async insertOrder(email: string, eventID: number): Promise<boolean> {
+        const email_cf = email.toLowerCase();
+        const cur_date = new Date();
+        try {
+            const out = await this.Orders.create({
+                email: email_cf,
+                eventID: eventID,
+                date: cur_date
+            });
+            if (out)
+                return true;
+            else
+                return false;
+        } catch (error) {
+            console.log(error);
+            return false;
+        }
+    }
 
     private initDb = async () => {
         // Bitte Doku durchlesen: https://sequelize.org/docs/v6/
