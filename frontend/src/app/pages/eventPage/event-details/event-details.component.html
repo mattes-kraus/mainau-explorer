@@ -1,8 +1,9 @@
 <div class="page-container">
     <div class="scrollable-container">
         <h1 [innerHTML]="this.event.title"> </h1>
-        <img src="/img/events/{{ this.event.picture }}" /> 
+        <img src="/img/events/{{ this.event.picture }}" />
         <div id="desc" [innerHTML]="this.event['description_html']"></div>
-        <!-- tolle interaktive Karte mit Marker [TODO] @Lena -->
+        <h2>Standort auf der Insel</h2>
+        <div class="map" leaflet [leafletOptions]="options" [leafletLayers]="layers">
+        </div>
     </div>
-</div>

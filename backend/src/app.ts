@@ -89,7 +89,7 @@ app.post('/api/name/:id', api.postNameInfo);
 // }
 
 const db = new MyDatabase();
-app.get('/api/locations', db.getLocations);
+app.post('/api/locations', db.getLocations);
 app.post('/api/events', db.getEvents);
 app.get('/api/verify', api.getVerifySession);     // :email/:session_id
 app.post('/api/verifyPassword', api.postVerifyPassword); // :email/:password/:session_id

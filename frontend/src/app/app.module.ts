@@ -12,7 +12,7 @@ import { LeafletModule } from '@asymmetrik/ngx-leaflet';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { NavigationBarComponent } from './components/navigation-bar/navigation-bar.component';
-import { MapComponent } from './pages/map/map.component';
+import { MapComponent } from './pages/mapPage/map/map.component';
 import { TodoComponent } from './pages/todo/todo.component';
 import { ProfileComponent } from './pages/profile/profile.component';
 import { NameComponent } from './pages/changeProfileData/name/name.component';
@@ -33,6 +33,7 @@ import { JonasSchmidtComponent } from './components/jonas-schmidt/jonas-schmidt.
 import { RegisterComponent } from './pages/register/register.component';
 import { EventsComponent } from './pages/eventPage/events/events.component';
 import { EventDetailsComponent } from './pages/eventPage/event-details/event-details.component';
+import { LocationDetailsComponent } from './pages/mapPage/location-details/location-details.component';
 /**
  *  Hier definieren wir eine Funktion, die wir später (Zeile 43ff) dem Router übergeben.
  *  Damit fangen wir ab, falls ein Benutzer nicht eingeloggt ist,
@@ -106,18 +107,25 @@ const routes: Routes = [
     { path: 'login', component: LoginComponent, canActivate: [notLoggedInGuard] },
     { path: 'register', component: RegisterComponent, canActivate: [notLoggedInGuard] },
     { path: 'about', component: AboutComponent, },
-    { path: 'name', component: NameComponent, canActivate: [loginGuard]},
+    { path: 'name', component: NameComponent, canActivate: [loginGuard] },
     { path: 'address', component: AddressComponent, canActivate: [loginGuard] },
     { path: 'password', component: PasswordComponent, canActivate: [loginGuard] },
 
 
     // Durch 'canActive' können wir festlegen, ob eine Route aktiviert werden kann - z.B. können wir
     // die Route sperren, falls der Benutzer nicht eingeloggt ist.
-    { path: 'map', component: MapComponent, canActivate: [loginGuard] },
-    
-    { 
-        path: 'events', component: EventsComponent, 
-        canActivate: [loginGuard], 
+    {
+        path: 'map', component: MapComponent, canActivate: [loginGuard],
+        children: [
+            // Falls kein Pfad angegeben ist, wird diese Komponente automatisch geladen
+            // (z.B. bei Aufruf von /profile/ )
+            { path: 'details', component: LocationDetailsComponent },
+        ]
+    },
+
+    {
+        path: 'events', component: EventsComponent,
+        canActivate: [loginGuard],
         children: [
             // Falls kein Pfad angegeben ist, wird diese Komponente automatisch geladen
             // (z.B. bei Aufruf von /profile/ )
@@ -127,6 +135,7 @@ const routes: Routes = [
 
     { path: 'tickets', component: TodoComponent, canActivate: [loginGuard] },
     { path: 'events/event-details', component: EventDetailsComponent, canActivate: [loginGuard] },
+    { path: 'map/location-details', component: LocationDetailsComponent, canActivate: [loginGuard] },
 
     // Routen können auch geschachtelt werden, indem der "Child" Eigenschaft der
     // Route nochmals ein paar Routen übergeben werden.
@@ -186,6 +195,7 @@ const routes: Routes = [
         RegisterComponent,
         EventsComponent,
         EventDetailsComponent,
+        LocationDetailsComponent
     ],
     imports: [
         RouterModule.forRoot(routes),

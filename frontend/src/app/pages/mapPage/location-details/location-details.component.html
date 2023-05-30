@@ -1,0 +1,12 @@
+<app-back-button></app-back-button>
+<div class="page-container">
+    <div class="scrollable-container">
+        <h1 [innerHTML]="this.location.name"> </h1>
+        <img src="/img/locations/{{ this.location.picture }}" />
+        <div id="desc" [innerHTML]="this.location['description_html']"></div>
+        <hr />
+        <h2>Standort auf der Insel</h2>
+        <div class="map" leaflet [leafletOptions]="options" [leafletLayers]="layers">
+        </div>
+    </div>
+</div>
