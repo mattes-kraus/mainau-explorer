@@ -45,6 +45,8 @@
 #search_input {
     width: 90%;
     height: 3em;
+    border-style: solid;
+    border-radius: 5px;
     margin: 5% 5% 5% 5%;
     background-color:rgb(241, 227, 206);
 }

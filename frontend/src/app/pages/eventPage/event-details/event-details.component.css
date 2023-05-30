@@ -10,3 +10,15 @@ img {
 #desc {
     padding: 25px;
 }
+
+.back-btn {
+    margin: 25px;
+    background-color: #F7EBD4 !important;
+    color: #0C4522 !important;
+}
+
+.book-btn {
+    margin-left: 50px;
+    background-color: #F7EBD4 !important;
+    color: #0C4522 !important;
+}
