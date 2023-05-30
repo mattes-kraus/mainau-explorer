@@ -7,11 +7,15 @@ import { LocationsModel } from '../models/locations';
     providedIn: 'root'
 })
 
-export class LocationsService {
+export class LocationService {
 
     constructor(private http: HttpClient) { }
 
     public retrieveLocations(): Observable<LocationsModel[]> {
         return this.http.post<LocationsModel[]>('/api/locations', {}).pipe(shareReplay());
+    }
+
+    public getLocationInfo(name: string): Observable<LocationsModel> {
+        return this.http.post<LocationsModel>('/api/locationGetInfo', { name: name }).pipe(shareReplay());
     }
 }

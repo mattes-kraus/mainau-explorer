@@ -22,3 +22,10 @@ img {
     background-color: #F7EBD4 !important;
     color: #0C4522 !important;
 }
+
+.map {
+    border-radius: 20px;
+    height: 50%;
+    width: 100%;
+    padding: 0;
+}

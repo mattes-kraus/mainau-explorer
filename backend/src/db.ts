@@ -135,6 +135,14 @@ export class MyDatabase {
                 type: DataTypes.DATEONLY,
                 allowNull: false
             },
+            location: {
+                type: DataTypes.STRING,
+                allowNull: false,
+                references: {
+                    model: this.Location,
+                    key: 'name'
+                }
+            },
             picture: {
                 type: DataTypes.STRING,
                 allowNull: false
@@ -161,6 +169,7 @@ export class MyDatabase {
             // Model attributes are defined here
             name: {
                 type: DataTypes.STRING,
+                primaryKey: true,
                 allowNull: false
             },
             picture: {
@@ -433,6 +442,18 @@ export class MyDatabase {
             return null;
         }
     }
+
+    public async getLocationinfos(name: string): Promise<JSON> {
+        try {
+            const location = await this.Location.findByPk(name);
+            console.log(location);
+            return location.toJSON();
+        } catch (error) {
+            console.log(error);
+            return null;
+        }
+    }
+
 
     private initDb = async () => {
         // Bitte Doku durchlesen: https://sequelize.org/docs/v6/

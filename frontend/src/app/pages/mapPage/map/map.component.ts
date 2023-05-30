@@ -8,7 +8,7 @@ import { LocationsModel } from 'src/app/models/locations';
  */
 import * as Leaflet from 'leaflet';
 import { Router } from '@angular/router';
-import { LocationsService } from 'src/app/services/locations.service';
+import { LocationService } from 'src/app/services/location.service';
 
 
 @Component({
@@ -28,7 +28,7 @@ export class MapComponent implements OnInit {
     attributionControl: false
   };
 
-  constructor(private router: Router, private locationsService: LocationsService, private ngZone: NgZone) {
+  constructor(private router: Router, private locationService: LocationService, private ngZone: NgZone) {
     const errLocation: LocationsModel = {
       id: -1, name: 'error', coordinates_lat: -1,
       coordinates_lng: -1, picture: 'error', description: 'error', description_html: '<b> error </b>'
@@ -47,7 +47,7 @@ export class MapComponent implements OnInit {
 
   ngOnInit(): void {
     console.log('Map initialized');
-    this.locationsService.retrieveLocations().subscribe({
+    this.locationService.retrieveLocations().subscribe({
       // next: Der Wert kam erfolgreich an!
       next: (serverInfo) => {
         this.locations = serverInfo;

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { LocationsModel } from 'src/app/models/locations';
 import * as Leaflet from 'leaflet';
 
@@ -12,9 +12,10 @@ export class LocationDetailsComponent implements OnInit {
   layers: Leaflet.Marker[] = [];
   options: Leaflet.MapOptions = {
     layers: [new Leaflet.TileLayer('http://konstrates.uni-konstanz.de:8080/tile/{z}/{x}/{y}.png'),],
-    zoom: 40,
+    zoom: 18,
     attributionControl: false,
-    zoomControl: false
+    zoomControl: false,
+    scrollWheelZoom: false
   };
 
   constructor(private route: ActivatedRoute) {

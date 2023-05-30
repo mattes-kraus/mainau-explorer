@@ -273,5 +273,26 @@ export class ApiController {
     }
   }
 
+  /*
+   * gibt einfach json aus der db zurück
+   */
+  public async getLocationInfo(request: Request, response: Response): Promise<void> {
+    try {
+      const db = new MyDatabase();
+      const name = request.body.name;
 
+
+      const locationinfos = await db.getLocationinfos(name);
+      if (locationinfos !== null) {
+        response.status(200);
+        response.send(locationinfos);
+      } else {
+        response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
+
+      }
+    } catch (error) {
+      console.log(error);
+      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
+    }
+  }
 }
