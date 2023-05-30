@@ -126,7 +126,7 @@ const routes: Routes = [
     },
 
     { path: 'tickets', component: TodoComponent, canActivate: [loginGuard] },
-    { path: 'event-details', component: EventDetailsComponent, canActivate: [loginGuard] },
+    { path: 'events/event-details', component: EventDetailsComponent, canActivate: [loginGuard] },
 
     // Routen können auch geschachtelt werden, indem der "Child" Eigenschaft der
     // Route nochmals ein paar Routen übergeben werden.

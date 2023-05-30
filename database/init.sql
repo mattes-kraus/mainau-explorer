@@ -15,7 +15,7 @@ CREATE TABLE events (
     end_date date NOT NULL,
     location character varying(255) NOT NULL REFERENCES public.locations (name),
     picture text NOT NULL,
-    price money NOT NULL,
+    price decimal(12,2) NOT NULL,
     description text NOT NULL,
     description_html text NOT NULL
 );
@@ -37,12 +37,6 @@ CREATE TABLE users (
     city text NOT NULL,
     postal_number integer NOT NULL
 );
-
--- Setze die geografische Region auf Europa
-SET timezone = 'Europe/Berlin';
-
--- Setze die Währung auf Euro
-SET lc_monetary = 'de_DE';
 
 INSERT INTO users VALUES ('t@est.de', 'myPw', 'mattes', 'kraus', 'superstreet', '1a', 'Kn', 78462);
 

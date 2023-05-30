@@ -7,13 +7,24 @@
 .event {
     display: flex;
     flex-direction: row;
-    width: 98%;
-    font-size: 17px;
-    padding: 8px;
-    margin: 8px;
+    width: 100%;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 21px;
+    margin: 0% 0% 5% 0%;
+    padding: 4px 0% 0% 4px;
     border-style: none;
-    border-radius: 20px;
-    background-color: rgb(76, 170, 95);
+    border-radius: 5px;
+    background-color: #F7EBD4;
+    color: #0C4522;
+}
+
+#title {
+    font-style: normal;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 21px;
 }
 
 .event-list {
@@ -26,8 +37,14 @@
     width: 80px; 
     height: 80px; 
     object-fit: cover;
-    border-style: none;
-    border-radius: 20px;
-    margin-right: 25px;
+    border-style: solid;
+    border-radius: 10px;
+    margin: 0% 20px 4px 0%;
 }
 
+#search_input {
+    width: 90%;
+    height: 3em;
+    margin: 5% 5% 5% 5%;
+    background-color:rgb(241, 227, 206);
+}

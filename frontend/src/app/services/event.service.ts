@@ -1,35 +1,18 @@
 import { Injectable } from '@angular/core';
-import { Observable, shareReplay } from 'rxjs';
+import {  Observable, shareReplay, of } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
+import { EventModel } from '../models/event';
 
 @Injectable({
     providedIn: 'root'
   })
 
-  export class EventService {
-    
-    
-    
-    //Welche variablen wir brauchen könnten
+export class EventService {
+  
+  constructor(private http: HttpClient) { }
 
-    constructor(private http: HttpClient) { }
-
-    public retrieveEvents(): Observable<JSON> {
-        const eventResult = this.http.post<JSON>('/api/events', {}).pipe(shareReplay());
-      
-          eventResult.subscribe({
-            next: () => {
-            //   eventResult.forEach((event) => {
-            //     // Accessing each user
-            //     console.log(event);
-            //   });
-            },
-            error: (err) => {
-              console.log(err);
-            }
-          });
-      
-          return eventResult;
-    }
-
+  public retrieveEvents(): Observable<EventModel[]> {
+      return this.http.post<EventModel[]>('/api/events', {}).pipe(shareReplay());
   }
+
+}

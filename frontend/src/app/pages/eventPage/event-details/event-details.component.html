@@ -1,7 +1,8 @@
 <div class="page-container">
     <div class="scrollable-container">
-        <h1 [innerHTML]="this.event['title']"> </h1>
-        <img src="/img/events/{{ event['picture'] }}" /> 
+        <h1 [innerHTML]="this.event.title"> </h1>
+        <img src="/img/events/{{ this.event.picture }}" /> 
         <div id="desc" [innerHTML]="this.event['description_html']"></div>
+        <!-- tolle interaktive Karte mit Marker [TODO] @Lena -->
     </div>
 </div>
