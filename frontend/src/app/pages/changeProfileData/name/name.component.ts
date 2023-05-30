@@ -60,9 +60,7 @@ export class NameComponent implements OnInit {
 
   save(): void {
 
-    if (this.firstName !== '' && this.lastName !== '') {
-
-      this.error_status = [false, false];
+    if (this.error_status.every( v => !v )) {
 
       this.updateService.updateFirstName(this.firstName).subscribe({
         next:(value) => {
@@ -78,23 +76,24 @@ export class NameComponent implements OnInit {
 
       this.router.navigate(['/profile']);
 
-    } else {
-
-      this.error_status = [false, false];
-
-      if (this.firstName === '') {
-        this.error_status[0] = true;
-      }
-      if (this.lastName === '') {
-        this.error_status[1] = true;
-      }
-
     }
 
   }
 
   cancel(): void {
     this.router.navigate(['/profile']);
+  }
+
+
+  firstNameCheck(): void {
+
+    const firstNameRegex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
+    this.error_status[0] = !firstNameRegex.test(this.firstName);
+  }
+
+  lastNameCheck(): void {
+    const lastNameRegexRegex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
+    this.error_status[1] = !lastNameRegexRegex.test(this.lastName);
   }
 
 

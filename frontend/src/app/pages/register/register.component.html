@@ -6,27 +6,37 @@
 <div class="scrollable-container">
 
     <div class="flex-container">
-        <app-user-input [error] = "error_status[0]" style="width: 49%" label="Vorname" type = "text" [(text)]="first_name" (input)= "firstNameCheck()"></app-user-input>
-        <app-user-input [error] = "error_status[1]" style="width: 49%" label="Nachname" type = "text" [(text)]="last_name" (input)= "lastNameCheck()"></app-user-input>
+        <app-user-input [error]="error_status[0]" style="width: 49%" label="Vorname" type="text" [(text)]="first_name"
+            (input)="firstNameCheck()"></app-user-input>
+        <app-user-input [error]="error_status[1]" style="width: 49%" label="Nachname" type="text" [(text)]="last_name"
+            (input)="lastNameCheck()"></app-user-input>
     </div>
     <br />
     <div class="flex-container">
-        <app-user-input [error] = "error_status[2]" style="width: 69%" label="Straße" type = "text" [(text)]="street" (input)= "streetCheck()"></app-user-input>
-        <app-user-input [error] = "error_status[3]" style="width: 29%" label="Nummer" type = "text" [(text)]="house_number" (input)= "houseNumberCheck()"></app-user-input>
+        <app-user-input [error]="error_status[2]" style="width: 69%" label="Straße" type="text" [(text)]="street"
+            (input)="streetCheck()"></app-user-input>
+        <app-user-input [error]="error_status[3]" style="width: 29%" label="Nummer" type="text" [(text)]="house_number"
+            (input)="houseNumberCheck()"></app-user-input>
     </div>
 
-    <app-user-input [error] = "error_status[4]" label="Postleitzahl" type = "number" [(text)]="postal_number" (input)= "plzCheck()"></app-user-input>
-    <app-user-input [error] = "error_status[5]" label="Ort" type = "text" [(text)]="city" (input)= "cityCheck()"></app-user-input>
+    <app-user-input [error]="error_status[4]" label="Postleitzahl" type="number" [(text)]="postal_number"
+        (input)="plzCheck()"></app-user-input>
+    <app-user-input [error]="error_status[5]" label="Ort" type="text" [(text)]="city"
+        (input)="cityCheck()"></app-user-input>
     <br />
-    <app-user-input [error] = "error_status[6]" label="Email" type = "text" [(text)]="email" (input)= "emailCheck()"></app-user-input>
-    <app-user-input [error] = "error_status[7]" label="Passwort" type = "password" [(text)]="password" (input)= "passwordCheck()"></app-user-input>
-    <app-user-input [error] = "error_status[8]" label="Passwort Wiederholen" type = "password" [(text)]="password_again" (input)= "passwordAgainCheck()"></app-user-input>
+    <app-user-input [error]="error_status[6]" label="Email" type="text" [(text)]="email"
+        (input)="emailCheck()"></app-user-input>
+    <app-user-input [error]="error_status[7]" label="Passwort" type="password" [(text)]="password"
+        (input)="passwordCheck()"></app-user-input>
+    <app-user-input [error]="error_status[8]" label="Passwort Wiederholen" type="password" [(text)]="password_again"
+        (input)="passwordAgainCheck()"></app-user-input>
     <br />
 
     <div class="center">
         <span id="err_message_span" style="font-size: 14px; color:red;" [innerHTML]="errorMessage"> </span>
 
-        <button class="register-btn" mat-flat-button color="accent" (click)="register()" [disabled] = "button_disabled">Registrieren</button>
+        <button class="register-btn" mat-flat-button color="accent" (click)="register()"
+            [disabled]="button_disabled">Registrieren</button>
 
 
         <div class="info">

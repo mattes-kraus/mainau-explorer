@@ -4,8 +4,8 @@ import { Router } from '@angular/router';
 import { UpdateService } from 'src/app/services/update.service';
 
 @Component({
-  templateUrl: './password.component.html',
-  styleUrls: ['./password.component.css']
+    templateUrl: './password.component.html',
+    styleUrls: ['./password.component.css']
 })
 
 export class PasswordComponent implements OnInit {
@@ -34,15 +34,19 @@ export class PasswordComponent implements OnInit {
 
                 this.error_status[0] = false;
 
-                if (this.newPw1 === this.newPw2 && this.newPw1.length>=8) {
+                if (this.newPw1 === this.newPw2 && this.newPw1.length >= 8) {
                     this.updateService.updatePassword(this.newPw1).subscribe({
-                        next:(value) => {
-                          console.log(value);
+                        next: (value) => {
+                            console.log(value);
                         }
                     });
                     this.error_status[1] = false;
                     this.error_status[2] = false;
                     this.router.navigate(['/profile']);
+                } 
+                if (this.newPw1 === '' && this.newPw2 === '') {
+                    this.error_status[1] = true;
+                    this.error_status[2] = false;
                 } else {
                     this.error_status[1] = true;
                     this.error_status[2] = true;
@@ -56,14 +60,25 @@ export class PasswordComponent implements OnInit {
         });
 
 
-        
 
-        
+
+
     }
 
     cancel(): void {
         this.router.navigate(['/profile']);
-      }
+    }
+
+    passwordCheck(): void {
+        this.error_status[1] = (this.newPw1.length < 8) || (this.newPw2 !== '' && this.newPw1 !== this.newPw2);
+        this.error_status[2] = (this.newPw2 !== '' && this.newPw1 !== this.newPw2);
+    }
+
+
+    passwordAgainCheck(): void {
+        this.error_status[1] = (this.newPw1 !== this.newPw2) || !(this.newPw1.length > 7);
+        this.error_status[2] = (this.newPw1 !== this.newPw2);
+    }
 
 }
 

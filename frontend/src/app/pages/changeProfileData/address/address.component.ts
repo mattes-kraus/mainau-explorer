@@ -69,15 +69,7 @@ export class AddressComponent implements OnInit {
 
   save(): void {
 
-    if (this.street !== '' && this.houseNr !== '' && this.postalNr !== '' && this.city !== '') {
-      this.allFilled = true;
-    } else {
-      this.allFilled = false;
-    }
-
-    if (!isNaN(Number(this.postalNr)) && this.postalNr.length === 5 && this.allFilled) { // if user input of postalNr is a number and nothing is empty
-
-      this.error_status = [false, false, false, false];
+    if (this.error_status.every( v => !v )) { 
 
       this.updateService.updateStreet(this.street).subscribe({
         next:(value) => {
@@ -105,31 +97,31 @@ export class AddressComponent implements OnInit {
 
       this.router.navigate(['/profile']);
 
-    } else {
-
-      this.error_status = [false, false, false, false];
-
-      if (this.street === '') {
-        this.error_status[0] = true;
-      }
-      if (this.houseNr === '') {
-        this.error_status[1] = true;
-      }
-      if (this.postalNr === '' || isNaN(Number(this.postalNr))) {
-        this.error_status[2] = true;
-      }
-      if (this.postalNr.length !== 5) {
-        this.error_status[2] = true;
-      }
-      if (this.city === '') {
-        this.error_status[3] = true;
-      }
-
-    }
+    } 
   }
 
   cancel(): void {
     this.router.navigate(['/profile']);
+  }
+
+  streetCheck(): void {
+    const streetRegex = /^[a-zA-Z0-9àáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
+    this.error_status[0] = !streetRegex.test(this.street);
+  }
+
+  houseNumberCheck(): void {
+    const houseNumberRegex = /^[1-9][a-zA-Z0-9]*$/;
+    this.error_status[1] = !houseNumberRegex.test(this.houseNr);
+  }
+
+  plzCheck(): void {
+    const plzRegex = /^[1-9][0-9]{4}$/;
+    this.error_status[2] = !plzRegex.test(this.postalNr);
+  }
+
+  cityCheck(): void {
+    const cityRegex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
+    this.error_status[3] = !cityRegex.test(this.city);
   }
 
 }
