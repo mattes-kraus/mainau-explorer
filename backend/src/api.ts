@@ -510,7 +510,7 @@ export class ApiController {
 
   public async test(request:Request, response:Response){
     const code = request.body.code;
-    const swp = new Swpsafe(code, 4); // dummy constructer call
+    const swp = new Swpsafe(code, 2); // dummy constructer call
     const c = await swp.validate();
     console.log('test: ' + c);
     response.status(200).json({success: true, status: '200', error: '', c:  c});
