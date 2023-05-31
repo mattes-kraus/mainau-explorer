@@ -284,28 +284,28 @@ export class ApiController {
 
       if (!email && !session_id) {
         // mail & id are not passed to request -> cannot do anything
-        response.status(401).json({ success: false, status: "401", error: 'Session token is invalid or has expired.' });
+        response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
       } else {
         if (await db.validateSessionID(email, session_id)) {
           // valid session -> proceed with payment
           // first fetch amount from db
           const amount = await db.getPrice(eventID);
           if (!amount) {
-            response.status(500).json({ success: false, status: "500", error: 'Internal error, server didn\'t respond.' });
+            response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
           }
           const hci = new Hcipal(accname, password, amount);
           if(hci.getCountry() !== 'germany'){
-            response.status(400).json({ success: false, status: "400", error: 'Only german payments are accepted.' });
+            response.status(400).json({ success: false, status: '400', error: 'Only german payments are accepted.' });
           }
           
-          var resp = hci.validate()
+          const resp = hci.validate();
           // if resp success true
-          var resp_pay = hci.pay(resp.token)
+          const resp_pay = hci.pay(resp.token);
           // if final response ok
           db.insertOrder(email, eventID);
-          response.status(200).json({ success: true, status: "200", error: '' });
+          response.status(200).json({ success: true, status: '200', error: '' });
         } else {
-          response.status(401).json({ success: false, status: "401", error: 'Session token is invalid or has expired.' });
+          response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
         }
       }
     } catch (error) {
