@@ -1,5 +1,3 @@
-import { LocationsModel } from './locations';
-
 export type EventModel = {
     id: number,
     title: string,
