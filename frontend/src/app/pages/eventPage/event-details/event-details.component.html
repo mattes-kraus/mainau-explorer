@@ -9,6 +9,7 @@
         <button class="book-btn" mat-flat-button routerLink="/events">Ticket buchen</button>
         <hr />
         <h2>Standort auf der Insel</h2>
+        <!-- [TODO] manchmal ist unter map zu wenig Platz -->
         <div class="map" leaflet [leafletOptions]="options" [leafletLayers]="layers" *ngIf="isCenterSet">
         </div>
     </div>
