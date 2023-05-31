@@ -34,14 +34,12 @@ export class PasswordComponent implements OnInit {
 
                 this.error_status[0] = false;
 
-                if (this.newPw1 === this.newPw2 && this.newPw1.length >= 8) {
+                if (this.error_status.every( v => !v )) {
                     this.updateService.updatePassword(this.newPw1).subscribe({
                         next: (value) => {
                             console.log(value);
                         }
                     });
-                    this.error_status[1] = false;
-                    this.error_status[2] = false;
                     this.router.navigate(['/profile']);
                 } 
                 if (this.newPw1 === '' && this.newPw2 === '') {
