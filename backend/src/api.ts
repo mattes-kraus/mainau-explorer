@@ -305,12 +305,12 @@ export class ApiController {
           if (resp.success) {
             const resp_pay = await hci.pay(resp.token);
             if (resp_pay.success) {
-              db.insertOrder(email, eventID);
+              await db.insertOrder(email, eventID);
             } else {
-              response.status(400).json({ success: false, status: '400', error: resp_pay.error });
+              response.status(resp_pay.status).json({ success: false, status: resp_pay.status, error: resp_pay.error });
             }
           } else {
-            response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
+            response.status(resp.status).json({ success: false, status: resp.status, error: resp.error });
           }
           response.status(200).json({ success: true, status: '200', error: '' });
         } else {
@@ -345,7 +345,7 @@ export class ApiController {
             response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
           }
           const swp = new Swpsafe(code, amount);
-          if (await swp.getCountry() !== 'germany') {
+          if (await swp.getCountry() !== 'Deutschland') {
             response.status(400).json({ success: false, status: '400', error: 'Only german payments are accepted.' });
           }
 
@@ -353,12 +353,12 @@ export class ApiController {
           if (resp.success) {
             const resp_pay = await swp.pay(resp.token);
             if (resp_pay.success) {
-              db.insertOrder(email, eventID);
+              await db.insertOrder(email, eventID);
             } else {
-              response.status(400).json({ success: false, status: '400', error: resp_pay.error });
+              response.status(resp_pay.status).json({ success: false, status: resp_pay.status, error: resp_pay.error });
             }
           } else {
-            response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
+            response.status(resp.status).json({ success: false, status: resp.status, error: resp.error });
           }
           response.status(200).json({ success: true, status: '200', error: '' });
         } else {
@@ -397,7 +397,7 @@ export class ApiController {
             response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
           }
           const blc = new Bachelorcard(fullname, cardnumber, securtity, expdate, amount);
-          if (await blc.getCountry() !== 'germany') {
+          if (await blc.getCountry() !== 'de') {
             response.status(400).json({ success: false, status: '400', error: 'Only german payments are accepted.' });
           }
 
@@ -405,12 +405,12 @@ export class ApiController {
           if (resp.success) {
             const resp_pay = await blc.pay(resp.token);
             if (resp_pay.success) {
-              db.insertOrder(email, eventID);
+              await db.insertOrder(email, eventID);
             } else {
-              response.status(400).json({ success: false, status: '400', error: resp_pay.error });
+              response.status(resp_pay.status).json({ success: false, status: resp_pay.status, error: resp_pay.error });
             }
           } else {
-            response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
+            response.status(resp.status).json({ success: false, status: resp.status, error: resp.error });
           }
           response.status(200).json({ success: true, status: '200', error: '' });
         } else {
@@ -466,7 +466,7 @@ export class ApiController {
         if (await db.validateSessionID(email, session_id)) {
           // valid session -> proceed with country check
           const swp = new Swpsafe(code, 4); // dummy constructer call
-          if (await swp.getCountry() !== 'germany') {
+          if (await swp.getCountry() !== 'Deutschland') {
             response.status(400).json({ success: false, status: '400', error: 'Only german payments are accepted.' });
           }
           response.status(200).json({ success: true, status: '200', error: '' });
@@ -494,7 +494,7 @@ export class ApiController {
         if (await db.validateSessionID(email, session_id)) {
           // valid session -> proceed with country check
           const blc = new Bachelorcard('abc', cnumber, 123, 'abc', 4);
-          if (await blc.getCountry() !== 'germany') {
+          if (await blc.getCountry() !== 'de') {
             response.status(400).json({ success: false, status: '400', error: 'Only german payments are accepted.' });
           }
           response.status(200).json({ success: true, status: '200', error: '' });
@@ -510,9 +510,12 @@ export class ApiController {
 
   public async test(request:Request, response:Response){
     const code = request.body.code;
-    const swp = new Swpsafe(code, 2); // dummy constructer call
+    const m = request.body.email;
+    const pw = request.body.password;
+
+    const swp = new Hcipal(m, pw , 2); // dummy constructer call
     const c = await swp.validate();
     console.log('test: ' + c);
-    response.status(200).json({success: true, status: '200', error: '', c:  c});
+    response.status(200).json(c);
   }
 }

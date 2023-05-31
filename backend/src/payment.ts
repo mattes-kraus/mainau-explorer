@@ -20,6 +20,19 @@ export class Hcipal {
         return this.amount;
     }
 
+    /** 
+     * fetches country name of payment
+     * 
+     * results from the api might look like this:
+     *
+     * ```js
+     * {
+     * "success": true,
+     * "country": "germany"
+     * }
+     * ```
+     * @returns string
+     */
     public async getCountry(): Promise<string> {
         try {
             const data = {
@@ -42,14 +55,26 @@ export class Hcipal {
         return this.country;
     }
 
+    /** 
+     *  checks if payment would be valid and generates auth token
+     *  
+     * results from the api might look like this:
+     *
+     * ```js
+     * {
+     * "success": true,
+     * "token": "f64cbbf1-1e55-463c-9fe5-fe128ba11163"
+     * }
+     * ```
+     * @returns JSON
+     */
     public async validate(): Promise<any> {
         // validate with hci api, return object
         try {
             const data = {
                 accountName: this.accountname,
                 accountPassword: this.password,
-                amount: this.amount
-
+                amount: this.amount,
             };
 
             const options = {
@@ -62,17 +87,41 @@ export class Hcipal {
             const response = await axios.post('https://pass.hci.uni-konstanz.de/hcipal/check', data, options);
             return response.data;
         } catch (error) {
-            const err_obj = {
-                'success': false,
-                'status': 500,
-                'error': 'Internal error, server didn\'t respond.'
-            };
+            if (error.response && error.response.status === 400) {
+                // Handle the case when the API returns a 400 status code
+                // sometimes status code is missing from hcipal request !!!
+                const e_res = error.response.data;
+                e_res.status = 400;
+                return e_res;
+            } else {
+                // Handle other errors
+                const err_obj = {
+                    'success': false,
+                    'status': 500,
+                    'error': 'Internal error, server didn\'t respond.'
+                };
 
-            console.error(error);
-            return err_obj;
+                console.error(error);
+                return err_obj;
+            }
         }
     }
 
+    /**
+     * runs the transaction through
+     * 
+     * results from the api might look like this:
+     *
+     * ```js
+     * {
+     * "success": false,
+     * "status": 400,
+     * "error": "Custom_error_message"
+     * }
+     * ```
+     * @param token 
+     * @returns JSON
+     */
     public async pay(token: string): Promise<any> {
         // call payment api with token and return object response
         try {
@@ -91,14 +140,21 @@ export class Hcipal {
             const response = await axios.post('https://pass.hci.uni-konstanz.de/hcipal/payment', data, options);
             return response.data;
         } catch (error) {
-            const err_obj = {
-                'success': false,
-                'status': 500,
-                'error': 'Internal error, server didn\'t respond.'
-            };
+            if (error.response && error.response.status === 400) {
+                // sometimes status code is missing from hcipal request !!!
+                const e_res = error.response.data;
+                e_res.status = 400;
+                return e_res;
+            } else {
+                const err_obj = {
+                    'success': false,
+                    'status': 500,
+                    'error': 'Internal error, server didn\'t respond.'
+                };
 
-            console.error(error);
-            return err_obj;
+                console.error(error);
+                return err_obj;
+            }
         }
     }
 }
@@ -128,8 +184,14 @@ export class Swpsafe {
 
             const response = await axios.get(url);
             const resp_obj = this.parseCSV(response.data);
-            this.country = resp_obj.country;
-            return resp_obj.country;
+            console.log(resp_obj);
+            if (resp_obj.responseCode === '200') {
+                this.country = resp_obj.country;
+                return resp_obj.country;
+            } else {
+                this.country = 'undefined';
+                return this.country;
+            }
         } catch (error) {
             console.error(error);
             this.country = 'undefined';
@@ -146,21 +208,62 @@ export class Swpsafe {
 
             const response = await axios.get(url);
             const resp_obj = this.parseCSV(response.data);
-            console.log(resp_obj);
-            return resp_obj;
+            if (resp_obj.status === '200') {
+                // payment valid
+                return { 'success': true, 'token': resp_obj.token };
+            } else {
+                // payment invalid -> return error object
+                return { 'success': false, 'status': 400, 'error': resp_obj.errormessage };
+            }
         } catch (error) {
-            const err_obj = {
-                'success': false,
-                'status': 500,
-                'error': 'Internal error, server didn\'t respond.'
-            };
-            console.error(error);
-            return err_obj;
+            if (error.response && error.response.status === 400) {
+                // Handle the case when the API returns a 400 status code
+                const resp_obj = this.parseCSV(error.response.data);
+                return { 'success': false, 'status': 400, 'error': resp_obj.errormessage };
+            } else {
+                // Handle other errors
+                const err_obj = {
+                    'success': false,
+                    'status': 500,
+                    'error': 'Internal error, server didn\'t respond.'
+                };
+                console.error(error);
+                return err_obj;
+            }
         }
     }
 
     public async pay(token: string): Promise<any> {
         // call payment api with token and return object response created from csv
+        try {
+            const url = `https://pass.hci.uni-konstanz.de/swpsafe/use/${token}`;
+            const response = await axios.get(url);
+            const resp_obj = this.parseCSV(response.data);
+            if (resp_obj.status === '200') {
+                // payment done
+                return { 'success': true, 'status': 200 };
+            } else {
+                // payment invalid -> return error object
+                return { 'success': false, 'status': 400, 'error': resp_obj.errormessage };
+            }
+        } catch (error) {
+            if (error.response && error.response.status === 400) {
+                // Handle the case when the API returns a 400 status code
+                const resp_obj = this.parseCSV(error.response.data);
+                const err_obj = { 'success': false, 'status': 400, 'error': resp_obj.errormessage };
+                return err_obj;
+            } else {
+                // Handle other errors
+                const err_obj = {
+                    'success': false,
+                    'status': 500,
+                    'error': 'Internal error, server didn\'t respond.'
+                };
+
+                console.error(error);
+                return err_obj;
+            }
+        }
     }
 
     /* parsers and other functions */
