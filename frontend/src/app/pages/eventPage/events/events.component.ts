@@ -80,15 +80,5 @@ export class EventsComponent implements OnInit {
     });
   }
 
-  /**
-   *   public changeDates(date: string):string {
-   *   const regexFalseDate = /^\d{4}-\d{2}-\d{2}$/;
-   *
-   *   const match = date.match(regexFalseDate);
-   *   
-   *   return date.replace(regexFalseDate, '${match[3]}.${match[2]}.${match[1]}');
-   * }
-   */
-
 }
 

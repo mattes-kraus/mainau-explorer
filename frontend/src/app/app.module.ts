@@ -34,6 +34,7 @@ import { RegisterComponent } from './pages/register/register.component';
 import { EventsComponent } from './pages/eventPage/events/events.component';
 import { EventDetailsComponent } from './pages/eventPage/event-details/event-details.component';
 import { LocationDetailsComponent } from './pages/mapPage/location-details/location-details.component';
+import { EventPaymentComponent } from './pages/eventPage/event-payment/event-payment.component';
 /**
  *  Hier definieren wir eine Funktion, die wir später (Zeile 43ff) dem Router übergeben.
  *  Damit fangen wir ab, falls ein Benutzer nicht eingeloggt ist,
@@ -178,6 +179,7 @@ const routes: Routes = [
         EventsComponent,
         EventDetailsComponent,
         LocationDetailsComponent
+        EventPaymentComponent,
     ],
     imports: [
         RouterModule.forRoot(routes),

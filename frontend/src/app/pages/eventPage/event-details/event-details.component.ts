@@ -64,4 +64,8 @@ export class EventDetailsComponent implements OnInit {
       }
     });
   }
+
+  goToPayment(event: EventModel): void {
+    this.router.navigate(['events/event-payment', event]);
+  }
 }
