@@ -32,8 +32,6 @@ export class LocationDetailsComponent implements OnInit {
 
   ngOnInit(): void {
     this.route.params.subscribe(params => this.location = JSON.parse(JSON.stringify(params)));
-
-    console.log(this.location);
     this.locationService.getLocationInfo(this.location.name).subscribe({
       // next: Der Wert kam erfolgreich an!
       next: (serverInfo) => {
