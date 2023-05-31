@@ -6,7 +6,7 @@
         <button class="back-btn" mat-flat-button routerLink="/events">Zurück</button>
 
         <!-- [TODO] sobald Buchungsseite da ist, muss Button dorthin führen! -->
-        <button class="book-btn" mat-flat-button routerLink="/events">Ticket buchen</button>
+        <button class="book-btn" mat-flat-button (click)="goToPayment(event)">Ticket buchen</button>
 
         <!-- tolle interaktive Karte mit Marker [TODO] @Lena -->
         

@@ -33,6 +33,7 @@ import { JonasSchmidtComponent } from './components/jonas-schmidt/jonas-schmidt.
 import { RegisterComponent } from './pages/register/register.component';
 import { EventsComponent } from './pages/eventPage/events/events.component';
 import { EventDetailsComponent } from './pages/eventPage/event-details/event-details.component';
+import { EventPaymentComponent } from './pages/eventPage/event-payment/event-payment.component';
 /**
  *  Hier definieren wir eine Funktion, die wir später (Zeile 43ff) dem Router übergeben.
  *  Damit fangen wir ab, falls ein Benutzer nicht eingeloggt ist,
@@ -127,6 +128,7 @@ const routes: Routes = [
 
     { path: 'tickets', component: TodoComponent, canActivate: [loginGuard] },
     { path: 'events/event-details', component: EventDetailsComponent, canActivate: [loginGuard] },
+    { path: 'events/event-payment', component: EventPaymentComponent, canActivate: [loginGuard] },
 
     // Routen können auch geschachtelt werden, indem der "Child" Eigenschaft der
     // Route nochmals ein paar Routen übergeben werden.
@@ -186,6 +188,7 @@ const routes: Routes = [
         RegisterComponent,
         EventsComponent,
         EventDetailsComponent,
+        EventPaymentComponent,
     ],
     imports: [
         RouterModule.forRoot(routes),
