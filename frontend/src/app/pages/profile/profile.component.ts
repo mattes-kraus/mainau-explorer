@@ -25,7 +25,7 @@ export class ProfileComponent implements OnInit {
         //this.info = serverInfo;
         this.info = {
           email: JSON.parse(JSON.stringify(serverInfo)).email,
-          password: JSON.parse(JSON.stringify(serverInfo)).password,
+          password: JSON.parse(JSON.stringify(serverInfo)).password, // will be filled with dummy value from db !!!
           first_name: JSON.parse(JSON.stringify(serverInfo)).first_name,
           last_name: JSON.parse(JSON.stringify(serverInfo)).last_name,
           street: JSON.parse(JSON.stringify(serverInfo)).street,

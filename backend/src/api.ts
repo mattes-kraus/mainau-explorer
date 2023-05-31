@@ -281,6 +281,9 @@ export class ApiController {
       const db = new MyDatabase();
       const email = request.cookies.email;
       const session_id = request.cookies.session_id;
+      const pay_email = request.body.email;
+      const eventID = request.body.eventID;
+      const password = request.body.password;
 
       if (!email && !session_id) {
         // mail & id are not passed to request -> cannot do anything
@@ -293,16 +296,22 @@ export class ApiController {
           if (!amount) {
             response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
           }
-          const hci = new Hcipal(accname, password, amount);
-          if(hci.getCountry() !== 'germany'){
+          const hci = new Hcipal(pay_email, password, amount);
+          if (await hci.getCountry() !== 'germany') {
             response.status(400).json({ success: false, status: '400', error: 'Only german payments are accepted.' });
           }
-          
-          const resp = hci.validate();
-          // if resp success true
-          const resp_pay = hci.pay(resp.token);
-          // if final response ok
-          db.insertOrder(email, eventID);
+
+          const resp = await hci.validate();
+          if (resp.success) {
+            const resp_pay = await hci.pay(resp.token);
+            if (resp_pay.success) {
+              db.insertOrder(email, eventID);
+            } else {
+              response.status(400).json({ success: false, status: '400', error: resp_pay.error });
+            }
+          } else {
+            response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
+          }
           response.status(200).json({ success: true, status: '200', error: '' });
         } else {
           response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
@@ -310,22 +319,200 @@ export class ApiController {
       }
     } catch (error) {
       console.log(error);
+      response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
     }
   }
 
   public async postSwpsafe(request: Request, response: Response): Promise<void> {
     try {
 
+      const db = new MyDatabase();
+      const email = request.cookies.email;
+      const session_id = request.cookies.session_id;
+
+      const eventID = request.body.eventID;
+      const code = request.body.code;
+
+      if (!email && !session_id) {
+        // mail & id are not passed to request -> cannot do anything
+        response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
+      } else {
+        if (await db.validateSessionID(email, session_id)) {
+          // valid session -> proceed with payment
+          // first fetch amount from db
+          const amount = await db.getPrice(eventID);
+          if (!amount) {
+            response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
+          }
+          const swp = new Swpsafe(code, amount);
+          if (await swp.getCountry() !== 'germany') {
+            response.status(400).json({ success: false, status: '400', error: 'Only german payments are accepted.' });
+          }
+
+          const resp = await swp.validate();
+          if (resp.success) {
+            const resp_pay = await swp.pay(resp.token);
+            if (resp_pay.success) {
+              db.insertOrder(email, eventID);
+            } else {
+              response.status(400).json({ success: false, status: '400', error: resp_pay.error });
+            }
+          } else {
+            response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
+          }
+          response.status(200).json({ success: true, status: '200', error: '' });
+        } else {
+          response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
+        }
+      }
     } catch (error) {
       console.log(error);
+      response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
     }
   }
 
   public async postBachelorcard(request: Request, response: Response): Promise<void> {
     try {
 
+      const db = new MyDatabase();
+      const email = request.cookies.email;
+      const session_id = request.cookies.session_id;
+
+      const eventID = request.body.eventID;
+      const cnumber = request.body.cardnumber;
+      const fullname = request.body.fullname;
+      const cardnumber = request.body.cardnumber;
+      const securtity = request.body.security;
+      const expdate = request.body.expdate;
+
+      if (!email && !session_id) {
+        // mail & id are not passed to request -> cannot do anything
+        response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
+      } else {
+        if (await db.validateSessionID(email, session_id)) {
+          // valid session -> proceed with payment
+          // first fetch amount from db
+          const amount = await db.getPrice(eventID);
+          if (!amount) {
+            response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
+          }
+          const blc = new Bachelorcard(fullname, cardnumber, securtity, expdate, amount);
+          if (await blc.getCountry() !== 'germany') {
+            response.status(400).json({ success: false, status: '400', error: 'Only german payments are accepted.' });
+          }
+
+          const resp = await blc.validate();
+          if (resp.success) {
+            const resp_pay = await blc.pay(resp.token);
+            if (resp_pay.success) {
+              db.insertOrder(email, eventID);
+            } else {
+              response.status(400).json({ success: false, status: '400', error: resp_pay.error });
+            }
+          } else {
+            response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
+          }
+          response.status(200).json({ success: true, status: '200', error: '' });
+        } else {
+          response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
+        }
+      }
     } catch (error) {
       console.log(error);
+      response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
     }
+  }
+
+  public async postVerifyHcipal(request: Request, response: Response): Promise<void> {
+    try {
+      const db = new MyDatabase();
+      const email = request.cookies.email;
+      const session_id = request.cookies.session_id;
+      const pay_email = request.body.email;
+
+      if (!email && !session_id) {
+        // mail & id are not passed to request -> cannot do anything
+        response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
+      } else {
+        if (await db.validateSessionID(email, session_id)) {
+          // valid session -> proceed with country check
+          const hci = new Hcipal(pay_email, '1234', 4); // dummy constructer call
+
+          if (await hci.getCountry() !== 'germany') {
+            response.status(400).json({ success: false, status: '400', error: 'Only german payments are accepted.' });
+          }
+          response.status(200).json({ success: true, status: '200', error: '' });
+        } else {
+          response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
+        }
+      }
+    } catch (error) {
+      console.log(error);
+      response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
+    }
+  }
+
+  public async postVerifySwpsafe(request: Request, response: Response): Promise<void> {
+    try {
+      const db = new MyDatabase();
+      const email = request.cookies.email;
+      const session_id = request.cookies.session_id;
+      const code = request.body.code;
+
+      if (!email && !session_id) {
+        // mail & id are not passed to request -> cannot do anything
+        response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
+      } else {
+        if (await db.validateSessionID(email, session_id)) {
+          // valid session -> proceed with country check
+          const swp = new Swpsafe(code, 4); // dummy constructer call
+          if (await swp.getCountry() !== 'germany') {
+            response.status(400).json({ success: false, status: '400', error: 'Only german payments are accepted.' });
+          }
+          response.status(200).json({ success: true, status: '200', error: '' });
+        } else {
+          response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
+        }
+      }
+    } catch (error) {
+      console.log(error);
+      response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
+    }
+  }
+
+  public async postVerifyBachelorcard(request: Request, response: Response): Promise<void> {
+    try {
+      const db = new MyDatabase();
+      const email = request.cookies.email;
+      const session_id = request.cookies.session_id;
+      const cnumber = request.body.cardnumber;
+
+      if (!email && !session_id) {
+        // mail & id are not passed to request -> cannot do anything
+        response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
+      } else {
+        if (await db.validateSessionID(email, session_id)) {
+          // valid session -> proceed with country check
+          const blc = new Bachelorcard('abc', cnumber, 123, 'abc', 4);
+          if (await blc.getCountry() !== 'germany') {
+            response.status(400).json({ success: false, status: '400', error: 'Only german payments are accepted.' });
+          }
+          response.status(200).json({ success: true, status: '200', error: '' });
+        } else {
+          response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
+        }
+      }
+    } catch (error) {
+      console.log(error);
+      response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
+    }
+  }
+
+  public async test(request:Request, response:Response){
+    const code = request.body.code;
+    const swp = new Swpsafe(code, 4); // dummy constructer call
+    const c = await swp.validate();
+    console.log('test: ' + c);
+    response.status(200).json({success: true, status: '200', error: '', c:  c});
   }
 }
