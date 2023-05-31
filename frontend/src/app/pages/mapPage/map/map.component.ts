@@ -1,13 +1,14 @@
 import { Component, OnInit, NgZone } from '@angular/core';
 import { LocationsModel } from 'src/app/models/locations';
-import { Router } from '@angular/router';
-import { LocationService } from 'src/app/services/location.service';
+
 /**
  * Typescript erlaub es uns, auch einen ganzen Namespace zu importieren statt einzelne Komponenten.
  * Die "Komponenten" (Klassen, Methoden, ...) des Namespace können dann via "Leaflet.Komponente"
  * aufgerufen werden, z.B. "Leaflet.LeafletMouseEvent" (siehe unten)
  */
 import * as Leaflet from 'leaflet';
+import { Router } from '@angular/router';
+import { LocationService } from 'src/app/services/location.service';
 
 
 @Component({
@@ -50,7 +51,6 @@ export class MapComponent implements OnInit {
       // next: Der Wert kam erfolgreich an!
       next: (serverInfo) => {
         this.locations = serverInfo;
-        console.log(this.locations);
         for (let i = 0; i < this.locations.length; i++) {
           const current = this.locations[i];
           const marker = Leaflet.marker([current.coordinates_lat, current.coordinates_lng], { title: current.name });
@@ -67,6 +67,6 @@ export class MapComponent implements OnInit {
   }
 
   public goToDetail(location: LocationsModel): void {
-    this.router.navigate(['map/location-details', location]);
+    this.router.navigate(['map', location.name]);
   }
 }

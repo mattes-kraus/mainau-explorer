@@ -11,8 +11,6 @@
  */
 import { Request, Response } from 'express';
 import { MyDatabase } from './db';
-import { Hcipal, Bachelorcard, Swpsafe } from './payment';
-import bcrypt from 'bcrypt';
 
 export class ApiController {
   public getInfo(request: Request, response: Response): void {
@@ -74,6 +72,17 @@ export class ApiController {
     response.send({
       firstName: 'Jonas',
       lastName: 'Schmidt'
+    });
+  }
+
+  // generate a session_id (UUID4) and store it in the db. afterwards return session info.
+  //should only work if no other valid session bound to the email exist.
+  public getNewSessionID(req: Request, resp: Response): void {
+    resp.status(200);
+    console.log(req);
+    resp.send({
+      session_id: '15b6c0ba-18cb-4e28-9069-a550c716b42f',
+      email: 'test@example.com'
     });
   }
 
@@ -283,14 +292,12 @@ export class ApiController {
       const db = new MyDatabase();
       const name = request.body.name;
 
-
       const locationinfos = await db.getLocationinfos(name);
       if (locationinfos !== null) {
         response.status(200);
         response.send(locationinfos);
       } else {
         response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
-
       }
     } catch (error) {
       console.log(error);
@@ -298,56 +305,24 @@ export class ApiController {
     }
   }
 
-  public async postHcipal(request: Request, response: Response): Promise<void> {
+  /*
+   * gibt einfach json aus der db zurück
+   */
+  public async getEventInfo(request: Request, response: Response): Promise<void> {
     try {
       const db = new MyDatabase();
-      const email = request.cookies.email;
-      const session_id = request.cookies.session_id;
+      const id = request.body.id;
 
-      if (!email && !session_id) {
-        // mail & id are not passed to request -> cannot do anything
-        response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
+      const eventinfos = await db.getEventinfos(id);
+      if (eventinfos !== null) {
+        response.status(200);
+        response.send(eventinfos);
       } else {
-        if (await db.validateSessionID(email, session_id)) {
-          // valid session -> proceed with payment
-          // first fetch amount from db
-          // const amount = await db.getPrice(eventID);
-          // if (!amount) {
-          //   response.status(500).json({ success: false, status: "500", error: 'Internal error, server didn\'t respond.' });
-          // }
-          // const hci = new Hcipal(accname, password, amount);
-          // if(hci.getCountry() !== 'germany'){
-          //   response.status(400).json({ success: false, status: "400", error: 'Only german payments are accepted.' });
-          // }
-
-          // var resp = hci.validate()
-          // if resp success true
-          //var resp_pay = hci.pay(resp.token)
-          // if final response ok
-          //db.insertOrder(email, eventID);
-          response.status(200).json({ success: true, status: '200', error: '' });
-        } else {
-          response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
-        }
+        response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
       }
     } catch (error) {
       console.log(error);
-    }
-  }
-
-  public async postSwpsafe(request: Request, response: Response): Promise<void> {
-    try {
-
-    } catch (error) {
-      console.log(error);
-    }
-  }
-
-  public async postBachelorcard(request: Request, response: Response): Promise<void> {
-    try {
-
-    } catch (error) {
-      console.log(error);
+      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
     }
   }
 }

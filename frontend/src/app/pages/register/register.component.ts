@@ -44,8 +44,7 @@ export class RegisterComponent implements OnInit {
   // TODO: what caused error?
   register(): void {
     this.loginService.register(this.first_name, this.last_name, this.street,
-      this.house_number, Number(this.postal_number), this.city, this.email, this.password,
-      this.password_again).subscribe({
+      this.house_number, Number(this.postal_number), this.city, this.email, this.password).subscribe({
         next: () => {
           this.errorMessage = '';
 

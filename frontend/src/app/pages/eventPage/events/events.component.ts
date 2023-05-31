@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { EventModel } from 'src/app/models/event';
-import { LocationsModel } from 'src/app/models/locations';
 import { EventService } from 'src/app/services/event.service';
 import { LocationService } from 'src/app/services/location.service';
 
@@ -68,7 +67,7 @@ export class EventsComponent implements OnInit {
   }
 
   public goToDetail(event: EventModel): void {
-    this.router.navigate(['events/event-details', event]);
+    this.router.navigate(['events', event.id]);
   }
 
   public updateSortedEvents(searchString: string): void {

@@ -1,10 +1,10 @@
 /**
- *  In dieser Datei konfigurieren wir einen Express Webserver, der es uns ermöglicht,
- *  verschiedene Routen anzugeben und zu programmieren.
- *  Hier verzichten wir auf die Klassendefinition, da diese nicht nötig ist.
+ * In dieser Datei konfigurieren wir einen Express Webserver, der es uns ermöglicht,
+ * verschiedene Routen anzugeben und zu programmieren.
+ * Hier verzichten wir auf die Klassendefinition, da diese nicht nötig ist.
  * 
- *  Weiterführende Links:
- *  https://expressjs.com/en/starter/basic-routing.html
+ * Weiterführende Links:
+ * https://expressjs.com/en/starter/basic-routing.html
  */
 
 import errorHandler from 'errorhandler';
@@ -91,6 +91,7 @@ app.post('/api/name/:id', api.postNameInfo);
 const db = new MyDatabase();
 app.post('/api/locations', db.getLocations);
 app.post('/api/locationGetInfo', api.getLocationInfo);
+app.post('/api/eventGetInfo', api.getEventInfo);
 app.post('/api/events', db.getEvents);
 app.get('/api/verify', api.getVerifySession);     // :email/:session_id
 app.post('/api/verifyPassword', api.postVerifyPassword); // :email/:password/:session_id
@@ -99,12 +100,6 @@ app.post('/api/users/update', api.updateUserInfo); //:email/:session_id // huge 
 app.post('/api/login', api.postLoginInfo);        // :email/:password
 app.post('/api/logout', api.postLogout);          // :email/:session_id
 app.post('/api/register', api.postRegisterUser); // implemented but no verify of input data and sessionId, frontend!
-
-/* payments */
-app.post('/api/pay/hcipal', api.postHcipal); // accountName, accountPassword, eventID
-app.post('/api/pay/swpsafe', api.postSwpsafe); // cardCode, eventID
-app.post('/api/pay/bachelorcard', api.postBachelorcard); // cardNumber, FullName, ecurityCode, expDate, eventID
-
 
 // Falls ein Fehler auftritt, gib den Stack trace aus
 if (process.env.NODE_ENV === 'development') {

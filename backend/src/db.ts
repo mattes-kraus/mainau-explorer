@@ -2,9 +2,8 @@
  * Hier wollen wir später alle Datenbank-Requests abhandeln
  */
 
-import { DataTypes, Sequelize, Op, Model } from 'sequelize';
+import { DataTypes, Sequelize, Op } from 'sequelize';
 import { Request, Response } from 'express';
-import { v4 as uuidv4 } from 'uuid';
 import { SessionToken } from './session';
 import bcrypt from 'bcrypt';
 
@@ -515,8 +514,17 @@ export class MyDatabase {
     public async getLocationinfos(name: string): Promise<JSON> {
         try {
             const location = await this.Location.findByPk(name);
-            console.log(location);
             return location.toJSON();
+        } catch (error) {
+            console.log(error);
+            return null;
+        }
+    }
+
+    public async getEventinfos(id: number): Promise<JSON> {
+        try {
+            const event = await this.Event.findByPk(id);
+            return event.toJSON();
         } catch (error) {
             console.log(error);
             return null;

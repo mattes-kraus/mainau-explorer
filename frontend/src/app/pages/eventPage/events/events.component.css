@@ -1,7 +1,7 @@
 .eventContent {
     display: flex;
     flex-direction: column;
-    
+
 }
 
 .event {
@@ -34,8 +34,8 @@
 }
 
 .event img {
-    width: 80px; 
-    height: 80px; 
+    width: 80px;
+    height: 80px;
     object-fit: cover;
     border-style: solid;
     border-radius: 10px;
@@ -48,5 +48,5 @@
     border-style: solid;
     border-radius: 5px;
     margin: 5% 5% 5% 5%;
-    background-color:rgb(241, 227, 206);
+    background-color: rgb(241, 227, 206);
 }

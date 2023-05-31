@@ -110,32 +110,14 @@ const routes: Routes = [
     { path: 'name', component: NameComponent, canActivate: [loginGuard] },
     { path: 'address', component: AddressComponent, canActivate: [loginGuard] },
     { path: 'password', component: PasswordComponent, canActivate: [loginGuard] },
-
-
-    // Durch 'canActive' können wir festlegen, ob eine Route aktiviert werden kann - z.B. können wir
-    // die Route sperren, falls der Benutzer nicht eingeloggt ist.
-    {
-        path: 'map', component: MapComponent, canActivate: [loginGuard],
-        children: [
-            // Falls kein Pfad angegeben ist, wird diese Komponente automatisch geladen
-            // (z.B. bei Aufruf von /profile/ )
-            { path: 'details', component: LocationDetailsComponent },
-        ]
-    },
-
-    {
-        path: 'events', component: EventsComponent,
-        canActivate: [loginGuard],
-        children: [
-            // Falls kein Pfad angegeben ist, wird diese Komponente automatisch geladen
-            // (z.B. bei Aufruf von /profile/ )
-            { path: 'details', component: EventDetailsComponent },
-        ]
-    },
-
+    { path: 'map', component: MapComponent, canActivate: [loginGuard] },
+    { path: 'events', component: EventsComponent, canActivate: [loginGuard] },
     { path: 'tickets', component: TodoComponent, canActivate: [loginGuard] },
-    { path: 'events/event-details', component: EventDetailsComponent, canActivate: [loginGuard] },
-    { path: 'map/location-details', component: LocationDetailsComponent, canActivate: [loginGuard] },
+
+
+    // children for specific infos
+    { path: 'events/:id', component: EventDetailsComponent, canActivate: [loginGuard] },
+    { path: 'map/:name', component: LocationDetailsComponent, canActivate: [loginGuard] },
 
     // Routen können auch geschachtelt werden, indem der "Child" Eigenschaft der
     // Route nochmals ein paar Routen übergeben werden.
