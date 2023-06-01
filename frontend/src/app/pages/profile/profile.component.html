@@ -11,7 +11,7 @@
                     <td style="font-weight: 550">Name</td>
                     <td>{{ info?.first_name }} {{ info?.last_name }}</td>
                     <td>
-                        <button class="btn edit-btn" routerLink="/name">
+                        <button class="btn edit-btn" routerLink="name">
                             <mat-icon>edit</mat-icon>
                         </button>
                     </td>
@@ -20,7 +20,7 @@
                     <td style="font-weight: 550">Adresse</td>
                     <td>{{ info?.street }} {{ info?.house_number }}<br>{{ info?.postal_number }} {{ info?.city }}</td>
                     <td>
-                        <button class="btn edit-btn" routerLink="/address">
+                        <button class="btn edit-btn" routerLink="address">
                             <mat-icon>edit</mat-icon>
                         </button>
                     </td>
@@ -28,13 +28,12 @@
                 <tr class="bottomLine">
                     <td style="font-weight: 550">Email</td>
                     <td>{{ info?.email }}</td>
-                    <td></td>
                 </tr>
                 <tr>
                     <td style="font-weight: 550">Passwort</td>
                     <td>{{ censoredPw }}</td>
                     <td>
-                        <button class="btn edit-btn" routerLink="/password">
+                        <button class="btn edit-btn" routerLink="password">
                             <mat-icon>edit</mat-icon>
                         </button>
                     </td>
@@ -49,17 +48,9 @@
                 <div class="icon">
                     <mat-icon>logout</mat-icon>
                 </div>
-                <div class="text">
-                    Abmelden
-                </div>
+                <div class="text">Abmelden</div>
             </div>
         </button>
-
-
-        <div class="about">
-            Mehr Informationen <a routerLink="about">über uns</a>
-        </div>
-
-
+        <div class="about">Mehr Informationen <a routerLink="/about">über uns</a></div>
     </div>
 </div>

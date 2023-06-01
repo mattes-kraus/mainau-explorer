@@ -1,28 +1,22 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { User } from 'src/app/models/user';
 import { LoginService } from 'src/app/services/login.service';
-import { ProfileService, ProfileInfo } from 'src/app/services/profile.service';
+import { ProfileService } from 'src/app/services/profile.service';
 
 @Component({
   templateUrl: './profile.component.html',
   styleUrls: ['./profile.component.css']
 })
 export class ProfileComponent implements OnInit {
-
-  public info?: ProfileInfo;
+  public info?: User;
   public censoredPw?: string;
 
   constructor(private router: Router, private loginService: LoginService, private profileService: ProfileService) { }
 
   ngOnInit(): void {
-    console.log('LandingPage initialized!');
-
-    // Hier: statt 't@est.de' die email des users als Parameter mitgeben (funktioniert es einfach mit "email"?)
     this.profileService.getProfileInfo().subscribe({
-
-      // next: Der Wert kam erfolgreich an!
       next: (serverInfo) => {
-        //this.info = serverInfo;
         this.info = {
           email: JSON.parse(JSON.stringify(serverInfo)).email,
           password: JSON.parse(JSON.stringify(serverInfo)).password, // will be filled with dummy value from db !!!
@@ -34,13 +28,10 @@ export class ProfileComponent implements OnInit {
           postal_number: JSON.parse(JSON.stringify(serverInfo)).postal_number
         };
         this.censoredPw = '●'.repeat(this.info.password.length);
-
       },
       error: (err) => {
         console.error(err);
-
-        this.info
-          = {
+        this.info = {
           email: 'error',
           password: 'error',
           first_name: 'error',
@@ -50,10 +41,8 @@ export class ProfileComponent implements OnInit {
           city: 'error',
           postal_number: 0
         };
-
       }
     });
-
   }
 
   logout(): void {
@@ -63,5 +52,4 @@ export class ProfileComponent implements OnInit {
       }
     });
   }
-
 }

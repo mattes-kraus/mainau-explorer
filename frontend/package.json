@@ -20,6 +20,7 @@
     "@angular/platform-browser-dynamic": "15.2.1",
     "@angular/router": "15.2.1",
     "@asymmetrik/ngx-leaflet": "^15.0.1",
+    "email-validator": "^2.0.4",
     "leaflet": "^1.9.3",
     "rxjs": "7.8.0",
     "tslib": "2.5.0",

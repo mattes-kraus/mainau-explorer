@@ -1,13 +1,12 @@
 <div class="page-container">
     <app-back-button></app-back-button>
-
     <h1 [innerHTML]="this.location['name']"> </h1>
+
     <div class="scrollable-container">
         <img src="/img/locations/{{ this.location.picture }}" *ngIf="isCenterSet" />
         <div id="desc" [innerHTML]="safeHtml(this.location['description_html'])"></div>
         <hr />
         <h2>Standort auf der Insel</h2>
-        <div class="map" leaflet [leafletOptions]="options" [leafletLayers]="layers" *ngIf="isCenterSet">
-        </div>
+        <div class="map" leaflet [leafletOptions]="options" [leafletLayers]="layers" *ngIf="isCenterSet"></div>
     </div>
 </div>

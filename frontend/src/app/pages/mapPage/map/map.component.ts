@@ -1,26 +1,21 @@
 import { Component, OnInit, NgZone } from '@angular/core';
+import { Router } from '@angular/router';
 import { LocationsModel } from 'src/app/models/locations';
-
+import { LocationService } from 'src/app/services/location.service';
 /**
  * Typescript erlaub es uns, auch einen ganzen Namespace zu importieren statt einzelne Komponenten.
  * Die "Komponenten" (Klassen, Methoden, ...) des Namespace können dann via "Leaflet.Komponente"
  * aufgerufen werden, z.B. "Leaflet.LeafletMouseEvent" (siehe unten)
  */
 import * as Leaflet from 'leaflet';
-import { Router } from '@angular/router';
-import { LocationService } from 'src/app/services/location.service';
-
 
 @Component({
   templateUrl: './map.component.html',
   styleUrls: ['./map.component.css']
 })
 export class MapComponent implements OnInit {
-  public locations: LocationsModel[] = [];
+  public firstLoad = true;
   public layers: Leaflet.Marker[] = [];
-  /**
-   * Bitte Dokumentation durchlesen: https://github.com/bluehalo/ngx-leaflet
-   */
   options: Leaflet.MapOptions = {
     layers: [new Leaflet.TileLayer('http://konstrates.uni-konstanz.de:8080/tile/{z}/{x}/{y}.png'),],
     zoom: 16,
@@ -29,30 +24,18 @@ export class MapComponent implements OnInit {
   };
 
   constructor(private router: Router, private locationService: LocationService, private ngZone: NgZone) {
-    const errLocation: LocationsModel = {
-      id: -1, name: 'error', coordinates_lat: -1,
-      coordinates_lng: -1, picture: 'error', description: 'error', description_html: '<b> error </b>'
-    };
-    this.locations.push(errLocation);
   }
 
   /**
-   * Diese Methode wird im "map.component.html" Code bei Leaflet registriert
-   * und aufgerufen, sobald der Benutzer auf die Karte klickt
+   * When page is first loaded we get all locations from backend
+   * For each location we then create a marker on the map, which is placed according to their coordinates
+   * The marker is made clickable; we navigate to the associated locations details page
    */
-  onMapClick(e: Leaflet.LeafletMouseEvent): void {
-    console.log(`${e.latlng.lat}, ${e.latlng.lng}`);
-    console.log(e);
-  }
-
   ngOnInit(): void {
-    console.log('Map initialized');
     this.locationService.retrieveLocations().subscribe({
-      // next: Der Wert kam erfolgreich an!
       next: (serverInfo) => {
-        this.locations = serverInfo;
-        for (let i = 0; i < this.locations.length; i++) {
-          const current = this.locations[i];
+        for (let i = 0; i < serverInfo.length; i++) {
+          const current = serverInfo[i];
           const marker = Leaflet.marker([current.coordinates_lat, current.coordinates_lng], { title: current.name });
           marker.bindPopup(current.name);
           marker.on('click', () => this.ngZone.run(() => this.goToDetail(current)));
@@ -61,12 +44,16 @@ export class MapComponent implements OnInit {
       },
       error: (err) => {
         console.error(err);
-
       }
     });
   }
 
+  /**
+   * Navigating to the details page of the wanted location
+   * Current location is set, URL is modified
+   * @param location
+   */
   public goToDetail(location: LocationsModel): void {
-    this.router.navigate(['map', location.name]);
+    this.router.navigate(['map', location.name.replace(/ /g, '_').replace(/&quot;/g, '\'')]);
   }
 }

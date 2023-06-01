@@ -11,7 +11,9 @@
         <app-user-input [error]="error_status[1]" style="width: 49%" label="Nachname" type="text" [(text)]="last_name"
             (input)="lastNameCheck()"></app-user-input>
     </div>
+
     <br />
+
     <div class="flex-container">
         <app-user-input [error]="error_status[2]" style="width: 69%" label="Straße" type="text" [(text)]="street"
             (input)="streetCheck()"></app-user-input>
@@ -23,13 +25,16 @@
         (input)="plzCheck()"></app-user-input>
     <app-user-input [error]="error_status[5]" label="Ort" type="text" [(text)]="city"
         (input)="cityCheck()"></app-user-input>
+
     <br />
+
     <app-user-input [error]="error_status[6]" label="Email" type="text" [(text)]="email"
         (input)="emailCheck()"></app-user-input>
     <app-user-input [error]="error_status[7]" label="Passwort" type="password" [(text)]="password"
         (input)="passwordCheck()"></app-user-input>
     <app-user-input [error]="error_status[8]" label="Passwort Wiederholen" type="password" [(text)]="password_again"
         (input)="passwordAgainCheck()"></app-user-input>
+
     <br />
 
     <div class="center">
@@ -38,13 +43,8 @@
         <button class="register-btn" mat-flat-button color="accent" (click)="register()"
             [disabled]="button_disabled">Registrieren</button>
 
-
-        <div class="info">
-            Konto vorhanden? <a routerLink="/login">Zum Login</a>
-        </div>
+        <div class="info">Konto vorhanden? <a routerLink="/login">Zum Login</a></div>
     </div>
 </div>
 
-<div class="info about">
-    Mehr Informationen <a routerLink="/about">über uns</a>
-</div>
+<div class="info about">Mehr Informationen <a routerLink="/about">über uns</a></div>

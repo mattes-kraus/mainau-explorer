@@ -2,7 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { SampleService } from 'src/app/services/sample.service';
 import { Router } from '@angular/router';
 import { UpdateService } from 'src/app/services/update.service';
-import { ProfileService, ProfileInfo } from 'src/app/services/profile.service';
+import { ProfileService } from 'src/app/services/profile.service';
+import { User } from 'src/app/models/user';
 
 
 @Component({
@@ -11,20 +12,19 @@ import { ProfileService, ProfileInfo } from 'src/app/services/profile.service';
 })
 
 export class AddressComponent implements OnInit {
-
-    public info?: ProfileInfo;
-    public street = '';
-    public houseNr = '';
-    public postalNr = '';
-    public city = '';
-    public error_status = [false, false, false, false];
-    public allFilled = false;
+  public info?: User;
+  public street = '';
+  public houseNr = '';
+  public postalNr = '';
+  public city = '';
+  public error_status = [false, false, false, false];
+  public allFilled = false;
+  public errorMessage = '';
+  public button_disabled = true;
 
   constructor(public sampleService: SampleService, private router: Router, public updateService: UpdateService, private profileService: ProfileService) { }
 
   ngOnInit(): void {
-    console.log('AddressPage initialized');
-
     this.profileService.getProfileInfo().subscribe({
 
       // next: Der Wert kam erfolgreich an!
@@ -66,62 +66,102 @@ export class AddressComponent implements OnInit {
     });
 
   }
-
   save(): void {
 
-    if (this.error_status.every( v => !v )) { 
+    if (this.error_status.every(v => !v)) {
 
       this.updateService.updateStreet(this.street).subscribe({
-        next:(value) => {
+        next: (value) => {
           console.log(value);
         }
       });
-  
+
       this.updateService.updateHouseNr(this.houseNr).subscribe({
-        next:(value) => {
+        next: (value) => {
           console.log(value);
         }
       });
 
       this.updateService.updatePostalNr(parseInt(this.postalNr)).subscribe({
-        next:(value) => {
+        next: (value) => {
           console.log(value);
         }
       });
 
       this.updateService.updateCity(this.city).subscribe({
-        next:(value) => {
+        next: (value) => {
           console.log(value);
         }
       });
 
       this.router.navigate(['/profile']);
 
-    } 
+    }
   }
-
   cancel(): void {
     this.router.navigate(['/profile']);
   }
 
   streetCheck(): void {
     const streetRegex = /^[a-zA-Z0-9àáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
-    this.error_status[0] = !streetRegex.test(this.street);
+    if (!streetRegex.test(this.street)) {
+      this.error_status[0] = true;
+      this.errorMessage = 'Straße nicht valide.';
+    }
+    else {
+      this.error_status[0] = false;
+      this.errorMessage = '';
+    }
+    this.checkReady();
   }
 
   houseNumberCheck(): void {
     const houseNumberRegex = /^[1-9][a-zA-Z0-9]*$/;
-    this.error_status[1] = !houseNumberRegex.test(this.houseNr);
+    if (!houseNumberRegex.test(this.houseNr)) {
+      this.error_status[1] = true;
+      this.errorMessage = 'Hausnummer muss mit Zahl anfangen und darf keine Leerzeichen enthalten.';
+    }
+    else {
+      this.error_status[1] = false;
+      this.errorMessage = '';
+    }
+    this.checkReady();
   }
 
   plzCheck(): void {
     const plzRegex = /^[1-9][0-9]{4}$/;
-    this.error_status[2] = !plzRegex.test(this.postalNr);
+    if (!plzRegex.test(this.postalNr)) {
+      this.error_status[2] = true;
+      this.errorMessage = 'PLZ muss 5 Zahlen haben.';
+    }
+    else {
+      this.error_status[2] = false;
+      this.errorMessage = '';
+    }
+    this.checkReady();
   }
 
   cityCheck(): void {
     const cityRegex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
-    this.error_status[3] = !cityRegex.test(this.city);
+    if (!cityRegex.test(this.city)) {
+      this.error_status[3] = true;
+      this.errorMessage = 'Ort nicht valide.';
+    }
+    else {
+      this.error_status[3] = false;
+      this.errorMessage = '';
+    }
+    this.checkReady();
   }
 
+  checkReady(): void {
+    if (!this.error_status[0] && !this.error_status[1] && !this.error_status[2] && !this.error_status[3]
+      && this.street.length > 0 && this.houseNr.length > 0 && this.city.length > 0) {
+      this.errorMessage = '';
+      this.button_disabled = false;
+    }
+    else {
+      this.button_disabled = true;
+    }
+  }
 }

@@ -1,13 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { LoginService } from 'src/app/services/login.service';
+import { validate } from 'email-validator';
 
 @Component({
   templateUrl: './register.component.html',
   styleUrls: ['./register.component.css']
 })
-
-export class RegisterComponent implements OnInit {
+export class RegisterComponent {
   public button_disabled = true;
   public first_name = '';
   public last_name = '';
@@ -21,41 +21,22 @@ export class RegisterComponent implements OnInit {
   public error_status = [false, false, false, false, false, false, false, false, false];
   public errorMessage = '';
 
-
-
-  /**
-   *  Wie bei den Services wird auch in den Komponenten der Konstruktor über Angular aufgerufen.
-   *  D.h. wir können hier verschiedene Services spezifizieren, auf die wir Zugriff haben möchten, welche
-   *  automatisch durch "Dependency injection" hier instanziiert werden.
-   */
   constructor(private router: Router, private loginService: LoginService) { }
 
   /**
-   *  Da unsere Komponente das "OnInit" Interface implementiert müssen wir eine "ngOnInit" Methhode implementieren.
-   *  Diese Methode wird aufgerufen, sobald der HTML code dieser Komponente instanziiert und aufgebaut wurde
-   *  (quasi wie ein zweiter Constructor, der von Angular automatisch aufgerufen wird).
-   *  Weiterführende Infos gibt es hier: https://angular.io/guide/lifecycle-hooks
+   * Sending user data to backend, if successful the user is then logged in
+   * If backend sends back error it should be because of an already used email-adress,
+   * since all other checks are done in frontend
    */
-  ngOnInit(): void {
-    console.log('LandingPage initialized!');
-  }
-
-  // not working with backend
-  // TODO: what caused error?
   register(): void {
     this.loginService.register(this.first_name, this.last_name, this.street,
       this.house_number, Number(this.postal_number), this.city, this.email, this.password).subscribe({
         next: () => {
-          this.errorMessage = '';
-
-          // after successful registration -> login
           this.loginService.login(this.email, this.password).subscribe({
             next: () => {
-              this.errorMessage = '';
               this.router.navigateByUrl('/map');
             },
             error: (err) => {
-              this.error_status = [true, true]; // sussy sus sus
               this.errorMessage = err.error.message;
               console.error(err);
             }
@@ -63,14 +44,13 @@ export class RegisterComponent implements OnInit {
         },
         error: (err) => {
           this.error_status[6] = true;
-          this.errorMessage = 'Emailadresse bereits vergeben';
+          this.errorMessage = 'Emailadresse bereits vergeben.';
           console.error(err);
         }
       });
   }
 
   firstNameCheck(): void {
-
     const firstNameRegex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
     this.error_status[0] = !firstNameRegex.test(this.first_name);
     this.checkReadyToRegister();
@@ -99,17 +79,14 @@ export class RegisterComponent implements OnInit {
     this.checkReadyToRegister();
   }
 
-
   cityCheck(): void {
     const cityRegex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
     this.error_status[5] = !cityRegex.test(this.city);
     this.checkReadyToRegister();
   }
 
-
   emailCheck(): void {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    this.error_status[6] = !emailRegex.test(this.email);
+    this.error_status[6] = !validate(this.email);
     this.checkReadyToRegister();
   }
 
@@ -119,15 +96,17 @@ export class RegisterComponent implements OnInit {
     this.checkReadyToRegister();
   }
 
-
   passwordAgainCheck(): void {
     this.error_status[7] = (this.password !== this.password_again) || !(this.password.length > 7);
     this.error_status[8] = (this.password !== this.password_again);
     this.checkReadyToRegister();
   }
 
+  /**
+   * Checks first, if there are any errors left, error message prioritises top, then left
+   * Then it checks if all fields are filled in, if they are the button becomes clickable
+   */
   checkReadyToRegister(): void {
-    //first checking, if there are any errors left.
     if (this.error_status[0]) {
       this.errorMessage = 'Vorname nicht valide.';
       this.button_disabled = true;
@@ -141,11 +120,11 @@ export class RegisterComponent implements OnInit {
       this.button_disabled = true;
     }
     else if (this.error_status[3]) {
-      this.errorMessage = 'Hausnummer muss mit Zahl anfangen und darf keine Leerzeichen enthalten';
+      this.errorMessage = 'Hausnummer muss mit Zahl anfangen und darf keine Leerzeichen enthalten.';
       this.button_disabled = true;
     }
     else if (this.error_status[4]) {
-      this.errorMessage = 'PLZ muss 5 Zahlen haben';
+      this.errorMessage = 'PLZ muss 5 Zahlen haben.';
       this.button_disabled = true;
     }
     else if (this.error_status[5]) {
@@ -153,20 +132,20 @@ export class RegisterComponent implements OnInit {
       this.button_disabled = true;
     }
     else if (this.error_status[6]) {
-      this.errorMessage = 'Email muss Format aaa@bb.c matchen';
+      this.errorMessage = 'Email nicht valide.';
       this.button_disabled = true;
     }
     else if (this.error_status[7] && this.error_status[8]) {
-      this.errorMessage = 'Passwörter stimmen nicht überein';
+      this.errorMessage = 'Passwörter stimmen nicht überein.';
       this.button_disabled = true;
     }
     else if (this.error_status[7]) {
-      this.errorMessage = 'Passwortlänge muss >7 sein';
+      this.errorMessage = 'Passwortlänge muss mind. 8 sein.';
       this.button_disabled = true;
     }
-    // checks if all fields are filled in
-    else if ((this.first_name === '') || (this.last_name === '') || (this.street === '') || (this.house_number === '') || (this.postal_number === '')
-      || (this.city === '') || (this.email === '') || (this.password === '') || (this.password_again === '')) {
+    else if ((this.first_name === '') || (this.last_name === '') || (this.street === '')
+      || (this.house_number === '') || (this.postal_number === '') || (this.city === '')
+      || (this.email === '') || (this.password === '') || (this.password_again === '')) {
       this.errorMessage = '';
       this.button_disabled = true;
     }
@@ -174,6 +153,5 @@ export class RegisterComponent implements OnInit {
       this.errorMessage = '';
       this.button_disabled = false;
     }
-
   }
 }

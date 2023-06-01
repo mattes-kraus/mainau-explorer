@@ -26,8 +26,6 @@ export class EventsComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    console.log('EventPage initialized');
-
     this.eventService.retrieveEvents().subscribe({
       // next: Der Wert kam erfolgreich an!
       next: (serverInfo) => {
@@ -79,6 +77,4 @@ export class EventsComponent implements OnInit {
       }
     });
   }
-
 }
-

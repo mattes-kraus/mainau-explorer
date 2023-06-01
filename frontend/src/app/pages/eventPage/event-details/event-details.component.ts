@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { EventModel } from 'src/app/models/event';
-import * as Leaflet from 'leaflet';
-import { LocationsModel } from 'src/app/models/locations';
-import { LocationService } from 'src/app/services/location.service';
+import { ActivatedRoute, Router } from '@angular/router';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { LocationsModel } from 'src/app/models/locations';
+import { EventModel } from 'src/app/models/event';
+import { LocationService } from 'src/app/services/location.service';
 import { EventService } from 'src/app/services/event.service';
+import * as Leaflet from 'leaflet';
 
 @Component({
   templateUrl: './event-details.component.html',
@@ -24,34 +24,41 @@ export class EventDetailsComponent implements OnInit {
   };
   isCenterSet = false;
 
-  constructor(private route: ActivatedRoute, private eventService: EventService, private locationService: LocationService, private sanitizer: DomSanitizer) {
+  constructor(private route: ActivatedRoute, private eventService: EventService, private locationService: LocationService, private sanitizer: DomSanitizer, private router: Router) {
     const errorJson = '{ "title": "error", "description_html":"<p> Something went wrong, couldn\'t find Detail Page" }';
     this.event = JSON.parse(errorJson);
     this.location = JSON.parse(errorJson);
   }
 
-
+  /**
+   * This is used to have the locations html appear on the page without problems
+   * @param html 
+   * @returns SafeHtml
+   */
   safeHtml(html: string): SafeHtml {
     return this.sanitizer.bypassSecurityTrustHtml(html);
   }
 
+  /**
+   * Here we use the parameter we recieve (id) to access the whole event object
+   * Then we use the location name it has to get the location
+   * Then we add a marker for that location to the small map
+   */
   ngOnInit(): void {
     this.route.params.subscribe(params => {
       this.event = JSON.parse(JSON.stringify(params));
     });
-
     this.eventService.getEventInfo(this.event.id).subscribe({
-      // next: Der Wert kam erfolgreich an!
       next: (serverInfo) => {
         this.event = JSON.parse(JSON.stringify(serverInfo));
         this.locationService.getLocationInfo(this.event.location).subscribe({
-          // next: Der Wert kam erfolgreich an!
           next: (serverInfo) => {
             this.location = JSON.parse(JSON.stringify(serverInfo));
             const marker = Leaflet.marker([this.location.coordinates_lat, this.location.coordinates_lng], { title: this.location.name });
             marker.bindPopup(this.location.name);
             this.layers.push(marker);
             this.options.center = new Leaflet.LatLng(this.location.coordinates_lat, this.location.coordinates_lng);
+            // guarantees everything is loaded
             this.isCenterSet = true;
           },
           error: (err) => {
@@ -65,7 +72,11 @@ export class EventDetailsComponent implements OnInit {
     });
   }
 
-  goToPayment(event: EventModel): void {
-    this.router.navigate(['events/event-payment', event]);
+  /**
+   * WIP
+   * @param event 
+   */
+  public goToPayment(event: EventModel): void {
+    this.router.navigate(['events', event.id]);
   }
 }

@@ -13,16 +13,12 @@ export class LoginService {
 
   constructor(private http: HttpClient) { }
 
-  public isLoggedIn(): boolean {
-    return this.loggedIn;
-  }
-
-  // .pipe(shareReplay()) verhindert dass mehrere subscribe Aufrufe mehrere Request auslöst.
+  /**
+   * If there is no error from backend we can set loggedIn and authChecked to true
+   * @returns Validation status (+ error)
+   */
   public checkAuth(): Observable<JSON> {
-    const authResult = this.http.get<JSON>('/api/verify', /*{
-      email: this.email,
-      session_id: this.session_id
-    }*/).pipe(shareReplay());
+    const authResult = this.http.get<JSON>('/api/verify').pipe(shareReplay());
     authResult.subscribe({
       next: () => {
         this.loggedIn = true;
@@ -37,6 +33,12 @@ export class LoginService {
     return authResult;
   }
 
+  /**
+   * Sending email and password to backend
+   * @param email 
+   * @param password 
+   * @returns JSON with session_id, email, start_date
+   */
   public login(email: string, password: string): Observable<JSON> {
     const loginResult = this.http.post<JSON>('/api/login', {
       email: email,
@@ -55,11 +57,21 @@ export class LoginService {
     return loginResult;
   }
 
-
+  /**
+   * Sending register data to backend
+   * @param first_name 
+   * @param last_name 
+   * @param street 
+   * @param house_number 
+   * @param postal_number 
+   * @param city 
+   * @param email 
+   * @param password 
+   * @returns Validation status (+ error)
+   */
   public register(first_name: string, last_name: string, street: string,
     house_number: string, postal_number: number, city: string, email: string,
     password: string): Observable<JSON> {
-
     const registerResult = this.http.post<JSON>('/api/register', {
       email: email,
       password: password,
@@ -70,11 +82,7 @@ export class LoginService {
       city: city,
       postal_number: postal_number
     }).pipe(shareReplay());
-
     registerResult.subscribe({
-      next: () => {
-        this.loggedIn = false;
-      },
       error: (err) => {
         console.log(err);
       }
@@ -82,15 +90,15 @@ export class LoginService {
     return registerResult;
   }
 
-
-  // probably works?
+  /**
+   * Sending session to backend
+   * @returns Validation status (+ error)
+   */
   public logout(): Observable<JSON> {
-
     const logoutResult = this.http.post<JSON>('/api/logout', {
       session_id: this.session_id,
       email: this.email
     }).pipe(shareReplay());
-
     logoutResult.subscribe({
       next: () => {
         this.loggedIn = false;
@@ -100,7 +108,6 @@ export class LoginService {
         console.log(err);
       }
     });
-
     return logoutResult;
   }
 }

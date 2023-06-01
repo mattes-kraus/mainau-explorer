@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { UpdateService } from 'src/app/services/update.service';
-import { ProfileService, ProfileInfo } from 'src/app/services/profile.service';
+import { ProfileService } from 'src/app/services/profile.service';
+import { User } from 'src/app/models/user';
 
 @Component({
   templateUrl: './name.component.html',
@@ -10,16 +11,16 @@ import { ProfileService, ProfileInfo } from 'src/app/services/profile.service';
 
 export class NameComponent implements OnInit {
 
-  public info?: ProfileInfo;
+  public info?: User;
   public firstName = '';
   public lastName = '';
   public error_status = [false, false];
+  public errorMessage = '';
+  public button_disabled = true;
 
   constructor(private router: Router, public updateService: UpdateService, private profileService: ProfileService) { }
 
   ngOnInit(): void {
-    console.log('NamePage initialized');
-
     this.profileService.getProfileInfo().subscribe({
 
       // next: Der Wert kam erfolgreich an!
@@ -60,16 +61,16 @@ export class NameComponent implements OnInit {
 
   save(): void {
 
-    if (this.error_status.every( v => !v )) {
+    if (this.error_status.every(v => !v)) {
 
       this.updateService.updateFirstName(this.firstName).subscribe({
-        next:(value) => {
+        next: (value) => {
           console.log(value);
         }
       });
-  
+
       this.updateService.updateLastName(this.lastName).subscribe({
-        next:(value) => {
+        next: (value) => {
           console.log(value);
         }
       });
@@ -88,13 +89,38 @@ export class NameComponent implements OnInit {
   firstNameCheck(): void {
 
     const firstNameRegex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
-    this.error_status[0] = !firstNameRegex.test(this.firstName);
+    if (!firstNameRegex.test(this.firstName)) {
+      this.error_status[0] = true;
+      this.errorMessage = 'Vorname nicht valide.';
+    }
+    else {
+      this.error_status[0] = false;
+      this.errorMessage = '';
+    }
+    this.checkReady();
   }
 
   lastNameCheck(): void {
-    const lastNameRegexRegex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
-    this.error_status[1] = !lastNameRegexRegex.test(this.lastName);
+    const lastNameRegex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
+    if (!lastNameRegex.test(this.lastName)) {
+      this.error_status[1] = true;
+      this.errorMessage = 'Nachname nicht valide.';
+    }
+    else {
+      this.error_status[1] = false;
+      this.errorMessage = '';
+    }
+    this.checkReady();
   }
 
+  checkReady(): void {
+    if (!this.error_status[0] && !this.error_status[1] && this.firstName.length > 0 && this.lastName.length > 0) {
+      this.errorMessage = '';
+      this.button_disabled = false;
+    }
+    else {
+      this.button_disabled = true;
+    }
+  }
 
 }
