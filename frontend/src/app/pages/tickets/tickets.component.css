@@ -1,0 +1,9 @@
+.scrollable-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.ticket {
+    border: 1px solid #ccc;
+}

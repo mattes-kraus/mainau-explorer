@@ -31,6 +31,7 @@ import { HelenMagelComponent } from './components/helen-magel/helen-magel.compon
 import { AnnalenaGerweckComponent } from './components/annalena-gerweck/annalena-gerweck.component';
 import { JonasSchmidtComponent } from './components/jonas-schmidt/jonas-schmidt.component';
 import { RegisterComponent } from './pages/register/register.component';
+import { TicketComponent } from './pages/tickets/tickets.component';
 /**
  *  Hier definieren wir eine Funktion, die wir später (Zeile 43ff) dem Router übergeben.
  *  Damit fangen wir ab, falls ein Benutzer nicht eingeloggt ist,
@@ -113,7 +114,8 @@ const routes: Routes = [
     // die Route sperren, falls der Benutzer nicht eingeloggt ist.
     { path: 'map', component: MapComponent, canActivate: [loginGuard] },
     { path: 'events', component: TodoComponent, canActivate: [loginGuard] },
-    { path: 'tickets', component: TodoComponent, canActivate: [loginGuard] },
+
+    { path: 'tickets', component: TicketComponent, canActivate: [loginGuard] },
 
     // Routen können auch geschachtelt werden, indem der "Child" Eigenschaft der
     // Route nochmals ein paar Routen übergeben werden.

@@ -47,6 +47,8 @@ export class RegisterComponent implements OnInit {
       this.house_number, Number(this.postal_number), this.city, this.email, this.password,
       this.password_again).subscribe({
         next: () => {
+          // test
+          console.log('registercomponent.ts: '+this.password);
           this.errorMessage = '';
 
           // after successful registration -> login

@@ -173,6 +173,8 @@ export class ApiController {
     const house_number = request.body.house_number;
     const city = request.body.city;
     const postal_number = request.body.postal_number;
+    //test
+    console.log('PostRegisterUser: ' + password);
 
     //assume all userInfo is correct
     try {
@@ -508,7 +510,43 @@ export class ApiController {
     }
   }
 
-  public async test(request:Request, response:Response){
+  // Returns a list of Events the user bought tickets for
+  public async getUserEvents(request: Request, response: Response): Promise<void> {
+    try {
+      const db = new MyDatabase();
+      const s_id = request.cookies.session_id;
+      const email = request.cookies.email;
+      //const email = 'popo@po.po';
+
+      if (await db.validateSessionID(email, s_id)) {
+        const userOrders = await db.getUserOrders(email);
+        if (userOrders !== null) { 
+
+          const userEvents: JSON[] = Array(userOrders.length);
+          for (let i = 0; i < userOrders.length; i++) {
+            const event_id = JSON.parse(JSON.stringify(userOrders[i])).event_id;
+            console.log(event_id);
+            const event = await db.getEvent(event_id);
+            userEvents[i] = event;
+            console.log(event);
+          }
+        
+          response.status(200);
+          response.send(userEvents);
+
+        } else {
+          response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
+        }
+      } else {
+        response.status(401).json({ valid: false, 'error': { code: 'invalid_session', message: 'Session token is invalid or has expired.' } });
+      }
+    } catch (error) {
+      console.log(error);
+      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
+    }
+  }
+
+  public async test(request: Request, response: Response) {
     const code = request.body.code;
     const m = request.body.email;
     const pw = request.body.password;

@@ -407,6 +407,8 @@ export class MyDatabase {
      */
     public async insertUser(email: string, pw: string, f_name: string, l_name: string,
         street: string, house_number: number, city: string, postal_number: number): Promise<boolean> {
+        // test
+        console.log('insertUser 1: ' + pw);
 
         if (!email || !this.passwordChecker(pw)) {
             return false; // dont insert if password is invalid
@@ -414,7 +416,7 @@ export class MyDatabase {
 
         const email_cf = email.toLowerCase();
         const hash = bcrypt.hashSync(pw, 10); // hash the password
-        
+
         try {
             const out = await this.User.create({
                 email: email_cf,
@@ -545,6 +547,41 @@ export class MyDatabase {
         }
     }
 
+    // returns a list of orders (JSON objects) based on the email of a user 
+    public async getUserOrders(email: string): Promise<JSON[]> {
+        try {
+            const orders = await this.Orders.findAll({
+                where: {
+                    email: {
+                        [Op.eq]: email,
+                    },
+                },
+            });
+
+            // Convert the Sequelize models to JSON objects
+            const ordersData = orders.map((order: any) => order.toJSON());
+
+            return ordersData;
+        } catch (error) {
+            console.error(error);
+            throw new Error('Error retrieving orders.');
+        }
+    }
+
+    // returns an event (JSON object) given the event_id
+    public getEvent = async (event_id: number): Promise<JSON> => {
+        try {
+            const event = await this.Event.findByPk(event_id);
+            if (!event) {
+                throw new Error('Event not found.');
+            }
+            return event.toJSON();
+        } catch (error) {
+            console.error('Unable to query the database:', error);
+            throw new Error('Error retrieving event.');
+        }
+    };
+
     private initDb = async () => {
         // Bitte Doku durchlesen: https://sequelize.org/docs/v6/
         try {
@@ -558,7 +595,9 @@ export class MyDatabase {
             console.error('Unable to connect to the database:', error);
         }
     };
+
 }
+
 
 /* --------------------- Hier endet db --------------------------------------------- */
 

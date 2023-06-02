@@ -39,7 +39,7 @@ CREATE TABLE users (
 );
 
 CREATE TABLE orders (
-    id serial NOT NULL PRIMARY KEY,
+    id serial PRIMARY KEY,
     email character varying(255),
     event_id integer NOT NULL,
     date TIMESTAMP
