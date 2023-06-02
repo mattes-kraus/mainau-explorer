@@ -9,10 +9,10 @@
             <app-user-input [error]="error_status[0]" style="width: 49%" label="Vorname" type="text" [(text)]="firstName" (input)="firstNameCheck()"></app-user-input>
             <app-user-input [error]="error_status[1]" style="width: 49%" label="Nachname" type="text" [(text)]="lastName" (input)="lastNameCheck()"></app-user-input>
         </div>
-        
+        <div class="flex-container">
         <button class="btn" mat-flat-button color="accent" (click)="cancel()">Abbrechen</button>
         <button class="btn" mat-flat-button color="accent" (click)="save()"[disabled]="button_disabled">Speichern</button>
-
+        </div>
     <br />
 
         <span id="err_message_span" style="font-size: 14px; color:red;" [innerHTML]="errorMessage"> </span>

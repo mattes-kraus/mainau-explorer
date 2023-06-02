@@ -89,13 +89,13 @@ export class NameComponent implements OnInit {
   firstNameCheck(): void {
 
     const firstNameRegex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
-    this.error_status[0] = !firstNameRegex.test(this.firstName);
+    this.error_status[0] = !firstNameRegex.test(this.firstName) || (this.firstName.length>60);
     this.checkReady();
   }
 
   lastNameCheck(): void {
     const lastNameRegex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
-    this.error_status[1] = !lastNameRegex.test(this.lastName);
+    this.error_status[1] = !lastNameRegex.test(this.lastName) || (this.lastName.length>60);
     this.checkReady();
   }
 

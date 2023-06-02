@@ -15,9 +15,10 @@
             <app-user-input [error]="error_status[3]" style="width: 69%" label="Stadt" type="text" [(text)]="city" (input)="cityCheck()"></app-user-input>
         </div>
 
+        <div class="flex-container">
         <button class="btn" mat-flat-button color="accent" (click)="cancel()">Abbrechen</button>
         <button class="btn" mat-flat-button color="accent" (click)="save()"[disabled]="button_disabled">Speichern</button>
-
+        </div>
     <br />
 
         <span id="err_message_span" style="font-size: 14px; color:red;" [innerHTML]="errorMessage"> </span>

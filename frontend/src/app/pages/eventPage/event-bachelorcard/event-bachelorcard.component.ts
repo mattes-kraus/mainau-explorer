@@ -39,25 +39,25 @@ export class EventBachelorcardComponent implements OnInit{
 
   nameCheck(): void {
     const nameRegex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
-    this.error_status[0] = !nameRegex.test(this.name);
+    this.error_status[0] = !nameRegex.test(this.name) || (this.name.length>60);
     this.checkReadyToTransfer();
   }
 
   cardNumberCheck(): void {
     const cardNumberRegex = /^(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|6(?:011|5[0-9][0-9])[0-9]{12}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|(?:2131|1800|35\d{3})\d{11})$/;
-    this.error_status[3] = !cardNumberRegex.test(this.card_number);
+    this.error_status[3] = !cardNumberRegex.test(this.card_number) || (this.card_number.length>60);
     this.checkReadyToTransfer();
   }
 
   checkDigitCheck(): void {
     const checkDigitRegex = /^\b\d{15,16}\b$/;
-    this.error_status[3] = !checkDigitRegex.test(this.card_number);
+    this.error_status[3] = !checkDigitRegex.test(this.check_digit) || (this.check_digit.length>60);
     this.checkReadyToTransfer();
   }
 
   dateCheck(): void {
     const dateRegex = /^(0[1-9]|1[0-2])\/([0-9]{2})$/;
-    this.error_status[3] = !dateRegex.test(this.date);
+    this.error_status[3] = !dateRegex.test(this.date) || (this.date.length>60);
     this.checkReadyToTransfer();
   }
 

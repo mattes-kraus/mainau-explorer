@@ -52,25 +52,25 @@ export class RegisterComponent {
 
   firstNameCheck(): void {
     const firstNameRegex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
-    this.error_status[0] = !firstNameRegex.test(this.first_name);
+    this.error_status[0] = !firstNameRegex.test(this.first_name) || (this.first_name.length>60);
     this.checkReadyToRegister();
   }
 
   lastNameCheck(): void {
     const lastNameRegexRegex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
-    this.error_status[1] = !lastNameRegexRegex.test(this.last_name);
+    this.error_status[1] = !lastNameRegexRegex.test(this.last_name)|| (this.last_name.length>60);
     this.checkReadyToRegister();
   }
 
   streetCheck(): void {
     const streetRegex = /^[a-zA-Z0-9àáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
-    this.error_status[2] = !streetRegex.test(this.street);
+    this.error_status[2] = !streetRegex.test(this.street)|| (this.street.length>60);
     this.checkReadyToRegister();
   }
 
   houseNumberCheck(): void {
     const houseNumberRegex = /^[1-9][a-zA-Z0-9]*$/;
-    this.error_status[3] = !houseNumberRegex.test(this.house_number);
+    this.error_status[3] = !houseNumberRegex.test(this.house_number)|| (this.house_number.length>60);
     this.checkReadyToRegister();
   }
 
@@ -81,23 +81,23 @@ export class RegisterComponent {
 
   cityCheck(): void {
     const cityRegex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
-    this.error_status[5] = !cityRegex.test(this.city);
+    this.error_status[5] = !cityRegex.test(this.city)|| (this.city.length>60);
     this.checkReadyToRegister();
   }
 
   emailCheck(): void {
-    this.error_status[6] = !validate(this.email);
+    this.error_status[6] = !validate(this.email)|| (this.email.length>60);
     this.checkReadyToRegister();
   }
 
   passwordCheck(): void {
-    this.error_status[7] = (this.password.length < 8) || (this.password_again !== '' && this.password !== this.password_again);
+    this.error_status[7] = (this.password.length < 8) || (this.password_again !== '' && this.password !== this.password_again) || (this.password.length>60);
     this.error_status[8] = (this.password_again !== '' && this.password !== this.password_again);
     this.checkReadyToRegister();
   }
 
   passwordAgainCheck(): void {
-    this.error_status[7] = (this.password !== this.password_again) || !(this.password.length > 7);
+    this.error_status[7] = (this.password !== this.password_again) || !(this.password.length > 7) || (this.password.length>60);
     this.error_status[8] = (this.password !== this.password_again);
     this.checkReadyToRegister();
   }
@@ -140,7 +140,7 @@ export class RegisterComponent {
       this.button_disabled = true;
     }
     else if (this.error_status[7]) {
-      this.errorMessage = 'Passwortlänge muss mind. 8 sein.';
+      this.errorMessage = 'Passwortlänge muss zwischen 8 und 50 sein.';
       this.button_disabled = true;
     }
     else if ((this.first_name === '') || (this.last_name === '') || (this.street === '')

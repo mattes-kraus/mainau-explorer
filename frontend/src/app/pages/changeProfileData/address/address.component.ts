@@ -104,13 +104,13 @@ export class AddressComponent implements OnInit {
 
   streetCheck(): void {
     const streetRegex = /^[a-zA-Z0-9àáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
-    this.error_status[0] = !streetRegex.test(this.street);
+    this.error_status[0] = !streetRegex.test(this.street) || (this.street.length>60);
     this.checkReady();
   }
 
   houseNumberCheck(): void {
     const houseNumberRegex = /^[1-9][a-zA-Z0-9]*$/;
-    this.error_status[1] = !houseNumberRegex.test(this.houseNr);
+    this.error_status[1] = !houseNumberRegex.test(this.houseNr) || (this.houseNr.length>60);
     this.checkReady();
   }
 
@@ -122,7 +122,7 @@ export class AddressComponent implements OnInit {
 
   cityCheck(): void {
     const cityRegex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
-    this.error_status[3] = !cityRegex.test(this.city);
+    this.error_status[3] = !cityRegex.test(this.city) || (this.city.length>60);
     this.checkReady();
   }
 
@@ -137,7 +137,7 @@ export class AddressComponent implements OnInit {
       this.button_disabled = true;
     }
     else if(this.error_status[1]){
-      this.errorMessage = 'Hausnummer muss mit Zahl anfangen und darf keine Leerzeichen enthalten.';
+      this.errorMessage = 'Hausnummer muss mit Zahl anfangen, darf keine Leerzeichen enthalten und nicht zu lang sein.';
       this.button_disabled = true;
     }
     else if(this.error_status[2]){
