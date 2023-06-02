@@ -1,0 +1,32 @@
+<div class="page-container">
+    <h1 [innerHTML]="this.event.title"> </h1>
+    <div class="provider">
+        <img src="/assets/payment/swpsafe.png" />
+    </div>
+    <div class="scrollable-container">
+        <div class="border">
+
+            <table class="profile" style="width:100%">
+                <tr class="bottomLine">
+                    Ticketanzahl
+                </tr>
+                <tr class="bottomLine">
+                    <td style="font-weight: 550">1x Erwachsen (pro Person <span [innerHTML]="this.event.price"></span> )</td>
+                </tr>
+                    Gesamtkosten: <span [innerHTML]="this.event.price"></span>
+            </table>
+        </div>
+        <div class="flex-container">
+            <app-user-input [error]="error_status[0]" style= width:100% label="Code eingeben" type="text" [(text)]="code"
+                (input)="codeCheck()"></app-user-input>
+        </div>
+
+        <div class="center">
+            <span id="err_message_span" style="font-size: 14px; color:red;" [innerHTML]="errorMessage"> </span>
+
+            <button class="transfer-btn" mat-flat-button color="accent" [disabled]="button_disabled" (click)="transfer(event)">Jetzt Kaufen</button>
+             <button class="back-btn" mat-flat-button (click)="goToPayment(this.event)">Abbrechen</button>
+        </div>
+    </div>
+</div>
+

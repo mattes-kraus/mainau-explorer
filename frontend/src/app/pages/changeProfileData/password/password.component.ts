@@ -47,6 +47,9 @@ export class PasswordComponent {
     }
 
     passwordCheck(): void {
+        this.error_status[1] = (this.newPw1.length < 8) || (this.newPw2 !== '' && this.newPw1 !== this.newPw2);
+        this.error_status[2] = (this.newPw2 !== '' && this.newPw1 !== this.newPw2);
+        /** 
         if (this.newPw1.length < 8) {
             this.error_status[1] = true;
             this.errorMessage = 'Passwortlänge muss mind. 8 sein.';
@@ -61,10 +64,16 @@ export class PasswordComponent {
             this.error_status[2] = false;
             this.errorMessage = '';
         }
+        */
         this.checkReady();
     }
 
     passwordAgainCheck(): void {
+
+        this.error_status[1] = (this.newPw1 !== this.newPw2) || !(this.newPw1.length > 7);
+        this.error_status[2] = (this.newPw1 !== this.newPw2);
+
+        /** 
         if (this.newPw1.length < 8) {
             this.error_status[1] = true;
             this.errorMessage = 'Passwortlänge muss mind. 8 sein.';
@@ -79,6 +88,7 @@ export class PasswordComponent {
             this.error_status[2] = false;
             this.errorMessage = '';
         }
+        */
         this.checkReady();
     }
 
@@ -87,6 +97,14 @@ export class PasswordComponent {
             this.errorMessage = '';
             this.button_disabled = false;
         }
+        else if (this.error_status[1] && !this.error_status[2]) {
+            this.errorMessage = 'Passwortlänge muss mind. 8 sein.'; 
+            this.button_disabled = true;
+          }
+        else if (this.error_status[2]) {
+            this.errorMessage = 'Passwörter stimmen nicht überein.';
+            this.button_disabled = true;
+          }
         else {
             this.button_disabled = true;
         }

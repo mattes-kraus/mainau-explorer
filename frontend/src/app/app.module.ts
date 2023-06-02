@@ -35,6 +35,10 @@ import { AnnalenaGerweckComponent } from './components/annalena-gerweck/annalena
 import { ArissaPowellTeraoComponent } from './components/arissa-powell-terao/arissa-powell-terao.component';
 
 import { LoginService } from './services/login.service';
+import { EventBachelorcardComponent } from './pages/eventPage/event-bachelorcard/event-bachelorcard.component';
+import { EventHcipalComponent } from './pages/eventPage/event-hcipal/event-hcipal.component';
+import { EventSwpsafeComponent } from './pages/eventPage/event-swpsafe/event-swpsafe.component';
+import { EventSuccessComponent } from './pages/eventPage/event-success/event-success.component';
 
 /**
  * This Login Guard checks if user is authentificated, if not it tries to get them authenticated
@@ -105,6 +109,10 @@ const routes: Routes = [
     { path: 'events', component: EventsComponent, canActivate: [loginGuard] },
     { path: 'events/:id', component: EventDetailsComponent, canActivate: [loginGuard] },
     { path: 'events/:id/payment', component: EventPaymentComponent, canActivate: [loginGuard] },
+    { path: 'events/:id/payment/bachelorcard', component: EventBachelorcardComponent, canActivate: [loginGuard] },
+    { path: 'events/:id/payment/hcipal', component: EventHcipalComponent, canActivate: [loginGuard] },
+    { path: 'events/:id/payment/swpsafe', component: EventSwpsafeComponent, canActivate: [loginGuard] },
+    { path: 'events/:id/payment/success', component: EventSuccessComponent, canActivate: [loginGuard] },
 
     { path: 'tickets', component: TodoComponent, canActivate: [loginGuard] },
 
@@ -137,7 +145,11 @@ const routes: Routes = [
         BjarneKlarComponent,
         HelenMagelComponent,
         AnnalenaGerweckComponent,
-        ArissaPowellTeraoComponent
+        ArissaPowellTeraoComponent,
+        EventBachelorcardComponent,
+        EventHcipalComponent,
+        EventSwpsafeComponent,
+        EventSuccessComponent
     ],
     imports: [
         RouterModule.forRoot(routes),

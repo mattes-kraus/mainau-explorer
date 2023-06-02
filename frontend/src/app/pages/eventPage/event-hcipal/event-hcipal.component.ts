@@ -1,0 +1,75 @@
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { EventModel } from 'src/app/models/event';
+import { EventService } from 'src/app/services/event.service';
+
+@Component({
+  templateUrl: './event-hcipal.component.html',
+  styleUrls: ['./event-hcipal.component.css']
+})
+export class EventHcipalComponent implements OnInit {
+
+  public event: EventModel;
+  public button_disabled = true;
+  public email = '';
+  public password = '';
+  public error_status = [false, false];
+  public errorMessage = '';
+
+  constructor(private route: ActivatedRoute, private eventService: EventService, private router: Router) {
+    const errorJson = '{ "title": "error", "description_html":"<p> Something went wrong, couldn\'t find Detail Page" }';
+    this.event = JSON.parse(errorJson);
+  }
+
+  ngOnInit(): void {
+    this.route.params.subscribe(params => {
+      this.event = JSON.parse(JSON.stringify(params));
+    });
+    this.eventService.getEventInfo(this.event.id).subscribe({
+      next: (serverInfo) => {
+        this.event = JSON.parse(JSON.stringify(serverInfo));
+      },
+      error: (err) => {
+        console.error(err);
+      }
+    });
+  }
+
+  emailCheck(): void {
+    //[TODO] richtiger passwort check, falls notwendig
+    //const nameRegex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
+    //this.error_status[0] = !nameRegex.test(this.email);
+    this.checkReadyToTransfer();
+  }
+
+  passwordCheck(): void {
+    //[TODO] richtiger passwort check, falls notwendig
+    //const cardNumberRegex = /^(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|6(?:011|5[0-9][0-9])[0-9]{12}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|(?:2131|1800|35\d{3})\d{11})$/;
+    //this.error_status[3] = !cardNumberRegex.test(this.password);
+    this.checkReadyToTransfer();
+  }
+
+  public goToPayment(event: EventModel): void {
+    this.router.navigate(['events', event.id,'payment']);
+  }
+
+  checkReadyToTransfer(): void {
+    if (this.error_status[0]) {
+      this.errorMessage = 'Email nicht valide.';
+      this.button_disabled = true;
+    }
+    else if (this.error_status[1]) {
+      this.errorMessage = 'Passwort nicht valide.';
+      this.button_disabled = true;
+    }
+    else if ((this.email === '') || (this.password === '')) {
+      this.errorMessage = '';
+      this.button_disabled = true;
+    }
+    else {
+      this.errorMessage = '';
+      this.button_disabled = false;
+    }
+  }
+
+}

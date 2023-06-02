@@ -104,53 +104,25 @@ export class AddressComponent implements OnInit {
 
   streetCheck(): void {
     const streetRegex = /^[a-zA-Z0-9àáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
-    if (!streetRegex.test(this.street)) {
-      this.error_status[0] = true;
-      this.errorMessage = 'Straße nicht valide.';
-    }
-    else {
-      this.error_status[0] = false;
-      this.errorMessage = '';
-    }
+    this.error_status[0] = !streetRegex.test(this.street);
     this.checkReady();
   }
 
   houseNumberCheck(): void {
     const houseNumberRegex = /^[1-9][a-zA-Z0-9]*$/;
-    if (!houseNumberRegex.test(this.houseNr)) {
-      this.error_status[1] = true;
-      this.errorMessage = 'Hausnummer muss mit Zahl anfangen und darf keine Leerzeichen enthalten.';
-    }
-    else {
-      this.error_status[1] = false;
-      this.errorMessage = '';
-    }
+    this.error_status[1] = !houseNumberRegex.test(this.houseNr);
     this.checkReady();
   }
 
   plzCheck(): void {
     const plzRegex = /^[1-9][0-9]{4}$/;
-    if (!plzRegex.test(this.postalNr)) {
-      this.error_status[2] = true;
-      this.errorMessage = 'PLZ muss 5 Zahlen haben.';
-    }
-    else {
-      this.error_status[2] = false;
-      this.errorMessage = '';
-    }
+    this.error_status[2] = !plzRegex.test(this.postalNr);
     this.checkReady();
   }
 
   cityCheck(): void {
     const cityRegex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
-    if (!cityRegex.test(this.city)) {
-      this.error_status[3] = true;
-      this.errorMessage = 'Ort nicht valide.';
-    }
-    else {
-      this.error_status[3] = false;
-      this.errorMessage = '';
-    }
+    this.error_status[3] = !cityRegex.test(this.city);
     this.checkReady();
   }
 
@@ -160,8 +132,25 @@ export class AddressComponent implements OnInit {
       this.errorMessage = '';
       this.button_disabled = false;
     }
+    else if(this.error_status[0]){
+      this.errorMessage = 'Straße nicht valide.';
+      this.button_disabled = true;
+    }
+    else if(this.error_status[1]){
+      this.errorMessage = 'Hausnummer muss mit Zahl anfangen und darf keine Leerzeichen enthalten.';
+      this.button_disabled = true;
+    }
+    else if(this.error_status[2]){
+      this.errorMessage = 'PLZ muss 5 Zahlen haben.';
+      this.button_disabled = true;
+    }
+    else if(this.error_status[3]){
+      this.errorMessage = 'Ort nicht valide.';
+      this.button_disabled = true;
+    }
     else {
       this.button_disabled = true;
+      this.errorMessage = '';
     }
   }
 }

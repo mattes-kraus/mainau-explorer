@@ -89,27 +89,13 @@ export class NameComponent implements OnInit {
   firstNameCheck(): void {
 
     const firstNameRegex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
-    if (!firstNameRegex.test(this.firstName)) {
-      this.error_status[0] = true;
-      this.errorMessage = 'Vorname nicht valide.';
-    }
-    else {
-      this.error_status[0] = false;
-      this.errorMessage = '';
-    }
+    this.error_status[0] = !firstNameRegex.test(this.firstName);
     this.checkReady();
   }
 
   lastNameCheck(): void {
     const lastNameRegex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
-    if (!lastNameRegex.test(this.lastName)) {
-      this.error_status[1] = true;
-      this.errorMessage = 'Nachname nicht valide.';
-    }
-    else {
-      this.error_status[1] = false;
-      this.errorMessage = '';
-    }
+    this.error_status[1] = !lastNameRegex.test(this.lastName);
     this.checkReady();
   }
 
@@ -118,7 +104,16 @@ export class NameComponent implements OnInit {
       this.errorMessage = '';
       this.button_disabled = false;
     }
+    else if(this.error_status[0]){
+      this.errorMessage = 'Vorname nicht valide.';
+      this.button_disabled = true;
+    }
+    else if(this.error_status[1]){
+      this.errorMessage = 'Nachname nicht valide.';
+      this.button_disabled = true;
+    }
     else {
+      this.errorMessage = '';
       this.button_disabled = true;
     }
   }
