@@ -39,13 +39,16 @@ CREATE TABLE users (
 );
 
 CREATE TABLE orders (
-    id serial NOT NULL PRIMARY KEY,
+    id serial PRIMARY KEY,
     email character varying(255),
     event_id integer NOT NULL,
     date TIMESTAMP
 );
 
-INSERT INTO users VALUES ('t@est.de', 'myPw', 'mattes', 'kraus', 'superstreet', '1a', 'Kn', 78462);
+INSERT INTO orders VALUES ('popo@po.po', 1, TIMESTAMP('2023-01-01')) -- tickets test
+INSERT INTO orders VALUES ('popo@po.po', 2, TIMESTAMP('2023-01-01')) -- tickets test
+
+INSERT INTO users VALUES ('t@t.t', 'tttttttt', 't', 't', 't', '1', 't', 11111)
 
 INSERT INTO locations (name, coordinates_lat, coordinates_lng, picture, description, description_html)
 VALUES
