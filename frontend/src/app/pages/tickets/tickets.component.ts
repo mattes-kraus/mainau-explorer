@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { LoginService } from 'src/app/services/login.service';
 import { TicketService, Tickets, Events } from 'src/app/services/tickets.service';
+import { BrowserModule } from '@angular/platform-browser';
 
 @Component({
     templateUrl: './tickets.component.html',
@@ -17,7 +18,6 @@ export class TicketComponent implements OnInit {
         console.log('LandingPage initialized!');
         console.log(new Date());
 
-        // Hier: statt 't@est.de' die email des users als Parameter mitgeben (funktioniert es einfach mit "email"?)
         this.ticketService.getUserTickets().subscribe({
 
             // next: Der Wert kam erfolgreich an!
@@ -60,6 +60,19 @@ export class TicketComponent implements OnInit {
 
                 //this.info = serverInfo;
                 console.log(this.infos);
+                // This should probably be done in html, not here (also problem with ng-content):
+                const container = document.getElementById('container');
+                if (container !== null) {
+                    this.infos.forEach(info => {
+                        const child = document.createElement('div');
+                        child.className = 'ticket'; // does not work because of ng-content
+                        child.innerHTML = info.title ;
+                        container.appendChild(child);
+                    });
+                }
+                
+
+
 
             },
             error: (err) => {
@@ -74,7 +87,8 @@ export class TicketComponent implements OnInit {
                         end_date: new Date()
                     }];
 
-            }
+            }            
+
         });
 
     }
@@ -86,5 +100,7 @@ export class TicketComponent implements OnInit {
             }
         });
     }
+
+  
 
 }
