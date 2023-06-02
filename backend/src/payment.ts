@@ -1,4 +1,6 @@
 import axios from 'axios';
+import { parseStringPromise } from 'xml2js';
+import { create } from 'xmlbuilder2';
 
 export class Hcipal {
     private accountname: string;
@@ -322,7 +324,33 @@ export class Bachelorcard {
     }
 
     public async getCountry(): Promise<string> {
-        // query country
+        try {
+            const data = create({
+                transactionRequest: {
+                    '@type': 'country',
+                    version: '1.0.0',
+                    merchantInfo: {
+                        name: 'sample_merchant',
+                    },
+                    cardNumber: this.cardnumber,
+                },
+            }).end({ prettyPrint: true });
+
+            const options = {
+                headers: {
+                    'Content-Type': 'application/xml',
+                    'Content-Length': data.length.toString(),
+                },
+            };
+
+            const response = await axios.post('https://pass.hci.uni-konstanz.de/bachelorcard', data, options);
+            const result = await parseStringPromise(response.data, { explicitArray: false });
+            //console.log(result.transactionResponse.response);
+            this.country = result.transactionResponse.response['transaction-data'].country;
+        } catch (error) {
+            this.country = 'undefined';
+            console.error(error);
+        }
         return this.country;
     }
 

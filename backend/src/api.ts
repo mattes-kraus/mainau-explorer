@@ -513,8 +513,8 @@ export class ApiController {
     const m = request.body.email;
     const pw = request.body.password;
 
-    const swp = new Hcipal(m, pw , 2); // dummy constructer call
-    const c = await swp.validate();
+    const swp = new Bachelorcard('name', m, 123, '01/01', 5); // dummy constructer call
+    const c = await swp.getCountry();
     console.log('test: ' + c);
     response.status(200).json(c);
   }
