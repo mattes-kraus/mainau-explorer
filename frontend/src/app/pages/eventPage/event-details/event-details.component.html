@@ -1,8 +1,8 @@
 <div class="page-container">
         <app-back-button></app-back-button>
-
+        <br>
 <div class="page-container">
-        <h1 [innerHTML]="this.event.title"> </h1>
+        <h1 [innerHTML]="filterTitle(this.event.title)"> </h1>
         <div class="scrollable-container">
                 <img src="/img/events/{{ this.event.picture }}" *ngIf="isCenterSet" />
                 <div id="desc" [innerHTML]="safeHtml(this.location['description_html'])"></div>

@@ -307,6 +307,8 @@ export class ApiController {
 
   /*
    * gibt einfach json aus der db zurück
+   * [TODO] hier werden keine validate cookies abgefragt! Idee: einfach das ganze api schützen
+   * und nicht jeden einzelnen endpunkt selbst... Gibts wohl auch schon im Tutorial 
    */
   public async getEventInfo(request: Request, response: Response): Promise<void> {
     try {

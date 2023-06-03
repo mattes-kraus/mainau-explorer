@@ -72,6 +72,11 @@ export class EventDetailsComponent implements OnInit {
     });
   }
 
+  public filterTitle(title: string): string {
+    const regex = /\((.*?)\)/g;
+    return title.replace(regex, '');
+  }
+
   /**
    * WIP
    * @param event 
