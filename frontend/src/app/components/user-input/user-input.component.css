@@ -20,3 +20,11 @@ input {
 input:focus {
     outline: none;
 }
+
+.label.error {
+    color: red;
+}
+
+input.error {
+    border-color: red;
+}

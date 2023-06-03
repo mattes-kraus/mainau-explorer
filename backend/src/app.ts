@@ -1,16 +1,16 @@
 /**
- *  In dieser Datei konfigurieren wir einen Express Webserver, der es uns ermöglicht,
- *  verschiedene Routen anzugeben und zu programmieren.
- *  Hier verzichten wir auf die Klassendefinition, da diese nicht nötig ist.
+ * In dieser Datei konfigurieren wir einen Express Webserver, der es uns ermöglicht,
+ * verschiedene Routen anzugeben und zu programmieren.
+ * Hier verzichten wir auf die Klassendefinition, da diese nicht nötig ist.
  * 
- *  Weiterführende Links:
- *  https://expressjs.com/en/starter/basic-routing.html
+ * Weiterführende Links:
+ * https://expressjs.com/en/starter/basic-routing.html
  */
-
 import errorHandler from 'errorhandler';
 import express from 'express';
 import path from 'path';
 import cors from 'cors';
+import cookieParser from 'cookie-parser';
 
 import { ApiController } from './api';
 
@@ -27,6 +27,8 @@ app.use(express.urlencoded({ extended: true }));
 // Wir erlauben alle "Cross-Origin Requests". Normalerweise ist man hier etwas strikter, aber für den Softwareprojekt Kurs
 // erlauben wir alles um eventuelle Fehler zu vermeiden.
 app.use(cors({ origin: '*' }));
+// erlaube cookie parsing
+app.use(cookieParser());
 
 /**
  *  API Routen festlegen
@@ -56,15 +58,22 @@ app.use(cors({ origin: '*' }));
  */
 const api = new ApiController();
 app.get('/api', api.getInfo);
-app.get('/api/name', api.getNameInfo);
+/* about us */
 app.get('/api/mattes-kraus', api.getMattesKrausInfo);
 app.get('/api/bjarne-klar', api.getBjarneKlarInfo);
 app.get('/api/arissa-powell-terao', api.getArissaPowellTeraoInfo);
 app.get('/api/helen-magel', api.getHelenMagelInfo);
 app.get('/api/annalena-gerweck', api.getAnnalenaGerweckInfo);
-app.get('/api/jonas-schmidt', api.getJonasSchmidtInfo);
 app.post('/api/name/:id', api.postNameInfo);
 
+/* database */
+app.get('/api/verify', api.getVerifySession);
+app.post('/api/verifyPassword', api.postVerifyPassword);
+app.post('/api/usersGetInfo', api.getUserInfo);
+app.post('/api/users/update', api.updateUserInfo);
+app.post('/api/login', api.postLoginInfo);
+app.post('/api/logout', api.postLogout);
+app.post('/api/register', api.postRegisterUser);
 
 // Falls ein Fehler auftritt, gib den Stack trace aus
 if (process.env.NODE_ENV === 'development') {

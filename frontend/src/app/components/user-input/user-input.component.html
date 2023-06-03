@@ -1,5 +1,5 @@
 <div class="container">
-    <p class="label" *ngIf="label">{{ label }}</p>
+    <p [ngClass]="{'error':error}" class="label" *ngIf="label">{{ label }}</p>
     <!-- ng model change macht event wenn sich der text änderrt, allgemein sind diese () für events-->
-    <input [type]="type" [(ngModel)]="text" (ngModelChange)="onTextChange()">
+    <input [ngClass]="{'error':error}" [type]="type" [(ngModel)]="text" (ngModelChange)="onTextChange()" width="size">
 </div>

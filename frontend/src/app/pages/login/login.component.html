@@ -1,24 +1,20 @@
-<!-- Einige (globale) Klassen, wie 'page-container', sind schon in der 'styles.css' Datei vorgegeben -->
-<div>
+<div class="start">
+    <h1 class="title">Island-Explorer</h1>
+</div>
 
-    <div class="start">
-        <h1 class="title">Island-Explorer</h1>
-        <img src="/assets/start.jpg" />
-    </div>
+<div class="scrollable-container">
+    <img src="/assets/start.jpg" />
 
-    <div class="container scrollable-container">
-        <app-user-input label="Email"></app-user-input>
-        <app-user-input label="Passwort" type="password"></app-user-input>
+    <app-user-input [error]="error_status[0]" label="Email" type="text" [(text)]="email"></app-user-input>
+    <app-user-input [error]="error_status[1]" label="Passwort" type="password" [(text)]="password"></app-user-input>
 
-        <button class="login-btn" mat-flat-button color="accent" (click)="login()">Login</button>
+    <div class="center">
+        <span class="error-message" [innerHTML]="error_message"> </span>
 
-        <div class="info">
-            Noch kein Konto?
-            <a routerLink="/register">Hier registrieren</a>
-        </div>
+        <button class="btn accent" mat-flat-button color="accent" (click)="login()">Login</button>
 
-        <div class="info about">
-            Mehr Informationen <a routerLink="/about">über uns</a>
-        </div>
+        <div class="info">Noch kein Konto? <a routerLink="/register">Hier registrieren</a></div>
+
+        <div class="about">Mehr Informationen <a routerLink="/about">über uns</a></div>
     </div>
 </div>

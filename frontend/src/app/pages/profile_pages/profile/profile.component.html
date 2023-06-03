@@ -1,0 +1,55 @@
+<div class="page-container">
+    <h1>Profil</h1>
+
+    <div class="scrollable-container center">
+
+        <div class="border">
+
+            <table>
+                <tr class="bottom-line">
+                    <td class="highlight">Name</td>
+                    <td>{{ info?.first_name }} {{ info?.last_name }}</td>
+                    <td>
+                        <button class="btn edit" routerLink="name">
+                            <mat-icon>edit</mat-icon>
+                        </button>
+                    </td>
+                </tr>
+                <tr class="bottom-line">
+                    <td class="highlight">Adresse</td>
+                    <td>{{ info?.street }} {{ info?.house_number }}<br>{{ info?.postal_number }} {{ info?.city }}</td>
+                    <td>
+                        <button class="btn edit" routerLink="address">
+                            <mat-icon>edit</mat-icon>
+                        </button>
+                    </td>
+                </tr>
+                <tr class="bottom-line">
+                    <td class="highlight">Email</td>
+                    <td>{{ info?.email }}</td>
+                </tr>
+                <tr>
+                    <td class="highlight">Passwort</td>
+                    <td>{{ censoredPw }}</td>
+                    <td>
+                        <button class="btn edit" routerLink="password">
+                            <mat-icon>edit</mat-icon>
+                        </button>
+                    </td>
+                </tr>
+            </table>
+
+        </div>
+
+        <button class="btn logout" (click)="logout()">
+
+            <div class="btn-layout">
+                <div class="icon">
+                    <mat-icon>logout</mat-icon>
+                </div>
+                <div class="text">Abmelden</div>
+            </div>
+        </button>
+        <div class="about">Mehr Informationen <a routerLink="/about">über uns</a></div>
+    </div>
+</div>

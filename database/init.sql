@@ -15,9 +15,27 @@ CREATE TABLE events (
     end_date date NOT NULL,
     location character varying(255) NOT NULL REFERENCES public.locations (name),
     picture text NOT NULL,
-    price money NOT NULL,
+    price decimal(12,2) NOT NULL,
     description text NOT NULL,
     description_html text NOT NULL
+);
+
+CREATE TABLE sessions (
+    session_id uuid NOT NULL,
+    email character varying(255) PRIMARY KEY,
+    start_date TIMESTAMP,
+    end_date TIMESTAMP
+);
+
+CREATE TABLE users (
+    email character varying(255) PRIMARY KEY,
+    password text NOT NULL,
+    first_name text NOT NULL,
+    last_name text NOT NULL,
+    street text NOT NULL,
+    house_number text NOT NULL,
+    city text NOT NULL,
+    postal_number integer NOT NULL
 );
 
 INSERT INTO locations (name, coordinates_lat, coordinates_lng, picture, description, description_html)
