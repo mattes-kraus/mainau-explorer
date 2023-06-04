@@ -8,7 +8,7 @@
             <table>
                 <tr class="bottom-line">
                     <td class="highlight">Name</td>
-                    <td>{{ info?.first_name }} {{ info?.last_name }}</td>
+                    <td>{{ info.first_name }} {{ info.last_name }}</td>
                     <td>
                         <button class="btn edit" routerLink="name">
                             <mat-icon>edit</mat-icon>
@@ -17,7 +17,7 @@
                 </tr>
                 <tr class="bottom-line">
                     <td class="highlight">Adresse</td>
-                    <td>{{ info?.street }} {{ info?.house_number }}<br>{{ info?.postal_number }} {{ info?.city }}</td>
+                    <td>{{ info.street }} {{ info.house_number }}<br>{{ info.postal_number }} {{ info.city }}</td>
                     <td>
                         <button class="btn edit" routerLink="address">
                             <mat-icon>edit</mat-icon>
@@ -26,7 +26,7 @@
                 </tr>
                 <tr class="bottom-line">
                     <td class="highlight">Email</td>
-                    <td>{{ info?.email }}</td>
+                    <td>{{ info.email }}</td>
                 </tr>
                 <tr>
                     <td class="highlight">Passwort</td>

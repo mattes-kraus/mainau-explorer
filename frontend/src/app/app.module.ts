@@ -21,11 +21,7 @@ import { MapComponent } from './pages/map_pages/map/map.component';
 import { NavigationBarComponent } from './components/navigation-bar/navigation-bar.component';
 import { UserInputComponent } from './components/user-input/user-input.component';
 import { BackButtonComponent } from './components/back-button/back-button.component';
-import { MattesKrausComponent } from './components/about_us/mattes-kraus/mattes-kraus.component';
-import { BjarneKlarComponent } from './components/about_us/bjarne-klar/bjarne-klar.component';
-import { HelenMagelComponent } from './components/about_us/helen-magel/helen-magel.component';
-import { AnnalenaGerweckComponent } from './components/about_us/annalena-gerweck/annalena-gerweck.component';
-import { ArissaPowellTeraoComponent } from './components/about_us/arissa-powell-terao/arissa-powell-terao.component';
+import { AboutUsComponent } from './components/about-us/about-us.component';
 
 import { LoginService } from './services/login.service';
 
@@ -112,11 +108,7 @@ const routes: Routes = [
         NavigationBarComponent,
         UserInputComponent,
         BackButtonComponent,
-        MattesKrausComponent,
-        BjarneKlarComponent,
-        HelenMagelComponent,
-        AnnalenaGerweckComponent,
-        ArissaPowellTeraoComponent
+        AboutUsComponent
     ],
     imports: [
         RouterModule.forRoot(routes),

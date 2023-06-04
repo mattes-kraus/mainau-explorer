@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
+import { UserError } from 'src/app/models/user';
 import { LoginService } from 'src/app/services/login.service';
-import { validate } from 'email-validator';
+import isEmail from 'validator/lib/isEmail';
 
 @Component({
   templateUrl: './register.component.html'
@@ -17,6 +18,7 @@ export class RegisterComponent {
   public email = '';
   public password = '';
   public password_again = '';
+  public user = UserError;
   public error_status = [false, false, false, false, false, false, false, false, false];
   public error_message = '&nbsp';
   public button_disabled = true;
@@ -29,25 +31,27 @@ export class RegisterComponent {
    * since all other checks are done in frontend
    */
   register(): void {
-    this.loginService.register(this.first_name, this.last_name, this.street,
-      this.house_number, Number(this.postal_number), this.city, this.email, this.password).subscribe({
-        next: () => {
-          this.loginService.login(this.email, this.password).subscribe({
-            next: () => {
-              this.router.navigateByUrl('/map');
-            },
-            error: (err) => {
-              this.router.navigateByUrl('/login');
-              console.error(err);
-            }
-          });
-        },
-        error: (err) => {
+    const { first_name, last_name, street, house_number, postal_number, city, email, password } = this;
+    this.user = { first_name, last_name, street, house_number, postal_number: Number(postal_number), city, email, password };
+    this.loginService.register(this.user).subscribe({
+      next: () => {
+        this.loginService.login(this.email, this.password).subscribe({
+          next: () => this.router.navigateByUrl('/map'),
+          error: () => this.router.navigateByUrl('/login')
+        });
+      },
+      error: (err) => {
+        const errorRegex = /^Error occurred while trying to proxy/;
+        if (errorRegex.test(err.error)) {
+          this.error_status = [true, true, true, true, true, true, true, true, true];
+          this.error_message = 'Backend error.';
+        }
+        else {
           this.error_status[6] = true;
           this.error_message = 'Emailadresse bereits vergeben.';
-          console.error(err);
         }
-      });
+      }
+    });
   }
 
   firstNameCheck(): void {
@@ -86,7 +90,7 @@ export class RegisterComponent {
   }
 
   emailCheck(): void {
-    this.error_status[6] = !validate(this.email) || this.email.length > 60;
+    this.error_status[6] = !isEmail(this.email) || this.email.length > 60;
     this.checkReadyToRegister();
   }
 

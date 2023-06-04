@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { AboutUsInfo } from '../models/about-us-info';
+import { AboutUs, AboutUsError } from '../models/about-us';
 
 @Injectable({
     providedIn: 'root'
@@ -11,25 +11,25 @@ export class AboutService {
 
     constructor(private http: HttpClient) { }
 
-    public getMattesKrausInfo(): Observable<AboutUsInfo> {
-        return this.http.get<AboutUsInfo>('/api/mattes-kraus');
+    public getMattesKrausInfo(): Observable<AboutUs> {
+        return this.http.get<AboutUs>('/api/mattes-kraus');
     }
 
-    public getBjarneKlarInfo(): Observable<AboutUsInfo> {
-        return this.http.get<AboutUsInfo>('/api/bjarne-klar');
+    public getBjarneKlarInfo(): Observable<AboutUs> {
+        return this.http.get<AboutUs>('/api/bjarne-klar');
     }
 
-    public getHelenMagelInfo(): Observable<AboutUsInfo> {
-        return this.http.get<AboutUsInfo>('/api/helen-magel');
+    public getHelenMagelInfo(): Observable<AboutUs> {
+        return this.http.get<AboutUs>('/api/helen-magel');
     }
 
-    public getAnnalenaGerweckInfo(): Observable<AboutUsInfo> {
-        return this.http.get<AboutUsInfo>('/api/annalena-gerweck');
+    public getAnnalenaGerweckInfo(): Observable<AboutUs> {
+        return this.http.get<AboutUs>('/api/annalena-gerweck');
     }
 
-    public getArissaPowellTeraoInfo(): Observable<AboutUsInfo> {
-        return this.http.get<AboutUsInfo>('/api/arissa-powell-terao');
+    public getArissaPowellTeraoInfo(): Observable<AboutUs> {
+        return this.http.get<AboutUs>('/api/arissa-powell-terao');
     }
 }
 
-export { AboutUsInfo };
+export { AboutUs, AboutUsError };

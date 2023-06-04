@@ -177,8 +177,8 @@ export class ApiController {
   public async postRegisterUser(request: Request, response: Response): Promise<void> {
     const email = request.body.email;
     const password = request.body.password;
-    const f_name = request.body.f_name;
-    const l_name = request.body.l_name;
+    const first_name = request.body.first_name;
+    const last_name = request.body.last_name;
     const street = request.body.street;
     const house_number = request.body.house_number;
     const city = request.body.city;
@@ -187,12 +187,12 @@ export class ApiController {
     //assume all userInfo is correct
     try {
       const db = new MyDatabase();
-      const out = await db.insertUser(email, password, f_name, l_name, street, house_number, city, postal_number);
+      const out = await db.insertUser(email, password, first_name, last_name, street, house_number, city, postal_number);
       if (out) {
         response.status(200).json({ valid: true, 'error': {} });
       } else {
         //datenbankfehler
-        response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
+        response.status(401).json({ valid: false, 'error': { code: 'email_invalid', message: 'email invalid.' } });
       }
     } catch (error) {
       console.log(error);

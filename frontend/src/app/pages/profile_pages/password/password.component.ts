@@ -5,6 +5,7 @@ import { ProfileService } from 'src/app/services/profile.service';
 @Component({
     templateUrl: './password.component.html'
 })
+
 export class PasswordComponent {
     public old_password = '';
     public new_password1 = '';
@@ -21,17 +22,20 @@ export class PasswordComponent {
             next: () => {
                 this.error_status[0] = false;
                 if (this.error_status.every(v => !v)) {
-                    this.profileService.updatePassword(this.new_password1).subscribe({
-                        next: (value) => {
-                            console.log(value);
-                        }
-                    });
+                    this.profileService.updatePassword(this.new_password1).subscribe();
                     this.router.navigate(['/profile']);
                 }
             },
-            error: () => {
-                this.error_status[0] = true;
-                this.error_message = 'Aktuelles Passwort ist falsch.';
+            error: (err) => {
+                const errorRegex = /^Error occurred while trying to proxy/;
+                if (errorRegex.test(err.error)) {
+                    this.error_status = [true, true, true, true, true, true, true, true, true];
+                    this.error_message = 'Backend error.';
+                }
+                else {
+                    this.error_status[0] = true;
+                    this.error_message = 'Aktuelles Passwort ist falsch.';
+                }
             }
         });
     }

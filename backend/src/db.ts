@@ -231,7 +231,7 @@ export class MyDatabase {
      * Email eindeutigkeit wird von der db sicher gestellt, gibt dann false
      * zurück
      */
-    public async insertUser(email: string, pw: string, f_name: string, l_name: string,
+    public async insertUser(email: string, pw: string, first_name: string, last_name: string,
         street: string, house_number: number, city: string, postal_number: number): Promise<boolean> {
         const email_cf = email.toLowerCase();
         const hash = bcrypt.hashSync(pw, 10); // hash the password
@@ -242,8 +242,8 @@ export class MyDatabase {
             const out = await this.User.create({
                 email: email_cf,
                 password: hash,
-                first_name: f_name,
-                last_name: l_name,
+                first_name: first_name,
+                last_name: last_name,
                 street: street,
                 house_number: house_number,
                 city: city,

@@ -5,8 +5,10 @@
 <div class="scrollable-container">
     <img src="/assets/start.jpg" />
 
-    <app-user-input [error]="error_status[0]" label="Email" type="text" [(text)]="email"></app-user-input>
-    <app-user-input [error]="error_status[1]" label="Passwort" type="password" [(text)]="password"></app-user-input>
+    <app-user-input [error]="error_status[0]" label="Email" type="text" [(text)]="email"
+        (input)="removeError()"></app-user-input>
+    <app-user-input [error]="error_status[1]" label="Passwort" type="password" [(text)]="password"
+        (input)="removeError()"></app-user-input>
 
     <div class="center">
         <span class="error-message" [innerHTML]="error_message"> </span>
