@@ -10,26 +10,26 @@ import { ProfileService } from 'src/app/services/profile.service';
 })
 export class ProfileComponent implements OnInit {
   public info: User;
-  public censoredPw?: string;
+  public censoredPw = '●'.repeat(8);
 
   constructor(private router: Router, private loginService: LoginService, private profileService: ProfileService) {
     this.info = UserError;
+
   }
 
   ngOnInit(): void {
     this.profileService.getProfileInfo().subscribe({
       next: (serverInfo) => this.info = {
-        email: JSON.parse(JSON.stringify(serverInfo)).email,
-        password: JSON.parse(JSON.stringify(serverInfo)).password, // will be filled with dummy value from db !!!
-        first_name: JSON.parse(JSON.stringify(serverInfo)).first_name,
-        last_name: JSON.parse(JSON.stringify(serverInfo)).last_name,
-        street: JSON.parse(JSON.stringify(serverInfo)).street,
-        house_number: JSON.parse(JSON.stringify(serverInfo)).house_number,
-        city: JSON.parse(JSON.stringify(serverInfo)).city,
-        postal_number: JSON.parse(JSON.stringify(serverInfo)).postal_number
+        email: serverInfo.email,
+        password: serverInfo.password, // will be filled with dummy value from db !!!
+        first_name: serverInfo.first_name,
+        last_name: serverInfo.last_name,
+        street: serverInfo.street,
+        house_number: serverInfo.house_number,
+        city: serverInfo.city,
+        postal_number: serverInfo.postal_number
       }
     });
-    this.censoredPw = '●'.repeat(8);
   }
 
   logout(): void {

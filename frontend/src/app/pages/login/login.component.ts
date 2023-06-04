@@ -37,6 +37,6 @@ export class LoginComponent {
    */
   removeError(): void {
     this.error_status = [false, false];
-    this.error_message = '';
+    this.error_message = '&nbsp';
   }
 }

@@ -20,28 +20,26 @@ export class NameComponent implements OnInit {
       // next: Der Wert kam erfolgreich an!
       //this.info = serverInfo;
       next: (serverInfo) => {
-        this.first_name = JSON.parse(JSON.stringify(serverInfo)).first_name;
-        this.last_name = JSON.parse(JSON.stringify(serverInfo)).last_name;
+        this.first_name = serverInfo.first_name;
+        this.last_name = serverInfo.last_name;
       },
-      error: (err) => {
-        const errorRegex = /^Error occurred while trying to proxy/;
-        if (errorRegex.test(err.error)) {
-          this.error_status = [true, true];
-          this.error_message = 'Backend error.';
-        }
-        else {
-          this.error_status = [true, true];
-          this.error_message = 'Unerwarteter Fehler.';
-        }
-      }
     });
   }
 
   save(): void {
     if (this.error_status.every(v => !v)) {
       this.profileService.updateFirstName(this.first_name).subscribe();
-      this.profileService.updateLastName(this.last_name).subscribe();
-      this.router.navigate(['/profile']);
+      this.profileService.updateLastName(this.last_name).subscribe({
+        next: () => this.router.navigate(['/profile']),
+        error: (err) => {
+          this.error_status = [true, true];
+          const errorRegex = /^Error occurred while trying to proxy/;
+          if (errorRegex.test(err.error))
+            this.error_message = 'Backend error.';
+          else
+            this.error_message = 'Unerwarteter Fehler.';
+        }
+      });
     }
   }
 

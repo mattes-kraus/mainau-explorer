@@ -22,22 +22,10 @@ export class AddressComponent implements OnInit {
       // next: Der Wert kam erfolgreich an!
       //this.info = serverInfo;
       next: (serverInfo) => {
-        console.log(serverInfo);
         this.street = serverInfo.street;
         this.house_number = serverInfo.house_number;
         this.postal_number = String(serverInfo.postal_number);
         this.city = serverInfo.city;
-      },
-      error: (err) => {
-        const errorRegex = /^Error occurred while trying to proxy/;
-        if (errorRegex.test(err.error)) {
-          this.error_status = [true, true, true, true];
-          this.error_message = 'Backend error.';
-        }
-        else {
-          this.error_status = [true, true, true, true];
-          this.error_message = 'Unerwarteter Fehler.';
-        }
       }
     });
   }
@@ -47,8 +35,17 @@ export class AddressComponent implements OnInit {
       this.profileService.updateStreet(this.street).subscribe();
       this.profileService.updateHouseNumber(this.house_number).subscribe();
       this.profileService.updatePostalNumber(Number(this.postal_number)).subscribe();
-      this.profileService.updateCity(this.city).subscribe();
-      this.router.navigate(['/profile']);
+      this.profileService.updateCity(this.city).subscribe({
+        next: () => this.router.navigate(['/profile']),
+        error: (err) => {
+          this.error_status = [true, true, true, true];
+          const errorRegex = /^Error occurred while trying to proxy/;
+          if (errorRegex.test(err.error))
+            this.error_message = 'Backend error.';
+          else
+            this.error_message = 'Unerwarteter Fehler.';
+        }
+      });
     }
   }
 
