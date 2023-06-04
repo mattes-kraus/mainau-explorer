@@ -3,7 +3,7 @@ body {
     margin: 0;
     font-family: Roboto, "Helvetica Neue", sans-serif;
 
-    
+
     /* Mittels dem -- Prefix können wir in CSS auch Variablen definieren, wie z.B. die Hauptfarben der App */
     /* Da die 'styles.css' global gültig ist, können die hier definierten Variablen in allen Komponenten verwendet werden */
     --mainau-green: #0C4522;
@@ -59,4 +59,67 @@ h1 {
     font-weight: bold;
     text-align: center;
     width: 100%;
+}
+
+
+/*
+* 
+* 
+*  Our css starts here!
+* 
+* 
+*/
+
+
+.highlight {
+    font-weight: bold;
+}
+
+.center {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.about {
+    font-size: 10pt;
+    position: absolute;
+    bottom: 20px;
+    margin-top: 10px;
+}
+
+.info {
+    font-size: 10pt;
+}
+
+.flex-container {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.btn {
+    margin-top: 20px;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 21px;
+}
+
+.accent {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+button .icon {
+    transform: scale(3);
+    width: 20px;
+    margin-right: 40px;
+}
+
+.error-message {
+    font-size: 14px;
+    color: red;
+    text-align: center;
+    margin-top: 10px;
 }

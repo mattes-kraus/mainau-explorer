@@ -25,8 +25,10 @@ import { TodoComponent } from './pages/todo/todo.component';
 
 import { NavigationBarComponent } from './components/navigation-bar/navigation-bar.component';
 import { UserInputComponent } from './components/user-input/user-input.component';
-import { ExampleComponent } from './components/example/example.component';
 import { BackButtonComponent } from './components/back-button/back-button.component';
+import { AboutUsComponent } from './components/about-us/about-us.component';
+
+import { LoginService } from './services/login.service';
 import { MattesKrausComponent } from './components/mattes-kraus/mattes-kraus.component';
 import { JonasSchmidtComponent } from './components/jonas-schmidt/jonas-schmidt.component';
 import { BjarneKlarComponent } from './components/bjarne-klar/bjarne-klar.component';
@@ -49,7 +51,7 @@ import { EventSuccessComponent } from './pages/eventPage/event-success/event-suc
 const loginGuard = (): boolean => {
     const loginService = inject(LoginService);
     const router = inject(Router);
-    if (loginService.authChecked && loginService.loggedIn) {
+    if (loginService.auth_checked && loginService.logged_in) {
         return true;
     }
     loginService.checkAuth().subscribe({
@@ -70,10 +72,10 @@ const loginGuard = (): boolean => {
  * -> Navigating to map page
  * @returns boolean
  */
-const notLoggedInGuard = (): boolean => {
+const notlogged_inGuard = (): boolean => {
     const loginService = inject(LoginService);
     const router = inject(Router);
-    if (loginService.authChecked && loginService.loggedIn) {
+    if (loginService.auth_checked && loginService.logged_in) {
         router.navigate(['/map']);
         return false;
     }
@@ -91,8 +93,8 @@ const notLoggedInGuard = (): boolean => {
 
 const routes: Routes = [
     // These two pages aren't accessible when authenticated
-    { path: 'login', component: LoginComponent, canActivate: [notLoggedInGuard] },
-    { path: 'register', component: RegisterComponent, canActivate: [notLoggedInGuard] },
+    { path: 'login', component: LoginComponent, canActivate: [notlogged_inGuard] },
+    { path: 'register', component: RegisterComponent, canActivate: [notlogged_inGuard] },
 
     // Can always be accessed
     { path: 'about', component: AboutComponent },
@@ -138,8 +140,8 @@ const routes: Routes = [
         TodoComponent,
         NavigationBarComponent,
         UserInputComponent,
-        ExampleComponent,
         BackButtonComponent,
+        AboutUsComponent
         MattesKrausComponent,
         JonasSchmidtComponent,
         BjarneKlarComponent,
@@ -164,4 +166,5 @@ const routes: Routes = [
     providers: [HttpClientModule],
     bootstrap: [RootComponent]
 })
+
 export class AppModule { }

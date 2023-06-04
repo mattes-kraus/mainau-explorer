@@ -18,60 +18,72 @@ export class ApiController {
     response.send('ok');
   }
 
-  public getNameInfo(request: Request, response: Response): void {
-    response.status(200);
-    response.send({
-      firstName: 'Max',
-      lastName: 'Mustermann'
-    });
-  }
 
   public getMattesKrausInfo(req: Request, resp: Response): void {
     resp.status(200);
     resp.send({
-      firstName: 'Mattes',
-      lastName: 'Kraus'
+      first_name: 'Mattes',
+      last_name: 'Kraus',
+      semester: 4,
+      course: 'B.Sc. Computer Science',
+      email: 'mattes.kraus@uni-konstanz.de'
     });
   }
 
   public getBjarneKlarInfo(req: Request, resp: Response): void {
     resp.status(200);
     resp.send({
-      firstName: 'Bjarne',
-      lastName: 'Klar'
-    });
-  }
-
-  public getArissaPowellTeraoInfo(request: Request, response: Response): void {
-    response.status(200);
-    response.send({
-      firstName: 'Arissa',
-      lastName: 'Powell Terao'
+      first_name: 'Bjarne',
+      last_name: 'Klar',
+      semester: 6,
+      course: 'B.Sc. Computer Science',
+      email: 'leiv.klar@uni-konstanz.de'
     });
   }
 
   public getHelenMagelInfo(request: Request, response: Response): void {
     response.status(200);
     response.send({
-      firstName: 'Helen',
-      lastName: 'Magel',
-      optionalAttribut: 'Informatikstudent | 5tes Semester'
+      first_name: 'Helen',
+      last_name: 'Magel',
+      semester: 5,
+      course: 'B.Sc. Computer Science',
+      email: 'helen.magel@uni-konstanz.de'
     });
   }
 
   public getAnnalenaGerweckInfo(request: Request, response: Response): void {
     response.status(200);
     response.send({
-      firstName: 'Annalena',
-      lastName: 'Gerweck'
+      first_name: 'Annalena',
+      last_name: 'Gerweck',
+      semester: 4,
+      course: 'B.Sc. Computer Science',
+      email: 'annalena.gerweck@uni-konstanz.de'
     });
   }
 
-  public getJonasSchmidtInfo(request: Request, response: Response): void {
+  public getArissaPowellTeraoInfo(request: Request, response: Response): void {
     response.status(200);
     response.send({
-      firstName: 'Jonas',
-      lastName: 'Schmidt'
+      first_name: 'Arissa',
+      last_name: 'Powell Terao',
+      semester: 4,
+      course: 'B.Sc. Computer Science',
+      email: 'arissa.powell-terao@uni-konstanz.de'
+    });
+  }
+
+  /**
+   * Generate a session_id (UUID4) and store it in the db. afterwards return session info.
+   * should only work if no other valid session bound to the email exist.
+   */
+  public getNewSessionID(req: Request, resp: Response): void {
+    resp.status(200);
+    console.log(req);
+    resp.send({
+      session_id: '15b6c0ba-18cb-4e28-9069-a550c716b42f',
+      email: 'test@example.com'
     });
   }
 
@@ -93,18 +105,20 @@ export class ApiController {
     response.send('ok');
   }
 
+  /**
+   * Man holt sich alle daten mit getUserInfo
+   * dann updated man den datensatz mit der gegebenen email adresse
+   * alle alten werte === null bleiben gleich, die anderen werden überschrieben
+   * @param request
+   * @param response 
+   */
   public async updateUserInfo(request: Request, response: Response): Promise<void> {
-    // Man holt sich alle daten mit getUserInfo
-    // dann updated man den datensatz mit der gegebenen email adresse
-    // alle alten werte === null bleiben gleich, die anderen werden überschrieben
     try {
       // init
       const db = new MyDatabase();
-
       // validate session
       const s_id = request.cookies.session_id;
       const email = request.cookies.email;
-
       // update user field
       console.log('isValid' + await db.validateSessionID(email, s_id));
       if (await db.validateSessionID(email, s_id)) {
@@ -173,11 +187,10 @@ export class ApiController {
   }
 
   public async postRegisterUser(request: Request, response: Response): Promise<void> {
-    // body wird mitgegeben, weil das einfach viel zu viele parameter wären
     const email = request.body.email;
     const password = request.body.password;
-    const f_name = request.body.f_name;
-    const l_name = request.body.l_name;
+    const first_name = request.body.first_name;
+    const last_name = request.body.last_name;
     const street = request.body.street;
     const house_number = request.body.house_number;
     const city = request.body.city;
@@ -186,12 +199,12 @@ export class ApiController {
     //assume all userInfo is correct
     try {
       const db = new MyDatabase();
-      const out = await db.insertUser(email, password, f_name, l_name, street, house_number, city, postal_number);
+      const out = await db.insertUser(email, password, first_name, last_name, street, house_number, city, postal_number);
       if (out) {
         response.status(200).json({ valid: true, 'error': {} });
       } else {
         //datenbankfehler
-        response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
+        response.status(401).json({ valid: false, 'error': { code: 'email_invalid', message: 'email invalid.' } });
       }
     } catch (error) {
       console.log(error);
@@ -259,7 +272,6 @@ export class ApiController {
       response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
     }
   }
-
 
   public async getVerifySession(request: Request, response: Response): Promise<void> {
     try {

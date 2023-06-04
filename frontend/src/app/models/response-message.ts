@@ -1,4 +1,4 @@
 export type ResponseMessage = {
-    code: number,
-    message: string
+    valid: boolean,
+    error: { code: string, message: string }
 }

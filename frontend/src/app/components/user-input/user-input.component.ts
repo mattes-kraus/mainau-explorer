@@ -72,7 +72,11 @@ export class UserInputComponent {
    */
   @Input()
   text = '';
+<<<<<<< HEAD
   
+=======
+
+>>>>>>> origin
   @Input()
   error = false;
 
