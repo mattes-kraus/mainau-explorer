@@ -13,6 +13,7 @@ import * as Leaflet from 'leaflet';
   templateUrl: './map.component.html',
   styleUrls: ['./map.component.css']
 })
+
 export class MapComponent implements OnInit {
   public firstLoad = true;
   public layers: Leaflet.Marker[] = [];

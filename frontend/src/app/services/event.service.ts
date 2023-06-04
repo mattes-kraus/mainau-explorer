@@ -2,7 +2,6 @@ import { Injectable } from '@angular/core';
 import { Observable, shareReplay } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { EventModel } from '../models/event';
-import { LocationService } from './location.service';
 
 @Injectable({
   providedIn: 'root'

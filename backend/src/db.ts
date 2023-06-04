@@ -551,15 +551,11 @@ export class MyDatabase {
         }
     }
 
-    private initDb = async () => {
+    private initDb = async (): Promise<void> => {
         // Bitte Doku durchlesen: https://sequelize.org/docs/v6/
         try {
             await this.sequelize.authenticate();
             console.log('Connection has been established successfully.');
-
-            //console.log(await this.insertUser('t@ester.de', 'pw1', 'mattesios', 'krausos', 'street1', 1, 'tue', 78462));
-            //console.log((await this.Location.findAll()).length);
-
         } catch (error) {
             console.error('Unable to connect to the database:', error);
         }
@@ -567,15 +563,3 @@ export class MyDatabase {
 }
 
 /* --------------------- Hier endet db --------------------------------------------- */
-
-
-    private initDb = async (): Promise<void> => {
-    // Bitte Doku durchlesen: https://sequelize.org/docs/v6/
-    try {
-        await this.sequelize.authenticate();
-        console.log('Connection has been established successfully.');
-    } catch (error) {
-        console.error('Unable to connect to the database:', error);
-    }
-};
-}
