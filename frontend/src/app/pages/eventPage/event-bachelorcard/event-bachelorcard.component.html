@@ -1,9 +1,18 @@
 <div class="page-container">
-    <h1 [innerHTML]="this.event.title"> </h1>
     <div class="provider">
         <img src="/assets/payment/bachelorcard.png" />
     </div>
+    <h1 [innerHTML]="filterTitle(this.event.title)"> </h1>
+    
     <div class="scrollable-container">
+        <div class="date-and-price">
+            <img src="/assets/icons/calendar_light.png" style="position: relative; top: 2px;">
+            <span [innerHTML]="changeEndDate(this.event.end_date, this.event.start_date)"></span>
+            
+            <img src="/assets/icons/price_light.png">
+            <span [innerHTML]="this.event.price + '€'"></span>
+        </div>
+
         <div class="border">
 
             <table class="profile" style="width:100%">
@@ -11,9 +20,9 @@
                     Ticketanzahl
                 </tr>
                 <tr class="bottomLine">
-                    <td style="font-weight: 550">1x Erwachsen (pro Person <span [innerHTML]="this.event.price"></span> )</td>
+                    <td style="font-weight: 550">1x Erwachsen (pro Person <span [innerHTML]="this.event.price + '€'"></span> )</td>
                 </tr>
-                    Gesamtkosten: <span [innerHTML]="this.event.price"></span>
+                    Gesamtkosten: <span [innerHTML]="this.event.price + '€'"></span>
             </table>
         </div>
         <div class="flex-container">

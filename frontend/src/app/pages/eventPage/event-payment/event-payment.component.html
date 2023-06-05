@@ -12,9 +12,9 @@
                     Ticketanzahl
                 </tr>
                 <tr class="bottomLine">
-                    <td style="font-weight: 550">1x Erwachsen (pro Person <span [innerHTML]="this.event.price"></span> )</td>
+                    <td style="font-weight: 550">1x Erwachsen (pro Person <span [innerHTML]="this.event.price + '€'"></span> )</td>
                 </tr>
-                    Gesamtkosten: <span [innerHTML]="this.event.price"></span>
+                    Gesamtkosten: <span [innerHTML]="this.event.price + '€'"></span>
             </table>
         </div>
         <div class="provider" (click)="goToBachelor(this.event)">

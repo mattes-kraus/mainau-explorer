@@ -27,7 +27,7 @@ export class EventDetailsComponent implements OnInit {
   isCenterSet = false;
 
   constructor(private route: ActivatedRoute, private eventService: EventService, private locationService: LocationService, private sanitizer: DomSanitizer, private router: Router) {
-    const errorJson = '{ "title": "error", "description_html":"<p> Something went wrong, couldn\'t find Detail Page" }';
+    const errorJson = '{ "title": "", "description_html":"loading..." }';
     this.event = JSON.parse(errorJson);
     this.location = JSON.parse(errorJson);
   }

@@ -19,7 +19,7 @@ export class EventBachelorcardComponent implements OnInit{
   public errorMessage = '';
 
   constructor(private route: ActivatedRoute, private eventService: EventService, private router: Router) {
-    const errorJson = '{ "title": "error", "description_html":"<p> Something went wrong, couldn\'t find Detail Page" }';
+    const errorJson = '{ "title": "", "description_html":"loading..." }';
     this.event = JSON.parse(errorJson);
   }
 
@@ -60,6 +60,27 @@ export class EventBachelorcardComponent implements OnInit{
     const dateRegex = /^(0[1-9]|1[0-2])\/([0-9]{2})$/;
     this.error_status[3] = !dateRegex.test(this.date) || (this.date.length>60);
     this.checkReadyToTransfer();
+  }
+
+  public filterTitle(title: string): string {
+    if(title === undefined) return '';
+    const regex = /\((.*?)\)/g;
+    return title.replace(regex, '');
+  }
+
+  public changeEndDate(date: string, start: string): string {
+    if (date === start) {
+      return this.formatDate(start);
+    }
+    else {
+      return this.formatDate(start) + ' - ' + this.formatDate(date);
+    }
+  }
+
+  public formatDate(date: string): string {
+    const originalDate = new Date(date);
+    const formattedDate = originalDate.toLocaleDateString('de-DE', { year: 'numeric', month: 'long', day: 'numeric' });
+    return formattedDate;
   }
 
   public goToPayment(event: EventModel): void {
