@@ -25,4 +25,8 @@ export class EventService {
   public getEventInfo(id: number): Observable<EventModel> {
     return this.http.post<EventModel>('/api/eventGetInfo', { id: id }).pipe(shareReplay());
   }
+
+  public postBuyEventHcipal(email: string, eventID: number, password: string): Observable<JSON> {
+    return this.http.post<JSON>('/api/pay/hcipal', {email, eventID, password}).pipe(shareReplay());
+  }
 }

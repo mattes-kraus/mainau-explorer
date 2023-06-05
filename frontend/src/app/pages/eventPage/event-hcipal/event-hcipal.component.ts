@@ -16,7 +16,7 @@ export class EventHcipalComponent implements OnInit {
   public error_status = [false, false];
   public errorMessage = '';
 
-  constructor(private route: ActivatedRoute, private eventService: EventService, private router: Router) {
+  constructor(private route: ActivatedRoute, private eventService: EventService, private router: Router,) {
     const errorJson = '{ "title": "error", "description_html":"<p> Something went wrong, couldn\'t find Detail Page" }';
     this.event = JSON.parse(errorJson);
   }
@@ -28,6 +28,18 @@ export class EventHcipalComponent implements OnInit {
     this.eventService.getEventInfo(this.event.id).subscribe({
       next: (serverInfo) => {
         this.event = JSON.parse(JSON.stringify(serverInfo));
+      },
+      error: (err) => {
+        console.error(err);
+      }
+    });
+  }
+
+  tryToPay(): void{
+    console.log('trying to pay....');
+    this.eventService.postBuyEventHcipal('paul@milgram.de', 1, 'zJac6Em^q7JrG@w!FMf4@').subscribe({
+      next: (serverInfo) => {
+        console.log(serverInfo);
       },
       error: (err) => {
         console.error(err);
