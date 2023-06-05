@@ -16,10 +16,12 @@ export class EventDetailsComponent implements OnInit {
   location: LocationsModel;
   layers: Leaflet.Marker[] = [];
   options: Leaflet.MapOptions = {
-    layers: [new Leaflet.TileLayer('http://konstrates.uni-konstanz.de:8080/tile/{z}/{x}/{y}.png'),],
+    layers: [new Leaflet.TileLayer(
+      'http://konstrates.uni-konstanz.de:8080/tile/{z}/{x}/{y}.png', {minZoom: 14}),
+  ],
     zoom: 18,
     attributionControl: false,
-    zoomControl: false,
+    zoomControl: true,
     scrollWheelZoom: false
   };
   isCenterSet = false;
@@ -73,6 +75,7 @@ export class EventDetailsComponent implements OnInit {
   }
 
   public filterTitle(title: string): string {
+    if(title === undefined) return 'loading...';
     const regex = /\((.*?)\)/g;
     return title.replace(regex, '');
   }

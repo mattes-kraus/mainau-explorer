@@ -44,14 +44,15 @@ export class EventBachelorcardComponent implements OnInit{
   }
 
   cardNumberCheck(): void {
+    // regex für gängige Kreditkartennummermustern versch. Kreditkartenanbieter
     const cardNumberRegex = /^(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|6(?:011|5[0-9][0-9])[0-9]{12}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|(?:2131|1800|35\d{3})\d{11})$/;
-    this.error_status[3] = !cardNumberRegex.test(this.card_number) || (this.card_number.length>60);
+    this.error_status[1] = !cardNumberRegex.test(this.card_number) || (this.card_number.length>60);
     this.checkReadyToTransfer();
   }
 
   checkDigitCheck(): void {
     const checkDigitRegex = /^\b\d{15,16}\b$/;
-    this.error_status[3] = !checkDigitRegex.test(this.check_digit) || (this.check_digit.length>60);
+    this.error_status[2] = !checkDigitRegex.test(this.check_digit) || (this.check_digit.length>60);
     this.checkReadyToTransfer();
   }
 

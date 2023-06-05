@@ -18,7 +18,7 @@ export class MapComponent implements OnInit {
   public firstLoad = true;
   public layers: Leaflet.Marker[] = [];
   options: Leaflet.MapOptions = {
-    layers: [new Leaflet.TileLayer('http://konstrates.uni-konstanz.de:8080/tile/{z}/{x}/{y}.png'),],
+    layers: [new Leaflet.TileLayer('http://konstrates.uni-konstanz.de:8080/tile/{z}/{x}/{y}.png',  {minZoom: 14}),],
     zoom: 16,
     center: new Leaflet.LatLng(47.70475111537479, 9.195249855100897),
     attributionControl: false
