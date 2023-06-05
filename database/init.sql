@@ -39,13 +39,13 @@ CREATE TABLE users (
 );
 
 CREATE TABLE orders (
-    id serial NOT NULL PRIMARY KEY,
+    id serial PRIMARY KEY,
     email character varying(255),
     event_id integer NOT NULL,
     date TIMESTAMP
 );
 
-INSERT INTO users VALUES ('t@est.de', 'myPw', 'mattes', 'kraus', 'superstreet', '1a', 'Kn', 78462);
+INSERT INTO users VALUES ('t@est.de', '$2b$10$z6VXgVIB3UXzMA8VZxUztufTiKWQdK8kSOFn9bwKIP4olbYREOI5K', 'mattes', 'kraus', 'superstreet', '1a', 'Kn', 78462); // myPassword
 
 INSERT INTO locations (name, coordinates_lat, coordinates_lng, picture, description, description_html)
 VALUES

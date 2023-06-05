@@ -298,6 +298,9 @@ export class MyDatabase {
      * @returns 
      */
     public async generateNewSessionID(email: string): Promise<SessionToken> | null {
+        if (!email) {
+            return null;
+        }
         const email_cf = email.toLowerCase();
         const token = new SessionToken(email_cf);
         try {
@@ -326,6 +329,9 @@ export class MyDatabase {
 
 
     public async deleteSessionID(email: string): Promise<boolean> {
+        if (!email) {
+            return false;
+        }
         const email_cf = email.toLowerCase();
         try {
             const count_of_tokens = await this.Session.count({
@@ -358,6 +364,9 @@ export class MyDatabase {
      * @returns 
      */
     public async validateSessionID(email: string, session_id: string): Promise<boolean> {
+        if (!email) {
+            return false;
+        }
         const email_cf = email.toLowerCase();
         try {
             const count_of_tokens = await this.Session.count({
@@ -378,6 +387,9 @@ export class MyDatabase {
     }
 
     public async validateLogin(email: string, password: string): Promise<boolean> {
+        if (!email) {
+            return false;
+        }
         const email_cf = email.toLowerCase();
         // check database for combination of email and password
         try {
@@ -404,11 +416,16 @@ export class MyDatabase {
      */
     public async insertUser(email: string, pw: string, f_name: string, l_name: string,
         street: string, house_number: number, city: string, postal_number: number): Promise<boolean> {
-        const email_cf = email.toLowerCase();
-        const hash = bcrypt.hashSync(pw, 10); // hash the password
-        if (!this.passwordChecker(pw)) {
+        // test
+        console.log('insertUser 1: ' + pw);
+
+        if (!email || !this.passwordChecker(pw)) {
             return false; // dont insert if password is invalid
         }
+
+        const email_cf = email.toLowerCase();
+        const hash = bcrypt.hashSync(pw, 10); // hash the password
+
         try {
             const out = await this.User.create({
                 email: email_cf,
@@ -452,6 +469,9 @@ export class MyDatabase {
      * @returns true wenn update durchgeführt wurde. Bei 0 datensätzen bei where trzdm true. 
      */
     public async updateUserfield<T>(email: string, key: keyof T, data: any): Promise<boolean> {
+        if (!email) {
+            return false;
+        }
         const email_cf = email.toLowerCase();
         let updateObj = {};
         if (key.toString() === 'password') {
@@ -480,6 +500,9 @@ export class MyDatabase {
      * mit allen user properties also street, city, email, ...
      */
     public async getUserinfos(email: string): Promise<JSON> {
+        if (!email) {
+            return null;
+        }
         const email_cf = email.toLowerCase();
         try {
             const user = await this.User.findByPk(email_cf, { attributes: { exclude: ['password'] } });
@@ -533,6 +556,9 @@ export class MyDatabase {
 
 
     public async insertOrder(email: string, eventID: number): Promise<boolean> {
+        if (!email) {
+            return false;
+        }
         const email_cf = email.toLowerCase();
         const cur_date = new Date();
         try {
@@ -551,7 +577,42 @@ export class MyDatabase {
         }
     }
 
-    private initDb = async (): Promise<void> => {
+    // returns a list of orders (JSON objects) based on the email of a user 
+    public async getUserOrders(email: string): Promise<JSON[]> {
+        try {
+            const orders = await this.Orders.findAll({
+                where: {
+                    email: {
+                        [Op.eq]: email,
+                    },
+                },
+            });
+
+            // Convert the Sequelize models to JSON objects
+            const ordersData = orders.map((order: any) => order.toJSON());
+
+            return ordersData;
+        } catch (error) {
+            console.error(error);
+            throw new Error('Error retrieving orders.');
+        }
+    }
+
+    // returns an event (JSON object) given the event_id
+    public getEvent = async (event_id: number): Promise<JSON> => {
+        try {
+            const event = await this.Event.findByPk(event_id);
+            if (!event) {
+                throw new Error('Event not found.');
+            }
+            return event.toJSON();
+        } catch (error) {
+            console.error('Unable to query the database:', error);
+            throw new Error('Error retrieving event.');
+        }
+    };
+
+    private initDb = async () => {
         // Bitte Doku durchlesen: https://sequelize.org/docs/v6/
         try {
             await this.sequelize.authenticate();
@@ -560,6 +621,9 @@ export class MyDatabase {
             console.error('Unable to connect to the database:', error);
         }
     };
+
 }
 
+
 /* --------------------- Hier endet db --------------------------------------------- */
+
