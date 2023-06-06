@@ -19,7 +19,7 @@ export class EventBachelorcardComponent implements OnInit{
   public errorMessage = '';
 
   constructor(private route: ActivatedRoute, private eventService: EventService, private router: Router) {
-    const errorJson = '{ "title": "error", "description_html":"<p> Something went wrong, couldn\'t find Detail Page" }';
+    const errorJson = '{ "title": "", "description_html":"loading..." }';
     this.event = JSON.parse(errorJson);
   }
 
@@ -44,14 +44,15 @@ export class EventBachelorcardComponent implements OnInit{
   }
 
   cardNumberCheck(): void {
+    // regex für gängige Kreditkartennummermustern versch. Kreditkartenanbieter
     const cardNumberRegex = /^(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|6(?:011|5[0-9][0-9])[0-9]{12}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|(?:2131|1800|35\d{3})\d{11})$/;
-    this.error_status[3] = !cardNumberRegex.test(this.card_number) || (this.card_number.length>60);
+    this.error_status[1] = !cardNumberRegex.test(this.card_number) || (this.card_number.length>60);
     this.checkReadyToTransfer();
   }
 
   checkDigitCheck(): void {
     const checkDigitRegex = /^\b\d{15,16}\b$/;
-    this.error_status[3] = !checkDigitRegex.test(this.check_digit) || (this.check_digit.length>60);
+    this.error_status[2] = !checkDigitRegex.test(this.check_digit) || (this.check_digit.length>60);
     this.checkReadyToTransfer();
   }
 
@@ -59,6 +60,27 @@ export class EventBachelorcardComponent implements OnInit{
     const dateRegex = /^(0[1-9]|1[0-2])\/([0-9]{2})$/;
     this.error_status[3] = !dateRegex.test(this.date) || (this.date.length>60);
     this.checkReadyToTransfer();
+  }
+
+  public filterTitle(title: string): string {
+    if(title === undefined) return '';
+    const regex = /\((.*?)\)/g;
+    return title.replace(regex, '');
+  }
+
+  public changeEndDate(date: string, start: string): string {
+    if (date === start) {
+      return this.formatDate(start);
+    }
+    else {
+      return this.formatDate(start) + ' - ' + this.formatDate(date);
+    }
+  }
+
+  public formatDate(date: string): string {
+    const originalDate = new Date(date);
+    const formattedDate = originalDate.toLocaleDateString('de-DE', { year: 'numeric', month: 'long', day: 'numeric' });
+    return formattedDate;
   }
 
   public goToPayment(event: EventModel): void {

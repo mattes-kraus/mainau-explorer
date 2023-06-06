@@ -6,7 +6,6 @@
  * Weiterführende Links:
  * https://expressjs.com/en/starter/basic-routing.html
  */
-
 import errorHandler from 'errorhandler';
 import express from 'express';
 import path from 'path';
@@ -60,33 +59,13 @@ app.use(cookieParser());
  */
 const api = new ApiController();
 app.get('/api', api.getInfo);
-app.get('/api/name', api.getNameInfo);
 /* about us */
 app.get('/api/mattes-kraus', api.getMattesKrausInfo);
 app.get('/api/bjarne-klar', api.getBjarneKlarInfo);
 app.get('/api/arissa-powell-terao', api.getArissaPowellTeraoInfo);
 app.get('/api/helen-magel', api.getHelenMagelInfo);
 app.get('/api/annalena-gerweck', api.getAnnalenaGerweckInfo);
-app.get('/api/jonas-schmidt', api.getJonasSchmidtInfo);
 app.post('/api/name/:id', api.postNameInfo);
-
-/* database */
-
-// [TODO] mehrere error codes können bei login / register auftreten (html form)
-// format for response json
-// {
-//   "valid":false,
-//   "error":[
-//      {
-//         "code":"invalid_password",
-//         "message":"The password was invalid."
-//      },
-//      {
-//         "error":"example_code",
-//         "message":"example msg."
-//      }
-//   ]
-// }
 
 const db = new MyDatabase();
 app.post('/api/locations', db.getLocations);

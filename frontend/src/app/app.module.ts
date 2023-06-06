@@ -12,33 +12,27 @@ import { RootComponent } from './pages/root/root.component';
 import { LoginComponent } from './pages/login/login.component';
 import { RegisterComponent } from './pages/register/register.component';
 import { AboutComponent } from './pages/about/about.component';
-import { ProfileComponent } from './pages/profile/profile.component';
-import { NameComponent } from './pages/changeProfileData/name/name.component';
-import { AddressComponent } from './pages/changeProfileData/address/address.component';
-import { PasswordComponent } from './pages/changeProfileData/password/password.component';
-import { MapComponent } from './pages/mapPage/map/map.component';
-import { LocationDetailsComponent } from './pages/mapPage/location-details/location-details.component';
+import { ProfileComponent } from './pages/profile_pages//profile/profile.component';
+import { AddressComponent } from './pages/profile_pages/address/address.component';
+import { NameComponent } from './pages/profile_pages/name/name.component';
+import { PasswordComponent } from './pages/profile_pages/password/password.component';
+import { MapComponent } from './pages/map_pages/map/map.component';
+import { LocationDetailsComponent } from './pages/map_pages/location-details/location-details.component';
 import { EventsComponent } from './pages/eventPage/events/events.component';
 import { EventDetailsComponent } from './pages/eventPage/event-details/event-details.component';
 import { EventPaymentComponent } from './pages/eventPage/event-payment/event-payment.component';
-import { TodoComponent } from './pages/todo/todo.component';
-
-import { NavigationBarComponent } from './components/navigation-bar/navigation-bar.component';
-import { UserInputComponent } from './components/user-input/user-input.component';
-import { ExampleComponent } from './components/example/example.component';
-import { BackButtonComponent } from './components/back-button/back-button.component';
-import { MattesKrausComponent } from './components/mattes-kraus/mattes-kraus.component';
-import { JonasSchmidtComponent } from './components/jonas-schmidt/jonas-schmidt.component';
-import { BjarneKlarComponent } from './components/bjarne-klar/bjarne-klar.component';
-import { HelenMagelComponent } from './components/helen-magel/helen-magel.component';
-import { AnnalenaGerweckComponent } from './components/annalena-gerweck/annalena-gerweck.component';
-import { ArissaPowellTeraoComponent } from './components/arissa-powell-terao/arissa-powell-terao.component';
-
-import { LoginService } from './services/login.service';
 import { EventBachelorcardComponent } from './pages/eventPage/event-bachelorcard/event-bachelorcard.component';
 import { EventHcipalComponent } from './pages/eventPage/event-hcipal/event-hcipal.component';
 import { EventSwpsafeComponent } from './pages/eventPage/event-swpsafe/event-swpsafe.component';
 import { EventSuccessComponent } from './pages/eventPage/event-success/event-success.component';
+import { TodoComponent } from './pages/todo/todo.component';
+
+import { NavigationBarComponent } from './components/navigation-bar/navigation-bar.component';
+import { UserInputComponent } from './components/user-input/user-input.component';
+import { BackButtonComponent } from './components/back-button/back-button.component';
+import { AboutUsComponent } from './components/about-us/about-us.component';
+
+import { LoginService } from './services/login.service';
 
 /**
  * This Login Guard checks if user is authentificated, if not it tries to get them authenticated
@@ -49,7 +43,7 @@ import { EventSuccessComponent } from './pages/eventPage/event-success/event-suc
 const loginGuard = (): boolean => {
     const loginService = inject(LoginService);
     const router = inject(Router);
-    if (loginService.authChecked && loginService.loggedIn) {
+    if (loginService.auth_checked && loginService.logged_in) {
         return true;
     }
     loginService.checkAuth().subscribe({
@@ -70,10 +64,10 @@ const loginGuard = (): boolean => {
  * -> Navigating to map page
  * @returns boolean
  */
-const notLoggedInGuard = (): boolean => {
+const notlogged_inGuard = (): boolean => {
     const loginService = inject(LoginService);
     const router = inject(Router);
-    if (loginService.authChecked && loginService.loggedIn) {
+    if (loginService.auth_checked && loginService.logged_in) {
         router.navigate(['/map']);
         return false;
     }
@@ -91,8 +85,8 @@ const notLoggedInGuard = (): boolean => {
 
 const routes: Routes = [
     // These two pages aren't accessible when authenticated
-    { path: 'login', component: LoginComponent, canActivate: [notLoggedInGuard] },
-    { path: 'register', component: RegisterComponent, canActivate: [notLoggedInGuard] },
+    { path: 'login', component: LoginComponent, canActivate: [notlogged_inGuard] },
+    { path: 'register', component: RegisterComponent, canActivate: [notlogged_inGuard] },
 
     // Can always be accessed
     { path: 'about', component: AboutComponent },
@@ -135,21 +129,15 @@ const routes: Routes = [
         EventsComponent,
         EventDetailsComponent,
         EventPaymentComponent,
-        TodoComponent,
         NavigationBarComponent,
         UserInputComponent,
-        ExampleComponent,
         BackButtonComponent,
-        MattesKrausComponent,
-        JonasSchmidtComponent,
-        BjarneKlarComponent,
-        HelenMagelComponent,
-        AnnalenaGerweckComponent,
-        ArissaPowellTeraoComponent,
+        AboutUsComponent,
         EventBachelorcardComponent,
         EventHcipalComponent,
         EventSwpsafeComponent,
-        EventSuccessComponent
+        EventSuccessComponent,
+        TodoComponent
     ],
     imports: [
         RouterModule.forRoot(routes),
@@ -164,4 +152,5 @@ const routes: Routes = [
     providers: [HttpClientModule],
     bootstrap: [RootComponent]
 })
+
 export class AppModule { }

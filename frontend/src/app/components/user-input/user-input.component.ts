@@ -72,7 +72,7 @@ export class UserInputComponent {
    */
   @Input()
   text = '';
-  
+
   @Input()
   error = false;
 

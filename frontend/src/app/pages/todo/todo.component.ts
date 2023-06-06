@@ -16,7 +16,7 @@ export class TodoComponent implements OnInit {
    *  auch Zugriff auf dieses Attribut hat, deklarieren wir es als public. Der Typ dieses Attributs definieren wir
    *  als Array [] von Objekten {}, die einen "name" String und einen "url" String haben.
    */
-  public links: {name: string, url: string }[] = [
+  public links: { name: string, url: string }[] = [
     { name: 'Overview: HTML', url: 'https://developer.mozilla.org/en-US/docs/Learn/HTML' },
     { name: 'Overview: CSS', url: 'https://developer.mozilla.org/en-US/docs/Learn/CSS' },
     { name: 'Overview: JavaScript', url: 'https://developer.mozilla.org/en-US/docs/Learn/JavaScript' },

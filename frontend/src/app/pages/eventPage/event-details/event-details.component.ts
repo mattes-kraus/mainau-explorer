@@ -16,16 +16,18 @@ export class EventDetailsComponent implements OnInit {
   location: LocationsModel;
   layers: Leaflet.Marker[] = [];
   options: Leaflet.MapOptions = {
-    layers: [new Leaflet.TileLayer('http://konstrates.uni-konstanz.de:8080/tile/{z}/{x}/{y}.png'),],
+    layers: [new Leaflet.TileLayer(
+      'http://konstrates.uni-konstanz.de:8080/tile/{z}/{x}/{y}.png', {minZoom: 14}),
+  ],
     zoom: 18,
     attributionControl: false,
-    zoomControl: false,
+    zoomControl: true,
     scrollWheelZoom: false
   };
   isCenterSet = false;
 
   constructor(private route: ActivatedRoute, private eventService: EventService, private locationService: LocationService, private sanitizer: DomSanitizer, private router: Router) {
-    const errorJson = '{ "title": "error", "description_html":"<p> Something went wrong, couldn\'t find Detail Page" }';
+    const errorJson = '{ "title": "", "description_html":"loading..." }';
     this.event = JSON.parse(errorJson);
     this.location = JSON.parse(errorJson);
   }
@@ -70,6 +72,12 @@ export class EventDetailsComponent implements OnInit {
         console.error(err);
       }
     });
+  }
+
+  public filterTitle(title: string): string {
+    if(title === undefined) return 'loading...';
+    const regex = /\((.*?)\)/g;
+    return title.replace(regex, '');
   }
 
   /**
