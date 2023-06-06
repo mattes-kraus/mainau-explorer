@@ -1,4 +1,26 @@
-<button class="events-btn" mat-flat-button routerLink="/events">Andere Events</button>
+<div class="page-container">
+    <h1> Ticketkauf Erfolgreich! </h1>
+    <div class="scrollable-container">
+        <div class="border">
+            <table class="profile" style="width:100%">
+                <tr class="bottomLine" style="font-weight: 700" [innerHTML]="this.event.title" align="center"></tr>
+                <tr class="bottomLine">
+                    Ticketanzahl
+                </tr>
+                <tr class="bottomLine">                   
+                     <td style="font-weight: 550">1x Erwachsen (pro Person <span [innerHTML]="this.event.price"></span> )</td>
+                </tr>
+                     Gesamtkosten: <span [innerHTML]="this.event.price"></span>
+            </table>
+        </div> 
+
+<div class="flex-container">
+    <button class="events-btn" mat-flat-button routerLink="/events">Andere Events</button>
 
 <!-- [TODO] sobald Ticketseite da ist, muss Button dorthin führen! -->
 <button class="ticket-btn" mat-flat-button routerLink="/events">Zum Ticket</button>
+</div>
+</div>
+</div>
+
+

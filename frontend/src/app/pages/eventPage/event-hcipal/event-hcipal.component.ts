@@ -84,4 +84,8 @@ export class EventHcipalComponent implements OnInit {
     }
   }
 
+  public transfer(event: EventModel): void{
+    this.router.navigate(['events', event.id,'payment','success']);
+  }
+
 }
