@@ -11,12 +11,12 @@ export type User = {
 }
 
 export const UserError = {
-    first_name: 'error',
-    last_name: 'error',
-    street: 'error',
-    house_number: 'error',
+    first_name: '',
+    last_name: '',
+    street: '',
+    house_number: '',
     postal_number: 0,
-    city: 'error',
-    email: 'error',
-    password: 'error'
+    city: '',
+    email: '',
+    password: ''
 };
