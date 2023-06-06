@@ -37,7 +37,7 @@ export class EventHcipalComponent implements OnInit {
 
   tryToPay(): void{
     console.log('trying to pay....');
-    this.eventService.postBuyEventHcipal('paul@milgram.de', 1, 'zJac6Em^q7JrG@w!FMf4@').subscribe({
+    this.eventService.postBuyEventHcipal(this.email, this.event.id, this.password).subscribe({
       next: (serverInfo) => {
         console.log(serverInfo);
       },

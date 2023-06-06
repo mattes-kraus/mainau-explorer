@@ -367,18 +367,23 @@ export class ApiController {
               await db.insertOrder(email, eventID);
             } else {
               response.status(resp_pay.status).json({ success: false, status: resp_pay.status, error: resp_pay.error });
+              return;
             }
           } else {
             response.status(resp.status).json({ success: false, status: resp.status, error: resp.error });
+            return;
           }
           response.status(200).json({ success: true, status: '200', error: '' });
+          return;
         } else {
           response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
+          return;
         }
       }
     } catch (error) {
       console.log(error);
-      response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
+    //  response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
+      return;
     }
   }
 
