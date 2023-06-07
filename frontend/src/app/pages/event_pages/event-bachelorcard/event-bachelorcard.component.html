@@ -1,0 +1,50 @@
+<div class="page-container">
+    <app-back-button></app-back-button>
+    <div class="provider">
+        <img src="/assets/payment/bachelorcard.png" />
+    </div>
+    <h1 [innerHTML]="filterTitle(this.event.title)"> </h1>
+
+    <div class="scrollable-container">
+        <app-date-and-price [event]=this.event></app-date-and-price>
+
+        <div class="flex-container">
+            <div class="border">
+
+                <table class="profile" style="width:100%">
+                    <tr class="bottomLine">
+                        Ticketanzahl
+                    </tr>
+                    <tr class="bottomLine">
+                        <td style="font-weight: 550">1x Erwachsen (pro Person <span
+                                [innerHTML]="this.event.price + '€'"></span> )</td>
+                    </tr>
+                    Gesamtkosten: <span [innerHTML]="this.event.price + '€'"></span>
+                </table>
+            </div>
+        </div>
+        <div class="flex-container">
+            <app-user-input [error]="error_status[0]" style=width:100% label="Name" type="text" [(text)]="name"
+                (input)="nameCheck()"></app-user-input>
+        </div>
+        <div class="flex-container">
+            <app-user-input [error]="error_status[1]" style=width:100% label="Kartennummer" type="text"
+                [(text)]="card_number" (input)="cardNumberCheck()"></app-user-input>
+        </div>
+        <div class="flex-container">
+            <app-user-input [error]="error_status[2]" style=width:100% label="Prüfziffer" type="text"
+                [(text)]="check_digit" (input)="checkDigitCheck()"></app-user-input>
+        </div>
+        <div class="flex-container">
+            <app-user-input [error]="error_status[3]" style=width:100% label="Ablaufdatum" type="text" [(text)]="date"
+                (input)="dateCheck()"></app-user-input>
+        </div>
+
+        <div class="center">
+            <span id="err_message_span" style="font-size: 14px; color:red;" [innerHTML]="errorMessage"> </span>
+
+            <button class="btn accent" mat-flat-button color="accent" [disabled]="button_disabled"
+                (click)="transfer(event)">Jetzt Kaufen</button>
+        </div>
+    </div>
+</div>

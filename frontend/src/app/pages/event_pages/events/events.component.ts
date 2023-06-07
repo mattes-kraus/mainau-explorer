@@ -1,0 +1,74 @@
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { EventError, EventModel } from 'src/app/models/event';
+import { EventService } from 'src/app/services/event.service';
+import { LocationService } from 'src/app/services/location.service';
+
+
+@Component({
+  templateUrl: './events.component.html',
+  styleUrls: ['./events.component.css']
+})
+export class EventsComponent implements OnInit {
+
+  public sorted_events: EventModel[] = [];
+  public events: EventModel[] = [];
+  public today: Date;
+
+  constructor(private router: Router, private eventService: EventService, private locationService: LocationService) {
+    this.today = new Date();
+    this.events.push(EventError);
+  }
+
+  ngOnInit(): void {
+    this.eventService.retrieveEvents().subscribe({
+      // next: Der Wert kam erfolgreich an!
+      next: (serverInfo) => {
+        this.events = serverInfo;
+        this.sorted_events = this.events;
+      },
+      error: (err) => {
+        console.error(err);
+      }
+    });
+  }
+
+  public filterTitle(title: string): string {
+    const regex = /\((.*?)\)/g;
+    return title.replace(regex, '');
+  }
+
+  public changeEndDate(date: string, start: string): string {
+    if (date === start) {
+      return this.formatDate(start);
+    }
+    else {
+      return this.formatDate(start) + ' - ' + this.formatDate(date);
+    }
+  }
+
+  public formatDate(date: string): string {
+    const originalDate = new Date(date);
+    const formattedDate = originalDate.toLocaleDateString('de-DE', { year: 'numeric', month: 'long', day: 'numeric' });
+    return formattedDate;
+  }
+
+  public upToDate(date: string): boolean {
+    const temp = new Date(date);
+    return this.today <= temp;
+  }
+
+  public goToDetail(event: EventModel): void {
+    this.router.navigate(['events', event.id]);
+  }
+
+  public updateSortedEvents(searchString: string): void {
+    this.sorted_events = [];
+    const regex = new RegExp(searchString, 'gi');
+    this.events.forEach(element => {
+      if (regex.test(element['title'])) {
+        this.sorted_events.push(element);
+      }
+    });
+  }
+}

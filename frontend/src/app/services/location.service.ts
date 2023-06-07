@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable, shareReplay } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
-import { LocationsModel } from '../models/locations';
+import { LocationModel } from '../models/location';
 
 @Injectable({
     providedIn: 'root'
@@ -14,8 +14,8 @@ export class LocationService {
      * This gets us all available locations from the database
      * @returns Array of Locations
      */
-    public retrieveLocations(): Observable<LocationsModel[]> {
-        return this.http.post<LocationsModel[]>('/api/locations', {}).pipe(shareReplay());
+    public retrieveLocations(): Observable<LocationModel[]> {
+        return this.http.post<LocationModel[]>('/api/locations', {}).pipe(shareReplay());
     }
 
     /**
@@ -23,7 +23,7 @@ export class LocationService {
      * @param name 
      * @returns Matching location
      */
-    public getLocationInfo(name: string): Observable<LocationsModel> {
-        return this.http.post<LocationsModel>('/api/locationGetInfo', { name: name }).pipe(shareReplay());
+    public getLocationInfo(name: string): Observable<LocationModel> {
+        return this.http.post<LocationModel>('/api/locationGetInfo', { name: name }).pipe(shareReplay());
     }
 }

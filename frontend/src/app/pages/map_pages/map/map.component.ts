@@ -1,6 +1,6 @@
 import { Component, OnInit, NgZone } from '@angular/core';
 import { Router } from '@angular/router';
-import { LocationsModel } from 'src/app/models/locations';
+import { LocationModel } from 'src/app/models/location';
 import { LocationService } from 'src/app/services/location.service';
 /**
  * Typescript erlaub es uns, auch einen ganzen Namespace zu importieren statt einzelne Komponenten.
@@ -18,7 +18,7 @@ export class MapComponent implements OnInit {
   public firstLoad = true;
   public layers: Leaflet.Marker[] = [];
   options: Leaflet.MapOptions = {
-    layers: [new Leaflet.TileLayer('http://konstrates.uni-konstanz.de:8080/tile/{z}/{x}/{y}.png',  {minZoom: 14}),],
+    layers: [new Leaflet.TileLayer('http://konstrates.uni-konstanz.de:8080/tile/{z}/{x}/{y}.png', { minZoom: 14 }),],
     zoom: 16,
     center: new Leaflet.LatLng(47.70475111537479, 9.195249855100897),
     attributionControl: false
@@ -54,7 +54,7 @@ export class MapComponent implements OnInit {
    * Current location is set, URL is modified
    * @param location
    */
-  public goToDetail(location: LocationsModel): void {
+  public goToDetail(location: LocationModel): void {
     this.router.navigate(['map', location.name.replace(/ /g, '_').replace(/&quot;/g, '\'')]);
   }
 }

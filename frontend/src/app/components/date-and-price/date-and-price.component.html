@@ -1,0 +1,7 @@
+<div class="date-and-price">
+    <img src="/assets/icons/calendar_light.png" style="position: relative; top: 2px;">
+    <span *ngIf="event">{{ changeEndDate() }}</span>
+
+    <img src="/assets/icons/price_light.png">
+    <span *ngIf="event">{{ this.event.price + '€'}}</span>
+</div>
