@@ -1,0 +1,12 @@
+.date-and-price {
+    display: grid;
+    grid-template-columns: 3em 1fr;
+    justify-content: center;
+    align-self: flex-start;
+    margin-bottom: 1em;
+}
+
+.date-and-price img {
+    margin-right: 10px;
+    margin-left: 20px;
+}

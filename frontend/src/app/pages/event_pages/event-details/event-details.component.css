@@ -1,0 +1,8 @@
+img {
+    width: 80%;
+    height: auto;
+    object-fit: cover;
+    border-style: none;
+    border-radius: 20px;
+    margin: 25px;
+}

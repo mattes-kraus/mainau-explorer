@@ -8,4 +8,16 @@ export type EventModel = {
     price: number,
     description: string,
     description_html: string
-}
+};
+
+export const EventError = {
+    id: -1,
+    title: 'error',
+    start_date: 'error',
+    end_date: 'error',
+    location: 'error',
+    picture: 'Error!.png',
+    price: -1,
+    description: 'error',
+    description_html: '<b> error </b>'
+};

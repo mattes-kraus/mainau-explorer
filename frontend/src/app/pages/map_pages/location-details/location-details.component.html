@@ -3,10 +3,9 @@
     <h1 [innerHTML]="this.location['name']"> </h1>
 
     <div class="scrollable-container">
-        <img src="/img/locations/{{ this.location.picture }}" *ngIf="isCenterSet" />
+        <img src="/img/locations/{{ this.location.picture }}" *ngIf="isLoaded" />
         <div id="desc" [innerHTML]="safeHtml(this.location['description_html'])"></div>
-        <hr />
-        <h2>Standort auf der Insel</h2>
-        <div class="map" leaflet [leafletOptions]="options" [leafletLayers]="layers" *ngIf="isCenterSet"></div>
+
+        <app-location-map [location]="this.location" *ngIf="isLoaded"></app-location-map>
     </div>
 </div>

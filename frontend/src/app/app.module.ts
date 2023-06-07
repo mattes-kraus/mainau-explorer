@@ -18,19 +18,22 @@ import { NameComponent } from './pages/profile_pages/name/name.component';
 import { PasswordComponent } from './pages/profile_pages/password/password.component';
 import { MapComponent } from './pages/map_pages/map/map.component';
 import { LocationDetailsComponent } from './pages/map_pages/location-details/location-details.component';
-import { EventsComponent } from './pages/eventPage/events/events.component';
-import { EventDetailsComponent } from './pages/eventPage/event-details/event-details.component';
-import { EventPaymentComponent } from './pages/eventPage/event-payment/event-payment.component';
-import { EventBachelorcardComponent } from './pages/eventPage/event-bachelorcard/event-bachelorcard.component';
-import { EventHcipalComponent } from './pages/eventPage/event-hcipal/event-hcipal.component';
-import { EventSwpsafeComponent } from './pages/eventPage/event-swpsafe/event-swpsafe.component';
-import { EventSuccessComponent } from './pages/eventPage/event-success/event-success.component';
+import { EventsComponent } from './pages/event_pages/events/events.component';
+import { EventDetailsComponent } from './pages/event_pages/event-details/event-details.component';
+import { EventPaymentComponent } from './pages/event_pages/event-payment/event-payment.component';
+import { EventBachelorcardComponent } from './pages/event_pages/event-bachelorcard/event-bachelorcard.component';
+import { EventHcipalComponent } from './pages/event_pages/event-hcipal/event-hcipal.component';
+import { EventSwpsafeComponent } from './pages/event_pages/event-swpsafe/event-swpsafe.component';
+import { EventSuccessComponent } from './pages/event_pages/event-success/event-success.component';
+import { TicketComponent } from './pages/tickets/tickets.component';
 import { TodoComponent } from './pages/todo/todo.component';
 
 import { NavigationBarComponent } from './components/navigation-bar/navigation-bar.component';
 import { UserInputComponent } from './components/user-input/user-input.component';
 import { BackButtonComponent } from './components/back-button/back-button.component';
 import { AboutUsComponent } from './components/about-us/about-us.component';
+import { DateAndPriceComponent } from './components/date-and-price/date-and-price.component';
+import { LocationMapComponent } from './components/location-map/location-map.component';
 
 import { LoginService } from './services/login.service';
 
@@ -108,7 +111,7 @@ const routes: Routes = [
     { path: 'events/:id/payment/swpsafe', component: EventSwpsafeComponent, canActivate: [loginGuard] },
     { path: 'events/:id/payment/success', component: EventSuccessComponent, canActivate: [loginGuard] },
 
-    { path: 'tickets', component: TodoComponent, canActivate: [loginGuard] },
+    { path: 'tickets', component: TicketComponent, canActivate: [loginGuard] },
 
     // This will redirect to map if the user is logged in, else the Login Guard will redirect to login
     { path: '**', redirectTo: '/map' }
@@ -121,23 +124,26 @@ const routes: Routes = [
         RegisterComponent,
         AboutComponent,
         ProfileComponent,
-        NameComponent,
         AddressComponent,
+        NameComponent,
         PasswordComponent,
         MapComponent,
         LocationDetailsComponent,
         EventsComponent,
         EventDetailsComponent,
         EventPaymentComponent,
-        NavigationBarComponent,
-        UserInputComponent,
-        BackButtonComponent,
-        AboutUsComponent,
         EventBachelorcardComponent,
         EventHcipalComponent,
         EventSwpsafeComponent,
         EventSuccessComponent,
-        TodoComponent
+        TicketComponent,
+        TodoComponent,
+        NavigationBarComponent,
+        UserInputComponent,
+        BackButtonComponent,
+        AboutUsComponent,
+        DateAndPriceComponent,
+        LocationMapComponent
     ],
     imports: [
         RouterModule.forRoot(routes),

@@ -6,14 +6,3 @@ img {
     border-radius: 20px;
     margin: 25px;
 }
-
-#desc {
-    padding: 25px;
-}
-
-.map {
-    border-radius: 20px;
-    height: 50%;
-    width: 100%;
-    padding: 0;
-}

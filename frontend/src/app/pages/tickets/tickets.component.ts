@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { LoginService } from 'src/app/services/login.service';
 import { TicketService, Tickets, Events } from 'src/app/services/tickets.service';
-import { BrowserModule } from '@angular/platform-browser';
 
 @Component({
     templateUrl: './tickets.component.html',
@@ -38,23 +37,23 @@ export class TicketComponent implements OnInit {
                 for (let i = 1; i < events.length; i++) {
                     if (events[i].id !== prev_id) {
                         this.infos?.push({
-                            picture: events[i-1].picture,
+                            picture: events[i - 1].picture,
                             amount: count,
-                            title: events[i-1].title,
-                            start_date: events[i-1].start_date,
-                            end_date: events[i-1].end_date
+                            title: events[i - 1].title,
+                            start_date: events[i - 1].start_date,
+                            end_date: events[i - 1].end_date
                         });
                         prev_id = events[i].id;
                         count = 0;
-                    } 
+                    }
                     count++;
                 }
                 this.infos?.push({
-                    picture: events[events.length-1].picture,
+                    picture: events[events.length - 1].picture,
                     amount: count,
-                    title: events[events.length-1].title,
-                    start_date: events[events.length-1].start_date,
-                    end_date: events[events.length-1].end_date
+                    title: events[events.length - 1].title,
+                    start_date: events[events.length - 1].start_date,
+                    end_date: events[events.length - 1].end_date
                 });
 
 
@@ -66,11 +65,11 @@ export class TicketComponent implements OnInit {
                     this.infos.forEach(info => {
                         const child = document.createElement('div');
                         child.className = 'ticket'; // does not work because of ng-content
-                        child.innerHTML = info.title ;
+                        child.innerHTML = info.title;
                         container.appendChild(child);
                     });
                 }
-                
+
 
 
 
@@ -87,7 +86,7 @@ export class TicketComponent implements OnInit {
                         end_date: new Date()
                     }];
 
-            }            
+            }
 
         });
 
@@ -101,6 +100,6 @@ export class TicketComponent implements OnInit {
         });
     }
 
-  
+
 
 }
