@@ -1,11 +1,8 @@
-#desc {
-    padding: 25px;
-}
 
 .scrollable-container {
     display: flex;
-    overflow-y: scroll;
     flex-direction: column;
+    overflow-y: scroll;
     align-items: center;
 }
 
@@ -38,10 +35,12 @@ table {
 }
 
 .provider {
-    width: 100%;
-    margin: 0% 0% 5% 0%;
+    margin-left: 20px;
+    margin-right: 20px;
+    margin-bottom: 20px;
     border-style: none;
-    background-color: #F7EBD4;
+    background-color: #f7ebd4b7;
+    border-radius: 5px;
 }
 
 .provider img {
@@ -49,7 +48,7 @@ table {
     height: 80px;
     margin: 4% 0% 0% 35%;
     object-fit: cover;
-    border-style: solid;
+    border-style: none;
 }
 
 .flex-container {
@@ -59,21 +58,37 @@ table {
     margin: 0% 0% 3% 0%;
 }
 
+.date-and-price {
+    display: grid;
+    grid-template-columns: 3em 1fr;
+    justify-content: center;
+    align-self: flex-start;
+    margin-bottom: 1em;
+}
+
+.date-and-price img {
+    margin-right: 10px;
+    margin-left: 20px;
+}
+
 .center {
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
     align-items: center;
+    margin: 0% 0% 5% 0%;
     padding-bottom: 140px;
 }
 
+
 .transfer-btn {
+    display:flex;
     color: rgba(255, 255, 255, 0.7) !important;
     margin: 0% 0% 5% 0%;
 }
 
 .back-btn {
-    margin: 0% 0% 5% 0%;
+    display:flex;
     background-color: #F7EBD4 !important;
     color: #0C4522 !important;
 }

@@ -1,6 +1,7 @@
 <div class="page-container">
-    <h1> Ticketkauf Erfolgreich! </h1>
     <div class="scrollable-container">
+        <div class="center_vertical">
+            <h1> Ticketkauf Erfolgreich! </h1>
         <div class="border">
             <table class="profile" style="width:100%">
                 <tr class="bottomLine" style="font-weight: 700" [innerHTML]="this.event.title" align="center"></tr>
@@ -15,10 +16,11 @@
         </div> 
 
 <div class="flex-container">
-    <button class="events-btn" mat-flat-button routerLink="/events">Andere Events</button>
+    <button class="transfer-btn" mat-flat-button color="accent" routerLink="/events">Andere Events</button>
 
 <!-- [TODO] sobald Ticketseite da ist, muss Button dorthin führen! -->
-<button class="ticket-btn" mat-flat-button routerLink="/events">Zum Ticket</button>
+<button class="transfer-btn" mat-flat-button color="accent" routerLink="/events">Zum Ticket</button>
+</div>
 </div>
 </div>
 </div>

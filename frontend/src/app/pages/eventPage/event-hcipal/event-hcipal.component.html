@@ -1,9 +1,18 @@
 <div class="page-container">
-    <h1 [innerHTML]="this.event.title"> </h1>
+    <h1 [innerHTML]="filterTitle(this.event.title)"> </h1>
     <div class="provider">
         <img src="/assets/payment/hciPal.png" />
     </div>
+   
     <div class="scrollable-container">
+        <div class="date-and-price">
+            <img src="/assets/icons/calendar_light.png" style="position: relative; top: 2px;">
+            <span [innerHTML]="changeEndDate(this.event.end_date, this.event.start_date)"></span>
+            
+            <img src="/assets/icons/price_light.png">
+            <span [innerHTML]="this.event.price + '€'"></span>
+        </div>
+        <div class="flex-container">
         <div class="border">
 
             <table class="profile" style="width:100%">
@@ -16,6 +25,7 @@
                     Gesamtkosten: <span [innerHTML]="this.event.price + '€'"></span>
             </table>
         </div>
+    </div>
         <div class="flex-container">
             <app-user-input [error]="error_status[0]" style= width:100% label="Email" type="text" [(text)]="email"
                 (input)="emailCheck()"></app-user-input>

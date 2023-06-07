@@ -42,6 +42,27 @@ export class EventSwpsafeComponent implements OnInit {
     this.checkReadyToTransfer();
   }
 
+  public filterTitle(title: string): string {
+    if(title === undefined) return '';
+    const regex = /\((.*?)\)/g;
+    return title.replace(regex, '');
+  }
+
+  public changeEndDate(date: string, start: string): string {
+    if (date === start) {
+      return this.formatDate(start);
+    }
+    else {
+      return this.formatDate(start) + ' - ' + this.formatDate(date);
+    }
+  }
+
+  public formatDate(date: string): string {
+    const originalDate = new Date(date);
+    const formattedDate = originalDate.toLocaleDateString('de-DE', { year: 'numeric', month: 'long', day: 'numeric' });
+    return formattedDate;
+  }
+
   public goToPayment(event: EventModel): void {
     this.router.navigate(['events', event.id,'payment']);
   }

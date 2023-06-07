@@ -57,8 +57,17 @@ table {
     border-style: solid;
 }
 
+.center {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    margin: 0% 0% 5% 0%;
+    padding-bottom: 140px;
+}
+
 .back-btn {
-    margin: 25px;
+    display:flex;
     background-color: #F7EBD4 !important;
     color: #0C4522 !important;
 }
