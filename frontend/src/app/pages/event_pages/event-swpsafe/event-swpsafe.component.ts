@@ -34,12 +34,6 @@ export class EventSwpsafeComponent implements OnInit {
     });
   }
 
-  public filterTitle(title: string): string {
-    if (title === undefined) return '';
-    const regex = /\((.*?)\)/g;
-    return title.replace(regex, '');
-  }
-
   tryToPay(): void {
     console.log('trying to pay....');
     this.eventService.postBuyEventSwpsafe(this.code, this.event.id).subscribe({
@@ -59,6 +53,27 @@ export class EventSwpsafeComponent implements OnInit {
     //const nameRegex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
     //this.error_status[0] = !nameRegex.test(this.name);
     this.checkReadyToTransfer();
+  }
+
+  public filterTitle(title: string): string {
+    if(title === undefined) return '';
+    const regex = /\((.*?)\)/g;
+    return title.replace(regex, '');
+  }
+
+  public changeEndDate(date: string, start: string): string {
+    if (date === start) {
+      return this.formatDate(start);
+    }
+    else {
+      return this.formatDate(start) + ' - ' + this.formatDate(date);
+    }
+  }
+
+  public formatDate(date: string): string {
+    const originalDate = new Date(date);
+    const formattedDate = originalDate.toLocaleDateString('de-DE', { year: 'numeric', month: 'long', day: 'numeric' });
+    return formattedDate;
   }
 
   public goToPayment(event: EventModel): void {

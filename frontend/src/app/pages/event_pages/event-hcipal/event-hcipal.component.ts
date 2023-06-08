@@ -34,12 +34,6 @@ export class EventHcipalComponent implements OnInit {
     });
   }
 
-  public filterTitle(title: string): string {
-    if (title === undefined) return '';
-    const regex = /\((.*?)\)/g;
-    return title.replace(regex, '');
-  }
-
   tryToPay(): void {
     console.log('trying to pay....');
     this.eventService.postBuyEventHcipal(this.email, this.event.id, this.password).subscribe({
@@ -70,6 +64,27 @@ export class EventHcipalComponent implements OnInit {
 
   public goToPayment(event: EventModel): void {
     this.router.navigate(['events', event.id, 'payment']);
+  }
+
+  public filterTitle(title: string): string {
+    if(title === undefined) return '';
+    const regex = /\((.*?)\)/g;
+    return title.replace(regex, '');
+  }
+
+  public changeEndDate(date: string, start: string): string {
+    if (date === start) {
+      return this.formatDate(start);
+    }
+    else {
+      return this.formatDate(start) + ' - ' + this.formatDate(date);
+    }
+  }
+
+  public formatDate(date: string): string {
+    const originalDate = new Date(date);
+    const formattedDate = originalDate.toLocaleDateString('de-DE', { year: 'numeric', month: 'long', day: 'numeric' });
+    return formattedDate;
   }
 
   checkReadyToTransfer(): void {
