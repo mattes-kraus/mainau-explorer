@@ -556,15 +556,17 @@ export class MyDatabase {
 
 
     public async insertOrder(email: string, eventID: number): Promise<boolean> {
-        if (!email) {
+        if (!email || !eventID) {
+            console.log('inserting didn\'t work out because email or event is null');
             return false;
         }
+
         const email_cf = email.toLowerCase();
         const cur_date = new Date();
         try {
             const out = await this.Orders.create({
                 email: email_cf,
-                eventID: eventID,
+                event_id: eventID,
                 date: cur_date
             });
             if (out)
