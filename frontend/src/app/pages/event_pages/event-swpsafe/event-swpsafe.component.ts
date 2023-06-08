@@ -34,12 +34,6 @@ export class EventSwpsafeComponent implements OnInit {
     });
   }
 
-  public filterTitle(title: string): string {
-    if (title === undefined) return '';
-    const regex = /\((.*?)\)/g;
-    return title.replace(regex, '');
-  }
-
   codeCheck(): void {
     //[TODO] richtiger Code check
     //const nameRegex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;

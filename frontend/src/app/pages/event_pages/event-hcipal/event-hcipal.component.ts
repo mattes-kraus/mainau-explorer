@@ -34,12 +34,6 @@ export class EventHcipalComponent implements OnInit {
     });
   }
 
-  public filterTitle(title: string): string {
-    if (title === undefined) return '';
-    const regex = /\((.*?)\)/g;
-    return title.replace(regex, '');
-  }
-
   tryToPay(): void {
     console.log('trying to pay....');
     this.eventService.postBuyEventHcipal(this.email, this.event.id, this.password).subscribe({
