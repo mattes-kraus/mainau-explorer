@@ -48,6 +48,7 @@ export class EventHcipalComponent implements OnInit {
         this.transfer(this.event);
       },
       error: (err) => {
+        this.errorMessage = JSON.parse(JSON.stringify(err)).error.error;
         console.error(err);
       }
     });

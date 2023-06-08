@@ -40,6 +40,20 @@ export class EventSwpsafeComponent implements OnInit {
     return title.replace(regex, '');
   }
 
+  tryToPay(): void {
+    console.log('trying to pay....');
+    this.eventService.postBuyEventSwpsafe(this.code, this.event.id).subscribe({
+      next: (serverInfo) => {
+        console.log(serverInfo);
+        this.transfer(this.event);
+      },
+      error: (err) => {
+        this.errorMessage = JSON.parse(JSON.stringify(err)).error.error;
+        console.error(err);
+      }
+    });
+  }
+
   codeCheck(): void {
     //[TODO] richtiger Code check
     //const nameRegex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;

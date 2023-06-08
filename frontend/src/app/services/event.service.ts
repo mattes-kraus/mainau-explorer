@@ -29,4 +29,12 @@ export class EventService {
   public postBuyEventHcipal(email: string, eventID: number, password: string): Observable<JSON> {
     return this.http.post<JSON>('/api/pay/hcipal', {email, eventID, password}).pipe(shareReplay());
   }
+
+  public postBuyEventSwpsafe(code: string, eventID: number): Observable<JSON> {
+    return this.http.post<JSON>('/api/pay/swpsafe', {code, eventID}).pipe(shareReplay());
+  }
+
+  public postBuyEventBachelorcard(fullname: string, cardnumber: string, security: number, expdate: string, eventID: number): Observable<JSON> {
+    return this.http.post<JSON>('/api/pay/bachelorcard', {fullname, cardnumber, security, expdate, eventID}).pipe(shareReplay());
+  }
 }

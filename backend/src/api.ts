@@ -432,7 +432,7 @@ export class ApiController {
       }
     } catch (error) {
       console.log(error);
-      response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
+      //response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
     }
   }
 
@@ -444,10 +444,9 @@ export class ApiController {
       const session_id = request.cookies.session_id;
 
       const eventID = request.body.eventID;
-      const cnumber = request.body.cardnumber;
       const fullname = request.body.fullname;
       const cardnumber = request.body.cardnumber;
-      const securtity = request.body.security;
+      const security = request.body.security;
       const expdate = request.body.expdate;
 
       if (!email && !session_id) {
@@ -461,7 +460,7 @@ export class ApiController {
           if (!amount) {
             response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
           }
-          const blc = new Bachelorcard(fullname, cardnumber, securtity, expdate, amount);
+          const blc = new Bachelorcard(fullname, cardnumber, security, expdate, amount);
           if (await blc.getCountry() !== 'de') {
             response.status(400).json({ success: false, status: '400', error: 'Only german payments are accepted.' });
           }
@@ -484,7 +483,7 @@ export class ApiController {
       }
     } catch (error) {
       console.log(error);
-      response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
+      //response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
     }
   }
 

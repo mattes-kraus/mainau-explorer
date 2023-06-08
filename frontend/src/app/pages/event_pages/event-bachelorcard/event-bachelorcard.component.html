@@ -24,19 +24,19 @@
             </div>
         </div>
         <div class="flex-container">
-            <app-user-input [error]="error_status[0]" style=width:100% label="Name" type="text" [(text)]="name"
+            <app-user-input [error]="error_status[0]" style=width:100% label="Name" type="text" [(text)]="fullname"
                 (input)="nameCheck()"></app-user-input>
         </div>
         <div class="flex-container">
             <app-user-input [error]="error_status[1]" style=width:100% label="Kartennummer" type="text"
-                [(text)]="card_number" (input)="cardNumberCheck()"></app-user-input>
+                [(text)]="cardnumber" (input)="cardNumberCheck()"></app-user-input>
         </div>
         <div class="flex-container">
             <app-user-input [error]="error_status[2]" style=width:100% label="Prüfziffer" type="text"
-                [(text)]="check_digit" (input)="checkDigitCheck()"></app-user-input>
+                [(text)]="security" (input)="checkDigitCheck()"></app-user-input>
         </div>
         <div class="flex-container">
-            <app-user-input [error]="error_status[3]" style=width:100% label="Ablaufdatum" type="text" [(text)]="date"
+            <app-user-input [error]="error_status[3]" style=width:100% label="Ablaufdatum" type="text" [(text)]="expdate"
                 (input)="dateCheck()"></app-user-input>
         </div>
 
@@ -44,7 +44,7 @@
             <span id="err_message_span" style="font-size: 14px; color:red;" [innerHTML]="errorMessage"> </span>
 
             <button class="btn accent" mat-flat-button color="accent" [disabled]="button_disabled"
-                (click)="transfer(event)">Jetzt Kaufen</button>
+                (click)="tryToPay()">Jetzt Kaufen</button>
         </div>
     </div>
 </div>
