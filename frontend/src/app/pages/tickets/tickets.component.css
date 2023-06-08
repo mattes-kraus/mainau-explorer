@@ -4,6 +4,46 @@
     align-items: center;
 }
 
-.ticket {
-    border: 1px solid #ccc;
+.eventContent {
+    display: flex;
+    flex-direction: column;
+
+}
+
+.event {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 21px;
+    margin: 0% 0% 5% 0%;
+    padding: 4px 0% 0% 4px;
+    border-style: none;
+    border-radius: 5px;
+    background-color: #F7EBD4;
+    color: #0C4522;
+}
+
+#title {
+    font-style: normal;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 21px;
+}
+
+.event-list {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.event img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-style: solid;
+    border-radius: 10px;
+    margin: 0% 20px 4px 0%;
 }

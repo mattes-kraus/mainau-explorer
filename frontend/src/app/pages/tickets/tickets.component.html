@@ -2,8 +2,18 @@
 
     <h1>Tickets</h1>
 
-    <div id="container" class="scrollable-container">
+    <div class="scrollable-container">
+        <div class="event-list" *ngFor="let item of infos">
+            
+                <div class="event" (click)="goToDetail(item.event_id)">
+                    <img src="/img/events/{{ item['picture'] }}" />
 
-        
+                    <div class="eventContent">
+                        <span id="title" [innerHTML]="filterTitle(item['title'])"></span>
+                        <span id="dates" [innerHTML]="changeEndDate(item['end_date'].toString(), item['start_date'].toString())"></span>
+                        <span id="dates" [innerHTML]="'Anzahl: ' + item['amount']"></span>
+                    </div>
+                </div>
+        </div>
     </div>
 </div>

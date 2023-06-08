@@ -5,6 +5,7 @@ import { Observable } from 'rxjs';
 export type Tickets = {
     picture: string,
     amount: number,
+    event_id: number,
     title: string,
     start_date: Date,
     end_date: Date

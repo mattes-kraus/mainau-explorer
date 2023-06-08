@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { EventModel } from 'src/app/models/event';
 import { LoginService } from 'src/app/services/login.service';
 import { TicketService, Tickets, Events } from 'src/app/services/tickets.service';
 
@@ -25,9 +26,6 @@ export class TicketComponent implements OnInit {
                 console.log(JSON.parse(JSON.stringify(serverInfo))[0]);
                 let events: Events[] = JSON.parse(JSON.stringify(serverInfo));
 
-                //const counts : {[id: number]: number} = {};
-                //events.forEach(x => { counts[x.id] = (counts[x.id] || 0) + 1; });
-
                 this.infos = Array(0);
 
                 events = events.sort((a, b) => a.id - b.id);
@@ -39,6 +37,7 @@ export class TicketComponent implements OnInit {
                         this.infos?.push({
                             picture: events[i - 1].picture,
                             amount: count,
+                            event_id: events[i - 1].id,
                             title: events[i - 1].title,
                             start_date: events[i - 1].start_date,
                             end_date: events[i - 1].end_date
@@ -51,6 +50,7 @@ export class TicketComponent implements OnInit {
                 this.infos?.push({
                     picture: events[events.length - 1].picture,
                     amount: count,
+                    event_id: events[events.length -  1].id,
                     title: events[events.length - 1].title,
                     start_date: events[events.length - 1].start_date,
                     end_date: events[events.length - 1].end_date
@@ -69,10 +69,6 @@ export class TicketComponent implements OnInit {
                         container.appendChild(child);
                     });
                 }
-
-
-
-
             },
             error: (err) => {
                 console.error(err);
@@ -81,6 +77,7 @@ export class TicketComponent implements OnInit {
                     = [{
                         picture: 'error',
                         amount: 0,
+                        event_id: -1,
                         title: 'error',
                         start_date: new Date(),
                         end_date: new Date()
@@ -91,6 +88,30 @@ export class TicketComponent implements OnInit {
         });
 
     }
+
+    public goToDetail(id: number): void {
+        this.router.navigate(['events', id]);
+      }
+
+    public filterTitle(title: string): string {
+    const regex = /\((.*?)\)/g;
+    return title.replace(regex, '');
+    }
+
+    public changeEndDate(date: string, start: string): string {
+    if (date === start) {
+        return this.formatDate(start);
+    }
+    else {
+        return this.formatDate(start) + ' - ' + this.formatDate(date);
+    }
+    }
+
+    public formatDate(date: string): string {
+        const originalDate = new Date(date);
+        const formattedDate = originalDate.toLocaleDateString('de-DE', { year: 'numeric', month: 'long', day: 'numeric' });
+        return formattedDate;
+      }
 
     logout(): void {
         this.loginService.logout().subscribe({
