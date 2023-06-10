@@ -1,8 +1,12 @@
 <div class="page-container">
     <app-back-button></app-back-button>
     <div class="page-container">
-        <h1 [innerHTML]="this.event.title"> </h1>
+        <h1 [innerHTML]="filterTitle(this.event.title)"> </h1>
         <div class="scrollable-container">
+            <div class="flex-container">
+            <app-date-and-price [event]=this.event></app-date-and-price></div>
+
+            <div class="flex-container">
             <div class="border">
 
                 <table class="profile" style="width:100%">
@@ -10,21 +14,30 @@
                         Ticketanzahl
                     </tr>
                     <tr class="bottomLine">
-                        <td style="font-weight: 550">1x Erwachsen (pro Person <span
-                                [innerHTML]="this.event.price + '€'"></span> )</td>
+                        <td style="font-weight: 550">1x Erwachsen</td>
                     </tr>
                     Gesamtkosten: <span [innerHTML]="this.event.price + '€'"></span>
                 </table>
             </div>
+        </div>
+        <div class="flex-container">
             <div class="provider" (click)="goToBachelor(this.event)">
-                <img src="/assets/payment/bachelorcard.png" />
+                <img class="image" src="/assets/payment/bachelorcard.png" />
+                <img class="icon" src="/assets/icons/arrow_right.png" />
             </div>
+        </div>
+        <div class="flex-container">
             <div class="provider" (click)="goToHci(this.event)">
-                <img src="/assets/payment/hciPal.png" />
+                <img class="image" src="/assets/payment/hciPal.png" />
+                <img class="icon" src="/assets/icons/arrow_right.png" />
             </div>
+        </div>
+        <div class="flex-container">
             <div class="provider" (click)="goToSwp(this.event)">
-                <img src="/assets/payment/swpsafe.png" />
+                <img class="image" src="/assets/payment/swpsafe.png" />
+                <img class="icon" src="/assets/icons/arrow_right.png" />
             </div>
+        </div>
         </div>
     </div>
 </div>

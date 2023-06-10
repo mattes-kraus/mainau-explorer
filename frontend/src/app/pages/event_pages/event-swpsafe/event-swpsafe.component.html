@@ -1,9 +1,10 @@
 <div class="page-container">
     <app-back-button></app-back-button>
+    <h1 [innerHTML]="filterTitle(this.event.title)"> </h1>
     <div class="provider">
         <img src="/assets/payment/swpsafe.png" />
     </div>
-    <h1 [innerHTML]="filterTitle(this.event.title)"> </h1>
+    
 
     <div class="scrollable-container">
         <app-date-and-price [event]=this.event></app-date-and-price>
@@ -15,8 +16,7 @@
                     Ticketanzahl
                 </tr>
                 <tr class="bottomLine">
-                    <td style="font-weight: 550">1x Erwachsen (pro Person <span
-                            [innerHTML]="this.event.price + '€'"></span> )</td>
+                    <td style="font-weight: 550">1x Erwachsen </td>
                 </tr>
                 Gesamtkosten: <span [innerHTML]="this.event.price + '€'"></span>
             </table>

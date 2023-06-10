@@ -28,6 +28,12 @@ export class EventPaymentComponent implements OnInit {
     });
   }
 
+  public filterTitle(title: string): string {
+    if (title === undefined) return '';
+    const regex = /\((.*?)\)/g;
+    return title.replace(regex, '');
+  }
+
   public goToBachelor(event: EventModel): void {
     this.router.navigate(['events', event.id, 'payment', 'bachelorcard']);
   }
