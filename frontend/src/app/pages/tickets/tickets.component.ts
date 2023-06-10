@@ -61,6 +61,7 @@ export class TicketComponent implements OnInit {
                 //this.info = serverInfo;
                 console.log(this.infos);
                 // This should probably be done in html, not here (also problem with ng-content):
+                /*
                 const container = document.getElementById('container');
                 if (container !== null) {
                     this.infos.forEach(info => {
@@ -70,6 +71,7 @@ export class TicketComponent implements OnInit {
                         container.appendChild(child);
                     });
                 }
+                */
                 
 
 
