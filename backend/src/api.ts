@@ -173,8 +173,6 @@ export class ApiController {
     const house_number = request.body.house_number;
     const city = request.body.city;
     const postal_number = request.body.postal_number;
-    //test
-    console.log('PostRegisterUser: ' + password);
 
     //assume all userInfo is correct
     try {
@@ -381,10 +379,9 @@ export class ApiController {
       const session_id = request.cookies.session_id;
 
       const eventID = request.body.eventID;
-      const cnumber = request.body.cardnumber;
       const fullname = request.body.fullname;
       const cardnumber = request.body.cardnumber;
-      const securtity = request.body.security;
+      const security = request.body.security;
       const expdate = request.body.expdate;
 
       if (!email && !session_id) {
@@ -398,7 +395,7 @@ export class ApiController {
           if (!amount) {
             response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
           }
-          const blc = new Bachelorcard(fullname, cardnumber, securtity, expdate, amount);
+          const blc = new Bachelorcard(fullname, cardnumber, security, expdate, amount);
           if (await blc.getCountry() !== 'de') {
             response.status(400).json({ success: false, status: '400', error: 'Only german payments are accepted.' });
           }
@@ -438,7 +435,7 @@ export class ApiController {
       } else {
         if (await db.validateSessionID(email, session_id)) {
           // valid session -> proceed with country check
-          const hci = new Hcipal(pay_email, '1234', 4); // dummy constructer call
+          const hci = new Hcipal(pay_email, '1234', 1); // dummy constructer call
 
           if (await hci.getCountry() !== 'germany') {
             response.status(400).json({ success: false, status: '400', error: 'Only german payments are accepted.' });
@@ -467,7 +464,7 @@ export class ApiController {
       } else {
         if (await db.validateSessionID(email, session_id)) {
           // valid session -> proceed with country check
-          const swp = new Swpsafe(code, 4); // dummy constructer call
+          const swp = new Swpsafe(code, 1); // dummy constructer call
           if (await swp.getCountry() !== 'Deutschland') {
             response.status(400).json({ success: false, status: '400', error: 'Only german payments are accepted.' });
           }
@@ -495,7 +492,7 @@ export class ApiController {
       } else {
         if (await db.validateSessionID(email, session_id)) {
           // valid session -> proceed with country check
-          const blc = new Bachelorcard('abc', cnumber, 123, 'abc', 4);
+          const blc = new Bachelorcard('abc', cnumber, '123', 'abc', 1); // only use cnumber
           if (await blc.getCountry() !== 'de') {
             response.status(400).json({ success: false, status: '400', error: 'Only german payments are accepted.' });
           }
@@ -516,11 +513,10 @@ export class ApiController {
       const db = new MyDatabase();
       const s_id = request.cookies.session_id;
       const email = request.cookies.email;
-      //const email = 'popo@po.po';
 
       if (await db.validateSessionID(email, s_id)) {
         const userOrders = await db.getUserOrders(email);
-        if (userOrders !== null) { 
+        if (userOrders !== null) {
 
           const userEvents: JSON[] = Array(userOrders.length);
           for (let i = 0; i < userOrders.length; i++) {
@@ -530,7 +526,7 @@ export class ApiController {
             userEvents[i] = event;
             console.log(event);
           }
-        
+
           response.status(200);
           response.send(userEvents);
 
@@ -546,14 +542,20 @@ export class ApiController {
     }
   }
 
-  public async test(request: Request, response: Response) {
-    const code = request.body.code;
-    const m = request.body.email;
-    const pw = request.body.password;
+  // funktion zu testzwecken der pay funktionalität
+  // public async test(request: Request, response: Response) {
+  //   const code = request.body.code;
+  //   const m = request.body.email;
+  //   const pw = request.body.password;
 
-    const swp = new Bachelorcard('name', m, 123, '01/01', 5); // dummy constructer call
-    const c = await swp.getCountry();
-    console.log('test: ' + c);
-    response.status(200).json(c);
-  }
+  //   //const swp = new Bachelorcard('name', m, 123, '01/01', 5); // dummy constructer call
+  //   const swp = new Bachelorcard('Paul Milgramm', m, '000', '4/44', 2);
+  //   const c = await swp.getCountry();
+  //   console.log('test-c: ' + c);
+  //   const v = await swp.validate();
+  //   console.log('test-v: ' + v);
+  //   const p = await swp.pay(v.token);
+  //   console.log('test-p: ' + p);
+  //   response.status(200).json({ c: c, v: v, p: p });
+  // }
 }
