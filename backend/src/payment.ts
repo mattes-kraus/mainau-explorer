@@ -290,15 +290,15 @@ export class Swpsafe {
 export class Bachelorcard {
     private fullname: string;
     private cardnumber: string;
-    private securtity: number;
+    private security: string;
     private expdate: string;
     private amount: number;
     private country: string;
 
-    constructor(fullname: string, cardnumber: string, security: number, expdate: string, amount: number) {
+    constructor(fullname: string, cardnumber: string, security: string, expdate: string, amount: number) {
         this.fullname = fullname;
         this.cardnumber = cardnumber;
-        this.securtity = security;
+        this.security = security;
         this.expdate = expdate;
         this.amount = amount;
     }
@@ -311,8 +311,8 @@ export class Bachelorcard {
         return this.cardnumber;
     }
 
-    public getSecurity(): number {
-        return this.securtity;
+    public getSecurity(): string {
+        return this.security;
     }
 
     public getExpiryDate(): string {
@@ -330,7 +330,7 @@ export class Bachelorcard {
                     '@type': 'country',
                     version: '1.0.0',
                     merchantInfo: {
-                        name: 'sample_merchant',
+                        name: 'swp23-g08',
                     },
                     cardNumber: this.cardnumber,
                 },
@@ -355,11 +355,112 @@ export class Bachelorcard {
     }
 
     public async validate(): Promise<any> {
-        // validate with swp api, return object created from csv
+        // validate with swp api, return object created from xml
+        try {
+            const data = create({
+                transactionRequest: {
+                    '@type': 'validate',
+                    version: '1.0.0',
+                    merchantInfo: {
+                        name: 'swp23-g08'
+                    },
+                    payment: {
+                        '@type': 'bachelorcard',
+                        paymentDetails: {
+                            cardNumber: this.cardnumber,
+                            name: this.fullname,
+                            securityCode: this.security,
+                            expirationDate: this.expdate
+                        },
+                        dueDetails: {
+                            amount: this.amount,
+                            currency: 'EUR',
+                            country: 'de'
+                        }
+                    }
+                }
+            }).end({ prettyPrint: true });
+
+            const options = {
+                headers: {
+                    'Content-Type': 'application/xml',
+                    'Content-Length': data.length.toString(),
+                },
+            };
+
+            const response = await axios.post('https://pass.hci.uni-konstanz.de/bachelorcard', data, options);
+            const resp_obj = await parseStringPromise(response.data, { explicitArray: false });
+            if (resp_obj.transactionResponse.response.status === '200: Success') {
+                // payment valid
+                return { 'success': true, 'token': resp_obj.transactionResponse.response['transaction-data'].transactionCode };
+            } else {
+                // payment invalid -> return error object
+                return { 'success': false, 'status': 400, 'error': resp_obj.transactionResponse.response.error };
+            }
+        } catch (error) {
+            if (error.response && error.response.status === 400) {
+                // Handle the case when the API returns a 400 status code
+                const resp_obj = await parseStringPromise(error.response.data, { explicitArray: false });
+                return { 'success': false, 'status': 400, 'error': resp_obj.transactionResponse.response.error };
+            } else {
+                // Handle other errors
+                const err_obj = {
+                    'success': false,
+                    'status': 500,
+                    'error': 'Internal error, server didn\'t respond.'
+                };
+                console.error(error);
+                return err_obj;
+            }
+        }
     }
 
     public async pay(token: string): Promise<any> {
-        // call payment api with token and return object response created from csv
+        // call payment api with token and return object response created from xml
+        try {
+            const data = create({
+                transactionRequest: {
+                  '@type': 'pay',
+                  version: '1.0.0',
+                  merchantInfo: {
+                    name: 'swp23-g08'
+                  },
+                  transactionCode: token
+                }
+              }).end({ prettyPrint: true });
+
+            const options = {
+                headers: {
+                    'Content-Type': 'application/xml',
+                    'Content-Length': data.length.toString(),
+                },
+            };
+
+            const response = await axios.post('https://pass.hci.uni-konstanz.de/bachelorcard', data, options);
+            const resp_obj = await parseStringPromise(response.data, { explicitArray: false });
+            if (resp_obj.transactionResponse.response.status === '200: Success') {
+                // payment done
+                return { 'success': true, 'status': 200 };
+            } else {
+                // payment invalid -> return error object
+                return { 'success': false, 'status': 400, 'error': resp_obj.transactionResponse.response.error };
+            }
+        } catch (error) {
+            if (error.response && error.response.status === 400) {
+                // Handle the case when the API returns a 400 status code
+                const resp_obj = await parseStringPromise(error.response.data, { explicitArray: false });
+                return { 'success': false, 'status': 400, 'error': resp_obj.transactionResponse.response.error };
+            } else {
+                // Handle other errors
+                const err_obj = {
+                    'success': false,
+                    'status': 500,
+                    'error': 'Internal error, server didn\'t respond.'
+                };
+                console.error(error);
+                return err_obj;
+            }
+        }
     }
 
 }
