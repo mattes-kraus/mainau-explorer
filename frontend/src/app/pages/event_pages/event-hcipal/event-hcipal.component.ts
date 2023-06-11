@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { EventError, EventModel } from 'src/app/models/event';
 import { EventService } from 'src/app/services/event.service';
+import { PaymentService } from 'src/app/services/payment.service';
+import isEmail from 'validator/lib/isEmail';
 
 @Component({
   templateUrl: './event-hcipal.component.html',
@@ -16,7 +18,7 @@ export class EventHcipalComponent implements OnInit {
   public error_status = [false, false];
   public errorMessage = '';
 
-  constructor(private route: ActivatedRoute, private eventService: EventService, private router: Router,) {
+  constructor(private route: ActivatedRoute, private eventService: EventService, private router: Router, private paymentService: PaymentService) {
     this.event = EventError;
   }
 
@@ -42,16 +44,15 @@ export class EventHcipalComponent implements OnInit {
         this.transfer(this.event);
       },
       error: (err) => {
-        this.errorMessage = JSON.parse(JSON.stringify(err)).error.error;
+        this.errorMessage = this.paymentService.translateError(JSON.parse(JSON.stringify(err)).error.error);
         console.error(err);
       }
     });
   }
 
   emailCheck(): void {
-    //[TODO] richtiger passwort check, falls notwendig
-    //const nameRegex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
-    //this.error_status[0] = !nameRegex.test(this.email);
+    this.error_status[0] = !isEmail(this.email) || this.email.length > 60;
+    this.errorMessage = 'Email nicht valide';
     this.checkReadyToTransfer();
   }
 
@@ -67,7 +68,7 @@ export class EventHcipalComponent implements OnInit {
   }
 
   public filterTitle(title: string): string {
-    if(title === undefined) return '';
+    if (title === undefined) return '';
     const regex = /\((.*?)\)/g;
     return title.replace(regex, '');
   }
