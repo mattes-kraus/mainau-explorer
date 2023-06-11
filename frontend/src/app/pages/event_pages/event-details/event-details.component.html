@@ -2,12 +2,19 @@
         <app-back-button></app-back-button>
         <h1 [innerHTML]="filterTitle(this.event.title)"> </h1>
         <div class="scrollable-container">
-                <img src="/img/events/{{ this.event.picture }}" *ngIf="isLoaded" />
-                <div id="desc" [innerHTML]="safeHtml(this.location['description_html'])"></div>
+                <div class="image-container">
+                        <img src="/img/events/{{ this.event.picture }}" *ngIf="isLoaded" />
+                </div>
+                <app-date-and-price [event]=this.event></app-date-and-price>
+                <div class="center">
+                        <button class="btn accent" mat-flat-button color="accent" routerLink="payment">Ticket buchen</button>
+                </div>
+
+                <hr>
+                <div id="desc" [innerHTML]="safeHtml(this.event['description_html'])"></div>
 
                 <div class="center">
-                        <button class="btn accent" mat-flat-button color="accent" routerLink="payment">Ticket
-                                buchen</button>
+                        <button class="btn accent" mat-flat-button color="accent" routerLink="payment" styles="border:1px solid #000000;">Ticket buchen</button>
                 </div>
                 <!-- [TODO] manchmal ist unter map zu wenig Platz -->
                 <app-location-map [location]="this.location" *ngIf="isLoaded"></app-location-map>
