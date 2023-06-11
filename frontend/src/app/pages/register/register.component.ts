@@ -42,10 +42,8 @@ export class RegisterComponent {
       },
       error: (err) => {
         const errorRegex = /^Error occurred while trying to proxy/;
-        if (errorRegex.test(err.error)) {
-          this.error_status = [true, true, true, true, true, true, true, true, true];
+        if (errorRegex.test(err.error))
           this.error_message = 'Backend error.';
-        }
         else {
           this.error_status[6] = true;
           this.error_message = 'Emailadresse bereits vergeben.';

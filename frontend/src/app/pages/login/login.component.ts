@@ -22,12 +22,13 @@ export class LoginComponent {
     this.loginService.login(this.email, this.password).subscribe({
       next: () => this.router.navigateByUrl('/map'),
       error: (err) => {
-        this.error_status = [true, true];
         const errorRegex = /^Error occurred while trying to proxy/;
         if (errorRegex.test(err.error))
           this.error_message = 'Backend error.';
-        else
+        else {
+          this.error_status = [true, true];
           this.error_message = 'Daten stimmen nicht überein.';
+        }
       }
     });
   }

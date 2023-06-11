@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { EventError, EventModel } from 'src/app/models/event';
 import { EventService } from 'src/app/services/event.service';
+import { PaymentService } from 'src/app/services/payment.service';
 
 @Component({
   templateUrl: './event-swpsafe.component.html',
@@ -16,7 +17,7 @@ export class EventSwpsafeComponent implements OnInit {
   public error_status = [false];
   public errorMessage = '';
 
-  constructor(private route: ActivatedRoute, private eventService: EventService, private router: Router) {
+  constructor(private route: ActivatedRoute, private eventService: EventService, private router: Router, private paymentService: PaymentService) {
     this.event = EventError;
   }
 
@@ -42,7 +43,7 @@ export class EventSwpsafeComponent implements OnInit {
         this.transfer(this.event);
       },
       error: (err) => {
-        this.errorMessage = JSON.parse(JSON.stringify(err)).error.error;
+        this.errorMessage = this.paymentService.translateError(JSON.parse(JSON.stringify(err)).error.error);
         console.error(err);
       }
     });
@@ -52,11 +53,12 @@ export class EventSwpsafeComponent implements OnInit {
     //[TODO] richtiger Code check
     //const nameRegex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
     //this.error_status[0] = !nameRegex.test(this.name);
+    this.error_status[0] = !(this.code.length === 12);
     this.checkReadyToTransfer();
   }
 
   public filterTitle(title: string): string {
-    if(title === undefined) return '';
+    if (title === undefined) return '';
     const regex = /\((.*?)\)/g;
     return title.replace(regex, '');
   }
