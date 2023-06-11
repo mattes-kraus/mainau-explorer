@@ -34,7 +34,7 @@ export class EventService {
     return this.http.post<JSON>('/api/pay/swpsafe', {code, eventID}).pipe(shareReplay());
   }
 
-  public postBuyEventBachelorcard(fullname: string, cardnumber: string, security: number, expdate: string, eventID: number): Observable<JSON> {
+  public postBuyEventBachelorcard(fullname: string, cardnumber: string, security: string, expdate: string, eventID: number): Observable<JSON> {
     return this.http.post<JSON>('/api/pay/bachelorcard', {fullname, cardnumber, security, expdate, eventID}).pipe(shareReplay());
   }
 }
