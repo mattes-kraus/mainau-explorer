@@ -43,10 +43,16 @@ table {
     background-color: #F7EBD4;
 }
 
-.provider img {
+.image {
     width: 100px;
     height: 80px;
     margin: 4% 0% 0% 2%;
+    object-fit: cover;
+    border-style: solid;
+}
+
+.icon {
+    margin: 0% 0% 1% 50%;
     object-fit: cover;
     border-style: solid;
 }
