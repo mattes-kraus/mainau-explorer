@@ -59,29 +59,13 @@ export class TicketComponent implements OnInit {
 
                 //this.info = serverInfo;
                 console.log(this.infos);
-                // This should probably be done in html, not here (also problem with ng-content):
-                const container = document.getElementById('container');
-                if (container !== null) {
-                    this.infos.forEach(info => {
-                        const child = document.createElement('div');
-                        child.className = 'ticket'; // does not work because of ng-content
-                        child.innerHTML = info.title;
-                        container.appendChild(child);
-                    });
-                }
+                
             },
             error: (err) => {
                 console.error(err);
 
                 this.infos
-                    = [{
-                        picture: 'error',
-                        amount: 0,
-                        event_id: -1,
-                        title: 'error',
-                        start_date: new Date(),
-                        end_date: new Date()
-                    }];
+                    = undefined;
 
             }
 
