@@ -37,14 +37,17 @@ export class EventSwpsafeComponent implements OnInit {
 
   tryToPay(): void {
     console.log('trying to pay....');
+    this.button_disabled = true;
     this.eventService.postBuyEventSwpsafe(this.code, this.event.id).subscribe({
       next: (serverInfo) => {
         console.log(serverInfo);
         this.transfer(this.event);
+        this.button_disabled = false;
       },
       error: (err) => {
         this.errorMessage = this.paymentService.translateError(JSON.parse(JSON.stringify(err)).error.error);
         console.error(err);
+        this.button_disabled = false;
       }
     });
   }
