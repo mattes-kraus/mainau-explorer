@@ -13,6 +13,7 @@ export class EventSwpsafeComponent implements OnInit {
 
   public event: EventModel;
   public button_disabled = true;
+  public loading = false;
   public code = '';
   public error_status = [false];
   public errorMessage = '';
@@ -37,17 +38,20 @@ export class EventSwpsafeComponent implements OnInit {
 
   tryToPay(): void {
     console.log('trying to pay....');
-    this.button_disabled = true;
+    // this.button_disabled = true;
+    this.loading = true;
     this.eventService.postBuyEventSwpsafe(this.code, this.event.id).subscribe({
       next: (serverInfo) => {
         console.log(serverInfo);
         this.transfer(this.event);
         this.button_disabled = false;
+        // this.loading = false;
       },
       error: (err) => {
         this.errorMessage = this.paymentService.translateError(JSON.parse(JSON.stringify(err)).error.error);
         console.error(err);
-        this.button_disabled = false;
+        //this.button_disabled = false;
+        this.loading = false;
       }
     });
   }
