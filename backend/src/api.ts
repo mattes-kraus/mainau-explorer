@@ -548,8 +548,7 @@ export class ApiController {
   //   const m = request.body.email;
   //   const pw = request.body.password;
 
-  //   //const swp = new Bachelorcard('name', m, 123, '01/01', 5); // dummy constructer call
-  //   const swp = new Bachelorcard('Paul Milgramm', m, '000', '4/44', 2);
+  //   const swp = new Bachelorcard('Paul Milgramm', m, '000', '04/44', 2);
   //   const c = await swp.getCountry();
   //   console.log('test-c: ' + c);
   //   const v = await swp.validate();
