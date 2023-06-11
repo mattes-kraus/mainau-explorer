@@ -40,7 +40,7 @@ export class EventBachelorcardComponent implements OnInit {
 
   tryToPay(): void {
     console.log('trying to pay....');
-    this.eventService.postBuyEventBachelorcard(this.fullname, this.cardnumber, Number(this.security), this.expdate, this.event.id).subscribe({
+    this.eventService.postBuyEventBachelorcard(this.fullname, this.cardnumber, this.security, this.expdate, this.event.id).subscribe({
       next: (serverInfo) => {
         console.log(serverInfo);
         this.transfer(this.event);
