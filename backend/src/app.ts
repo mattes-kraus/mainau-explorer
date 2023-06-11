@@ -89,7 +89,7 @@ app.post('/api/pay/verify-country/bachelorcard', api.postVerifyBachelorcard);
 app.post('/api/pay/hcipal', api.postHcipal); // accountName, accountPassword, eventID
 app.post('/api/pay/swpsafe', api.postSwpsafe); // cardCode, eventID
 app.post('/api/pay/bachelorcard', api.postBachelorcard); // cardNumber, FullName, ecurityCode, expDate, eventID
-app.post('/api/test', api.test);
+//app.post('/api/test', api.test);
 
 
 // Falls ein Fehler auftritt, gib den Stack trace aus
