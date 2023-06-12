@@ -4,6 +4,7 @@
         <div class="scrollable-container">
                 <div class="image-container">
                         <img src="/img/events/{{ this.event.picture }}" *ngIf="isLoaded" />
+                        <div class="transparency-div"></div>
                 </div>
                 <app-date-and-price [event]=this.event></app-date-and-price>
                 <div class="center">
