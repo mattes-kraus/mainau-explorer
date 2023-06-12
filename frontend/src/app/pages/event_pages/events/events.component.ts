@@ -64,7 +64,7 @@ export class EventsComponent implements OnInit {
 
   public updateSortedEvents(searchString: string): void {
     this.sorted_events = [];
-    const regex = new RegExp(searchString, 'gi');
+    const regex = new RegExp(searchString, 'i');
     this.events.forEach(element => {
       if (regex.test(element['title'])) {
         this.sorted_events.push(element);
