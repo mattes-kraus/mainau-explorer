@@ -345,6 +345,7 @@ export class ApiController {
       if (!email && !session_id) {
         // mail & id are not passed to request -> cannot do anything
         response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
+        return;
       } else {
         if (await db.validateSessionID(email, session_id)) {
           // valid session -> proceed with payment
@@ -352,10 +353,12 @@ export class ApiController {
           const amount = await db.getPrice(eventID);
           if (!amount) {
             response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
+            return;
           }
           const hci = new Hcipal(pay_email, password, amount);
           if (await hci.getCountry() !== 'germany') {
             response.status(400).json({ success: false, status: '400', error: 'Only german payments are accepted.' });
+            return;
           }
 
           const resp = await hci.validate();
@@ -380,7 +383,7 @@ export class ApiController {
       }
     } catch (error) {
       console.log(error);
-    //  response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
+      response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
       return;
     }
   }
@@ -399,6 +402,7 @@ export class ApiController {
       if (!email && !session_id) {
         // mail & id are not passed to request -> cannot do anything
         response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
+        return;
       } else {
         if (await db.validateSessionID(email, session_id)) {
           // valid session -> proceed with payment
@@ -406,10 +410,12 @@ export class ApiController {
           const amount = await db.getPrice(eventID);
           if (!amount) {
             response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
+            return;
           }
           const swp = new Swpsafe(code, amount);
           if (await swp.getCountry() !== 'Deutschland') {
             response.status(400).json({ success: false, status: '400', error: 'Only german payments are accepted.' });
+            return;
           }
 
           const resp = await swp.validate();
@@ -419,18 +425,23 @@ export class ApiController {
               await db.insertOrder(email, eventID);
             } else {
               response.status(resp_pay.status).json({ success: false, status: resp_pay.status, error: resp_pay.error });
+              return;
             }
           } else {
             response.status(resp.status).json({ success: false, status: resp.status, error: resp.error });
+            return;
           }
           response.status(200).json({ success: true, status: '200', error: '' });
+          return;
         } else {
           response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
+          return;
         }
       }
     } catch (error) {
       console.log(error);
-      //response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
+      response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
+      return;
     }
   }
 
@@ -450,6 +461,7 @@ export class ApiController {
       if (!email && !session_id) {
         // mail & id are not passed to request -> cannot do anything
         response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
+        return;
       } else {
         if (await db.validateSessionID(email, session_id)) {
           // valid session -> proceed with payment
@@ -457,10 +469,12 @@ export class ApiController {
           const amount = await db.getPrice(eventID);
           if (!amount) {
             response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
+            return;
           }
           const blc = new Bachelorcard(fullname, cardnumber, security, expdate, amount);
           if (await blc.getCountry() !== 'de') {
             response.status(400).json({ success: false, status: '400', error: 'Only german payments are accepted.' });
+            return;
           }
 
           const resp = await blc.validate();
@@ -470,18 +484,23 @@ export class ApiController {
               await db.insertOrder(email, eventID);
             } else {
               response.status(resp_pay.status).json({ success: false, status: resp_pay.status, error: resp_pay.error });
+              return;
             }
           } else {
             response.status(resp.status).json({ success: false, status: resp.status, error: resp.error });
+            return;
           }
           response.status(200).json({ success: true, status: '200', error: '' });
+          return;
         } else {
           response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
+          return;
         }
       }
     } catch (error) {
       console.log(error);
-      //response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
+      response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
+      return;
     }
   }
 
@@ -495,6 +514,7 @@ export class ApiController {
       if (!email && !session_id) {
         // mail & id are not passed to request -> cannot do anything
         response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
+        return;
       } else {
         if (await db.validateSessionID(email, session_id)) {
           // valid session -> proceed with country check
@@ -502,15 +522,19 @@ export class ApiController {
 
           if (await hci.getCountry() !== 'germany') {
             response.status(400).json({ success: false, status: '400', error: 'Only german payments are accepted.' });
+            return;
           }
           response.status(200).json({ success: true, status: '200', error: '' });
+          return;
         } else {
           response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
+          return;
         }
       }
     } catch (error) {
       console.log(error);
       response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
+      return;
     }
   }
 
@@ -524,21 +548,26 @@ export class ApiController {
       if (!email && !session_id) {
         // mail & id are not passed to request -> cannot do anything
         response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
+        return;
       } else {
         if (await db.validateSessionID(email, session_id)) {
           // valid session -> proceed with country check
           const swp = new Swpsafe(code, 1); // dummy constructer call
           if (await swp.getCountry() !== 'Deutschland') {
             response.status(400).json({ success: false, status: '400', error: 'Only german payments are accepted.' });
+            return;
           }
           response.status(200).json({ success: true, status: '200', error: '' });
+          return;
         } else {
           response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
+          return;
         }
       }
     } catch (error) {
       console.log(error);
       response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
+      return;
     }
   }
 
@@ -552,21 +581,26 @@ export class ApiController {
       if (!email && !session_id) {
         // mail & id are not passed to request -> cannot do anything
         response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
+        return;
       } else {
         if (await db.validateSessionID(email, session_id)) {
           // valid session -> proceed with country check
           const blc = new Bachelorcard('abc', cnumber, '123', 'abc', 1); // only use cnumber
           if (await blc.getCountry() !== 'de') {
             response.status(400).json({ success: false, status: '400', error: 'Only german payments are accepted.' });
+            return;
           }
           response.status(200).json({ success: true, status: '200', error: '' });
+          return;
         } else {
           response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
+          return;
         }
       }
     } catch (error) {
       console.log(error);
       response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
+      return;
     }
   }
 
@@ -587,21 +621,24 @@ export class ApiController {
             console.log(event_id);
             const event = await db.getEvent(event_id);
             userEvents[i] = event;
-            console.log(event);
+            //console.log(event);
           }
 
           response.status(200);
           response.send(userEvents);
-
+          return;
         } else {
           response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
+          return;
         }
       } else {
         response.status(401).json({ valid: false, 'error': { code: 'invalid_session', message: 'Session token is invalid or has expired.' } });
+        return;
       }
     } catch (error) {
       console.log(error);
       response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
+      return;
     }
   }
 
@@ -619,5 +656,6 @@ export class ApiController {
   //   const p = await swp.pay(v.token);
   //   console.log('test-p: ' + p);
   //   response.status(200).json({ c: c, v: v, p: p });
+  //   return;
   // }
 }

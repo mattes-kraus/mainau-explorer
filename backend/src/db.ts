@@ -255,7 +255,7 @@ export class MyDatabase {
     public getEvents = async (req: Request, res: Response) => {
         try {
             const events = await this.Event.findAll();
-            console.log(events);
+            //console.log(events);
             res.send(events);
         } catch (error) {
             console.error('Unable to query to the database:', error);
