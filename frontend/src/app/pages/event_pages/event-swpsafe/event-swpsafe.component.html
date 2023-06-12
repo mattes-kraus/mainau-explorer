@@ -32,7 +32,7 @@
             <button class="btn accent" mat-flat-button color="accent" (click)="tryToPay()"
                 [disabled]="button_disabled" *ngIf="!this.loading; else elseBlock">Jetzt Kaufen</button>
             <ng-template #elseBlock>
-                <div class="loading-wheel"></div>    
+                <app-loading-wheel></app-loading-wheel>   
             </ng-template>
         </div>
     </div>

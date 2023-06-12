@@ -36,6 +36,7 @@ import { DateAndPriceComponent } from './components/date-and-price/date-and-pric
 import { LocationMapComponent } from './components/location-map/location-map.component';
 
 import { LoginService } from './services/login.service';
+import { LoadingWheelComponent } from './components/loading-wheel/loading-wheel.component';
 
 /**
  * This Login Guard checks if user is authentificated, if not it tries to get them authenticated
@@ -143,7 +144,8 @@ const routes: Routes = [
         BackButtonComponent,
         AboutUsComponent,
         DateAndPriceComponent,
-        LocationMapComponent
+        LocationMapComponent,
+        LoadingWheelComponent
     ],
     imports: [
         RouterModule.forRoot(routes),
