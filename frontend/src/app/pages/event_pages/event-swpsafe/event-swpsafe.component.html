@@ -30,7 +30,10 @@
             <span id="err_message_span" style="font-size: 14px; color:red;" [innerHTML]="errorMessage"> </span>
 
             <button class="btn accent" mat-flat-button color="accent" (click)="tryToPay()"
-                [disabled]="button_disabled">Jetzt Kaufen</button>
+                [disabled]="button_disabled" *ngIf="!this.loading; else elseBlock">Jetzt Kaufen</button>
+            <ng-template #elseBlock>
+                <div class="loading-wheel"></div>    
+            </ng-template>
         </div>
     </div>
 </div>

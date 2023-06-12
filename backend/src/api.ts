@@ -118,11 +118,11 @@ export class ApiController {
         response.status(200).json({ valid: true, 'error': {} });
       } else {
         //error json
-        response.status(401).json({ valid: false, 'error': { code: 'invalid_session', message: 'Session token is invalid or has expired.' } });
+        response.status(401).json({ valid: false, 'error': { code: 'invalid_session', message: 'Session Token ist nicht valide oder abgelaufen' } });
       }
     } catch (error) {
       console.log(error);
-      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
+      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Interner Fehler, Server hat nicht geantwortet' } });
     }
   }
 
@@ -142,15 +142,15 @@ export class ApiController {
           response.status(200);
           response.send(userinfos);
         } else {
-          response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
+          response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Interner Fehler, Server hat nicht geantwortet' } });
 
         }
       } else {
-        response.status(401).json({ valid: false, 'error': { code: 'invalid_session', message: 'Session token is invalid or has expired.' } });
+        response.status(401).json({ valid: false, 'error': { code: 'invalid_session', message: 'Session Token ist nicht valide oder abgelaufen' } });
       }
     } catch (error) {
       console.log(error);
-      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
+      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Interner Fehler, Server hat nicht geantwortet' } });
     }
   }
 
@@ -167,14 +167,14 @@ export class ApiController {
           response.status(200).json({ valid: true, 'error': {} });
         } else {
           // respond error json, delete didnt work
-          response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
+          response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Interner Fehler, Server hat nicht geantwortet' } });
         }
       } else {
-        response.status(401).json({ valid: false, 'error': { code: 'invalid_session', message: 'Session token is invalid or has expired.' } });
+        response.status(401).json({ valid: false, 'error': { code: 'invalid_session', message: 'Session Token ist nicht valide oder abgelaufen' } });
       }
     } catch (error) {
       console.log(error);
-      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
+      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Interner Fehler, Server hat nicht geantwortet' } });
     }
   }
 
@@ -200,7 +200,7 @@ export class ApiController {
       }
     } catch (error) {
       console.log(error);
-      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
+      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Interner Fehler, Server hat nicht geantwortet' } });
 
     }
   }
@@ -228,7 +228,7 @@ export class ApiController {
       }
     } catch (error) {
       console.log(error);
-      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
+      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Interner Fehler, Server hat nicht geantwortet' } });
     }
   }
 
@@ -253,7 +253,7 @@ export class ApiController {
           response.send(sessionToken);
         } else {
           // login unerfolgreich
-          response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
+          response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Interner Fehler, Server hat nicht geantwortet' } });
         }
       } else {
         // login unerfolgreich
@@ -261,7 +261,7 @@ export class ApiController {
       }
     } catch (error) {
       console.log(error);
-      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
+      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Interner Fehler, Server hat nicht geantwortet' } });
     }
   }
 
@@ -273,18 +273,18 @@ export class ApiController {
 
       if (!email && !session_id) {
         // mail & id are not passed to request -> cannot verify
-        response.status(401).json({ valid: false, 'error': { code: 'invalid_session', message: 'Session token is invalid or has expired.' } });
+        response.status(401).json({ valid: false, 'error': { code: 'invalid_session', message: 'Session Token ist nicht valide oder abgelaufen' } });
       } else {
         if (await db.validateSessionID(email, session_id)) {
           response.status(200).json({ valid: true, 'error': {} });
 
         } else {
-          response.status(401).json({ valid: false, 'error': { code: 'invalid_session', message: 'Session token is invalid or has expired.' } });
+          response.status(401).json({ valid: false, 'error': { code: 'invalid_session', message: 'Session Token ist nicht valide oder abgelaufen' } });
         }
       }
     } catch (error) {
       console.log(error);
-      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
+      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Interner Fehler, Server hat nicht geantwortet' } });
     }
   }
 
@@ -301,11 +301,11 @@ export class ApiController {
         response.status(200);
         response.send(locationinfos);
       } else {
-        response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
+        response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Interner Fehler, Server hat nicht geantwortet' } });
       }
     } catch (error) {
       console.log(error);
-      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
+      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Interner Fehler, Server hat nicht geantwortet' } });
     }
   }
 
@@ -324,11 +324,11 @@ export class ApiController {
         response.status(200);
         response.send(eventinfos);
       } else {
-        response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
+        response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Interner Fehler, Server hat nicht geantwortet' } });
       }
     } catch (error) {
       console.log(error);
-      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
+      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Interner Fehler, Server hat nicht geantwortet' } });
     }
   }
 
@@ -377,7 +377,7 @@ export class ApiController {
           response.status(200).json({ success: true, status: '200', error: '' });
           return;
         } else {
-          response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
+          response.status(401).json({ success: false, status: '401', error: 'Session Token ist nicht valide oder abgelaufen' });
           return;
         }
       }
