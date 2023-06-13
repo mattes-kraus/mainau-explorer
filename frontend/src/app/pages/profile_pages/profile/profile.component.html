@@ -6,32 +6,44 @@
         <div class="border">
 
             <table>
+                <colgroup>
+                    <col width="5%"><col width="5%">
+                    <col width="5%"><col width="5%">
+                    <col width="5%"><col width="5%">
+                    <col width="5%"><col width="5%">
+                    <col width="5%"><col width="5%">
+                    <col width="5%"><col width="5%">
+                    <col width="5%"><col width="5%">
+                    <col width="5%"><col width="5%">
+                    <col width="5%"><col width="5%">
+                    <col width="5%"><col width="5%">
+                </colgroup>
                 <tr class="bottom-line">
-                    <td class="highlight">Name</td>
-                    <td>{{ info.first_name }} {{ info.last_name }}</td>
-                    <td>
+                    <td class="highlight" colspan=6>Name</td>
+                    <td colspan=11>{{ info.first_name }} {{ info.last_name }}</td>
+                    <td colspan=3>
                         <button class="btn edit" routerLink="name">
                             <mat-icon>edit</mat-icon>
                         </button>
                     </td>
                 </tr>
                 <tr class="bottom-line">
-                    <td class="highlight">Adresse</td>
-                    <td>{{ info.street }} {{ info.house_number }}<br>{{ info.postal_number }} {{ info.city }}</td>
-                    <td>
+                    <td class="highlight" colspan=6>Adresse</td>
+                    <td colspan=11>{{ info.street }} {{ info.house_number }}<br>{{ info.postal_number }} {{ info.city }}</td>
+                    <td colspan=3>
                         <button class="btn edit" routerLink="address">
                             <mat-icon>edit</mat-icon>
                         </button>
                     </td>
                 </tr>
                 <tr class="bottom-line">
-                    <td class="highlight">Email</td>
-                    <td>{{ info.email }}</td>
+                    <td class="highlight" colspan=6>Email</td>
+                    <td colspan=14>{{ info.email }}</td>
                 </tr>
                 <tr>
-                    <td class="highlight">Passwort</td>
-                    <td>{{ censoredPw }}</td>
-                    <td>
+                    <td class="highlight" colspan=6>Passwort</td>
+                    <td colspan=11>{{ censoredPw }}</td>
+                    <td colspan=3>
                         <button class="btn edit" routerLink="password">
                             <mat-icon>edit</mat-icon>
                         </button>
@@ -40,8 +52,6 @@
             </table>
 
         </div>
-
-        <div class="about">Mehr Informationen <a routerLink="/about">über uns</a></div>
 
         <button class="btn logout" (click)="logout()">
 

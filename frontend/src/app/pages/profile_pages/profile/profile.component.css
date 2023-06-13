@@ -37,11 +37,16 @@ td {
     padding-top: 18px;
     padding-bottom: 18px;
     vertical-align: middle;
+    word-wrap: break-word;
+    padding-left: 5px;
+    padding-right: 5px;
 }
+
 
 table {
     border-collapse: collapse;
     width: 100%;
+    table-layout: fixed;
 }
 
 .bottom-line {
