@@ -55,3 +55,9 @@ table {
     padding-left: 20px;
     padding-right: 20px;
 }
+
+.about {
+    font-size: 12pt;
+    position: absolute;
+    bottom: 100px;
+}
