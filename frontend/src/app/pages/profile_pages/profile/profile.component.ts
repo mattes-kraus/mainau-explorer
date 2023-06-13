@@ -11,6 +11,7 @@ import { ProfileService } from 'src/app/services/profile.service';
 export class ProfileComponent implements OnInit {
   public info: User;
   public censoredPw = '●'.repeat(8);
+  public postal_number = ''; // This is done to prevent '0' from showing while the page is still loading
 
   constructor(private router: Router, private loginService: LoginService, private profileService: ProfileService) {
     this.info = UserError;
@@ -19,7 +20,7 @@ export class ProfileComponent implements OnInit {
 
   ngOnInit(): void {
     this.profileService.getProfileInfo().subscribe({
-      next: (serverInfo) => this.info = {
+      next: (serverInfo) => {this.info = {
         email: serverInfo.email,
         password: serverInfo.password, // will be filled with dummy value from db !!!
         first_name: serverInfo.first_name,
@@ -28,7 +29,8 @@ export class ProfileComponent implements OnInit {
         house_number: serverInfo.house_number,
         city: serverInfo.city,
         postal_number: serverInfo.postal_number
-      }
+      };
+      this.postal_number = serverInfo.postal_number.toString();}
     });
   }
 
