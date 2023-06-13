@@ -15,5 +15,5 @@ export const LocationError = {
     coordinates_lat: -1,
     coordinates_lng: -1,
     description: 'error',
-    description_html: '<b> error </b>'
+    description_html: '<b> </b>'
 };
