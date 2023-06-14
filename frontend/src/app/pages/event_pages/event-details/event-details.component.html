@@ -1,9 +1,9 @@
 <div class="page-container">
         <app-back-button></app-back-button>
         <h1 [innerHTML]="filterTitle(this.event.title)"> </h1>
-        <div class="scrollable-container">
+        <div class="scrollable-container" *ngIf="isLoaded">
                 <div class="image-container">
-                        <img src="/img/events/{{ this.event.picture }}" *ngIf="isLoaded" />
+                        <img src="/img/events/{{ this.event.picture }}" />
                         <div class="transparency-div"></div>
                 </div>
                 <app-date-and-price [event]=this.event></app-date-and-price>
@@ -18,6 +18,6 @@
                         <button class="btn accent" mat-flat-button color="accent" routerLink="payment" styles="border:1px solid #000000;">Ticket buchen</button>
                 </div>
                 <!-- [TODO] manchmal ist unter map zu wenig Platz -->
-                <app-location-map [location]="this.location" *ngIf="isLoaded"></app-location-map>
+                <app-location-map [location]="this.location"></app-location-map>
         </div>
 </div>

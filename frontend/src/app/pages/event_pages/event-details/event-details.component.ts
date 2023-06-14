@@ -60,7 +60,7 @@ export class EventDetailsComponent implements OnInit {
   }
 
   public filterTitle(title: string): string {
-    if (title === undefined) return 'loading...';
+    if (title === undefined) return 'lädt...';
     const regex = /\((.*?)\)/g;
     return title.replace(regex, '');
   }
