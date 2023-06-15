@@ -118,9 +118,12 @@ button .icon {
     margin-right: 40px;
 }
 
-.error-message {
+.message {
     font-size: 14px;
-    color: red;
     text-align: center;
     margin-top: 10px;
+}
+
+.message.error {
+    color: red;
 }

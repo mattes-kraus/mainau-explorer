@@ -20,7 +20,8 @@ export class RegisterComponent {
   public password_again = '';
   public user = UserError;
   public error_status = [false, false, false, false, false, false, false, false, false];
-  public error_message = '&nbsp';
+  public error = false;
+  public message = 'Alle Felder müssen ausgefüllt sein.';
   public button_disabled = true;
 
   constructor(private router: Router, private loginService: LoginService) { }
@@ -42,11 +43,13 @@ export class RegisterComponent {
       },
       error: (err) => {
         const errorRegex = /^Error occurred while trying to proxy/;
-        if (errorRegex.test(err.error))
-          this.error_message = 'Backend error.';
+        if (errorRegex.test(err.error)) {
+          this.error = true;
+          this.message = 'Backend error.';
+        }
         else {
           this.error_status[6] = true;
-          this.error_message = 'Emailadresse bereits vergeben.';
+          this.message = 'Emailadresse bereits vergeben.';
         }
       }
     });
@@ -109,50 +112,52 @@ export class RegisterComponent {
    * Then it checks if all fields are filled in, if they are the button becomes clickable
    */
   checkReadyToRegister(): void {
+    (this.error_status.some((e) => e === true)) ?
+      this.error = true : this.error = false;
     if (this.error_status[0]) {
-      this.error_message = 'Vorname nicht valide.';
+      this.message = 'Vorname nicht valide.';
       this.button_disabled = true;
     }
     else if (this.error_status[1]) {
-      this.error_message = 'Nachname nicht valide.';
+      this.message = 'Nachname nicht valide.';
       this.button_disabled = true;
     }
     else if (this.error_status[2]) {
-      this.error_message = 'Straße nicht valide.';
+      this.message = 'Straße nicht valide.';
       this.button_disabled = true;
     }
     else if (this.error_status[3]) {
-      this.error_message = 'Hausnummer muss mit einer Zahl anfangen und darf keine Leerzeichen enthalten.';
+      this.message = 'Hausnummer muss mit einer Zahl anfangen und darf keine Leerzeichen enthalten.';
       this.button_disabled = true;
     }
     else if (this.error_status[4]) {
-      this.error_message = 'PLZ muss 5 Zahlen haben.';
+      this.message = 'PLZ muss 5 Zahlen haben.';
       this.button_disabled = true;
     }
     else if (this.error_status[5]) {
-      this.error_message = 'Ort nicht valide.';
+      this.message = 'Ort nicht valide.';
       this.button_disabled = true;
     }
     else if (this.error_status[6]) {
-      this.error_message = 'Email nicht valide.';
+      this.message = 'Email nicht valide.';
       this.button_disabled = true;
     }
     else if (this.error_status[7] && this.error_status[8]) {
-      this.error_message = 'Passwörter stimmen nicht überein.';
+      this.message = 'Passwörter stimmen nicht überein.';
       this.button_disabled = true;
     }
     else if (this.error_status[7]) {
-      this.error_message = 'Passwortlänge muss zwischen 8 und 50 sein.';
+      this.message = 'Passwortlänge muss zwischen 8 und 50 sein.';
       this.button_disabled = true;
     }
     else if ((this.first_name === '') || (this.last_name === '') || (this.street === '')
       || (this.house_number === '') || (String(this.postal_number) === '') || (this.city === '')
       || (this.email === '') || (this.password === '') || (this.password_again === '')) {
-      this.error_message = '&nbsp';
+      this.message = 'Alle Felder müssen ausgefüllt sein.';
       this.button_disabled = true;
     }
     else {
-      this.error_message = '&nbsp';
+      this.message = '&nbsp';
       this.button_disabled = false;
     }
   }
