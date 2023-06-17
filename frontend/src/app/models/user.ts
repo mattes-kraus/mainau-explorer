@@ -3,7 +3,7 @@ export type User = {
     last_name: string,
     street: string,
     house_number: string,
-    postal_number: number,
+    postal_number: string,
     city: string,
     email: string,
     password: string,
@@ -15,7 +15,7 @@ export const UserError = {
     last_name: '',
     street: '',
     house_number: '',
-    postal_number: 0,
+    postal_number: '',
     city: '',
     email: '',
     password: ''

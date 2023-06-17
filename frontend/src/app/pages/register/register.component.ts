@@ -23,6 +23,7 @@ export class RegisterComponent {
   public error = false;
   public message = 'Alle Felder müssen ausgefüllt sein.';
   public button_disabled = true;
+  public email_taken = false;
 
   constructor(private router: Router, private loginService: LoginService) { }
 
@@ -32,27 +33,31 @@ export class RegisterComponent {
    * since all other checks are done in frontend
    */
   register(): void {
-    const { first_name, last_name, street, house_number, postal_number, city, email, password } = this;
-    this.user = { first_name, last_name, street, house_number, postal_number: Number(postal_number), city, email, password };
-    this.loginService.register(this.user).subscribe({
-      next: () => {
-        this.loginService.login(this.email, this.password).subscribe({
-          next: () => this.router.navigateByUrl('/map'),
-          error: () => this.router.navigateByUrl('/login')
-        });
-      },
-      error: (err) => {
-        const errorRegex = /^Error occurred while trying to proxy/;
-        if (errorRegex.test(err.error)) {
-          this.error = true;
-          this.message = 'Backend error.';
+    if (!this.button_disabled) {
+      const { first_name, last_name, street, house_number, postal_number, city, email, password } = this;
+      this.user = { first_name, last_name, street, house_number, postal_number, city, email, password };
+      this.loginService.register(this.user).subscribe({
+        next: () => {
+          this.loginService.login(this.email, this.password).subscribe({
+            next: () => this.router.navigateByUrl('/map'),
+            error: () => this.router.navigateByUrl('/login')
+          });
+        },
+        error: (err) => {
+          const errorRegex = /^Error occurred while trying to proxy/;
+          if (errorRegex.test(err.error)) {
+            this.error = true;
+            this.message = 'Backend error.';
+          }
+          else {
+            this.error_status[6] = true;
+            this.email_taken = true;
+            this.message = 'Emailadresse bereits vergeben.';
+            this.checkReadyToRegister();
+          }
         }
-        else {
-          this.error_status[6] = true;
-          this.message = 'Emailadresse bereits vergeben.';
-        }
-      }
-    });
+      });
+    }
   }
 
   firstNameCheck(): void {
@@ -91,6 +96,7 @@ export class RegisterComponent {
   }
 
   emailCheck(): void {
+    this.email_taken = false;
     this.error_status[6] = !isEmail(this.email) || this.email.length > 60;
     this.checkReadyToRegister();
   }
@@ -139,7 +145,7 @@ export class RegisterComponent {
       this.button_disabled = true;
     }
     else if (this.error_status[6]) {
-      this.message = 'Email nicht valide.';
+      this.email_taken ? this.message = 'Emailadresse bereits vergeben.' : this.message = 'Email nicht valide.';
       this.button_disabled = true;
     }
     else if (this.error_status[7] && this.error_status[8]) {
@@ -147,7 +153,7 @@ export class RegisterComponent {
       this.button_disabled = true;
     }
     else if (this.error_status[7]) {
-      this.message = 'Passwortlänge muss zwischen 8 und 50 sein.';
+      this.message = 'Passwortlänge muss zwischen 8 und 60 sein.';
       this.button_disabled = true;
     }
     else if ((this.first_name === '') || (this.last_name === '') || (this.street === '')

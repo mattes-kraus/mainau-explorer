@@ -14,12 +14,13 @@ export class EventBachelorcardComponent implements OnInit {
   public event: EventModel;
   public button_disabled = true;
   public loading = false;
-  public fullname = '';
-  public cardnumber = '';
+  public full_name = '';
+  public card_number = '';
   public security = '';
-  public expdate = '';
+  public exp_date = '';
   public error_status = [false, false, false, false];
-  public errorMessage = '';
+  public error = false;
+  public message = 'Alle Felder müssen ausgefüllt sein.';
 
   constructor(private route: ActivatedRoute, private eventService: EventService, private router: Router, private paymentService: PaymentService) {
     this.event = EventError;
@@ -40,20 +41,24 @@ export class EventBachelorcardComponent implements OnInit {
   }
 
   tryToPay(): void {
-    console.log('trying to pay....');
-    this.loading = true;
-    this.eventService.postBuyEventBachelorcard(this.fullname, this.cardnumber, this.security, this.expdate, this.event.id).subscribe({
-      next: (serverInfo) => {
-        console.log(serverInfo);
-        this.transfer(this.event);
-        this.loading = false;
-      },
-      error: (err) => {
-        this.errorMessage = this.paymentService.translateError(JSON.parse(JSON.stringify(err)).error.error);
-        console.error(err);
-        this.loading = false;
-      }
-    });
+    if (!this.button_disabled) {
+      console.log('trying to pay....');
+      this.loading = true;
+      this.eventService.postBuyEventBachelorcard(this.full_name, this.card_number, this.security, this.exp_date, this.event.id).subscribe({
+        next: (serverInfo) => {
+          console.log(serverInfo);
+          this.transfer(this.event);
+          this.loading = false;
+        },
+        error: (err) => {
+          this.error = true;
+          this.message = this.paymentService.translateError(JSON.parse(JSON.stringify(err)).error.error);
+          console.error(err);
+          this.loading = false;
+          this.button_disabled = true;
+        }
+      });
+    }
   }
 
   public filterTitle(title: string): string {
@@ -64,25 +69,25 @@ export class EventBachelorcardComponent implements OnInit {
 
   nameCheck(): void {
     const nameRegex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+ [a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð,.'-]+$/u;
-    this.error_status[0] = !nameRegex.test(this.fullname) || (this.fullname.length > 60);
+    this.error_status[0] = !nameRegex.test(this.full_name) || (this.full_name.length > 60);
     this.checkReadyToTransfer();
   }
 
   cardNumberCheck(): void {
     const cardNumberRegex = /^(([0-9]{4})-){3}[0-9]{4}$/;
-    this.error_status[1] = !cardNumberRegex.test(this.cardnumber) || (this.cardnumber.length > 60);
+    this.error_status[1] = !cardNumberRegex.test(this.card_number) || (this.card_number.length > 60);
     this.checkReadyToTransfer();
   }
 
   checkDigitCheck(): void {
     const checkDigitRegex = /^\b\d{3,16}\b$/; // [TODO]: prev: 15,16 statt 3,16. keine ahnung woher ihr das habt aber ich glaube normalerweise sind diese Ziffern dreistellig
-    this.error_status[2] = !checkDigitRegex.test(this.security) || (this.security.length > 60);
+    this.error_status[2] = !checkDigitRegex.test(this.security) || (this.security.length !== 3);
     this.checkReadyToTransfer();
   }
 
   dateCheck(): void {
     const dateRegex = /^(0?[1-9]|1[0-2])\/([0-9]{2})$/;
-    this.error_status[3] = !dateRegex.test(this.expdate);
+    this.error_status[3] = !dateRegex.test(this.exp_date);
     this.checkReadyToTransfer();
   }
 
@@ -91,29 +96,31 @@ export class EventBachelorcardComponent implements OnInit {
   }
 
   checkReadyToTransfer(): void {
+    (this.error_status.some((e) => e === true)) ?
+      this.error = true : this.error = false;
     if (this.error_status[0]) {
-      this.errorMessage = 'Name nicht valide.';
+      this.message = 'Bitte geben Sie Vornamen und Nachnamen an.';
       this.button_disabled = true;
     }
     else if (this.error_status[1]) {
-      this.errorMessage = 'Kartennummer nicht valide.';
+      this.message = 'Kartennummer entspricht Format xxxx-xxxx-xxxx-xxxx.';
       this.button_disabled = true;
     }
     else if (this.error_status[2]) {
-      this.errorMessage = 'Prüfziffer nicht valide.';
+      this.message = 'Prüfziffer ist dreistellig.';
       this.button_disabled = true;
     }
     else if (this.error_status[3]) {
-      this.errorMessage = 'Ablaufdatum nicht valide.';
+      this.message = 'Ablaufdatum entspricht Format xx/xx.';
       this.button_disabled = true;
     }
-    else if ((this.fullname === '') || (this.cardnumber === '') || (this.security === '')
-      || (this.expdate === '')) {
-      this.errorMessage = '';
+    else if ((this.full_name === '') || (this.card_number === '') || (this.security === '')
+      || (this.exp_date === '')) {
+      this.message = 'Alle Felder müssen ausgefüllt sein.';
       this.button_disabled = true;
     }
     else {
-      this.errorMessage = '';
+      this.message = '&nbsp';
       this.button_disabled = false;
     }
   }
@@ -121,5 +128,4 @@ export class EventBachelorcardComponent implements OnInit {
   public transfer(event: EventModel): void {
     this.router.navigate(['events', event.id, 'payment', 'success']);
   }
-
 }

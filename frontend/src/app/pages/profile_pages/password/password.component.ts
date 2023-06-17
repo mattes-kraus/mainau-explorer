@@ -11,39 +11,47 @@ export class PasswordComponent {
     public new_password1 = '';
     public new_password2 = '';
     public error_status = [false, false, false];
-    public error_message = '&nbsp';
+    public error = false;
+    public message = 'Alle Felder müssen ausgefüllt sein.';
     public button_disabled = true;
 
     constructor(private router: Router, public profileService: ProfileService) { }
 
     save(): void {
-        this.profileService.verifyPassword(this.old_password).subscribe({
-            // next: Der Wert kam erfolgreich an!
-            next: () => {
-                this.error_status[0] = false;
-                if (this.error_status.every(v => !v)) {
-                    this.profileService.updatePassword(this.new_password1).subscribe();
-                    this.router.navigate(['/profile']);
+        if (!this.button_disabled) {
+            this.profileService.verifyPassword(this.old_password).subscribe({
+                // next: Der Wert kam erfolgreich an!
+                next: () => {
+                    this.error_status[0] = false;
+                    if (this.error_status.every(v => !v)) {
+                        this.profileService.updatePassword(this.new_password1).subscribe();
+                        this.router.navigate(['/profile']);
+                    }
+                },
+                error: (err) => {
+                    this.error = true;
+                    const errorRegex = /^Error occurred while trying to proxy/;
+                    if (errorRegex.test(err.error)) {
+                        this.error_status = [true, true, true, true, true, true, true, true, true];
+                        this.message = 'Backend error.';
+                    }
+                    else {
+                        this.error_status[0] = true;
+                        this.message = 'Aktuelles Passwort ist falsch.';
+                    }
                 }
-            },
-            error: (err) => {
-                const errorRegex = /^Error occurred while trying to proxy/;
-                if (errorRegex.test(err.error)) {
-                    this.error_status = [true, true, true, true, true, true, true, true, true];
-                    this.error_message = 'Backend error.';
-                }
-                else {
-                    this.error_status[0] = true;
-                    this.error_message = 'Aktuelles Passwort ist falsch.';
-                }
-            }
-        });
+            });
+        }
     }
 
     cancel(): void {
         this.router.navigate(['/profile']);
     }
 
+    oldPasswordCheck(): void {
+        this.error_status[0] = this.old_password.length < 8 || this.new_password1.length > 80;
+        this.checkReady();
+    }
     passwordCheck(): void {
         this.error_status[1] = this.new_password1.length < 8 || this.new_password1.length > 80 || this.new_password2 !== '' && this.new_password1 !== this.new_password2;
         this.error_status[2] = this.new_password2 !== '' && this.new_password1 !== this.new_password2;
@@ -57,20 +65,26 @@ export class PasswordComponent {
     }
 
     checkReady(): void {
+        (this.error_status.some((e) => e === true)) ?
+            this.error = true : this.error = false;
         if (!this.error_status[1] && !this.error_status[2] && this.new_password1.length > 7 && this.new_password2.length > 7) {
-            this.error_message = '&nbsp';
+            this.message = '&nbsp';
             this.button_disabled = false;
         }
+        else if (this.error_status[0]) {
+            this.message = 'Aktuelles Passwort muss zwischen 8 und 60 Zeichen sein.';
+            this.button_disabled = true;
+        }
         else if (this.error_status[1] && !this.error_status[2]) {
-            this.error_message = 'Passwortlänge muss zwischen 8 und 50 sein.';
+            this.message = 'Passwortlänge muss zwischen 8 und 60 sein.';
             this.button_disabled = true;
         }
         else if (this.error_status[2]) {
-            this.error_message = 'Passwörter stimmen nicht überein.';
+            this.message = 'Passwörter stimmen nicht überein.';
             this.button_disabled = true;
         }
         else {
-            this.error_message = '&nbsp';
+            this.message = 'Alle Felder müssen ausgefüllt sein.';
             this.button_disabled = true;
         }
     }

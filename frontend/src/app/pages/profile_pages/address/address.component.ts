@@ -12,7 +12,8 @@ export class AddressComponent implements OnInit {
   public postal_number = '';
   public city = '';
   public error_status = [false, false, false, false];
-  public error_message = '&nbsp';
+  public error = false;
+  public message = 'Bitte eine Änderung eingeben.';
   public button_disabled = true;
 
   constructor(private router: Router, public profileService: ProfileService) { }
@@ -24,28 +25,31 @@ export class AddressComponent implements OnInit {
       next: (serverInfo) => {
         this.street = serverInfo.street;
         this.house_number = serverInfo.house_number;
-        this.postal_number = String(serverInfo.postal_number);
+        this.postal_number = serverInfo.postal_number;
         this.city = serverInfo.city;
       }
     });
   }
 
   save(): void {
-    if (this.error_status.every(v => !v)) {
-      this.profileService.updateStreet(this.street).subscribe();
-      this.profileService.updateHouseNumber(this.house_number).subscribe();
-      this.profileService.updatePostalNumber(Number(this.postal_number)).subscribe();
-      this.profileService.updateCity(this.city).subscribe({
-        next: () => this.router.navigate(['/profile']),
-        error: (err) => {
-          this.error_status = [true, true, true, true];
-          const errorRegex = /^Error occurred while trying to proxy/;
-          if (errorRegex.test(err.error))
-            this.error_message = 'Backend error.';
-          else
-            this.error_message = 'Unerwarteter Fehler.';
-        }
-      });
+    if (!this.button_disabled) {
+      if (this.error_status.every(v => !v)) {
+        this.profileService.updateStreet(this.street).subscribe();
+        this.profileService.updateHouseNumber(this.house_number).subscribe();
+        this.profileService.updatePostalNumber(this.postal_number).subscribe();
+        this.profileService.updateCity(this.city).subscribe({
+          next: () => this.router.navigate(['/profile']),
+          error: (err) => {
+            this.error_status = [true, true, true, true];
+            this.error = true;
+            const errorRegex = /^Error occurred while trying to proxy/;
+            if (errorRegex.test(err.error))
+              this.message = 'Backend error.';
+            else
+              this.message = 'Unerwarteter Fehler.';
+          }
+        });
+      }
     }
   }
 
@@ -77,29 +81,31 @@ export class AddressComponent implements OnInit {
   }
 
   checkReady(): void {
+    (this.error_status.some((e) => e === true)) ?
+      this.error = true : this.error = false;
     if (!this.error_status[0] && !this.error_status[1] && !this.error_status[2] && !this.error_status[3]
       && this.street.length > 0 && this.house_number.length > 0 && this.city.length > 0) {
-      this.error_message = '&nbsp';
+      this.message = '&nbsp';
       this.button_disabled = false;
     }
     else if (this.error_status[0]) {
-      this.error_message = 'Straße nicht valide.';
+      this.message = 'Straße nicht valide.';
       this.button_disabled = true;
     }
     else if (this.error_status[1]) {
-      this.error_message = 'Hausnummer muss mit einer Zahl anfangen und darf keine Leerzeichen enthalten.';
+      this.message = 'Hausnummer muss mit einer Zahl anfangen und darf keine Leerzeichen enthalten.';
       this.button_disabled = true;
     }
     else if (this.error_status[2]) {
-      this.error_message = 'PLZ muss 5 Zahlen haben.';
+      this.message = 'PLZ muss 5 Zahlen haben.';
       this.button_disabled = true;
     }
     else if (this.error_status[3]) {
-      this.error_message = 'Ort nicht valide.';
+      this.message = 'Ort nicht valide.';
       this.button_disabled = true;
     }
     else {
-      this.error_message = '&nbsp';
+      this.message = 'Bitte eine Änderung eingeben.';
       this.button_disabled = true;
     }
   }

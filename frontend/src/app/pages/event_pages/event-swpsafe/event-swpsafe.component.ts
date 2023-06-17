@@ -15,8 +15,9 @@ export class EventSwpsafeComponent implements OnInit {
   public button_disabled = true;
   public loading = false;
   public code = '';
-  public error_status = [false];
-  public errorMessage = '';
+  public error_status = false;
+  public error = false;
+  public message = 'Alle Felder müssen ausgefüllt sein.';
 
   constructor(private route: ActivatedRoute, private eventService: EventService, private router: Router, private paymentService: PaymentService) {
     this.event = EventError;
@@ -37,31 +38,41 @@ export class EventSwpsafeComponent implements OnInit {
   }
 
   tryToPay(): void {
-    console.log('trying to pay....');
-    // this.button_disabled = true;
-    this.loading = true;
-    this.eventService.postBuyEventSwpsafe(this.code, this.event.id).subscribe({
-      next: (serverInfo) => {
-        console.log(serverInfo);
-        this.transfer(this.event);
-        this.button_disabled = false;
-        // this.loading = false;
-      },
-      error: (err) => {
-        this.errorMessage = this.paymentService.translateError(JSON.parse(JSON.stringify(err)).error.error);
-        console.error(err);
-        //this.button_disabled = false;
-        this.loading = false;
-      }
-    });
+    if (!this.error) {
+      console.log('trying to pay....');
+      this.loading = true;
+      this.eventService.postBuyEventSwpsafe(this.code, this.event.id).subscribe({
+        next: (serverInfo) => {
+          console.log(serverInfo);
+          this.transfer(this.event);
+        },
+        error: (err) => {
+          this.error = true;
+          this.message = this.paymentService.translateError(JSON.parse(JSON.stringify(err)).error.error);
+          console.error(err);
+          this.button_disabled = true;
+          this.loading = false;
+        }
+      });
+    }
   }
 
   codeCheck(): void {
     //[TODO] richtiger Code check
     //const nameRegex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
     //this.error_status[0] = !nameRegex.test(this.name);
-    this.error_status[0] = !(this.code.length === 12);
-    this.checkReadyToTransfer();
+    if (this.code.length !== 12) {
+      this.error_status = true;
+      this.error = true;
+      this.message = 'Code muss 12 Zeichen lang sein.';
+      this.button_disabled = true;
+    }
+    else {
+      this.error_status = false;
+      this.error = false;
+      this.message = '&nbsp';
+      this.button_disabled = false;
+    }
   }
 
   public filterTitle(title: string): string {
@@ -89,20 +100,6 @@ export class EventSwpsafeComponent implements OnInit {
     this.router.navigate(['events', event.id, 'payment']);
   }
 
-  checkReadyToTransfer(): void {
-    if (this.error_status[0]) {
-      this.errorMessage = 'Code nicht valide.';
-      this.button_disabled = true;
-    }
-    else if ((this.code === '')) {
-      this.errorMessage = '';
-      this.button_disabled = true;
-    }
-    else {
-      this.errorMessage = '';
-      this.button_disabled = false;
-    }
-  }
 
   //[TODO] transfer korrekt einbauen
   public transfer(event: EventModel): void {

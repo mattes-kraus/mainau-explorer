@@ -33,7 +33,7 @@ export class ProfileService {
     return this.http.post<User>('/api/users/update', { 'key': 'house_number', 'data': house_number });
   }
 
-  public updatePostalNumber(postal_number: number): Observable<User> {
+  public updatePostalNumber(postal_number: string): Observable<User> {
     return this.http.post<User>('/api/users/update', { 'key': 'postal_number', 'data': postal_number });
   }
 

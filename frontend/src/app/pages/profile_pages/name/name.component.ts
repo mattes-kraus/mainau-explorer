@@ -10,7 +10,8 @@ export class NameComponent implements OnInit {
   public first_name = '';
   public last_name = '';
   public error_status = [false, false];
-  public error_message = '&nbsp';
+  public error = false;
+  public message = 'Bitte eine Änderung eingeben.';
   public button_disabled = true;
 
   constructor(private router: Router, public profileService: ProfileService) { }
@@ -27,19 +28,22 @@ export class NameComponent implements OnInit {
   }
 
   save(): void {
-    if (this.error_status.every(v => !v)) {
-      this.profileService.updateFirstName(this.first_name).subscribe();
-      this.profileService.updateLastName(this.last_name).subscribe({
-        next: () => this.router.navigate(['/profile']),
-        error: (err) => {
-          this.error_status = [true, true];
-          const errorRegex = /^Error occurred while trying to proxy/;
-          if (errorRegex.test(err.error))
-            this.error_message = 'Backend error.';
-          else
-            this.error_message = 'Unerwarteter Fehler.';
-        }
-      });
+    if (!this.button_disabled) {
+      if (this.error_status.every(v => !v)) {
+        this.profileService.updateFirstName(this.first_name).subscribe();
+        this.profileService.updateLastName(this.last_name).subscribe({
+          next: () => this.router.navigate(['/profile']),
+          error: (err) => {
+            this.error_status = [true, true];
+            this.error = true;
+            const errorRegex = /^Error occurred while trying to proxy/;
+            if (errorRegex.test(err.error))
+              this.message = 'Backend error.';
+            else
+              this.message = 'Unerwarteter Fehler.';
+          }
+        });
+      }
     }
   }
 
@@ -60,20 +64,22 @@ export class NameComponent implements OnInit {
   }
 
   checkReady(): void {
+    (this.error_status.some((e) => e === true)) ?
+      this.error = true : this.error = false;
     if (!this.error_status[0] && !this.error_status[1] && this.first_name.length > 0 && this.last_name.length > 0) {
-      this.error_message = '&nbsp';
+      this.message = '&nbsp';
       this.button_disabled = false;
     }
     else if (this.error_status[0]) {
-      this.error_message = 'Vorname nicht valide.';
+      this.message = 'Vorname nicht valide.';
       this.button_disabled = true;
     }
     else if (this.error_status[1]) {
-      this.error_message = 'Nachname nicht valide.';
+      this.message = 'Nachname nicht valide.';
       this.button_disabled = true;
     }
     else {
-      this.error_message = '&nbsp';
+      this.message = 'Bitte eine Änderung eingeben.';
       this.button_disabled = true;
     }
   }

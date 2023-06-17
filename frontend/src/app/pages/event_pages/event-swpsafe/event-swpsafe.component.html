@@ -4,7 +4,7 @@
     <div class="provider">
         <img src="/assets/payment/swpsafe.png" />
     </div>
-    
+
 
     <div class="scrollable-container">
         <app-date-and-price [event]=this.event></app-date-and-price>
@@ -22,17 +22,17 @@
             </table>
         </div>
         <div class="flex-container">
-            <app-user-input [error]="error_status[0]" style=width:100% label="Code eingeben" type="text" [(text)]="code"
-                (input)="codeCheck()"></app-user-input>
+            <app-user-input [error]="error_status" style=width:100% label="Code eingeben" type="text" [(text)]="code"
+                (input)="codeCheck()" (keyup.enter)="tryToPay()"></app-user-input>
         </div>
 
         <div class="center">
-            <span id="err_message_span" style="font-size: 14px; color:red;" [innerHTML]="errorMessage"> </span>
+            <span class="message" [ngClass]="{'error':error}" [innerHTML]="message"> </span>
 
-            <button class="btn accent" mat-flat-button color="accent" (click)="tryToPay()"
-                [disabled]="button_disabled" *ngIf="!this.loading; else elseBlock">Jetzt Kaufen</button>
+            <button class="btn accent" mat-flat-button color="accent" (click)="tryToPay()" [disabled]="button_disabled"
+                *ngIf="!this.loading; else elseBlock">Jetzt Kaufen</button>
             <ng-template #elseBlock>
-                <app-loading-wheel></app-loading-wheel>   
+                <app-loading-wheel></app-loading-wheel>
             </ng-template>
         </div>
     </div>

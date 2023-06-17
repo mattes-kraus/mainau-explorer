@@ -17,7 +17,8 @@ export class EventHcipalComponent implements OnInit {
   public email = '';
   public password = '';
   public error_status = [false, false];
-  public errorMessage = '';
+  public error = false;
+  public message = 'Alle Felder müssen ausgefüllt sein.';
 
   constructor(private route: ActivatedRoute, private eventService: EventService, private router: Router, private paymentService: PaymentService) {
     this.event = EventError;
@@ -38,35 +39,36 @@ export class EventHcipalComponent implements OnInit {
   }
 
   tryToPay(): void {
-    console.log('trying to pay....');
-    // this.button_disabled = true;
-    this.loading = true;
-    this.eventService.postBuyEventHcipal(this.email, this.event.id, this.password).subscribe({
-      next: (serverInfo) => {
-        console.log(serverInfo);
-        this.transfer(this.event);
-        // this.button_disabled = false;
-        this.loading = false;
-      },
-      error: (err) => {
-        this.errorMessage = this.paymentService.translateError(JSON.parse(JSON.stringify(err)).error.error);
-        console.error(err);
-        // this.button_disabled = false;
-        this.loading = false;
-      }
-    });
+    if (!this.button_disabled) {
+      console.log('trying to pay....');
+      this.loading = true;
+      this.eventService.postBuyEventHcipal(this.email, this.event.id, this.password).subscribe({
+        next: (serverInfo) => {
+          console.log(serverInfo);
+          this.transfer(this.event);
+          this.loading = false;
+        },
+        error: (err) => {
+          this.error = true;
+          this.message = this.paymentService.translateError(JSON.parse(JSON.stringify(err)).error.error);
+          console.error(err);
+          this.loading = false;
+          this.button_disabled = true;
+        }
+      });
+    }
   }
 
   emailCheck(): void {
     this.error_status[0] = !isEmail(this.email) || this.email.length > 60;
-    this.errorMessage = 'Email nicht valide';
     this.checkReadyToTransfer();
   }
 
   passwordCheck(): void {
-    //[TODO] richtiger passwort check, falls notwendig
-    //const cardNumberRegex = /^(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|6(?:011|5[0-9][0-9])[0-9]{12}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|(?:2131|1800|35\d{3})\d{11})$/;
-    //this.error_status[3] = !cardNumberRegex.test(this.password);
+    // This is obviously an assumption, but our product owner said we just have to
+    // make the examples work, so to have matching designs
+    // we wanted to include an error for this.
+    this.error_status[1] = this.password.length < 20 || this.password.length > 60;
     this.checkReadyToTransfer();
   }
 
@@ -96,20 +98,22 @@ export class EventHcipalComponent implements OnInit {
   }
 
   checkReadyToTransfer(): void {
+    (this.error_status.some((e) => e === true)) ?
+      this.error = true : this.error = false;
     if (this.error_status[0]) {
-      this.errorMessage = 'Email nicht valide.';
+      this.message = 'Email nicht valide.';
       this.button_disabled = true;
     }
     else if (this.error_status[1]) {
-      this.errorMessage = 'Passwort nicht valide.';
+      this.message = this.message = 'Passwortlänge muss zwischen 20 und 60 sein.';
       this.button_disabled = true;
     }
     else if ((this.email === '') || (this.password === '')) {
-      this.errorMessage = '';
+      this.message = 'Alle Felder müssen ausgefüllt sein.';
       this.button_disabled = true;
     }
     else {
-      this.errorMessage = '';
+      this.message = '&nbsp';
       this.button_disabled = false;
     }
   }

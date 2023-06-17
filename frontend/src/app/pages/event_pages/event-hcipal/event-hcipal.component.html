@@ -22,22 +22,22 @@
         </div>
         <div class="flex-container">
             <app-user-input [error]="error_status[0]" style=width:100% label="Email" type="text" [(text)]="email"
-                (input)="emailCheck()"></app-user-input>
+                (input)="emailCheck()" (keyup.enter)="tryToPay()"></app-user-input>
         </div>
         <div class="flex-container">
             <app-user-input [error]="error_status[1]" style=width:100% label="Passwort" type="password"
-                [(text)]="password" (input)="passwordCheck()"></app-user-input>
+                [(text)]="password" (input)="passwordCheck()" (keyup.enter)="tryToPay()"></app-user-input>
         </div>
 
         <div class="center">
-            <span id="err_message_span" style="font-size: 14px; color:red;" [innerHTML]="errorMessage"> </span>
+            <span class="message" [ngClass]="{'error':error}" [innerHTML]="message"> </span>
 
-            <button class="btn accent" mat-flat-button color="accent" (click)="tryToPay()"
-                [disabled]="button_disabled" *ngIf="!this.loading; else elseBlock">Jetzt Kaufen</button>
+            <button class="btn accent" mat-flat-button color="accent" (click)="tryToPay()" [disabled]="button_disabled"
+                *ngIf="!this.loading; else elseBlock">Jetzt Kaufen</button>
             <ng-template #elseBlock>
-                <app-loading-wheel></app-loading-wheel>    
+                <app-loading-wheel></app-loading-wheel>
             </ng-template>
-              
+
         </div>
     </div>
 </div>

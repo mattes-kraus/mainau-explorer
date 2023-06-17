@@ -99,4 +99,8 @@ export class UserInputComponent {
   onTextChange(): void {
     this.textChange.emit(this.text);
   }
+
+  clearInput(): void {
+    this.text = '';
+  }
 }
