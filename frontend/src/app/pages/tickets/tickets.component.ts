@@ -16,9 +16,6 @@ export class TicketComponent implements OnInit {
     constructor(private router: Router, private loginService: LoginService, private ticketService: TicketService) { }
 
     ngOnInit(): void {
-        console.log('LandingPage initialized!');
-        console.log(new Date());
-
         this.ticketService.getUserTickets().subscribe({
 
             // next: Der Wert kam erfolgreich an!
@@ -64,7 +61,7 @@ export class TicketComponent implements OnInit {
 
 
                 //this.info = serverInfo;
-                console.log(this.infos);
+                //console.log(this.infos);
                 
             },
             error: (err) => {
