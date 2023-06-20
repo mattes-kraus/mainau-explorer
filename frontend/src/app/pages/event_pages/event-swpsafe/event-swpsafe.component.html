@@ -7,7 +7,7 @@
 
 
     <div class="scrollable-container">
-        <app-date-and-price [event]=this.event></app-date-and-price>
+        <app-date-and-price *ngIf="isLoaded" [event]=this.event></app-date-and-price>
 
         <div class="border">
 
@@ -18,7 +18,7 @@
                 <tr class="bottomLine">
                     <td style="font-weight: 550">1x Erwachsen </td>
                 </tr>
-                Gesamtkosten: <span [innerHTML]="this.event.price + '€'"></span>
+                Gesamtkosten: <span *ngIf="isLoaded" [innerHTML]="this.event.price + '€'"></span>
             </table>
         </div>
         <div class="flex-container">

@@ -17,5 +17,15 @@
 
 .btn{
     margin-bottom: 1px;
+    width: 60%;
 }
 
+img {
+    width: 60%;
+}
+
+h1 {
+    padding-top: 1em;
+    padding-bottom: 1em;
+    font-weight: 900;
+}

@@ -9,6 +9,7 @@ import { EventService } from 'src/app/services/event.service';
 })
 export class EventPaymentComponent implements OnInit {
   public event: EventModel;
+  public isLoaded = false;
 
   constructor(private route: ActivatedRoute, private eventService: EventService, private router: Router) {
     this.event = EventError;
@@ -21,6 +22,7 @@ export class EventPaymentComponent implements OnInit {
     this.eventService.getEventInfo(this.event.id).subscribe({
       next: (serverInfo) => {
         this.event = JSON.parse(JSON.stringify(serverInfo));
+        this.isLoaded = true;
       },
       error: (err) => {
         console.error(err);

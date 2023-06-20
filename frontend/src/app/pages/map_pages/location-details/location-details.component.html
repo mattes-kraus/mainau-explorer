@@ -3,7 +3,11 @@
     <h1 [innerHTML]="this.location['name']"> </h1>
 
     <div class="scrollable-container">
-        <img src="/img/locations/{{ this.location.picture }}" *ngIf="isLoaded" />
+        <div class="image-container">
+            <img src="/img/locations/{{ this.location.picture }}" *ngIf="isLoaded" />
+            <div class="transparency-div"></div>
+        </div>
+
         <div id="desc" [innerHTML]="safeHtml(this.location['description_html'])"></div>
 
         <app-location-map [location]="this.location" *ngIf="isLoaded"></app-location-map>

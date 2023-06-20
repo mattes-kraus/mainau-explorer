@@ -11,19 +11,22 @@ import { TicketService, Tickets, Events } from 'src/app/services/tickets.service
 export class TicketComponent implements OnInit {
 
     public infos?: Tickets[];
+    public infosEmpty = false;
 
     constructor(private router: Router, private loginService: LoginService, private ticketService: TicketService) { }
 
     ngOnInit(): void {
-        console.log('LandingPage initialized!');
-        console.log(new Date());
-
         this.ticketService.getUserTickets().subscribe({
 
             // next: Der Wert kam erfolgreich an!
+            // Debugging:   console.log(serverInfo);
+            //              console.log(JSON.parse(JSON.stringify(serverInfo))[0]);
             next: (serverInfo) => {
-                console.log(serverInfo);
-                console.log(JSON.parse(JSON.stringify(serverInfo))[0]);
+                if(JSON.parse(JSON.stringify(serverInfo))[0] === undefined){
+                    console.log('serverInfo undefined');
+                    this.infosEmpty = true;
+                    return;
+                }
                 let events: Events[] = JSON.parse(JSON.stringify(serverInfo));
 
                 this.infos = Array(0);
@@ -58,7 +61,7 @@ export class TicketComponent implements OnInit {
 
 
                 //this.info = serverInfo;
-                console.log(this.infos);
+                //console.log(this.infos);
                 
             },
             error: (err) => {

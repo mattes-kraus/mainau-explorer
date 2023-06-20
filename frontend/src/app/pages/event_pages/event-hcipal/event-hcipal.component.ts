@@ -19,6 +19,7 @@ export class EventHcipalComponent implements OnInit {
   public error_status = [false, false];
   public error = false;
   public message = 'Alle Felder müssen ausgefüllt sein.';
+  public isLoaded = false;
 
   constructor(private route: ActivatedRoute, private eventService: EventService, private router: Router, private paymentService: PaymentService) {
     this.event = EventError;
@@ -30,6 +31,7 @@ export class EventHcipalComponent implements OnInit {
     });
     this.eventService.getEventInfo(this.event.id).subscribe({
       next: (serverInfo) => {
+        this.isLoaded = true;
         this.event = JSON.parse(JSON.stringify(serverInfo));
       },
       error: (err) => {

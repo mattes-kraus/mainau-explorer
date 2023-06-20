@@ -14,7 +14,7 @@ export class LoginComponent {
   public error = false;
   public message = 'Alle Felder müssen ausgefüllt sein.';
   public button_disabled = true;
-  public session_id?= '';
+  public loading = false;
 
   constructor(private router: Router, private loginService: LoginService, private inputService: InputService) { }
 
@@ -23,9 +23,14 @@ export class LoginComponent {
    */
   login(): void {
     if (!this.button_disabled) {
+      this.loading = true;
       this.loginService.login(this.email, this.password).subscribe({
-        next: () => this.router.navigateByUrl('/map'),
+        next: () => {
+          this.loading = false;
+          this.router.navigateByUrl('/map');
+        },
         error: (err) => {
+          this.loading = false;
           this.error = true;
           const errorRegex = /^Error occurred while trying to proxy/;
           if (errorRegex.test(err.error))

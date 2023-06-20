@@ -76,6 +76,10 @@ export class UserInputComponent {
   @Input()
   error = false;
 
+  @Input()
+  placeholder = '';
+
+
   @Output()
   textChange = new EventEmitter<string>();
   /**                             ↑  */

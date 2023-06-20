@@ -7,7 +7,7 @@
 
 
     <div class="scrollable-container">
-        <app-date-and-price [event]=this.event></app-date-and-price>
+        <app-date-and-price *ngIf="isLoaded" [event]=this.event></app-date-and-price>
 
         <div class="flex-container">
             <div class="border">
@@ -19,24 +19,24 @@
                     <tr class="bottomLine">
                         <td style="font-weight: 550">1x Erwachsen </td>
                     </tr>
-                    Gesamtkosten: <span [innerHTML]="this.event.price + '€'"></span>
+                    Gesamtkosten: <span *ngIf="isLoaded" [innerHTML]="this.event.price + '€'"></span>
                 </table>
             </div>
         </div>
         <div class="flex-container">
-            <app-user-input [error]="error_status[0]" style=width:100% label="Name" type="text" [(text)]="full_name"
+            <app-user-input [error]="error_status[0]" style=width:100% label="Name" type="text" [placeholder]="namePlaceholder" [(text)]="full_name" 
                 (input)="nameCheck()" (keyup.enter)="tryToPay()"></app-user-input>
         </div>
         <div class="flex-container">
-            <app-user-input [error]="error_status[1]" style=width:100% label="Kartennummer" type="text"
+            <app-user-input [error]="error_status[1]" style=width:100% label="Kartennummer" type="text" [placeholder]="cardNrPlaceholder"
                 [(text)]="card_number" (input)="cardNumberCheck()" (keyup.enter)="tryToPay()"></app-user-input>
         </div>
         <div class="flex-container">
-            <app-user-input [error]="error_status[2]" style=width:100% label="Prüfziffer" type="text"
+            <app-user-input [error]="error_status[2]" style=width:100% label="Prüfziffer" type="text" [placeholder]="securityPlaceholder"
                 [(text)]="security" (input)="checkDigitCheck()" (keyup.enter)="tryToPay()"></app-user-input>
         </div>
         <div class="flex-container">
-            <app-user-input [error]="error_status[3]" style=width:100% label="Ablaufdatum" type="text"
+            <app-user-input [error]="error_status[3]" style=width:100% label="Ablaufdatum" type="text" [placeholder]="datePlaceholder"
                 [(text)]="exp_date" (input)="dateCheck()" (keyup.enter)="tryToPay()"></app-user-input>
         </div>
 
