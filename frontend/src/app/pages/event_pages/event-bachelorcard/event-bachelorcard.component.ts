@@ -21,6 +21,10 @@ export class EventBachelorcardComponent implements OnInit {
   public error_status = [false, false, false, false];
   public error = false;
   public message = 'Alle Felder müssen ausgefüllt sein.';
+  public namePlaceholder = 'Max Mustermann';
+  public cardNrPlaceholder = '1111-2222-3333-4444';
+  public securityPlaceholder = '123';
+  public datePlaceholder = 'MM/JJ';
 
   constructor(private route: ActivatedRoute, private eventService: EventService, private router: Router, private paymentService: PaymentService) {
     this.event = EventError;
