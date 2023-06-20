@@ -14,7 +14,8 @@
         <span class="message" [ngClass]="{'error':error}" [innerHTML]="message"> </span>
 
         <button class="btn accent" mat-flat-button color="accent" (click)="login()"
-            [disabled]="button_disabled">Login</button>
+            [disabled]="button_disabled" *ngIf="!this.loading">Login</button>
+        <app-loading-wheel *ngIf="this.loading"></app-loading-wheel>
 
         <div class="info">Noch kein Konto? <a routerLink="/register">Hier registrieren</a></div>
 
