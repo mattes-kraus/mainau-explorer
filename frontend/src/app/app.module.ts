@@ -37,6 +37,7 @@ import { LocationMapComponent } from './components/location-map/location-map.com
 
 import { LoginService } from './services/login.service';
 import { LoadingWheelComponent } from './components/loading-wheel/loading-wheel.component';
+import { firstValueFrom } from 'rxjs';
 
 /**
  * This Login Guard checks if user is authentificated, if not it tries to get them authenticated
@@ -44,22 +45,21 @@ import { LoadingWheelComponent } from './components/loading-wheel/loading-wheel.
  * -> Navigating to login page
  * @returns boolean
  */
-const loginGuard = (): boolean => {
+const loginGuard = async (): Promise<boolean> => {
     const loginService = inject(LoginService);
     const router = inject(Router);
     if (loginService.auth_checked && loginService.logged_in) {
         return true;
     }
-    loginService.checkAuth().subscribe({
-        next: () => {
-            return true;
-        },
-        error: () => {
-            router.navigate(['/login']);
-            return false;
-        }
-    });
-    return true;
+
+    try {
+        await firstValueFrom(loginService.checkAuth());
+        return true;
+    }
+    catch (error) {
+        router.navigate(['/login']);
+        return false;
+    }
 };
 
 /**
@@ -68,24 +68,23 @@ const loginGuard = (): boolean => {
  * -> Navigating to map page
  * @returns boolean
  */
-const notlogged_inGuard = (): boolean => {
+const notlogged_inGuard = async (): Promise<boolean> => {
     const loginService = inject(LoginService);
     const router = inject(Router);
     if (loginService.auth_checked && loginService.logged_in) {
         router.navigate(['/map']);
         return false;
     }
-    loginService.checkAuth().subscribe({
-        next: () => {
-            router.navigate(['/map']);
-            return false;
-        },
-        error: () => {
-            return true;
-        }
-    });
-    return true;
+    try {
+        await firstValueFrom(loginService.checkAuth());
+        router.navigate(['/map']);
+        return false;
+    }
+    catch (error) {
+        return true;
+    }
 };
+
 
 const routes: Routes = [
     // These two pages aren't accessible when authenticated

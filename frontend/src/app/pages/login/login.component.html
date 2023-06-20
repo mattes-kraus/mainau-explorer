@@ -5,10 +5,11 @@
 <img src="/assets/start.jpg" />
 <div class="scrollable-container">
 
-    <app-user-input [error]="error_status[0]" label="Email" type="text" [(text)]="email" (input)="emailCheck()"
-        (keyup.enter)="login()"></app-user-input>
+    <app-user-input [error]="error_status[0]" label="Email" type="text" [(text)]="email"
+        (input)="check('email', email, 0)" (click)="check('email', email, 0)" (keyup.enter)="login()"></app-user-input>
     <app-user-input [error]="error_status[1]" label="Passwort" type="password" [(text)]="password"
-        (input)="passwordCheck()" (keyup.enter)="login()"></app-user-input>
+        (input)="check('password', password, 1)" (click)="check('password', password, 1)"
+        (keyup.enter)="login()"></app-user-input>
 
     <div class="center">
         <span class="message" [ngClass]="{'error':error}" [innerHTML]="message"> </span>

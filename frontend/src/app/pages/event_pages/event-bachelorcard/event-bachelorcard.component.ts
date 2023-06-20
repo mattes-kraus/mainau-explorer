@@ -1,4 +1,3 @@
-import { EventListenerFocusTrapInertStrategy } from '@angular/cdk/a11y';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { EventError, EventModel } from 'src/app/models/event';

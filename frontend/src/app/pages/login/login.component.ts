@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
+import { InputService } from 'src/app/services/input.service';
 import { LoginService } from 'src/app/services/login.service';
-import isEmail from 'validator/lib/isEmail';
 
 @Component({
   templateUrl: './login.component.html',
@@ -13,10 +13,10 @@ export class LoginComponent {
   public error_status = [false, false];
   public error = false;
   public message = 'Alle Felder müssen ausgefüllt sein.';
-  public session_id?= '';
   public button_disabled = true;
+  public session_id?= '';
 
-  constructor(private router: Router, private loginService: LoginService) { }
+  constructor(private router: Router, private loginService: LoginService, private inputService: InputService) { }
 
   /**
    * If login is sucessful we navigate to the map, else the user sees error visuals
@@ -39,18 +39,13 @@ export class LoginComponent {
     }
   }
 
-  emailCheck(): void {
-    this.error_status[0] = !isEmail(this.email) || this.email.length > 60;
+  check(type: string, value: string, pos: number): void {
+    this.error_status[pos] = this.inputService.check(type, value);
     this.checkReady();
   }
-
-  passwordCheck(): void {
-    this.error_status[1] = (this.password.length < 8) || this.password.length > 60;
-    this.checkReady();
-  }
-
 
   checkReady(): void {
+    console.log('hi');
     (this.error_status.some((e) => e === true)) ?
       this.error = true : this.error = false;
     if (this.error_status[0]) {

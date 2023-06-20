@@ -76,12 +76,10 @@ export class UserInputComponent {
   @Input()
   error = false;
 
-
   @Output()
   textChange = new EventEmitter<string>();
   /**                             ↑  */
   /**              Der EventEmitter sollte hier den gleichen Typ haben, wie die passende "@Input" Variable  */
-
 
   /**
    *  Damit das "two-way data binding" funktioniert, muss der geänderte Text wieder zurückgeschickt werden.
@@ -102,5 +100,6 @@ export class UserInputComponent {
 
   clearInput(): void {
     this.text = '';
+    this.textChange.emit(this.text);
   }
 }
