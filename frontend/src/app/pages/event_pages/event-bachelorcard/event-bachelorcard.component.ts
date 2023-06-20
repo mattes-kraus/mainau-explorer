@@ -25,6 +25,7 @@ export class EventBachelorcardComponent implements OnInit {
   public cardNrPlaceholder = '1111-2222-3333-4444';
   public securityPlaceholder = '123';
   public datePlaceholder = 'MM/JJ';
+  public isLoaded = false;
 
   constructor(private route: ActivatedRoute, private eventService: EventService, private router: Router, private paymentService: PaymentService) {
     this.event = EventError;
@@ -36,6 +37,7 @@ export class EventBachelorcardComponent implements OnInit {
     });
     this.eventService.getEventInfo(this.event.id).subscribe({
       next: (serverInfo) => {
+        this.isLoaded = true;
         this.event = JSON.parse(JSON.stringify(serverInfo));
       },
       error: (err) => {
