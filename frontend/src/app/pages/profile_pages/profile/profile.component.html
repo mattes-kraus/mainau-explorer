@@ -7,20 +7,30 @@
 
             <table>
                 <colgroup>
-                    <col width="5%"><col width="5%">
-                    <col width="5%"><col width="5%">
-                    <col width="5%"><col width="5%">
-                    <col width="5%"><col width="5%">
-                    <col width="5%"><col width="5%">
-                    <col width="5%"><col width="5%">
-                    <col width="5%"><col width="5%">
-                    <col width="5%"><col width="5%">
-                    <col width="5%"><col width="5%">
-                    <col width="5%"><col width="5%">
+                    <col width="5%">
+                    <col width="5%">
+                    <col width="5%">
+                    <col width="5%">
+                    <col width="5%">
+                    <col width="5%">
+                    <col width="5%">
+                    <col width="5%">
+                    <col width="5%">
+                    <col width="5%">
+                    <col width="5%">
+                    <col width="5%">
+                    <col width="5%">
+                    <col width="5%">
+                    <col width="5%">
+                    <col width="5%">
+                    <col width="5%">
+                    <col width="5%">
+                    <col width="5%">
+                    <col width="5%">
                 </colgroup>
                 <tr class="bottom-line">
                     <td class="highlight" colspan=6>Name</td>
-                    <td colspan=11>{{ info.first_name }} {{ info.last_name }}</td>
+                    <td colspan=11>{{ profile_info.first_name }} {{ profile_info.last_name }}</td>
                     <td colspan=3>
                         <button class="btn edit" routerLink="name">
                             <mat-icon>edit</mat-icon>
@@ -29,7 +39,8 @@
                 </tr>
                 <tr class="bottom-line">
                     <td class="highlight" colspan=6>Adresse</td>
-                    <td colspan=11>{{ info.street }} {{ info.house_number }}<br>{{ postal_number }} {{ info.city }}</td>
+                    <td colspan=11>{{ profile_info.street }} {{ profile_info.house_number }}<br>{{
+                        profile_info.postal_number }} {{ profile_info.city }}</td>
                     <td colspan=3>
                         <button class="btn edit" routerLink="address">
                             <mat-icon>edit</mat-icon>
@@ -38,7 +49,7 @@
                 </tr>
                 <tr class="bottom-line">
                     <td class="highlight" colspan=6>Email</td>
-                    <td colspan=14>{{ info.email }}</td>
+                    <td colspan=14>{{ profile_info.email }}</td>
                 </tr>
                 <tr>
                     <td class="highlight" colspan=6>Passwort</td>

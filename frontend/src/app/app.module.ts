@@ -7,15 +7,13 @@ import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { LeafletModule } from '@asymmetrik/ngx-leaflet';
+import { firstValueFrom } from 'rxjs';
 
 import { RootComponent } from './pages/root/root.component';
 import { LoginComponent } from './pages/login/login.component';
 import { RegisterComponent } from './pages/register/register.component';
 import { AboutComponent } from './pages/about/about.component';
 import { ProfileComponent } from './pages/profile_pages//profile/profile.component';
-import { AddressComponent } from './pages/profile_pages/address/address.component';
-import { NameComponent } from './pages/profile_pages/name/name.component';
-import { PasswordComponent } from './pages/profile_pages/password/password.component';
 import { MapComponent } from './pages/map_pages/map/map.component';
 import { LocationDetailsComponent } from './pages/map_pages/location-details/location-details.component';
 import { EventsComponent } from './pages/event_pages/events/events.component';
@@ -29,15 +27,20 @@ import { TicketComponent } from './pages/tickets/tickets.component';
 import { TodoComponent } from './pages/todo/todo.component';
 
 import { NavigationBarComponent } from './components/navigation-bar/navigation-bar.component';
-import { UserInputComponent } from './components/user-input/user-input.component';
+import { UserInputComponent } from './components/input_components/user-input/user-input.component';
+import { AddressInputComponent } from './components/input_components/address-input/address-input.component';
+import { LoginInputComponent } from './components/input_components/login-input/login-input.component';
 import { BackButtonComponent } from './components/back-button/back-button.component';
 import { AboutUsComponent } from './components/about-us/about-us.component';
 import { DateAndPriceComponent } from './components/date-and-price/date-and-price.component';
 import { LocationMapComponent } from './components/location-map/location-map.component';
+import { LoadingWheelComponent } from './components/loading-wheel/loading-wheel.component';
 
 import { LoginService } from './services/login.service';
-import { LoadingWheelComponent } from './components/loading-wheel/loading-wheel.component';
-import { firstValueFrom } from 'rxjs';
+import { NameInputComponent } from './components/input_components/name-input/name-input.component';
+import { EditProfileComponent } from './pages/profile_pages/edit-profile/edit-profile.component';
+
+
 
 /**
  * This Login Guard checks if user is authentificated, if not it tries to get them authenticated
@@ -96,9 +99,9 @@ const routes: Routes = [
 
     // Everything else can only be accessed when authenticated
     { path: 'profile', component: ProfileComponent, canActivate: [loginGuard] },
-    { path: 'profile/name', component: NameComponent, canActivate: [loginGuard] },
-    { path: 'profile/address', component: AddressComponent, canActivate: [loginGuard] },
-    { path: 'profile/password', component: PasswordComponent, canActivate: [loginGuard] },
+    { path: 'profile/name', component: EditProfileComponent, canActivate: [loginGuard] },
+    { path: 'profile/address', component: EditProfileComponent, canActivate: [loginGuard] },
+    { path: 'profile/password', component: EditProfileComponent, canActivate: [loginGuard] },
 
     { path: 'map', component: MapComponent, canActivate: [loginGuard] },
     { path: 'map/:name', component: LocationDetailsComponent, canActivate: [loginGuard] },
@@ -124,9 +127,6 @@ const routes: Routes = [
         RegisterComponent,
         AboutComponent,
         ProfileComponent,
-        AddressComponent,
-        NameComponent,
-        PasswordComponent,
         MapComponent,
         LocationDetailsComponent,
         EventsComponent,
@@ -140,11 +140,15 @@ const routes: Routes = [
         TodoComponent,
         NavigationBarComponent,
         UserInputComponent,
+        AddressInputComponent,
+        LoginInputComponent,
         BackButtonComponent,
         AboutUsComponent,
         DateAndPriceComponent,
         LocationMapComponent,
-        LoadingWheelComponent
+        LoadingWheelComponent,
+        NameInputComponent,
+        EditProfileComponent
     ],
     imports: [
         RouterModule.forRoot(routes),

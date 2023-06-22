@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { User, UserError } from 'src/app/models/user';
+import { UserError } from 'src/app/models/user';
 import { LoginService } from 'src/app/services/login.service';
 import { ProfileService } from 'src/app/services/profile.service';
 
@@ -9,29 +9,19 @@ import { ProfileService } from 'src/app/services/profile.service';
   styleUrls: ['./profile.component.css']
 })
 export class ProfileComponent implements OnInit {
-  public info: User;
+  public profile_info = UserError;
   public censoredPw = '●'.repeat(8);
-  public postal_number = ''; // This is done to prevent '0' from showing while the page is still loading
 
-  constructor(private router: Router, private loginService: LoginService, private profileService: ProfileService) {
-    this.info = UserError;
+  constructor(private router: Router, private loginService: LoginService, private profileService: ProfileService) { }
 
-  }
-
-  ngOnInit(): void {
-    this.profileService.getProfileInfo().subscribe({
-      next: (serverInfo) => {this.info = {
-        email: serverInfo.email,
-        password: serverInfo.password, // will be filled with dummy value from db !!!
-        first_name: serverInfo.first_name,
-        last_name: serverInfo.last_name,
-        street: serverInfo.street,
-        house_number: serverInfo.house_number,
-        city: serverInfo.city,
-        postal_number: serverInfo.postal_number
-      };
-      this.postal_number = serverInfo.postal_number.toString();}
-    });
+  async ngOnInit(): Promise<void> {
+    try {
+      await this.profileService.addProfileInfo();
+      this.profile_info = this.profileService.profile_info;
+    } catch (error) {
+      // Handle any error that occurred during profile retrieval
+      console.error('Error retrieving profile information:', error);
+    }
   }
 
   logout(): void {

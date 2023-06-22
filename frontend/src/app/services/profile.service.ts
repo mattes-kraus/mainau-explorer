@@ -1,19 +1,46 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { User } from '../models/user';
+import { Observable, lastValueFrom } from 'rxjs';
+import { User, UserError } from '../models/user';
 
 @Injectable({
   providedIn: 'root'
 })
 
 export class ProfileService {
+  public profile_info = UserError;
 
   constructor(private http: HttpClient) { }
 
   public getProfileInfo(): Observable<User> {
     return this.http.post<User>('/api/usersGetInfo', {});
   }
+
+  async addProfileInfo(): Promise<void> {
+    if (this.profile_info === UserError) {
+      try {
+        const user = await lastValueFrom(this.getProfileInfo());
+        this.profile_info = user;
+        this.profile_info.postal_number = this.profile_info.postal_number.toString();
+      }
+      catch (error) {
+        console.log('Error retrieving profile info');
+      }
+    }
+  }
+
+  compareName(first_name: string, last_name: string): boolean {
+    return first_name === this.profile_info.first_name &&
+      last_name === this.profile_info.last_name;
+  }
+
+  compareAddress(street: string, house_number: string, postal_number: string, city: string): boolean {
+    return street === this.profile_info.street &&
+      house_number === this.profile_info.house_number &&
+      postal_number === this.profile_info.postal_number &&
+      city === this.profile_info.city;
+  }
+
 
   // ------------------
 

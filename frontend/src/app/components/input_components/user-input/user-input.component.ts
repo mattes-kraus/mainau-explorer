@@ -5,6 +5,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
   templateUrl: './user-input.component.html',
   styleUrls: ['./user-input.component.css']
 })
+
 export class UserInputComponent {
   /**
    *  Wenn ein Attribut (z.B. "label") mit "@Input" markiert wird, kann dieses Attribut von anderen Komponenten
@@ -30,7 +31,6 @@ export class UserInputComponent {
   @Input()
   label = '';
 
-
   /**
    *  Anstatt einer Variable können diesen "@Input" Properties auch direkt Daten gegeben werden, indem die [eckigen Klammern]
    *  bei der Verwendung weggelassen werden:
@@ -53,7 +53,6 @@ export class UserInputComponent {
   @Input()
   type: 'text' | 'number' | 'password' = 'text';
 
-
   /**
    *  Da wir die 'text' Property an eine <input> Komponente weitergeben, wollen wir Änderungen, die der Nutzer eingibt,
    *  auch wieder in unsere 'text' Property zurückerhalten. Dazu ist ein "Two-Way Data Binding" notwendig, d.h. dass *sowohl*
@@ -72,13 +71,6 @@ export class UserInputComponent {
    */
   @Input()
   text = '';
-
-  @Input()
-  error = false;
-
-  @Input()
-  placeholder = '';
-
 
   @Output()
   textChange = new EventEmitter<string>();
@@ -101,6 +93,22 @@ export class UserInputComponent {
   onTextChange(): void {
     this.textChange.emit(this.text);
   }
+
+  @Input()
+  hasError = false;
+
+  @Output()
+  hasErrorChange = new EventEmitter<boolean>();
+
+  onHasErrorChange(): void {
+    this.hasErrorChange.emit(this.hasError);
+  }
+
+  @Input()
+  hidden = false;
+
+  @Input()
+  placeholder = '';
 
   clearInput(): void {
     this.text = '';

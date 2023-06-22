@@ -1,0 +1,11 @@
+<ng-container *ngIf="!hidden">
+    <div class="container">
+        <p [ngClass]="{'red': hasError}" class="label" *ngIf="label">{{ label }}</p>
+        <!-- ng model change macht event wenn sich der text ändert, allgemein sind diese () für events-->
+        <div class="clear">
+            <input [ngClass]="{'red':hasError}" [type]="type" [(ngModel)]="text" (ngModelChange)="onTextChange()"
+                width="size" placeholder="{{placeholder}}">
+            <mat-icon class="clear-icon" *ngIf="text" (click)="clearInput()">close</mat-icon>
+        </div>
+    </div>
+</ng-container>

@@ -2,50 +2,26 @@
     <h1>Neues Kundenkonto</h1>
 
     <div class="scrollable-container">
-        <div class="flex-container">
-            <app-user-input [error]="error_status[0]" style="width: 49%" label="Vorname" type="text"
-                [(text)]="first_name" (input)="check('first_name', first_name, 0)"
-                (click)="check('first_name', first_name, 0)" (keyup.enter)="register()"></app-user-input>
-            <app-user-input [error]="error_status[1]" style="width: 49%" label="Nachname" type="text"
-                [(text)]="last_name" (input)="check('last_name', last_name, 1)"
-                (click)="check('last_name', last_name, 1)" (keyup.enter)="register()"></app-user-input>
-        </div>
+        <app-name-input #nameInput (messageChange)="name_message = $event; handleMessages()"
+            (keyup.enter)="register()"></app-name-input>
 
         <br />
 
-        <div class="flex-container">
-            <app-user-input [error]="error_status[2]" style="width: 69%" label="Straße" type="text" [(text)]="street"
-                (input)="check('street', street, 2)" (click)="check('street', street, 2)"
-                (keyup.enter)="register()"></app-user-input>
-            <app-user-input [error]="error_status[3]" style="width: 29%" label="Nummer" type="text"
-                [(text)]="house_number" (input)="check('house_number', house_number, 3)"
-                (click)="check('house_number', house_number, 3)" (keyup.enter)="register()"></app-user-input>
-        </div>
-
-        <app-user-input [error]="error_status[4]" label="Postleitzahl" type="text" [(text)]="postal_number"
-            (input)="check('postal_number', postal_number, 4)" (click)="check('postal_number', postal_number, 4)"
-            (keyup.enter)="register()"></app-user-input>
-        <app-user-input [error]="error_status[5]" label="Ort" type="text" [(text)]="city"
-            (input)="check('city', city, 5)" (click)="check('city', city, 5)"
-            (keyup.enter)="register()"></app-user-input>
+        <app-address-input #addressInput (messageChange)="address_message = $event; handleMessages()"
+            (keyup.enter)="register()"></app-address-input>
 
         <br />
 
-        <app-user-input [error]="error_status[6]" label="Email" type="text" [(text)]="email"
-            (input)="check('email', email, 6)" (click)="check('email', email, 6)"
-            (keyup.enter)="register()"></app-user-input>
-        <app-user-input [error]="error_status[7]" label="Passwort" type="password" [(text)]="password"
-            (input)="passwordCheck('password', password, 7)" (click)="passwordCheck('password', password, 7)"
-            (keyup.enter)="register()"></app-user-input>
-        <app-user-input [error]="error_status[8]" label="Passwort Wiederholen" type="password" [(text)]="password_again"
-            (input)="passwordCheck('password', password_again, 8)"
-            (click)="passwordCheck('password', password_again, 8)" (keyup.enter)="register()"></app-user-input>
+        <app-login-input #loginInput (messageChange)="login_message = $event; handleMessages()"
+            (keyup.enter)="register()"></app-login-input>
 
         <div class="center">
-            <span class="message" [ngClass]="{'error':error}" [innerHTML]="message"> </span>
+            <span class="message" [ngClass]="{'error':message !== 'Alle Felder müssen ausgefüllt sein.'}"
+                [innerHTML]="message">
+            </span>
 
             <button class="btn accent" mat-flat-button color="accent" (click)="register()"
-                [disabled]="button_disabled">Registrieren</button>
+                [disabled]="message !== '&nbsp'">Registrieren</button>
 
             <div class="info">Konto vorhanden? <a routerLink="/login">Zum Login</a></div>
             <div class="about">Mehr Informationen <a routerLink="/about">über uns</a></div>

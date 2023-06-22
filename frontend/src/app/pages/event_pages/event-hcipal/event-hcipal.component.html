@@ -21,11 +21,11 @@
             </table>
         </div>
         <div class="flex-container">
-            <app-user-input [error]="error_status[0]" style=width:100% label="Email" type="text" [(text)]="email"
+            <app-user-input [hasError]="error_status[0]" style=width:100% label="Email" type="text" [(text)]="email"
                 (input)="emailCheck()" (keyup.enter)="tryToPay()"></app-user-input>
         </div>
         <div class="flex-container">
-            <app-user-input [error]="error_status[1]" style=width:100% label="Passwort" type="password"
+            <app-user-input [hasError]="error_status[1]" style=width:100% label="Passwort" type="password"
                 [(text)]="password" (input)="passwordCheck()" (keyup.enter)="tryToPay()"></app-user-input>
         </div>
 

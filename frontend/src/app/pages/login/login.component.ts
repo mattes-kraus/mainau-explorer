@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
+import { LoginInputComponent } from 'src/app/components/input_components/login-input/login-input.component';
 import { InputService } from 'src/app/services/input.service';
 import { LoginService } from 'src/app/services/login.service';
 
@@ -7,14 +8,12 @@ import { LoginService } from 'src/app/services/login.service';
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.css']
 })
+
 export class LoginComponent {
-  public email = '';
-  public password = '';
-  public error_status = [false, false];
-  public error = false;
-  public message = 'Alle Felder müssen ausgefüllt sein.';
-  public button_disabled = true;
+  @ViewChild('loginInput', { static: false }) loginInput!: LoginInputComponent;
+  public any_error = false;
   public loading = false;
+  public message = 'Alle Felder müssen ausgefüllt sein.';
 
   constructor(private router: Router, private loginService: LoginService, private inputService: InputService) { }
 
@@ -22,52 +21,32 @@ export class LoginComponent {
    * If login is sucessful we navigate to the map, else the user sees error visuals
    */
   login(): void {
-    if (!this.button_disabled) {
+    if (this.message === '&nbsp') {
+      const email = this.loginInput.email;
+      const password = this.loginInput.password;
       this.loading = true;
-      this.loginService.login(this.email, this.password).subscribe({
+      this.loginService.login(email, password).subscribe({
         next: () => {
+          this.inputService.last_email = '';
+          this.inputService.last_password = '';
           this.loading = false;
           this.router.navigateByUrl('/map');
         },
         error: (err) => {
+          this.inputService.last_email = email;
+          this.inputService.last_password = password;
           this.loading = false;
-          this.error = true;
+          this.any_error = true;
           const errorRegex = /^Error occurred while trying to proxy/;
           if (errorRegex.test(err.error))
             this.message = 'Backend error.';
           else {
-            this.message = 'Daten stimmen nicht überein.';
-            this.button_disabled = true;
+            this.inputService.wrong_email = email;
+            this.inputService.wrong_password = password;
+            this.loginInput.checkEmail();
           }
         }
       });
-    }
-  }
-
-  check(type: string, value: string, pos: number): void {
-    this.error_status[pos] = this.inputService.check(type, value);
-    this.checkReady();
-  }
-
-  checkReady(): void {
-    console.log('hi');
-    (this.error_status.some((e) => e === true)) ?
-      this.error = true : this.error = false;
-    if (this.error_status[0]) {
-      this.message = 'Email nicht valide.';
-      this.button_disabled = true;
-    }
-    else if (this.error_status[1]) {
-      this.message = 'Passwortlänge muss zwischen 8 und 60 sein.';
-      this.button_disabled = true;
-    }
-    else if ((this.email === '') || (this.password === '')) {
-      this.message = 'Alle Felder müssen ausgefüllt sein.';
-      this.button_disabled = true;
-    }
-    else {
-      this.message = '&nbsp';
-      this.button_disabled = false;
     }
   }
 }

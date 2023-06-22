@@ -1,0 +1,9 @@
+<input type="hidden" [(ngModel)]="message">
+
+<div class="flex-container">
+    <app-user-input [hasError]="errors[0]" style="width: 49%" label="Vorname" [(text)]="first_name"
+        (input)="checkFirstName()" (click)="checkFirstName()"></app-user-input>
+
+    <app-user-input [hasError]="errors[1]" style="width: 49%" label="Nachname" [(text)]="last_name"
+        (input)="checkLastName()" (click)="checkLastName()"></app-user-input>
+</div>

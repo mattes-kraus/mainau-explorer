@@ -1,0 +1,28 @@
+<div class="page-container">
+    <app-back-button #backButton></app-back-button>
+    <h1>Profil bearbeiten</h1>
+
+    <div class="scrollable-container">
+        <ng-container *ngIf="active === 'name'">
+            <app-name-input #nameInput (messageChange)="message = $event" (keyup.enter)="save()"></app-name-input>
+        </ng-container>
+
+        <ng-container *ngIf="active === 'address'">
+            <app-address-input #addressInput (messageChange)="message = $event"
+                (keyup.enter)="save()"></app-address-input>
+        </ng-container>
+
+        <ng-container *ngIf="active === 'password'">
+            <app-login-input #loginInput (messageChange)="message = $event" (keyup.enter)="save()"></app-login-input>
+        </ng-container>
+
+        <div class="center">
+            <span class="message"
+                [ngClass]="{'error': message !=='Alle Felder müssen ausgefüllt sein.' && message !== 'Bitte eine Änderung eingeben.'}"
+                [innerHTML]="message"></span>
+
+            <button class="btn accent" mat-flat-button color="accent" (click)="save()"
+                [disabled]="message !== '&nbsp'">Speichern</button>
+        </div>
+    </div>
+</div>

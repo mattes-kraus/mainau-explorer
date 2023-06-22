@@ -22,7 +22,7 @@
             </table>
         </div>
         <div class="flex-container">
-            <app-user-input [error]="error_status" style=width:100% label="Code eingeben" type="text" [(text)]="code"
+            <app-user-input [hasError]="error_status" style=width:100% label="Code eingeben" type="text" [(text)]="code"
                 (input)="codeCheck()" (keyup.enter)="tryToPay()"></app-user-input>
         </div>
 

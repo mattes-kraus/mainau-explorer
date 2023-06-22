@@ -1,0 +1,11 @@
+<app-user-input [hidden]="active === 'password'" [hasError]="errors[0]" label="Email" [(text)]="email"
+    (input)="checkEmail()" (click)="checkEmail()"></app-user-input>
+
+<app-user-input [hidden]="active !== 'password'" [hasError]="errors[1]" label="Altes Passwort" type="password"
+    [(text)]="old_password" (input)="checkOldPassword()" (click)="checkOldPassword()"></app-user-input>
+
+<app-user-input [hasError]="errors[2]" label="Passwort" type="password" [(text)]="password" (input)="checkPassword()"
+    (click)="checkPassword()"></app-user-input>
+
+<app-user-input [hidden]="active === 'login'" [hasError]="errors[3]" label="Passwort wiederholen" type="password"
+    [(text)]="password_again" (input)="checkPassword()" (click)="checkPassword()"></app-user-input>
