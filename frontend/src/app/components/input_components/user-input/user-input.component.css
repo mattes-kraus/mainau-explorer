@@ -39,10 +39,10 @@ input:focus {
     color: var(--mainau-green);
 }
 
-.label.red {
+.label.error {
     color: red;
 }
 
-input.red {
+input.error {
     border-color: red;
 }

@@ -1,7 +1,7 @@
 <div class="page-container">
     <h1>Neues Kundenkonto</h1>
 
-    <div class="scrollable-container">
+    <div class="scrollable-container" style="padding-bottom: 150px">
         <app-name-input #nameInput (messageChange)="name_message = $event; handleMessages()"
             (keyup.enter)="register()"></app-name-input>
 
@@ -24,7 +24,7 @@
                 [disabled]="message !== '&nbsp'">Registrieren</button>
 
             <div class="info">Konto vorhanden? <a routerLink="/login">Zum Login</a></div>
-            <div class="about">Mehr Informationen <a routerLink="/about">über uns</a></div>
         </div>
     </div>
+    <div class="about">Mehr Informationen <a routerLink="/about">über uns</a></div>
 </div>

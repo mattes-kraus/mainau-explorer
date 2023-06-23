@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { EventModel } from 'src/app/models/event';
 import { LoginService } from 'src/app/services/login.service';
 import { TicketService, Tickets, Events } from 'src/app/services/tickets.service';
 
@@ -22,7 +21,7 @@ export class TicketComponent implements OnInit {
             // Debugging:   console.log(serverInfo);
             //              console.log(JSON.parse(JSON.stringify(serverInfo))[0]);
             next: (serverInfo) => {
-                if(JSON.parse(JSON.stringify(serverInfo))[0] === undefined){
+                if (JSON.parse(JSON.stringify(serverInfo))[0] === undefined) {
                     console.log('serverInfo undefined');
                     this.infosEmpty = true;
                     return;
@@ -53,7 +52,7 @@ export class TicketComponent implements OnInit {
                 this.infos?.push({
                     picture: events[events.length - 1].picture,
                     amount: count,
-                    event_id: events[events.length -  1].id,
+                    event_id: events[events.length - 1].id,
                     title: events[events.length - 1].title,
                     start_date: events[events.length - 1].start_date,
                     end_date: events[events.length - 1].end_date
@@ -62,7 +61,7 @@ export class TicketComponent implements OnInit {
 
                 //this.info = serverInfo;
                 //console.log(this.infos);
-                
+
             },
             error: (err) => {
                 console.error(err);
@@ -78,27 +77,27 @@ export class TicketComponent implements OnInit {
 
     public goToDetail(id: number): void {
         this.router.navigate(['events', id]);
-      }
+    }
 
     public filterTitle(title: string): string {
-    const regex = /\((.*?)\)/g;
-    return title.replace(regex, '');
+        const regex = /\((.*?)\)/g;
+        return title.replace(regex, '');
     }
 
     public changeEndDate(date: string, start: string): string {
-    if (date === start) {
-        return this.formatDate(start);
-    }
-    else {
-        return this.formatDate(start) + ' - ' + this.formatDate(date);
-    }
+        if (date === start) {
+            return this.formatDate(start);
+        }
+        else {
+            return this.formatDate(start) + ' - ' + this.formatDate(date);
+        }
     }
 
     public formatDate(date: string): string {
         const originalDate = new Date(date);
         const formattedDate = originalDate.toLocaleDateString('de-DE', { year: 'numeric', month: 'long', day: 'numeric' });
         return formattedDate;
-      }
+    }
 
     logout(): void {
         this.loginService.logout().subscribe({

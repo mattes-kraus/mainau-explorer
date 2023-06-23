@@ -3,7 +3,6 @@ body {
     margin: 0;
     font-family: Roboto, "Helvetica Neue", sans-serif;
 
-
     /* Mittels dem -- Prefix können wir in CSS auch Variablen definieren, wie z.B. die Hauptfarben der App */
     /* Da die 'styles.css' global gültig ist, können die hier definierten Variablen in allen Komponenten verwendet werden */
     --mainau-green: #0C4522;
@@ -33,14 +32,13 @@ body {
     padding: 20px;
 
     /* Extra Padding für die Navigationsbar */
-    padding-bottom: 200px;
+    padding-bottom: 220px;
 }
 
 /* Das Design benutzt den 'outlined' Icon theme */
 .mat-icon {
     font-family: 'Material Icons Outlined';
 }
-
 
 a {
     color: var(--foreground);
@@ -84,9 +82,14 @@ h1 {
 
 .about {
     font-size: 10pt;
+    text-align: center;
     position: absolute;
-    bottom: 20px;
-    margin-top: 10px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 10px 0;
+    background: var(--background);
+    z-index: 1;
 }
 
 .info {

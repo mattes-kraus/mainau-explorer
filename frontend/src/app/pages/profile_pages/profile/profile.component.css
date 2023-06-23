@@ -1,3 +1,7 @@
+.scrollable-container {
+    padding-bottom: 190px;
+}
+
 tr {
     line-height: 28px;
 }
@@ -62,7 +66,5 @@ table {
 }
 
 .about {
-    font-size: 12pt;
-    position: absolute;
-    bottom: 100px;
+    bottom: 62px;
 }

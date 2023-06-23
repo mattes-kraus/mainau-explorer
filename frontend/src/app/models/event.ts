@@ -12,12 +12,12 @@ export type EventModel = {
 
 export const EventError = {
     id: -1,
-    title: 'error',
-    start_date: 'error',
-    end_date: 'error',
-    location: 'error',
-    picture: 'Error!.png',
+    title: '',
+    start_date: '',
+    end_date: '',
+    location: '',
+    picture: '',
     price: -1,
-    description: 'error',
-    description_html: '<b> error </b>'
+    description: '',
+    description_html: ''
 };

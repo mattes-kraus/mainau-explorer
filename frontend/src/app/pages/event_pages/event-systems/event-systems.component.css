@@ -1,8 +1,5 @@
 .scrollable-container {
-    display: flex;
-    flex-direction: column;
-    overflow-y: scroll;
-    
+    padding-bottom: 150px;
 }
 
 td {

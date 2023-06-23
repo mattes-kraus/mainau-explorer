@@ -19,6 +19,7 @@ export class LoginInputComponent implements OnInit {
   old_password = '';
   password = '';
   password_again = '';
+  pw = '•'.repeat(8);
   message = '';
 
   @Output() messageChange = new EventEmitter<string>();
@@ -68,9 +69,11 @@ export class LoginInputComponent implements OnInit {
   }
 
   checkPassword(): void {
-    this.errors[2] = this.inputService.checkPassword(this.password);
-    // Only login has one password field, the others have repeat
-    if (this.active !== 'login') {
+    (this.active === 'hcipal') ?
+      this.errors[2] = this.inputService.checkHci(this.password) :
+      this.errors[2] = this.inputService.checkPassword(this.password);
+    // Only login and hcipal have one password field, the others have repeat
+    if (this.active !== 'login' && this.active !== 'hcipal') {
       this.errors[3] = this.inputService.checkPassword(this.password_again);
       // Passwords not matching
       this.special_errors[3] = this.inputService.comparePasswords(this.password, this.password_again);
@@ -78,7 +81,7 @@ export class LoginInputComponent implements OnInit {
         this.errors[2] = this.errors[3] = true : this.compareOldCurrent();
     }
     // Email and password combination was already tried and wrong
-    else
+    else if (this.active === 'login')
       this.checkCombination();
     this.checkReady();
   }
@@ -127,9 +130,10 @@ export class LoginInputComponent implements OnInit {
     else if (this.errors[1])
       this.message = 'Passwortlänge muss zwischen 8 und 60 sein.';
     else if (this.errors[2] || this.errors[3])
-      this.message = 'Passwortlänge muss zwischen 8 und 60 sein.';
-
-    else if (this.active === 'login')
+      this.active === 'hcipal' ?
+        this.message = 'Passwortlänge muss zwischen 20 und 60 sein.' :
+        this.message = 'Passwortlänge muss zwischen 8 und 60 sein.';
+    else if (this.active === 'login' || this.active === 'hcipal')
       (this.email === '' || this.password === '') ?
         this.message = 'Alle Felder müssen ausgefüllt sein.' : this.message = '&nbsp';
 

@@ -10,7 +10,7 @@ import { ProfileService } from 'src/app/services/profile.service';
 })
 export class ProfileComponent implements OnInit {
   public profile_info = UserError;
-  public censoredPw = '●'.repeat(8);
+  public censoredPw = '•'.repeat(8);
 
   constructor(private router: Router, private loginService: LoginService, private profileService: ProfileService) { }
 

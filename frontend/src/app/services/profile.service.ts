@@ -17,15 +17,13 @@ export class ProfileService {
   }
 
   async addProfileInfo(): Promise<void> {
-    if (this.profile_info === UserError) {
-      try {
-        const user = await lastValueFrom(this.getProfileInfo());
-        this.profile_info = user;
-        this.profile_info.postal_number = this.profile_info.postal_number.toString();
-      }
-      catch (error) {
-        console.log('Error retrieving profile info');
-      }
+    try {
+      const user = await lastValueFrom(this.getProfileInfo());
+      this.profile_info = user;
+      this.profile_info.postal_number = this.profile_info.postal_number.toString();
+    }
+    catch (error) {
+      console.log('Error retrieving profile info');
     }
   }
 

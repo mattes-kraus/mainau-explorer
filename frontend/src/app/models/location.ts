@@ -10,10 +10,10 @@ export type LocationModel = {
 
 export const LocationError = {
     id: -1,
-    name: 'error',
-    picture: 'Error!.png',
+    name: '',
+    picture: '',
     coordinates_lat: -1,
     coordinates_lng: -1,
-    description: 'error',
-    description_html: '<b> </b>'
+    description: '',
+    description_html: ''
 };

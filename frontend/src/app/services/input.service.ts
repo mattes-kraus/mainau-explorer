@@ -30,6 +30,10 @@ export class InputService {
     return (value.length < 8 || value.length > 60) && value !== '';
   }
 
+  checkHci(value: string): boolean {
+    return (value.length < 20 || value.length > 60) && value !== '';
+  }
+
   checkWrongPassword(value: string): boolean {
     return value === this.wrong_password && value !== '';
   }

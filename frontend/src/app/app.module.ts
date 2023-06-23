@@ -19,15 +19,15 @@ import { LocationDetailsComponent } from './pages/map_pages/location-details/loc
 import { EventsComponent } from './pages/event_pages/events/events.component';
 import { EventDetailsComponent } from './pages/event_pages/event-details/event-details.component';
 import { EventPaymentComponent } from './pages/event_pages/event-payment/event-payment.component';
-import { EventBachelorcardComponent } from './pages/event_pages/event-bachelorcard/event-bachelorcard.component';
-import { EventHcipalComponent } from './pages/event_pages/event-hcipal/event-hcipal.component';
-import { EventSwpsafeComponent } from './pages/event_pages/event-swpsafe/event-swpsafe.component';
 import { EventSuccessComponent } from './pages/event_pages/event-success/event-success.component';
 import { TicketComponent } from './pages/tickets/tickets.component';
 import { TodoComponent } from './pages/todo/todo.component';
+import { EditProfileComponent } from './pages/profile_pages/edit-profile/edit-profile.component';
+import { EventSystemsComponent } from './pages/event_pages/event-systems/event-systems.component';
 
 import { NavigationBarComponent } from './components/navigation-bar/navigation-bar.component';
 import { UserInputComponent } from './components/input_components/user-input/user-input.component';
+import { NameInputComponent } from './components/input_components/name-input/name-input.component';
 import { AddressInputComponent } from './components/input_components/address-input/address-input.component';
 import { LoginInputComponent } from './components/input_components/login-input/login-input.component';
 import { BackButtonComponent } from './components/back-button/back-button.component';
@@ -37,9 +37,6 @@ import { LocationMapComponent } from './components/location-map/location-map.com
 import { LoadingWheelComponent } from './components/loading-wheel/loading-wheel.component';
 
 import { LoginService } from './services/login.service';
-import { NameInputComponent } from './components/input_components/name-input/name-input.component';
-import { EditProfileComponent } from './pages/profile_pages/edit-profile/edit-profile.component';
-
 
 
 /**
@@ -109,9 +106,9 @@ const routes: Routes = [
     { path: 'events', component: EventsComponent, canActivate: [loginGuard] },
     { path: 'events/:id', component: EventDetailsComponent, canActivate: [loginGuard] },
     { path: 'events/:id/payment', component: EventPaymentComponent, canActivate: [loginGuard] },
-    { path: 'events/:id/payment/bachelorcard', component: EventBachelorcardComponent, canActivate: [loginGuard] },
-    { path: 'events/:id/payment/hcipal', component: EventHcipalComponent, canActivate: [loginGuard] },
-    { path: 'events/:id/payment/swpsafe', component: EventSwpsafeComponent, canActivate: [loginGuard] },
+    { path: 'events/:id/payment/bachelorcard', component: EventSystemsComponent, canActivate: [loginGuard] },
+    { path: 'events/:id/payment/hcipal', component: EventSystemsComponent, canActivate: [loginGuard] },
+    { path: 'events/:id/payment/swpsafe', component: EventSystemsComponent, canActivate: [loginGuard] },
     { path: 'events/:id/payment/success', component: EventSuccessComponent, canActivate: [loginGuard] },
 
     { path: 'tickets', component: TicketComponent, canActivate: [loginGuard] },
@@ -132,9 +129,6 @@ const routes: Routes = [
         EventsComponent,
         EventDetailsComponent,
         EventPaymentComponent,
-        EventBachelorcardComponent,
-        EventHcipalComponent,
-        EventSwpsafeComponent,
         EventSuccessComponent,
         TicketComponent,
         TodoComponent,
@@ -148,7 +142,8 @@ const routes: Routes = [
         LocationMapComponent,
         LoadingWheelComponent,
         NameInputComponent,
-        EditProfileComponent
+        EditProfileComponent,
+        EventSystemsComponent
     ],
     imports: [
         RouterModule.forRoot(routes),

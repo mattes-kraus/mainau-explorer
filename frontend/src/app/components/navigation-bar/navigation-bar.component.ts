@@ -58,6 +58,7 @@ export class NavigationBarComponent implements OnInit, OnDestroy {
           this.showActiveRoute(route.urlAfterRedirects);
         }
       });
+    this.showActiveRoute(this.router.url);
   }
 
   /**

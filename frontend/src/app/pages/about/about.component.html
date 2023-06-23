@@ -3,7 +3,7 @@
 
         <h1>Über uns</h1>
 
-        <div class="scrollable-container">
+        <div class="scrollable-container" [ngStyle]="{'padding-bottom': !loginService.logged_in ? '110px' : '172px'}">
 
                 <h2>Unser Team</h2>
                 <app-about-us [info]="mattes_info"></app-about-us>

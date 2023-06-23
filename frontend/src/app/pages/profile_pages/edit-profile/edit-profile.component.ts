@@ -9,8 +9,7 @@ import { BackButtonComponent } from 'src/app/components/back-button/back-button.
 import { UserError } from 'src/app/models/user';
 
 @Component({
-  templateUrl: './edit-profile.component.html',
-  styleUrls: ['./edit-profile.component.css']
+  templateUrl: './edit-profile.component.html'
 })
 export class EditProfileComponent implements OnInit {
   @ViewChild('backButton', { static: false }) backButton!: BackButtonComponent;

@@ -1,15 +1,15 @@
 export type AboutUs = {
     first_name: string,
     last_name: string,
-    semester: number,
+    semester: string,
     course: string,
     email: string
 };
 
 export const AboutUsError = {
-    first_name: 'Error!',
-    last_name: 'Error!',
-    semester: -1,
-    course: 'Error!',
-    email: 'Error!'
+    first_name: '',
+    last_name: '',
+    semester: '',
+    course: '',
+    email: ''
 };

@@ -1,39 +1,40 @@
 import { Component, OnInit } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
 import { AboutService, AboutUs, AboutUsError } from 'src/app/services/about.service';
+import { LoginService } from 'src/app/services/login.service';
 
 @Component({
   templateUrl: './about.component.html'
 })
 export class AboutComponent implements OnInit {
+  active = '';
   mattes_info: AboutUs;
   bjarne_info: AboutUs;
   helen_info: AboutUs;
   annalena_info: AboutUs;
   arissa_info: AboutUs;
 
-  constructor(private aboutService: AboutService) {
+  constructor(private aboutService: AboutService, public loginService: LoginService) {
     this.mattes_info = this.bjarne_info = this.helen_info = this.annalena_info = this.arissa_info = AboutUsError;
   }
 
-  ngOnInit(): void {
-    this.aboutService.getMattesKrausInfo().subscribe({
-      next: (val) => this.mattes_info = val
-    });
+  async ngOnInit(): Promise<void> {
+    if (!this.loginService.logged_in) {
+      try {
+        await firstValueFrom(this.loginService.checkAuth());
+      }
+      catch (error) {
+      }
+    }
 
-    this.aboutService.getBjarneKlarInfo().subscribe({
-      next: (val) => this.bjarne_info = val
-    });
+    this.mattes_info = await firstValueFrom(this.aboutService.getMattesKrausInfo());
 
-    this.aboutService.getHelenMagelInfo().subscribe({
-      next: (val) => this.helen_info = val
-    });
+    this.bjarne_info = await firstValueFrom(this.aboutService.getBjarneKlarInfo());
 
-    this.aboutService.getAnnalenaGerweckInfo().subscribe({
-      next: (val) => this.annalena_info = val
-    });
+    this.helen_info = await firstValueFrom(this.aboutService.getHelenMagelInfo());
 
-    this.aboutService.getArissaPowellTeraoInfo().subscribe({
-      next: (val) => this.arissa_info = val
-    });
+    this.annalena_info = await firstValueFrom(this.aboutService.getAnnalenaGerweckInfo());
+
+    this.arissa_info = await firstValueFrom(this.aboutService.getArissaPowellTeraoInfo());
   }
 }

@@ -4,8 +4,13 @@ import { Injectable } from '@angular/core';
   providedIn: 'root'
 })
 export class PaymentService {
+  public wrong_code = '';
 
   constructor() { }
+
+  checkWrongCode(code: string): boolean {
+    return code === this.wrong_code && code !== '';
+  }
 
   public translateError(message: string): string {
     switch (message) {
