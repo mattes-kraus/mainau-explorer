@@ -680,6 +680,47 @@ export class ApiController {
       return;
     }
   }
+  
+  // Probeaufruf:
+  // {
+  //   "is_event": true,
+  //   "event_location_id": 1,
+  //   "want_comment": false,
+  //   "stars": 5,
+  //   "anonym": false
+  // }
+  public async insertForumData(request: Request, response: Response): Promise<void> {
+    try {
+      const db = new MyDatabase();
+      const s_id = request.cookies.session_id;
+      const email = request.cookies.email;
+
+      if (await db.validateSessionID(email, s_id)) {
+        let data_list;
+        if(request.body.want_comment){
+          // [TODO]: hier noch insertComment statt null eintragen
+        } else {
+          data_list = await db.insertBewertung(
+            email, request.body.stars, request.body.is_event, request.body.event_location_id, request.body.anonym);
+        } 
+        if (data_list !== null) {
+          response.status(200);
+          response.send(data_list);
+          return;
+        } else {
+          response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
+          return;
+        }
+      } else {
+        response.status(401).json({ valid: false, 'error': { code: 'invalid_session', message: 'Session token is invalid or has expired.' } });
+        return;
+      }
+    } catch (error) {
+      console.log(error);
+      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
+      return;
+    }
+  }
 
 
 

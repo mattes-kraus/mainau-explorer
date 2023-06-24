@@ -246,6 +246,7 @@ export class MyDatabase {
             id: {
                 type: DataTypes.NUMBER,
                 primaryKey: true,
+                autoIncrement: true,
             },
             email: {
                 type: DataTypes.STRING,
@@ -289,6 +290,7 @@ export class MyDatabase {
             id: {
                 type: DataTypes.NUMBER,
                 primaryKey: true,
+                autoIncrement: true,
             },
             email: {
                 type: DataTypes.STRING,
@@ -347,11 +349,35 @@ export class MyDatabase {
                     event_location_id: event_location_id,
                 }
             });
-            console.log('das sind die ratings: ' + ratings);
             return ratings;
 
         } catch (error) {
             console.error('Anfrage an die DB fehlgeschlagen:', error);
+        }
+    }
+
+    public async insertBewertung(email: string, stars: number, is_event: boolean, event_location_id: number, anonym: boolean): Promise<boolean>{
+        try {
+            // delete old ratings from this email for given event/loc because everybody is only allowed to rate once
+            await this.Bewertungen.destroy({
+                where: {
+                    email: email,
+                    is_event: is_event,
+                    event_location_id: event_location_id
+                }
+            });
+            await this.Bewertungen.create({
+                email: email,
+                stars: stars,
+                is_event: is_event,
+                event_location_id: event_location_id,
+                anonym: anonym
+            });
+            return true;
+
+        } catch (error) {
+            console.error('Anfrage an die DB fehlgeschlagen:', error);
+            return false;
         }
     }
 
