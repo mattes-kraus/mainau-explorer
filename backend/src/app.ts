@@ -79,8 +79,8 @@ app.post('/api/users/update', api.updateUserInfo); //:email/:session_id // huge 
 app.post('/api/login', api.postLoginInfo);        // :email/:password
 app.post('/api/logout', api.postLogout);          // :email/:session_id
 app.post('/api/register', api.postRegisterUser); // implemented but no verify of input data and sessionId, frontend!
-
 app.post('/api/tickets', api.getUserEvents);
+app.post('/api/comments', api.getForumData);
 
 /* payments */
 app.post('/api/pay/verify-country/hcipal', api.postVerifyHcipal);

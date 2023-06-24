@@ -642,6 +642,47 @@ export class ApiController {
     }
   }
 
+  // Returns a list of comments or ratings to a given event
+  // sample request body:
+  //  {
+  //   "is_event": true,
+  //   "event_location_id": 1,           <- resultiert in den Kommentaren zu event 1,
+  //   "want_comment": true
+  //  } 
+  //
+  // wenn die bools false wären würde es in allen Bewertungen zu location 1 resultieren
+  public async getForumData(request: Request, response: Response): Promise<void> {
+    try {
+      const db = new MyDatabase();
+      const s_id = request.cookies.session_id;
+      const email = request.cookies.email;
+      const want_comment = request.body.want_comment; 
+      const is_event = request.body.is_event;
+      const event_location_id = request.body.event_location_id;
+
+      if (await db.validateSessionID(email, s_id)) {
+        const data_list = (want_comment ? await db.getComments(is_event, event_location_id) : await db.getBewertungen(is_event, event_location_id));
+        if (data_list !== null) {
+          response.status(200);
+          response.send(data_list);
+          return;
+        } else {
+          response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
+          return;
+        }
+      } else {
+        response.status(401).json({ valid: false, 'error': { code: 'invalid_session', message: 'Session token is invalid or has expired.' } });
+        return;
+      }
+    } catch (error) {
+      console.log(error);
+      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });
+      return;
+    }
+  }
+
+
+
   // funktion zu testzwecken der pay funktionalität
   // public async test(request: Request, response: Response) {
   //   const code = request.body.code;

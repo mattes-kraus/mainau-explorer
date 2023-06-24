@@ -45,7 +45,35 @@ CREATE TABLE orders (
     date TIMESTAMP
 );
 
+CREATE TABLE comments (
+    id serial PRIMARY KEY,
+    email character varying(255) NOT NULL REFERENCES public.users (email),
+    comment text NOT NULL,
+    is_event bool NOT NULL,
+    event_location_id int NOT NULL,
+    anonym bool NOT NULL,
+    inReplyTo int REFERENCES public.comments (id)
+);
+
+CREATE TABLE bewertungen (
+    id serial PRIMARY KEY,
+    email character varying(255) NOT NULL REFERENCES public.users (email),
+    stars smallint NOT NULL,
+    is_event bool NOT NULL,
+    event_location_id int NOT NULL,
+    anonym bool NOT NULL
+);
+
 INSERT INTO users VALUES ('t@est.de', '$2b$10$z6VXgVIB3UXzMA8VZxUztufTiKWQdK8kSOFn9bwKIP4olbYREOI5K', 'mattes', 'kraus', 'superstreet', '1a', 'Kn', 78462); -- myPassword
+
+INSERT INTO comments (email, comment, is_event, event_location_id, anonym, inReplyTo) VALUES 
+    ('t@est.de', 'super Event ich freu mich!', true, 1, false, NULL);
+
+INSERT INTO comments (email, comment, is_event, event_location_id, anonym, inReplyTo) VALUES 
+    ('t@est.de', 'nvm war voll whack...', true, 1, true, 1);
+
+INSERT INTO bewertungen (email, stars, is_event, event_location_id, anonym) VALUES 
+    ('t@est.de', 4, true, 1, true);
 
 INSERT INTO locations (name, coordinates_lat, coordinates_lng, picture, description, description_html)
 VALUES

@@ -2,7 +2,7 @@
  * Hier wollen wir später alle Datenbank-Requests abhandeln
  */
 
-import { DataTypes, Sequelize, Op } from 'sequelize';
+import { DataTypes, Sequelize, Op, ModelCtor } from 'sequelize';
 import { Request, Response } from 'express';
 import { SessionToken } from './session';
 import bcrypt from 'bcrypt';
@@ -14,6 +14,8 @@ export class MyDatabase {
     Session;
     User;
     Orders;
+    Comments;
+    Bewertungen;
 
     constructor() {
         this.sequelize = new Sequelize('postgres://admin:CHOOSE_A_PASSWORD@localhost:5432/postgres');
@@ -240,7 +242,117 @@ export class MyDatabase {
             updatedAt: false
         });
 
+        this.Comments = this.sequelize.define('comments', {
+            id: {
+                type: DataTypes.NUMBER,
+                primaryKey: true,
+            },
+            email: {
+                type: DataTypes.STRING,
+                references: {
+                    model: this.User,
+                    key: 'email'
+                },
+                allowNull: false,
+            },
+            comment: {
+                type: DataTypes.STRING,
+                allowNull: false,
+            },
+            is_event: {
+                type: DataTypes.BOOLEAN,
+                allowNull: false,
+            },
+            event_location_id: {
+                type: DataTypes.INTEGER,
+                allowNull: false,
+            },
+            anonym: {
+                type: DataTypes.BOOLEAN,
+                allowNull: false,
+            },
+            inreplyto: {
+                type: DataTypes.NUMBER,
+                allowNull: true,
+                references: {
+                    model: 'comments',
+                    key: 'id',
+                }
+            },
+        }, {
+            // Other model options go here
+            createdAt: false,
+            updatedAt: false
+        });
+
+        this.Bewertungen = this.sequelize.define('bewertungen', {
+            id: {
+                type: DataTypes.NUMBER,
+                primaryKey: true,
+            },
+            email: {
+                type: DataTypes.STRING,
+                references: {
+                    model: this.User,
+                    key: 'email'
+                },
+                allowNull: false,
+            },
+            stars: {
+                type: DataTypes.NUMBER,
+                allowNull: false,
+            },
+            is_event: {
+                type: DataTypes.BOOLEAN,
+                allowNull: false,
+            },
+            event_location_id: {
+                type: DataTypes.INTEGER,
+                allowNull: false,
+            },
+            anonym: {
+                type: DataTypes.BOOLEAN,
+                allowNull: false,
+            },
+        }, {
+            // Other model options go here
+            createdAt: false,
+            updatedAt: false,
+            tableName: 'bewertungen',
+        });
+
         this.initDb();
+    }
+
+    public async getComments(is_event: boolean, event_location_id: number): Promise<any> {
+        try {
+            const comments = await this.Comments.findAll({
+                where: {
+                    is_event: is_event,
+                    event_location_id: event_location_id,
+                }
+            });
+            return comments;
+
+        } catch (error) {
+            console.error('Anfrage an die DB fehlgeschlagen:', error);
+        }
+    }
+
+    public async getBewertungen(is_event: boolean, event_location_id: number): Promise<any> {
+        try {
+            const ratings = await this.Bewertungen.findAll({
+                where: {
+                    is_event: is_event,
+                    event_location_id: event_location_id,
+                }
+            });
+            console.log('das sind die ratings: ' + ratings);
+            return ratings;
+
+        } catch (error) {
+            console.error('Anfrage an die DB fehlgeschlagen:', error);
+        }
     }
 
     public getLocations = async (req: Request, res: Response) => {
