@@ -1,0 +1,30 @@
+<app-loading-wheel [general]="true" *ngIf="!finished_loading"></app-loading-wheel>
+
+<div class="page-container" *ngIf="finished_loading">
+        <app-back-button></app-back-button>
+        <h1 [innerHTML]="is_event ? detailsService.filterTitle(this.event.title) : this.location['name']"> </h1>
+
+        <div class="scrollable-container">
+                <div class="image-container">
+                        <img
+                                src="/img/{{ is_event ? 'events/' + this.event.picture : 'locations/' + this.location.picture }}" />
+                        <div class="transparency-div"></div>
+                </div>
+                <app-date-and-price [event]=this.event *ngIf="is_event"></app-date-and-price>
+                <div class="center" *ngIf="is_event">
+                        <button class="btn accent" mat-flat-button color="accent" routerLink="payment">Ticket
+                                buchen</button>
+                </div>
+
+                <hr>
+                <div id="desc"
+                        [innerHTML]="safeHtml(is_event ? this.event['description_html'] : this.location['description_html'])">
+                </div>
+
+                <div class="center" *ngIf="is_event">
+                        <button class="btn accent" mat-flat-button color="accent" routerLink="payment"
+                                styles="border:1px solid #000000;">Ticket buchen</button>
+                </div>
+                <app-location-map [location]="this.location"></app-location-map>
+        </div>
+</div>

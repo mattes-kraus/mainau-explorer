@@ -14,16 +14,15 @@ import { LoginComponent } from './pages/login/login.component';
 import { RegisterComponent } from './pages/register/register.component';
 import { AboutComponent } from './pages/about/about.component';
 import { ProfileComponent } from './pages/profile_pages//profile/profile.component';
-import { MapComponent } from './pages/map_pages/map/map.component';
-import { LocationDetailsComponent } from './pages/map_pages/location-details/location-details.component';
+import { EditProfileComponent } from './pages/profile_pages/edit-profile/edit-profile.component';
+import { MapComponent } from './pages/map/map.component';
 import { EventsComponent } from './pages/event_pages/events/events.component';
-import { EventDetailsComponent } from './pages/event_pages/event-details/event-details.component';
+import { DetailsComponent } from './pages/details/details.component';
 import { EventPaymentComponent } from './pages/event_pages/event-payment/event-payment.component';
+import { EventSystemsComponent } from './pages/event_pages/event-systems/event-systems.component';
 import { EventSuccessComponent } from './pages/event_pages/event-success/event-success.component';
 import { TicketComponent } from './pages/tickets/tickets.component';
 import { TodoComponent } from './pages/todo/todo.component';
-import { EditProfileComponent } from './pages/profile_pages/edit-profile/edit-profile.component';
-import { EventSystemsComponent } from './pages/event_pages/event-systems/event-systems.component';
 
 import { NavigationBarComponent } from './components/navigation-bar/navigation-bar.component';
 import { UserInputComponent } from './components/input_components/user-input/user-input.component';
@@ -37,7 +36,6 @@ import { LocationMapComponent } from './components/location-map/location-map.com
 import { LoadingWheelComponent } from './components/loading-wheel/loading-wheel.component';
 
 import { LoginService } from './services/login.service';
-
 
 /**
  * This Login Guard checks if user is authentificated, if not it tries to get them authenticated
@@ -85,7 +83,6 @@ const notlogged_inGuard = async (): Promise<boolean> => {
     }
 };
 
-
 const routes: Routes = [
     // These two pages aren't accessible when authenticated
     { path: 'login', component: LoginComponent, canActivate: [notlogged_inGuard] },
@@ -101,10 +98,10 @@ const routes: Routes = [
     { path: 'profile/password', component: EditProfileComponent, canActivate: [loginGuard] },
 
     { path: 'map', component: MapComponent, canActivate: [loginGuard] },
-    { path: 'map/:name', component: LocationDetailsComponent, canActivate: [loginGuard] },
+    { path: 'map/:name', component: DetailsComponent, canActivate: [loginGuard] },
 
     { path: 'events', component: EventsComponent, canActivate: [loginGuard] },
-    { path: 'events/:id', component: EventDetailsComponent, canActivate: [loginGuard] },
+    { path: 'events/:id', component: DetailsComponent, canActivate: [loginGuard] },
     { path: 'events/:id/payment', component: EventPaymentComponent, canActivate: [loginGuard] },
     { path: 'events/:id/payment/bachelorcard', component: EventSystemsComponent, canActivate: [loginGuard] },
     { path: 'events/:id/payment/hcipal', component: EventSystemsComponent, canActivate: [loginGuard] },
@@ -125,9 +122,7 @@ const routes: Routes = [
         AboutComponent,
         ProfileComponent,
         MapComponent,
-        LocationDetailsComponent,
         EventsComponent,
-        EventDetailsComponent,
         EventPaymentComponent,
         EventSuccessComponent,
         TicketComponent,
@@ -143,7 +138,8 @@ const routes: Routes = [
         LoadingWheelComponent,
         NameInputComponent,
         EditProfileComponent,
-        EventSystemsComponent
+        EventSystemsComponent,
+        DetailsComponent
     ],
     imports: [
         RouterModule.forRoot(routes),

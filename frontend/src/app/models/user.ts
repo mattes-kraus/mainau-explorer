@@ -1,9 +1,9 @@
-export type User = {
+export type UserModel = {
     first_name: string,
     last_name: string,
     street: string,
     house_number: string,
-    postal_number: string,
+    postal_number: number,
     city: string,
     email: string,
     password: string,
@@ -15,7 +15,7 @@ export const UserError = {
     last_name: '',
     street: '',
     house_number: '',
-    postal_number: '',
+    postal_number: -1,
     city: '',
     email: '',
     password: ''

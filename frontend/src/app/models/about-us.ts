@@ -1,7 +1,7 @@
-export type AboutUs = {
+export type AboutUsModel = {
     first_name: string,
     last_name: string,
-    semester: string,
+    semester: number,
     course: string,
     email: string
 };
@@ -9,7 +9,7 @@ export type AboutUs = {
 export const AboutUsError = {
     first_name: '',
     last_name: '',
-    semester: '',
+    semester: -1,
     course: '',
     email: ''
 };

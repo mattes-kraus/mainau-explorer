@@ -6,8 +6,10 @@ import { Component } from '@angular/core';
   templateUrl: './back-button.component.html',
   styleUrls: ['./back-button.component.css']
 })
+
 export class BackButtonComponent {
-  constructor(private location: Location) {}
+
+  constructor(private location: Location) { }
 
   back(): void {
     this.location.back();

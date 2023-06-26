@@ -1,0 +1,4 @@
+<app-loading-wheel [general]="true" *ngIf="!finished_loading"></app-loading-wheel>
+
+<div class="map" style="height: 100%; width: 100%; padding: 0" leaflet [leafletOptions]="options"
+    [leafletLayers]="layers" *ngIf="finished_loading"></div>

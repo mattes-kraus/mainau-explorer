@@ -3,9 +3,8 @@ import { Router } from '@angular/router';
 import { NameInputComponent } from 'src/app/components/input_components/name-input/name-input.component';
 import { AddressInputComponent } from 'src/app/components/input_components/address-input/address-input.component';
 import { LoginInputComponent } from 'src/app/components/input_components/login-input/login-input.component';
-import { UserError } from 'src/app/models/user';
 import { InputService } from 'src/app/services/input.service';
-import { LoginService } from 'src/app/services/login.service';
+import { LoginService, UserError } from 'src/app/services/login.service';
 
 @Component({
   templateUrl: './register.component.html'
@@ -15,7 +14,7 @@ export class RegisterComponent {
   @ViewChild('nameInput', { static: false }) nameInput!: NameInputComponent;
   @ViewChild('addressInput', { static: false }) addressInput!: AddressInputComponent;
   @ViewChild('loginInput', { static: false }) loginInput!: LoginInputComponent;
-  public user = UserError;
+  private user = UserError;
   public any_error = false;
   public message = 'Alle Felder müssen ausgefüllt sein.';
   public name_message = 'Alle Felder müssen ausgefüllt sein.';
@@ -30,10 +29,11 @@ export class RegisterComponent {
    * If backend sends back error it should be because of an already used email-adress,
    * since all other checks are done in frontend
    */
-  register(): void {
+  public register(): void {
     if (this.message === '&nbsp') {
       const { first_name, last_name } = this.nameInput;
-      const { street, house_number, postal_number, city } = this.addressInput;
+      const { street, house_number, city } = this.addressInput;
+      const postal_number = Number(this.addressInput.postal_number);
       const { email, password } = this.loginInput;
       this.user = { first_name, last_name, street, house_number, postal_number, city, email, password };
       this.loginService.register(this.user).subscribe({
@@ -65,7 +65,7 @@ export class RegisterComponent {
    * With this we can assign priority to the components:
    * Show name errors first, then address errors, then login errors.
    */
-  handleMessages(): void {
+  public handleMessages(): void {
     const messages = [this.name_message, this.address_message, this.login_message];
     const error_messages = messages.filter(mess => mess !== 'Alle Felder müssen ausgefüllt sein.'
       && mess !== '&nbsp');

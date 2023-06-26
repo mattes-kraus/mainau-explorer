@@ -15,7 +15,6 @@ export interface NavigationEntry {
 })
 export class NavigationBarComponent implements OnInit, OnDestroy {
   private routerSub = Subscription.EMPTY;
-
   public entries: NavigationEntry[] = [
     {
       icon: 'map',

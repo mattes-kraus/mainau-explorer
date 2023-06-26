@@ -8,10 +8,10 @@ import { ProfileService } from 'src/app/services/profile.service';
   templateUrl: './name-input.component.html'
 })
 export class NameInputComponent implements OnInit {
-  active = '';
-  errors = [false, false];
-  first_name = '';
-  last_name = '';
+  private active = '';
+  public errors = [false, false];
+  public first_name = '';
+  public last_name = '';
 
   @Input()
   message = '';

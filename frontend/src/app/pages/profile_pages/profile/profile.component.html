@@ -1,4 +1,6 @@
-<div class="page-container">
+<app-loading-wheel [general]="true" *ngIf="!finished_loading"></app-loading-wheel>
+
+<div class="page-container" *ngIf="finished_loading">
     <h1>Profil</h1>
 
     <div class="scrollable-container center">

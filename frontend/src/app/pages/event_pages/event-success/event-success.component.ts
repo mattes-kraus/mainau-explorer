@@ -1,26 +1,26 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
-import { EventError, EventModel } from 'src/app/models/event';
-import { EventService } from 'src/app/services/event.service';
+import { ActivatedRoute } from '@angular/router';
+import { DetailsService, EventError } from 'src/app/services/details.service';
 
 @Component({
   templateUrl: './event-success.component.html',
   styleUrls: ['./event-success.component.css']
 })
+
 export class EventSuccessComponent implements OnInit {
-  public event: EventModel;
+  public event = EventError;
+  public finished_loading = false;
 
-  constructor(private route: ActivatedRoute, private eventService: EventService, private router: Router) {
-    this.event = EventError;
-  }
+  constructor(private route: ActivatedRoute, private detailsService: DetailsService) { }
 
-  ngOnInit(): void {
+  public ngOnInit(): void {
     this.route.params.subscribe(params => {
       this.event = JSON.parse(JSON.stringify(params));
     });
-    this.eventService.getEventInfo(this.event.id).subscribe({
+    this.detailsService.getEventInfo(this.event.id).subscribe({
       next: (serverInfo) => {
         this.event = JSON.parse(JSON.stringify(serverInfo));
+        this.finished_loading = true;
       },
       error: (err) => {
         console.error(err);

@@ -1,7 +1,5 @@
 import { Injectable } from '@angular/core';
 import isEmail from 'validator/lib/isEmail';
-import { ProfileService } from './profile.service';
-
 
 @Injectable({
   providedIn: 'root'
@@ -16,54 +14,49 @@ export class InputService {
   public wrong_email = '';
   public wrong_password = '';
 
-  constructor(private profileService: ProfileService) { }
-
-  checkEmail(value: string): boolean {
+  public checkEmail(value: string): boolean {
     return (!isEmail(value) || value.length > 60) && value !== '';
   }
 
-  checkWrongEmail(value: string): boolean {
+  public checkWrongEmail(value: string): boolean {
     return value === this.wrong_email && value !== '';
   }
 
-  checkPassword(value: string): boolean {
+  public checkPassword(value: string): boolean {
     return (value.length < 8 || value.length > 60) && value !== '';
   }
 
-  checkHci(value: string): boolean {
-    return (value.length < 20 || value.length > 60) && value !== '';
-  }
-
-  checkWrongPassword(value: string): boolean {
+  public checkWrongPassword(value: string): boolean {
     return value === this.wrong_password && value !== '';
   }
 
-  comparePasswords(first: string, second: string): boolean {
+  public comparePasswords(first: string, second: string): boolean {
     return first !== second && !this.checkPassword(first)
       && first !== '' && !this.checkPassword(second) && second !== '';
   }
 
-  compareOldCurrent(old: string, first: string, second: string): boolean {
+  public compareOldCurrent(old: string, first: string, second: string): boolean {
     return old === first && first === second && !this.checkPassword(first)
       && first !== '';
   }
 
-  checkName(value: string): boolean {
+  public checkName(value: string): boolean {
     const first_nameRegex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
     return (!first_nameRegex.test(value) || value.length > 60) && !(value.length === 0);
   }
 
-  checkStreet(value: string): boolean {
+  public checkStreet(value: string): boolean {
     const streetRegex = /^[a-zA-Z0-9àáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
     return (!streetRegex.test(value) || value.length > 60) && !(value.length === 0);
   }
 
-  checkHouseNumber(value: string): boolean {
+  public checkHouseNumber(value: string): boolean {
     const houseNumberRegex = /^[1-9][a-zA-Z0-9]*$/;
     return (!houseNumberRegex.test(value) || value.length > 60) && !(value.length === 0);
   }
 
-  checkPostalNumber(value: string): boolean {
-    return (value.length !== 5) && !(value.length === 0);
+  public checkPostalNumber(value: string): boolean {
+    const postalNumberRegex = /^[0-9]{5}$/;
+    return !postalNumberRegex.test(value) && !(value.length === 0);
   }
 }

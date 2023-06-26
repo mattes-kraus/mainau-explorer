@@ -1,56 +1,32 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { EventError, EventModel } from 'src/app/models/event';
-import { EventService } from 'src/app/services/event.service';
-import { LocationService } from 'src/app/services/location.service';
-
+import { DetailsService, EventModel } from 'src/app/services/details.service';
 
 @Component({
   templateUrl: './events.component.html',
   styleUrls: ['./events.component.css']
 })
+
 export class EventsComponent implements OnInit {
-
   public sorted_events: EventModel[] = [];
-  public events: EventModel[] = [];
-  public today: Date;
+  private events: EventModel[] = [];
+  public today = new Date();
+  public finished_loading = false;
 
-  constructor(private router: Router, private eventService: EventService, private locationService: LocationService) {
-    this.today = new Date();
-    this.events.push(EventError);
-  }
+  constructor(private router: Router, public detailsService: DetailsService) { }
 
-  ngOnInit(): void {
-    this.eventService.retrieveEvents().subscribe({
+  public ngOnInit(): void {
+    this.detailsService.retrieveEvents().subscribe({
       // next: Der Wert kam erfolgreich an!
       next: (serverInfo) => {
         this.events = serverInfo;
         this.sorted_events = this.events;
+        this.finished_loading = true;
       },
       error: (err) => {
         console.error(err);
       }
     });
-  }
-
-  public filterTitle(title: string): string {
-    const regex = /\((.*?)\)/g;
-    return title.replace(regex, '');
-  }
-
-  public changeEndDate(date: string, start: string): string {
-    if (date === start) {
-      return this.formatDate(start);
-    }
-    else {
-      return this.formatDate(start) + ' - ' + this.formatDate(date);
-    }
-  }
-
-  public formatDate(date: string): string {
-    const originalDate = new Date(date);
-    const formattedDate = originalDate.toLocaleDateString('de-DE', { year: 'numeric', month: 'long', day: 'numeric' });
-    return formattedDate;
   }
 
   public upToDate(date: string): boolean {

@@ -9,8 +9,8 @@ import { LocationError } from 'src/app/models/location';
 })
 
 export class LocationMapComponent implements OnInit {
-  layers: Leaflet.Marker[] = [];
-  options: Leaflet.MapOptions = {
+  public layers: Leaflet.Marker[] = [];
+  public options: Leaflet.MapOptions = {
     layers: [new Leaflet.TileLayer(
       'http://konstrates.uni-konstanz.de:8080/tile/{z}/{x}/{y}.png', { minZoom: 14 }),
     ],
@@ -19,7 +19,7 @@ export class LocationMapComponent implements OnInit {
     zoomControl: true,
     scrollWheelZoom: false
   };
-  isLoaded = false;
+  public isLoaded = false;
 
   @Input()
   location = LocationError;

@@ -7,6 +7,6 @@
 <app-user-input [hasError]="errors[2]" [placeholder]="pw" label="Passwort" type="password" [(text)]="password"
     (input)="checkPassword()" (click)="checkPassword()"></app-user-input>
 
-<app-user-input [hidden]="active === 'login' || active === 'hcipal'" [hasError]="errors[3]" [placeholder]="pw"
+<app-user-input [hidden]="active === 'login'" [hasError]="errors[3]" [placeholder]="pw"
     label="Passwort wiederholen" type="password" [(text)]="password_again" (input)="checkPassword()"
     (click)="checkPassword()"></app-user-input>

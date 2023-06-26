@@ -12,7 +12,6 @@
 import { Request, Response } from 'express';
 import { MyDatabase } from './db';
 import { Hcipal, Bachelorcard, Swpsafe } from './payment';
-import bcrypt from 'bcrypt';
 
 
 export class ApiController {
@@ -27,7 +26,7 @@ export class ApiController {
     resp.send({
       first_name: 'Mattes',
       last_name: 'Kraus',
-      semester: '4',
+      semester: 4,
       course: 'B.Sc. Computer Science',
       email: 'mattes.kraus@uni-konstanz.de'
     });
@@ -38,7 +37,7 @@ export class ApiController {
     resp.send({
       first_name: 'Bjarne',
       last_name: 'Klar',
-      semester: '6',
+      semester: 6,
       course: 'B.Sc. Computer Science',
       email: 'leiv.klar@uni-konstanz.de'
     });
@@ -49,7 +48,7 @@ export class ApiController {
     response.send({
       first_name: 'Helen',
       last_name: 'Magel',
-      semester: '5',
+      semester: 5,
       course: 'B.Sc. Computer Science',
       email: 'helen.magel@uni-konstanz.de'
     });
@@ -60,7 +59,7 @@ export class ApiController {
     response.send({
       first_name: 'Annalena',
       last_name: 'Gerweck',
-      semester: '4',
+      semester: 4,
       course: 'B.Sc. Computer Science',
       email: 'annalena.gerweck@uni-konstanz.de'
     });
@@ -71,7 +70,7 @@ export class ApiController {
     response.send({
       first_name: 'Arissa',
       last_name: 'Powell Terao',
-      semester: '4',
+      semester: 4,
       course: 'B.Sc. Computer Science',
       email: 'arissa.powell-terao@uni-konstanz.de'
     });

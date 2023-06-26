@@ -1,16 +1,15 @@
-<div class="page-container">
-        <app-back-button></app-back-button>
+<app-loading-wheel [general]="true" *ngIf="!finished_loading"></app-loading-wheel>
 
+<div class="page-container" *ngIf="finished_loading">
+        <app-back-button></app-back-button>
         <h1>Über uns</h1>
 
         <div class="scrollable-container" [ngStyle]="{'padding-bottom': !loginService.logged_in ? '110px' : '172px'}">
-
                 <h2>Unser Team</h2>
                 <app-about-us [info]="mattes_info"></app-about-us>
                 <app-about-us [info]="bjarne_info"></app-about-us>
                 <app-about-us [info]="helen_info"></app-about-us>
                 <app-about-us [info]="annalena_info"></app-about-us>
                 <app-about-us [info]="arissa_info"></app-about-us>
-
         </div>
 </div>

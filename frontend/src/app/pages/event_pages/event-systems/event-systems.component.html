@@ -1,16 +1,14 @@
-<div class="page-container">
+<app-loading-wheel [general]="true" *ngIf="!finished_loading"></app-loading-wheel>
+
+<div class="page-container" *ngIf="finished_loading">
     <app-back-button></app-back-button>
-    <h1 [innerHTML]="filterTitle(this.event.title)"> </h1>
+    <h1 [innerHTML]="detailsService.filterTitle(this.event.title)"> </h1>
     <div class="provider">
         <img src="/assets/payment/{{ active }}.png" />
     </div>
-
-
     <div class="scrollable-container">
-        <app-date-and-price *ngIf="isLoaded" [event]=this.event></app-date-and-price>
-
+        <app-date-and-price [event]=this.event></app-date-and-price>
         <div class="border">
-
             <table class="profile" style="width:100%">
                 <tr class="bottomLine">
                     Ticketanzahl
@@ -18,41 +16,37 @@
                 <tr class="bottomLine">
                     <td style="font-weight: 550">1x Erwachsen </td>
                 </tr>
-                Gesamtkosten: <span *ngIf="isLoaded" [innerHTML]="this.event.price + '€'"></span>
+                Gesamtkosten: <span [innerHTML]="this.event.price + '€'"></span>
             </table>
         </div>
+
         <ng-container *ngIf="active === 'bachelorcard'">
-            <div class="flex-container">
-                <app-name-input #nameInput (messageChange)="name_message = $event; checkBachelor()"
-                    (keyup.enter)="tryToPay()"></app-name-input>
-            </div>
-            <div class="flex-container">
-                <app-user-input [hasError]="bachelor_errors[0]" [placeholder]="'1111-2222-3333-4444'" style=width:100%
-                    label="Kartennummer" type="text" [(text)]="card_number" (input)="cardNumberCheck()"
-                    (keyup.enter)="tryToPay()"></app-user-input>
-            </div>
-            <div class="flex-container">
-                <app-user-input [hasError]="bachelor_errors[1]" [placeholder]="'123'" style=width:100%
-                    label="Prüfziffer" type="text" [(text)]="security" (input)="checkDigitCheck()"
-                    (keyup.enter)="tryToPay()"></app-user-input>
-            </div>
-            <div class="flex-container">
-                <app-user-input [hasError]="bachelor_errors[2]" [placeholder]="'MM/JJ'" style=width:100%
-                    label="Ablaufdatum" type="text" [(text)]="exp_date" (input)="dateCheck()"
-                    (keyup.enter)="tryToPay()"></app-user-input>
-            </div>
+            <app-user-input [hasError]="bachelor_errors[0]" [placeholder]="'Max Mustermann'" label="Name"
+                [(text)]="name" (input)="checkBachelor()" (click)="checkBachelor()"
+                (keyup.enter)="tryToPay()"></app-user-input>
+            <app-user-input [hasError]="bachelor_errors[1]" [placeholder]="'1111-2222-3333-4444'" style=width:100%
+                label="Kartennummer" type="text" [(text)]="card_number" (input)="checkBachelor()"
+                (click)="checkBachelor()" (keyup.enter)="tryToPay()"></app-user-input>
+            <app-user-input [hasError]="bachelor_errors[2]" [placeholder]="'123'" style=width:100% label="Prüfziffer"
+                type="text" [(text)]="security" (input)="checkBachelor()" (click)="checkBachelor()"
+                (keyup.enter)="tryToPay()"></app-user-input>
+            <app-user-input [hasError]="bachelor_errors[3]" [placeholder]="'MM/JJ'" style=width:100% label="Ablaufdatum"
+                type="text" [(text)]="exp_date" (input)="checkBachelor()" (click)="checkBachelor()"
+                (keyup.enter)="tryToPay()"></app-user-input>
         </ng-container>
 
         <ng-container *ngIf="active === 'hcipal'">
-            <app-login-input #hciInput (messageChange)="message = $event" (keyup.enter)="tryToPay()"></app-login-input>
+            <app-user-input [hasError]="hci_errors[0]" [placeholder]="'muster@mainau.de'" label="Email" [(text)]="email"
+                (input)="checkHci()" (click)="checkHci()" (keyup.enter)="tryToPay()"></app-user-input>
+            <app-user-input [hasError]="hci_errors[1]" [placeholder]="'•'.repeat(8)" label="Passwort" type="password"
+                [(text)]="password" (input)="checkHci()" (click)="checkHci()"
+                (keyup.enter)="tryToPay()"></app-user-input>
         </ng-container>
 
         <ng-container *ngIf="active === 'swpsafe'">
-            <div class="flex-container">
-                <app-user-input [hasError]="swp_error" [placeholder]="'!m#aiN1aU42%'" style=width:100%
-                    label="Code eingeben" type="text" [(text)]="code" (input)="checkSwp()" (click)="checkSwp()"
-                    (keyup.enter)="tryToPay()"></app-user-input>
-            </div>
+            <app-user-input [hasError]="swp_error" [placeholder]="'!m#aiN1aU42%'" style=width:100% label="Code eingeben"
+                type="text" [(text)]="code" (input)="checkSwp()" (click)="checkSwp()"
+                (keyup.enter)="tryToPay()"></app-user-input>
         </ng-container>
 
         <div class="center">
