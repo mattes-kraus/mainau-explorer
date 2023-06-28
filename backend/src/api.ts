@@ -12,6 +12,7 @@
 import { Request, Response } from 'express';
 import { MyDatabase } from './db';
 import { Hcipal, Bachelorcard, Swpsafe } from './payment';
+import { calculateDiscountedPrice, calculateFlatPrice } from './utils';
 
 
 export class ApiController {
@@ -721,7 +722,44 @@ export class ApiController {
     }
   }
 
+  public async postVerifyVoucher(request: Request, response: Response): Promise<void> {
+    try {
+      const db = new MyDatabase();
+      const email = request.cookies.email;
+      const session_id = request.cookies.session_id;
+      const dcode = request.body.discount_code;
+      const eventID = request.body.eventID;
 
+      if (!email && !session_id) {
+        // mail & id are not passed to request -> cannot do anything
+        response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
+        return;
+      } else {
+        if (await db.validateSessionID(email, session_id)) {
+          // valid session -> proceed with discount code check
+          // first fetch amount from db
+          const amount = await db.getPrice(eventID);
+          if (!amount) {
+            response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
+            return;
+          }
+          const voucher = await db.getVoucher(dcode);
+          // if(voucher.flat_amount){
+
+          // }
+          response.status(200).json({ success: true, status: '200', error: '', old_price: amount, new_price: 2, discount: 2 });
+          return;
+        } else {
+          response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
+          return;
+        }
+      }
+    } catch (error) {
+      console.log(error);
+      response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
+      return;
+    }
+  }
 
   // funktion zu testzwecken der pay funktionalität
   // public async test(request: Request, response: Response) {
