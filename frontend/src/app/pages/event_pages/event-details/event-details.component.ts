@@ -1,22 +1,27 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ElementRef, AfterViewInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { LocationError, LocationModel } from 'src/app/models/location';
 import { EventError, EventModel } from 'src/app/models/event';
 import { LocationService } from 'src/app/services/location.service';
 import { EventService } from 'src/app/services/event.service';
+import { NgxStarsComponent } from 'ngx-stars';
 // import * as Leaflet from 'leaflet';
 
 @Component({
   templateUrl: './event-details.component.html',
   styleUrls: ['./event-details.component.css']
 })
-export class EventDetailsComponent implements OnInit {
+export class EventDetailsComponent implements OnInit, AfterViewInit {
+  
+  @ViewChild('#starComp') starComponent!: NgxStarsComponent;
   event: EventModel;
   location: LocationModel;
   isLoaded = false;
+  rating = 0;
 
-  constructor(private route: ActivatedRoute, private eventService: EventService, private locationService: LocationService, private sanitizer: DomSanitizer, private router: Router) {
+  constructor(private route: ActivatedRoute, private eventService: EventService, private locationService: LocationService, 
+    private sanitizer: DomSanitizer, private router: Router, private elementRef: ElementRef) {
     this.event = EventError;
     this.location = LocationError;
   }
@@ -30,6 +35,8 @@ export class EventDetailsComponent implements OnInit {
     return this.sanitizer.bypassSecurityTrustHtml(html);
   }
 
+  
+  
   /**
    * Here we use the parameter we recieve (id) to access the whole event object
    * Then we use the location name it has to get the location
@@ -57,6 +64,10 @@ export class EventDetailsComponent implements OnInit {
         console.error(err);
       }
     });
+  }
+
+  ngAfterViewInit(): void {
+    this.starComponent.setRating(3);
   }
 
   public filterTitle(title: string): string {

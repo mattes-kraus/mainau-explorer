@@ -6,6 +6,7 @@
                         <img src="/img/events/{{ this.event.picture }}" />
                         <div class="transparency-div"></div>
                 </div>
+                <ngx-stars [readonly]="true" [initialStars]="4.6" [color]="'#F7ECD5'" #starComp></ngx-stars>
                 <app-date-and-price [event]=this.event></app-date-and-price>
                 <div class="center">
                         <button class="btn accent" mat-flat-button color="accent" routerLink="payment">Ticket buchen</button>
