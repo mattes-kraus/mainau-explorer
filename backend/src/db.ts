@@ -175,6 +175,10 @@ export class MyDatabase {
 
         this.Location = this.sequelize.define('locations', {
             // Model attributes are defined here
+            id: {
+                type: DataTypes.NUMBER,
+                allowNull: false
+            },
             name: {
                 type: DataTypes.STRING,
                 primaryKey: true,

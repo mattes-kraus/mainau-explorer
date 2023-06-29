@@ -5,17 +5,25 @@
         <h1 [innerHTML]="is_event ? detailsService.filterTitle(this.event.title) : this.location['name']"> </h1>
 
         <div class="scrollable-container">
+                
                 <div class="image-container">
                         <img
-                                src="/img/{{ is_event ? 'events/' + this.event.picture : 'locations/' + this.location.picture }}" />
+                        src="/img/{{ is_event ? 'events/' + this.event.picture : 'locations/' + this.location.picture }}" />
                         <div class="transparency-div"></div>
                 </div>
+                
                 <app-date-and-price [event]=this.event *ngIf="is_event"></app-date-and-price>
+                
                 <div class="center" *ngIf="is_event">
                         <button class="btn accent" mat-flat-button color="accent" routerLink="payment">Ticket
                                 buchen</button>
+                        </div>
+                <hr>        
+                <div class="display-rating-container" *ngIf="this.n_ratings > 0">
+                        <span style="margin-left: 10px;">{{ this.ratingMean.toFixed(1) }}</span> 
+                        <ngx-stars [readonly]="true" [color]="'#F7ECD5'" [initialStars]="this.ratingMean" [size]="3"></ngx-stars> 
+                        ({{ this.n_ratings }})
                 </div>
-
                 <hr>
                 <div id="desc"
                         [innerHTML]="safeHtml(is_event ? this.event['description_html'] : this.location['description_html'])">

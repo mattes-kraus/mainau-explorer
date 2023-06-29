@@ -3,6 +3,7 @@ import { Observable, shareReplay } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { EventModel, EventError } from '../models/event';
 import { LocationModel, LocationError } from '../models/location';
+import { RatingModel } from '../models/rating';
 
 @Injectable({
   providedIn: 'root'
@@ -27,6 +28,10 @@ export class DetailsService {
    */
   public getEventInfo(id: number): Observable<EventModel> {
     return this.http.post<EventModel>('/api/eventGetInfo', { id: id }).pipe(shareReplay());
+  }
+
+  public getRating(is_event: boolean, event_location_id: number, want_comment: boolean): Observable<RatingModel[]> {
+    return this.http.post<RatingModel[]>('/api/getForumData', {is_event: is_event, event_location_id: event_location_id, want_comment: want_comment}).pipe(shareReplay());
   }
 
   public filterTitle(title: string): string {

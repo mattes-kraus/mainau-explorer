@@ -1,8 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { DetailsService, EventError, LocationError } from 'src/app/services/details.service';
 import { firstValueFrom } from 'rxjs';
+import { NgxStarsComponent } from 'ngx-stars';
+import { RatingModel } from 'src/app/models/rating';
 
 @Component({
   selector: 'app-details',
@@ -11,11 +13,18 @@ import { firstValueFrom } from 'rxjs';
 })
 
 export class DetailsComponent implements OnInit {
+
+  @ViewChild(NgxStarsComponent)
+  starsComponent!: NgxStarsComponent;
+
   private numberRegex = /^[0-9]+$/;
   public is_event = false;
   public event = EventError;
   public location = LocationError;
   public finished_loading = false;
+  public ratings!: RatingModel[];
+  public ratingMean = 0;
+  public n_ratings = 0;
 
   constructor(private route: ActivatedRoute, public detailsService: DetailsService, private sanitizer: DomSanitizer) { }
 
@@ -46,6 +55,13 @@ export class DetailsComponent implements OnInit {
 
     this.location = await firstValueFrom(this.detailsService.getLocationInfo(this.location.name));
     this.finished_loading = true;
+
+    this.detailsService.getRating(this.is_event, (this.is_event ? this.event.id : this.location.id), false).subscribe( (serverInfo) => {
+      this.ratings = serverInfo;
+      this.n_ratings = this.calcMean();
+    });
+
+
   }
 
   /**
@@ -53,5 +69,23 @@ export class DetailsComponent implements OnInit {
 */
   public safeHtml(html: string): SafeHtml {
     return this.sanitizer.bypassSecurityTrustHtml(html);
+  }
+
+  /**
+   * calculates mean of ratings and returns total number of ratings
+   */
+  public calcMean(): number {
+    let sum = 0 ;
+    let count = 0 ;
+    this.ratings.forEach(rating => {
+      sum += rating.stars;
+      count += 1;
+    });
+    try {
+      this.ratingMean = sum/count;
+      this.starsComponent.setRating(this.ratingMean);
+    } catch (error) {
+    }
+    return count;
   }
 }

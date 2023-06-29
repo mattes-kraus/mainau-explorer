@@ -27,6 +27,11 @@ img {
     padding-bottom: 1rem;
 }
 
+.display-rating-container {
+    display: grid; 
+    grid-template-columns: 2.5em 1fr 1fr;
+}
+
 img:hover {
     opacity: 1.0;
 }
