@@ -1,5 +1,6 @@
-<div class="page-container">
+<app-loading-wheel [general]="true" *ngIf="!finished_loading"></app-loading-wheel>
 
+<div class="page-container" *ngIf="finished_loading">
     <h1>Tickets</h1>
 
     <div class="scrollable-container">
@@ -14,9 +15,9 @@
                 <img src="/img/events/{{ item['picture'] }}" />
 
                 <div class="eventContent">
-                    <span id="title" [innerHTML]="filterTitle(item['title'])"></span>
+                    <span id="title" [innerHTML]="detailsService.filterTitle(item['title'])"></span>
                     <span id="dates"
-                        [innerHTML]="changeEndDate(item['end_date'].toString(), item['start_date'].toString())"></span>
+                        [innerHTML]="detailsService.changeEndDate(item['end_date'].toString(), item['start_date'].toString())"></span>
                     <span id="dates" [innerHTML]="'Anzahl: ' + item['amount']"></span>
                 </div>
             </div>

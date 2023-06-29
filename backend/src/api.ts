@@ -12,7 +12,7 @@
 import { Request, Response } from 'express';
 import { MyDatabase } from './db';
 import { Hcipal, Bachelorcard, Swpsafe } from './payment';
-import bcrypt from 'bcrypt';
+import { calculateDiscountedPrice, calculateFlatPrice, applyVoucher } from './utils';
 
 
 export class ApiController {
@@ -27,7 +27,7 @@ export class ApiController {
     resp.send({
       first_name: 'Mattes',
       last_name: 'Kraus',
-      semester: '4',
+      semester: 4,
       course: 'B.Sc. Computer Science',
       email: 'mattes.kraus@uni-konstanz.de'
     });
@@ -38,7 +38,7 @@ export class ApiController {
     resp.send({
       first_name: 'Bjarne',
       last_name: 'Klar',
-      semester: '6',
+      semester: 6,
       course: 'B.Sc. Computer Science',
       email: 'leiv.klar@uni-konstanz.de'
     });
@@ -49,7 +49,7 @@ export class ApiController {
     response.send({
       first_name: 'Helen',
       last_name: 'Magel',
-      semester: '5',
+      semester: 5,
       course: 'B.Sc. Computer Science',
       email: 'helen.magel@uni-konstanz.de'
     });
@@ -60,7 +60,7 @@ export class ApiController {
     response.send({
       first_name: 'Annalena',
       last_name: 'Gerweck',
-      semester: '4',
+      semester: 4,
       course: 'B.Sc. Computer Science',
       email: 'annalena.gerweck@uni-konstanz.de'
     });
@@ -71,7 +71,7 @@ export class ApiController {
     response.send({
       first_name: 'Arissa',
       last_name: 'Powell Terao',
-      semester: '4',
+      semester: 4,
       course: 'B.Sc. Computer Science',
       email: 'arissa.powell-terao@uni-konstanz.de'
     });
@@ -341,6 +341,7 @@ export class ApiController {
       const pay_email = request.body.email;
       const eventID = request.body.eventID;
       const password = request.body.password;
+      const dcode = request.body.discount_code;
 
       if (!email && !session_id) {
         // mail & id are not passed to request -> cannot do anything
@@ -355,7 +356,15 @@ export class ApiController {
             response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
             return;
           }
-          const hci = new Hcipal(pay_email, password, amount);
+          //apply discount code
+          let new_amount = amount;
+          const voucher = await db.getVoucher(dcode) as any;
+          if(voucher){
+            if(db.useVoucher(dcode)){
+              new_amount = applyVoucher(amount, voucher);
+            }
+          }
+          const hci = new Hcipal(pay_email, password, new_amount);
           if (await hci.getCountry() !== 'germany') {
             response.status(400).json({ success: false, status: '400', error: 'Only german payments are accepted.' });
             return;
@@ -398,6 +407,7 @@ export class ApiController {
 
       const eventID = request.body.eventID;
       const code = request.body.code;
+      const dcode = request.body.discount_code;
 
       if (!email && !session_id) {
         // mail & id are not passed to request -> cannot do anything
@@ -412,7 +422,15 @@ export class ApiController {
             response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
             return;
           }
-          const swp = new Swpsafe(code, amount);
+          //apply discount code
+          let new_amount = amount;
+          const voucher = await db.getVoucher(dcode) as any;
+          if(voucher){
+            if(db.useVoucher(dcode)){
+              new_amount = applyVoucher(amount, voucher);
+            }
+          }
+          const swp = new Swpsafe(code, new_amount);
           if (await swp.getCountry() !== 'Deutschland') {
             response.status(400).json({ success: false, status: '400', error: 'Only german payments are accepted.' });
             return;
@@ -457,6 +475,7 @@ export class ApiController {
       const cardnumber = request.body.cardnumber;
       const security = request.body.security;
       const expdate = request.body.expdate;
+      const dcode = request.body.discount_code;
 
       if (!email && !session_id) {
         // mail & id are not passed to request -> cannot do anything
@@ -471,7 +490,15 @@ export class ApiController {
             response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
             return;
           }
-          const blc = new Bachelorcard(fullname, cardnumber, security, expdate, amount);
+          //apply discount code
+          let new_amount = amount;
+          const voucher = await db.getVoucher(dcode) as any;
+          if(voucher){
+            if(db.useVoucher(dcode)){
+              new_amount = applyVoucher(amount, voucher);
+            }
+          }
+          const blc = new Bachelorcard(fullname, cardnumber, security, expdate, new_amount);
           if (await blc.getCountry() !== 'de') {
             response.status(400).json({ success: false, status: '400', error: 'Only german payments are accepted.' });
             return;
@@ -722,22 +749,68 @@ export class ApiController {
     }
   }
 
+  public async postVerifyVoucher(request: Request, response: Response): Promise<void> {
+    try {
+      const db = new MyDatabase();
+      const email = request.cookies.email;
+      const session_id = request.cookies.session_id;
+      const dcode = request.body.discount_code;
+      const eventID = request.body.eventID;
 
+      if (!email && !session_id) {
+        // mail & id are not passed to request -> cannot do anything
+        response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
+        return;
+      } else {
+        if (await db.validateSessionID(email, session_id)) {
+          // valid session -> proceed with discount code check
+          // first fetch amount from db
+          const amount = await db.getPrice(eventID);
+          if (!amount) {
+            response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
+            return;
+          }
+          const voucher = await db.getVoucher(dcode) as any;
+          if(!voucher){
+            response.status(400).json({ success: false, status: '400', error: 'Invalid or expired voucher.' });
+            return;
+          }
+          let discount = 0;
+          const new_amount = applyVoucher(amount, voucher);
+          discount = amount - new_amount;
+          response.status(200).json({ success: true, status: '200', error: '', old_price: amount, new_price: new_amount, discount: discount });
+          return;
+        } else {
+          response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
+          return;
+        }
+      }
+    } catch (error) {
+      console.log(error);
+      response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
+      return;
+    }
+  }
 
   // funktion zu testzwecken der pay funktionalität
-  // public async test(request: Request, response: Response) {
-  //   const code = request.body.code;
-  //   const m = request.body.email;
-  //   const pw = request.body.password;
+  public async test(request: Request, response: Response) {
+    const db = new MyDatabase();
+    const code = request.body.code;
+    const m = request.body.email;
+    const pw = request.body.password;
+    const dcode = request.body.discount_code;
+    const eventID = request.body.eventID;
 
-  //   const swp = new Bachelorcard('Paul Milgramm', m, '000', '04/44', 2);
-  //   const c = await swp.getCountry();
-  //   console.log('test-c: ' + c);
-  //   const v = await swp.validate();
-  //   console.log('test-v: ' + v);
-  //   const p = await swp.pay(v.token);
-  //   console.log('test-p: ' + p);
-  //   response.status(200).json({ c: c, v: v, p: p });
-  //   return;
-  // }
+    const v = await db.getVoucher(dcode) as any;
+    console.log(v.code);
+    // const swp = new Bachelorcard('Paul Milgramm', m, '000', '04/44', 2);
+    // const c = await swp.getCountry();
+    // console.log('test-c: ' + c);
+    // const v = await swp.validate();
+    // console.log('test-v: ' + v);
+    // const p = await swp.pay(v.token);
+    // console.log('test-p: ' + p);
+    // response.status(200).json({ c: c, v: v, p: p });
+    return;
+  }
 }

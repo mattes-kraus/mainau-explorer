@@ -20,7 +20,7 @@ export class LoginComponent {
   /**
    * If login is sucessful we navigate to the map, else the user sees error visuals
    */
-  login(): void {
+  public login(): void {
     if (this.message === '&nbsp') {
       const email = this.loginInput.email;
       const password = this.loginInput.password;

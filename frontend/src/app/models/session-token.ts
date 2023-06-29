@@ -1,5 +1,5 @@
-export type SessionToken = {
+export type SessionTokenModel = {
     session_id: string,
     email: string,
-    start_date: Date
+    start_date: string
 }

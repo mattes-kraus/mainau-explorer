@@ -1,24 +1,24 @@
 import { Component, OnInit } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { AboutService, AboutUs, AboutUsError } from 'src/app/services/about.service';
+import { AboutService, AboutUsError } from 'src/app/services/about.service';
 import { LoginService } from 'src/app/services/login.service';
 
 @Component({
   templateUrl: './about.component.html'
 })
+
 export class AboutComponent implements OnInit {
-  active = '';
-  mattes_info: AboutUs;
-  bjarne_info: AboutUs;
-  helen_info: AboutUs;
-  annalena_info: AboutUs;
-  arissa_info: AboutUs;
+  public active = '';
+  public mattes_info = AboutUsError;
+  public bjarne_info = AboutUsError;
+  public helen_info = AboutUsError;
+  public annalena_info = AboutUsError;
+  public arissa_info = AboutUsError;
+  public finished_loading = false;
 
-  constructor(private aboutService: AboutService, public loginService: LoginService) {
-    this.mattes_info = this.bjarne_info = this.helen_info = this.annalena_info = this.arissa_info = AboutUsError;
-  }
+  constructor(private aboutService: AboutService, public loginService: LoginService) { }
 
-  async ngOnInit(): Promise<void> {
+  public async ngOnInit(): Promise<void> {
     if (!this.loginService.logged_in) {
       try {
         await firstValueFrom(this.loginService.checkAuth());
@@ -26,15 +26,11 @@ export class AboutComponent implements OnInit {
       catch (error) {
       }
     }
-
     this.mattes_info = await firstValueFrom(this.aboutService.getMattesKrausInfo());
-
     this.bjarne_info = await firstValueFrom(this.aboutService.getBjarneKlarInfo());
-
     this.helen_info = await firstValueFrom(this.aboutService.getHelenMagelInfo());
-
     this.annalena_info = await firstValueFrom(this.aboutService.getAnnalenaGerweckInfo());
-
     this.arissa_info = await firstValueFrom(this.aboutService.getArissaPowellTeraoInfo());
+    this.finished_loading = true;
   }
 }

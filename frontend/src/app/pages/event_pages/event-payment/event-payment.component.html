@@ -1,10 +1,12 @@
-<div class="page-container">
+<app-loading-wheel [general]="true" *ngIf="!finished_loading"></app-loading-wheel>
+
+<div class="page-container" *ngIf="finished_loading">
     <app-back-button></app-back-button>
     <div class="page-container">
-        <h1 [innerHTML]="filterTitle(this.event.title)"> </h1>
+        <h1 [innerHTML]="detailsService.filterTitle(this.event.title)"> </h1>
         <div class="scrollable-container">
             <div class="flex-container">
-                <app-date-and-price *ngIf="isLoaded" [event]=this.event></app-date-and-price>
+                <app-date-and-price [event]=this.event></app-date-and-price>
             </div>
 
             <div class="flex-container">
@@ -17,7 +19,7 @@
                         <tr class="bottomLine">
                             <td style="font-weight: 550">1x Erwachsen</td>
                         </tr>
-                        Gesamtkosten: <span *ngIf="isLoaded" [innerHTML]="this.event.price + '€'"></span>
+                        Gesamtkosten: <span [innerHTML]="this.event.price + '€'"></span>
                     </table>
                 </div>
             </div>
