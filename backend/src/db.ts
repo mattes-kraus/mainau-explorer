@@ -789,18 +789,18 @@ export class MyDatabase {
         try {
             const voucher = await this.Vouchers.findOne({
                 where: {
-                  [Op.and]: [
-                    Sequelize.where(
-                      Sequelize.fn('LOWER', Sequelize.col('code')),
-                      Sequelize.fn('LOWER', code)
-                    ),
-                    Sequelize.or(
-                      { uses: { [Op.gt]: 0 } },
-                      { uses: null }
-                    )
-                  ]
+                    [Op.and]: [
+                        Sequelize.where(
+                            Sequelize.fn('LOWER', Sequelize.col('code')),
+                            Sequelize.fn('LOWER', code)
+                        ),
+                        Sequelize.or(
+                            { uses: { [Op.gt]: 0 } },
+                            { uses: null }
+                        )
+                    ]
                 }
-              });
+            });
 
             if (voucher) {
                 return voucher.toJSON();
@@ -816,33 +816,26 @@ export class MyDatabase {
     public async useVoucher(code: string): Promise<boolean> {
         try {
             const voucher = await this.Vouchers.findOne({
-              where: {
-                [Op.and]: [
-                  Sequelize.where(
-                    Sequelize.fn('LOWER', Sequelize.col('code')),
-                    Sequelize.fn('LOWER', code)
-                  ),
-                  Sequelize.or(
-                    { uses: { [Op.gt]: 0 } },
-                    { uses: null }
-                  )
-                ]
-              }
-            });
-        
-            if (voucher) {
-              if (voucher !== null) {
-                // todo
-                await voucher.save();
-              }
-              return true;
+                where: { code: { [Op.iLike]: code } }
+            }) as any;
+
+            if (!voucher) {
+                return false;
             }
-        
-            return false;
-          } catch (error) {
+            
+            if (voucher.uses === 0) {
+                return false; // uses already 0
+            }
+
+            if (voucher.uses !== null) {
+                await this.Vouchers.update({ uses: voucher.uses - 1 }, { where: { id: voucher.id } });
+            }
+
+            return true;
+        } catch (error) {
             console.log(error);
             return false;
-          }
+        }
     }
 
     private initDb = async () => {
