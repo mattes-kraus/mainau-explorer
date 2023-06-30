@@ -104,8 +104,7 @@ h1 {
 
 .btn {
     cursor: pointer;
-    margin-top: 20px;
-    margin-bottom: 20px;
+    margin: 20px;
     border-radius: 5px;
     font-weight: 600;
     font-size: 16px;
@@ -115,9 +114,13 @@ h1 {
     border-width: 1px !important; */
 }
 
-.accent {
+.mat-accent {
     color: rgba(255, 255, 255, 0.7) !important;
 }
+
+/* .accent {
+    color: rgba(255, 255, 255, 0.7) !important;
+} */
 
 button .icon {
     transform: scale(3);

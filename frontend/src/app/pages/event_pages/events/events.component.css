@@ -50,3 +50,29 @@
     margin: 5% 5% 5% 5%;
     background-color: rgb(241, 227, 206);
 }
+
+.button-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.btn {
+    width: 30%;
+}
+
+.select {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    border-radius: 0%;
+}
+
+button mat-icon {
+    transform: scale(2);
+    position: absolute;
+    right: 2%;
+}
