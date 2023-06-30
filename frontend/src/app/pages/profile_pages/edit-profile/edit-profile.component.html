@@ -23,7 +23,7 @@
                 [ngClass]="{'error': message !=='Alle Felder müssen ausgefüllt sein.' && message !== 'Bitte eine Änderung eingeben.'}"
                 [innerHTML]="message"></span>
 
-            <button class="btn accent" mat-flat-button color="accent" (click)="save()"
+            <button class="btn" mat-flat-button color="accent" (click)="save()"
                 [disabled]="message !== '&nbsp'">Speichern</button>
         </div>
     </div>
