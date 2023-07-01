@@ -6,33 +6,49 @@
 
         <div class="scrollable-container">
                 
+                <!-- Image -->
                 <div class="image-container">
                         <img
                         src="/img/{{ is_event ? 'events/' + this.event.picture : 'locations/' + this.location.picture }}" />
                         <div class="transparency-div"></div>
                 </div>
                 
+                <!-- Overview -->
+                <hr *ngIf="is_event">
                 <app-date-and-price [event]=this.event *ngIf="is_event"></app-date-and-price>
-                
                 <div class="center" *ngIf="is_event">
                         <button class="btn accent" mat-flat-button color="accent" routerLink="payment">Ticket
                                 buchen</button>
-                        </div>
-                <hr>        
-                <div class="display-rating-container" *ngIf="this.n_ratings > 0">
+                </div>
+
+                <!-- Display Current Rating -->
+                <hr *ngIf="this.n_ratings > 0">        
+                <div class="display-rating-container" *ngIf="this.n_ratings > 0" (click)="this.openDialog(this.myRating)" >
                         <span style="margin-left: 10px;">{{ this.ratingMean.toFixed(1) }}</span> 
-                        <ngx-stars [readonly]="true" [color]="'#F7ECD5'" [initialStars]="this.ratingMean" [size]="3"></ngx-stars> 
+                        <ngx-stars [readonly]="true" [color]="'#F7ECD5'" [initialStars]="this.ratingMean" [size]="3" #ratingOutput></ngx-stars> 
                         ({{ this.n_ratings }})
                 </div>
-                <hr>
+                <hr *ngIf="this.n_ratings > 0">
+
+                <!-- Description  -->
                 <div id="desc"
                         [innerHTML]="safeHtml(is_event ? this.event['description_html'] : this.location['description_html'])">
                 </div>
-
                 <div class="center" *ngIf="is_event">
                         <button class="btn accent" mat-flat-button color="accent" routerLink="payment"
                                 styles="border:1px solid #000000;">Ticket buchen</button>
                 </div>
+
+                <!-- Location -->
                 <app-location-map [location]="this.location"></app-location-map>
+
+                <!-- Rezension -->
+                <hr>
+                <h2> Rate and review </h2>
+                Deine Bewertung:
+                <!-- [TODO] Initialisieren mit echter deiner Bewertung! -->
+                <ngx-stars [initialStars]="this.myRating" [color]="'#F7ECD5'" [size]="3" [wholeStars]="true" (ratingOutput)="this.openDialog($event)" #ratingInput></ngx-stars> 
+                <!-- Hier dann noch das Fragenfeld?-->
+                
         </div>
 </div>

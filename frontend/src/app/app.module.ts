@@ -6,6 +6,9 @@ import { HttpClientModule } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatSlideToggleModule} from '@angular/material/slide-toggle';
+import { MatSnackBarModule} from '@angular/material/snack-bar';
 import { LeafletModule } from '@asymmetrik/ngx-leaflet';
 import { firstValueFrom } from 'rxjs';
 import { NgxStarsModule } from 'ngx-stars';
@@ -37,6 +40,7 @@ import { LocationMapComponent } from './components/location-map/location-map.com
 import { LoadingWheelComponent } from './components/loading-wheel/loading-wheel.component';
 
 import { LoginService } from './services/login.service';
+import { RatingDialogComponent } from './components/rating-dialog/rating-dialog.component';
 
 /**
  * This Login Guard checks if user is authentificated, if not it tries to get them authenticated
@@ -140,7 +144,8 @@ const routes: Routes = [
         NameInputComponent,
         EditProfileComponent,
         EventSystemsComponent,
-        DetailsComponent
+        DetailsComponent,
+        RatingDialogComponent
     ],
     imports: [
         RouterModule.forRoot(routes),
@@ -150,6 +155,9 @@ const routes: Routes = [
         FormsModule,
         MatButtonModule,
         MatIconModule,
+        MatDialogModule,
+        MatSlideToggleModule,
+        MatSnackBarModule,
         LeafletModule,
         NgxStarsModule
     ],

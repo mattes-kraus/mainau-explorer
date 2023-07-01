@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable, shareReplay } from 'rxjs';
+import { Observable, of, shareReplay } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { EventModel, EventError } from '../models/event';
 import { LocationModel, LocationError } from '../models/location';
@@ -32,6 +32,17 @@ export class DetailsService {
 
   public getRating(is_event: boolean, event_location_id: number, want_comment: boolean): Observable<RatingModel[]> {
     return this.http.post<RatingModel[]>('/api/getForumData', {is_event: is_event, event_location_id: event_location_id, want_comment: want_comment}).pipe(shareReplay());
+  }
+
+  public insertRating(is_event: boolean, event_location_id: number, want_comment: boolean, stars: number, anonym: boolean): Observable<Boolean> {
+    if(stars !== undefined){
+    return this.http.post<Boolean>('/api/insertForumData', {
+      is_event: is_event,
+      event_location_id: event_location_id,
+      want_comment: want_comment,
+      stars: stars,
+      anonym: anonym}).pipe(shareReplay());
+    } else return of(false);
   }
 
   public filterTitle(title: string): string {

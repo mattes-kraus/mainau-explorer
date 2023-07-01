@@ -4,6 +4,5 @@ export type RatingModel = {
     stars: number,
     is_event: boolean,
     event_location_id: number,
-    anonym: boolean,
-    inreplyto: number
+    anonym: boolean
 };
