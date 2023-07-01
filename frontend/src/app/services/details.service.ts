@@ -35,19 +35,22 @@ export class DetailsService {
     return title.replace(regex, '');
   }
 
-  public changeEndDate(date: string, start: string): string {
-    if (date === start) {
-      return this.formatDate(start);
-    }
-    else {
-      return this.formatDate(start) + ' - ' + this.formatDate(date);
-    }
-  }
-
   public formatDate(date: string): string {
     const originalDate = new Date(date);
     const formattedDate = originalDate.toLocaleDateString('de-DE', { year: 'numeric', month: 'long', day: 'numeric' });
     return formattedDate;
+  }
+
+  public formatDateRange(start: string, end: string): string {
+    const start_parts = this.formatDate(start).split(' ');
+    const end_parts = this.formatDate(end).split(' ');
+    if (start_parts[2] !== end_parts[2])
+      return start_parts.join(' ') + ' - ' + end_parts.join(' ');
+    if (start_parts[1] !== end_parts[1])
+      return start_parts.slice(0, 2).join(' ') + ' - ' + end_parts.join(' ');
+    if (start_parts[0] !== end_parts[0])
+      return start_parts.slice(0, 1) + ' - ' + end_parts.join(' ');
+    return end_parts.join(' ');
   }
 
   /**

@@ -8,28 +8,46 @@ import { DetailsService, EventModel } from 'src/app/services/details.service';
 })
 
 export class EventsComponent implements OnInit {
-  public sorted_events: EventModel[] = [];
-  private events: EventModel[] = [];
-  public today = new Date();
+  public events: EventModel[] = [];
+  // Will have the standard sorting (alphabetically ascending), so
+  // switching filters multiple times doesn't mess with the order
+  public events_copy: EventModel[] = [];
+  public current_events: EventModel[] = [];
   public finished_loading = false;
-  public buttons = [
-    { label: 'Alphabetisch', selected: false, up: false },
-    { label: 'Preis', selected: false, up: false },
-    { label: 'Zeitpunkt', selected: false, up: false },
-    { label: 'Bewertungen', selected: false, up: false }];
-  public buttons_copy = this.buttons;
-  public sort = false;
-  public filter = false;
-  public selected = false;
+  public search = '';
+  public sort = [
+    { label: 'Alphabetisch', ascending: false },
+    { label: 'Preis', ascending: true },
+    { label: 'Zeitpunkt', ascending: true },
+    { label: 'Bewertungen', ascending: true }
+  ];
+  public selected_sorting = { ... this.sort[0] };
+  min_price = 0.00;
+  max_price = 0.00;
+  min_date = new Date().toISOString().split('T')[0];
+  max_date = new Date().toISOString().split('T')[0];
+  public filter = [
+    { label: 'Preis', from: 0, to: this.max_price },
+    { label: 'Zeitraum', from: this.min_date, to: this.max_date }
+  ];
 
-  constructor(private router: Router, public detailsService: DetailsService) { }
+  public todo = 'TODO';
+
+
+  constructor(public router: Router, public detailsService: DetailsService) { }
 
   public ngOnInit(): void {
     this.detailsService.retrieveEvents().subscribe({
-      // next: Der Wert kam erfolgreich an!
       next: (serverInfo) => {
         this.events = serverInfo;
-        this.sorted_events = this.events;
+        this.events.sort((a, b) => a.title.localeCompare(b.title));
+        this.min_price = this.events.sort((a, b) => a.price - b.price)[0].price;
+        this.max_price = this.events.sort((a, b) => b.price - a.price)[0].price;
+        this.max_date = this.events.sort((a, b) => b.end_date.localeCompare(a.end_date))[0].end_date;
+        console.log(this.min_date);
+        console.log(this.max_date);
+        this.events_copy = [...this.events];
+        this.current_events = [...this.events];
         this.finished_loading = true;
       },
       error: (err) => {
@@ -39,70 +57,49 @@ export class EventsComponent implements OnInit {
   }
 
   public upToDate(date: string): boolean {
-    const temp = new Date(date);
-    return this.today <= temp;
+    return this.min_date <= date || false;
   }
 
-  public goToDetail(event: EventModel): void {
-    this.router.navigate(['events', event.id]);
-  }
-
-  public updateSortedEvents(searchString: string): void {
-    this.sorted_events = [];
-    const regex = new RegExp(searchString, 'i');
-    this.events.forEach(element => {
-      if (regex.test(element['title'])) {
-        this.sorted_events.push(element);
-      }
-    });
-  }
-
-
-  public openSort(): void {
-    this.sort = true;
-  }
-
-  public changeSort(button: { label: string, selected: boolean, up: boolean }): void {
-    this.buttons.forEach(button => {
-      button.selected = false;
-    });
-    button.selected = true;
-    button.up = !button.up;
-    this.selected = true;
-  }
-
-  public stopSelection(): void {
-    this.buttons = this.buttons_copy;
-    this.sort = this.filter = false;
-  }
-
-  public saveSelection(): void {
-    const selected = this.buttons.filter(d => d.selected === true)[0];
-    const label = selected.label;
-    const up = selected.up;
-
-  }
-
-  public openFilter(): void {
-    this.filter = true;
+  public currentEvent(date: string): boolean {
+    return date <= this.min_date;
   }
 
   public changeFilter(): void {
     console.log('hi');
   }
+
+  public changeSort(selected_sorting: { label: string, ascending: boolean }): void {
+    this.events = [...this.events_copy];
+    switch (selected_sorting.label) {
+      case 'Alphabetisch':
+        (selected_sorting.ascending) ? this.events.sort((a, b) => a.title.localeCompare(b.title)) :
+          this.events.sort((a, b) => b.title.localeCompare(a.title));
+        break;
+      case 'Preis':
+        (selected_sorting.ascending) ? this.events.sort((a, b) => a.price - b.price) :
+          this.events.sort((a, b) => b.price - a.price);
+        break;
+      case 'Zeitpunkt':
+        (selected_sorting.ascending) ? this.events.sort((a, b) => a.start_date.localeCompare(b.start_date)) :
+          this.events.sort((a, b) => b.start_date.localeCompare(a.start_date));
+        break;
+      // Doesn't exist yet
+      case 'Bewertungen':
+        (selected_sorting.ascending) ? this.events.sort((a, b) => a.price - b.price) :
+          this.events.sort((a, b) => b.price - a.price);
+    }
+    this.sort.forEach(option => {
+      (option.label === selected_sorting.label) ?
+        option.ascending = !option.ascending :
+        option.ascending = true;
+    });
+    this.current_events = this.events;
+    this.selected_sorting = { ...selected_sorting };
+    this.updateEvents();
+  }
+
+  public updateEvents(): void {
+    const regex = new RegExp(this.search, 'i');
+    this.current_events = this.events.filter(event => regex.test(event['title']));
+  }
 }
-
-
-// public translateError(message: string): string {
-//   switch (message) {
-//     case 'Only german payments are accepted.':
-//       return 'Nur deutsche Zahlungsanbieter sind möglich.';
-//     case 'Invalid data':
-//       return 'Daten nicht valide.';
-//     case 'Not enough balance on account':
-//       return 'Nicht genug Guthaben vorhanden.';
-//     case 'Bachelorcard is expired':
-//       return 'Bachelorcard ist abgelaufen.';
-//     default:
-//       return message;
-//   }

@@ -17,7 +17,7 @@
                 <div class="eventContent">
                     <span id="title" [innerHTML]="detailsService.filterTitle(item['title'])"></span>
                     <span id="dates"
-                        [innerHTML]="detailsService.changeEndDate(item['end_date'].toString(), item['start_date'].toString())"></span>
+                        [innerHTML]="detailsService.formatDateRange(item['start_date'].toString(), item['end_date'].toString())"></span>
                     <span id="dates" [innerHTML]="'Anzahl: ' + item['amount']"></span>
                 </div>
             </div>

@@ -8,6 +8,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { LeafletModule } from '@asymmetrik/ngx-leaflet';
 import { firstValueFrom } from 'rxjs';
+import { MatChipsModule } from '@angular/material/chips';
+import { MatSelectModule } from '@angular/material/select';
 
 import { RootComponent } from './pages/root/root.component';
 import { LoginComponent } from './pages/login/login.component';
@@ -149,6 +151,8 @@ const routes: Routes = [
         FormsModule,
         MatButtonModule,
         MatIconModule,
+        MatChipsModule,
+        MatSelectModule,
         LeafletModule
     ],
     providers: [HttpClientModule],
