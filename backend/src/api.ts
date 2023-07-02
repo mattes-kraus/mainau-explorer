@@ -725,7 +725,7 @@ export class ApiController {
       if (await db.validateSessionID(email, s_id)) {
         let resp_status: boolean;
         if(request.body.want_comment){
-          data_list = await db.insertComment(email, request.body.comment, 
+          resp_status = await db.insertComment(email, request.body.comment, 
             request.body.is_event, request.body.event_location_id, request.body.anonym, request.body.inreplyto);
         } else {
           resp_status = await db.insertBewertung(

@@ -49,6 +49,14 @@
                 <!-- [TODO] Initialisieren mit echter deiner Bewertung! -->
                 <ngx-stars [initialStars]="this.myRating" [color]="'#F7ECD5'" [size]="3" [wholeStars]="true" (ratingOutput)="this.openDialog($event)" #ratingInput></ngx-stars> 
                 <!-- Hier dann noch das Fragenfeld?-->
+
+                <hr style="margin-top: 30px;">
+                Kommentare
+                <div class="comment-section">
+                        <app-user-input [placeholder]="'Kommentar hinzufügen'" [(text)]="this.comment" (keyup.enter)="postComment()"></app-user-input>
+                        <app-checkbox-input class="anonymCheck" label="Anonym teilen" [(isChecked)]="this.anonymCheck"></app-checkbox-input>
+                </div>
+
                 
         </div>
 </div>
