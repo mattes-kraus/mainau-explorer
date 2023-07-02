@@ -723,17 +723,17 @@ export class ApiController {
       const email = request.cookies.email;
 
       if (await db.validateSessionID(email, s_id)) {
-        let data_list;
+        let resp_status: boolean;
         if(request.body.want_comment){
           data_list = await db.insertComment(email, request.body.comment, 
             request.body.is_event, request.body.event_location_id, request.body.anonym, request.body.inreplyto);
         } else {
-          data_list = await db.insertBewertung(
+          resp_status = await db.insertBewertung(
             email, request.body.stars, request.body.is_event, request.body.event_location_id, request.body.anonym);
         } 
-        if (data_list !== null) {
+        if (resp_status !== null) {
           response.status(200);
-          response.send(data_list);
+          response.send(resp_status);
           return;
         } else {
           response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });

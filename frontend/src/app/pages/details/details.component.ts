@@ -2,10 +2,13 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { DetailsService, EventError, LocationError } from 'src/app/services/details.service';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom, take } from 'rxjs';
 import { NgxStarsComponent } from 'ngx-stars';
+import { MatDialog } from '@angular/material/dialog';
 import { RatingModel } from 'src/app/models/rating';
-import { ProfileService, UserError } from 'src/app/services/profile.service';
+import { RatingDialogComponent } from 'src/app/components/rating-dialog/rating-dialog.component';
+import { ProfileService, UserModel, UserError } from 'src/app/services/profile.service';
+import { MatSnackBar, MatSnackBarConfig } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-details',
@@ -15,8 +18,10 @@ import { ProfileService, UserError } from 'src/app/services/profile.service';
 
 export class DetailsComponent implements OnInit {
 
-  @ViewChild(NgxStarsComponent)
-  starsComponent!: NgxStarsComponent;
+  @ViewChild('ratingOutput')
+  starsOutputComponent!: NgxStarsComponent;
+  @ViewChild('ratingInput')
+  starsInputComponent!: NgxStarsComponent;
 
   private numberRegex = /^[0-9]+$/;
   public is_event = false;
@@ -26,11 +31,14 @@ export class DetailsComponent implements OnInit {
   public ratings!: RatingModel[];
   public ratingMean = 0;
   public n_ratings = 0;
+  public email?: string;
+  public myRating!: number;
   public comment = '';
   public profile_info = UserError;
   public anonymCheck = false;
 
-  constructor(private route: ActivatedRoute, public detailsService: DetailsService, private sanitizer: DomSanitizer, private profileService: ProfileService) { }
+  constructor(private route: ActivatedRoute, public detailsService: DetailsService, public profileService: ProfileService, private sanitizer: DomSanitizer,
+    public dialog: MatDialog, public snackBar: MatSnackBar) { }
 
   /**
    * Here we use the parameter we recieve to determine if it is an event or location
@@ -58,13 +66,20 @@ export class DetailsComponent implements OnInit {
       });
 
     this.location = await firstValueFrom(this.detailsService.getLocationInfo(this.location.name));
-    this.finished_loading = true;
-
-    this.detailsService.getRating(this.is_event, (this.is_event ? this.event.id : this.location.id), false).subscribe((serverInfo) => {
-      this.ratings = serverInfo;
+    
+    this.detailsService.getRating(this.is_event, (this.is_event ? this.event.id : this.location.id), false).subscribe( (serverRatingList) => {
+      // initialize rating list containing all ratings
+      this.ratings = serverRatingList;
       this.n_ratings = this.calcMean();
+      // initialize given rating of current email address
+      this.profileService.getProfileInfo().subscribe((profile: UserModel) => {
+        this.email = profile.email;
+        this.updateOwnRating();
+        this.starsInputComponent.setRating(this.myRating);
+      });      
     });
 
+    this.finished_loading = true;
 
   }
 
@@ -73,6 +88,49 @@ export class DetailsComponent implements OnInit {
 */
   public safeHtml(html: string): SafeHtml {
     return this.sanitizer.bypassSecurityTrustHtml(html);
+  }
+
+  /**
+   * Hier wird der selber-rezensieren Part abgehandelt
+   */
+  public openDialog(init_rating: number):void {
+    console.log(this.email);
+
+    const dialogRef = this.dialog.open(RatingDialogComponent, {
+      height: '320px',
+      width: '600px',
+      data: {
+        name: (this.is_event ? this.detailsService.filterTitle(this.event.title) : this.location.name),
+        initRating: init_rating,
+        inputComponent: this.starsInputComponent 
+      },
+    });
+
+    dialogRef.afterClosed().subscribe((result: any) => {
+      const givenRating = result;
+      if(givenRating === undefined) this.starsInputComponent.setRating(this.myRating);
+      else {
+      this.detailsService.insertRating(this.is_event, (this.is_event? this.event.id : this.location.id), false, givenRating['stars'], givenRating['anonym']).subscribe(
+        (response) => {
+          if(response) {
+            this.detailsService.getRating(this.is_event, (this.is_event ? this.event.id : this.location.id), false).subscribe( (serverInfo) => {
+            this.ratings = serverInfo;
+            this.n_ratings = this.calcMean();
+            this.myRating = givenRating['stars'];
+            this.snackBar.open('Deine Bewertung von '+ this.myRating + ' Sternen wurde eingereicht!', undefined, {verticalPosition:'top', duration:3000});
+        });}});}
+    });
+  }
+
+  public updateOwnRating(): void {
+    this.ratings.forEach(rating => {
+      if(rating.email === this.email && rating.is_event === this.is_event && rating.event_location_id === (this.is_event ? this.event.id : this.location.id)) {
+        this.myRating = rating.stars;
+      }});
+      if(this.myRating === undefined) {
+        this.myRating = 0;
+      }
+    console.log(this.myRating);
   }
 
   /**
@@ -86,8 +144,8 @@ export class DetailsComponent implements OnInit {
       count += 1;
     });
     try {
-      this.ratingMean = sum / count;
-      this.starsComponent.setRating(this.ratingMean);
+      this.ratingMean = sum/count;
+      this.starsOutputComponent.setRating(this.ratingMean);
     } catch (error) {
     }
     return count;
