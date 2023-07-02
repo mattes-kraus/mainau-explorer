@@ -1,0 +1,8 @@
+<ng-container *ngIf="!hidden">
+    <div class="container">
+        <p class="label" *ngIf="label">{{ label }}</p>
+        <div class="clear">
+            <input type="checkbox" [(ngModel)]="isChecked" (ngModelChange)="onIsCheckedChange()">
+        </div>
+    </div>
+</ng-container>

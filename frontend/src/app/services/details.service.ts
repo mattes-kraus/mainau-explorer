@@ -4,6 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import { EventModel, EventError } from '../models/event';
 import { LocationModel, LocationError } from '../models/location';
 import { RatingModel } from '../models/rating';
+import { CommentModel } from '../models/comment';
 
 @Injectable({
   providedIn: 'root'
@@ -71,6 +72,11 @@ export class DetailsService {
   public getLocationInfo(name: string): Observable<LocationModel> {
     return this.http.post<LocationModel>('/api/locationGetInfo', { name: name }).pipe(shareReplay());
   }
+
+  public postComment(email: string, comment: string, is_event: boolean, event_location_id: number, anonym: boolean, inreplyto: number, want_comment: boolean): Observable<CommentModel>{
+    return this.http.post<CommentModel>('/api/insertForumData', {email: email, comment: comment, is_event: is_event, event_location_id: event_location_id, anonym: anonym, inreplyto: inreplyto, want_comment: want_comment});
+  }
+
 }
 
 export { EventModel, EventError, LocationModel, LocationError };

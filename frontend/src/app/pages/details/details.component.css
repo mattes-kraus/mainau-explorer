@@ -41,3 +41,7 @@ h1 {
     padding-bottom: 0;
     font-weight: 900;
 }
+
+.anonymCheck {
+    float: left;
+}

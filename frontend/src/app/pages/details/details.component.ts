@@ -5,6 +5,7 @@ import { DetailsService, EventError, LocationError } from 'src/app/services/deta
 import { firstValueFrom } from 'rxjs';
 import { NgxStarsComponent } from 'ngx-stars';
 import { RatingModel } from 'src/app/models/rating';
+import { ProfileService, UserError } from 'src/app/services/profile.service';
 
 @Component({
   selector: 'app-details',
@@ -25,8 +26,11 @@ export class DetailsComponent implements OnInit {
   public ratings!: RatingModel[];
   public ratingMean = 0;
   public n_ratings = 0;
+  public comment = '';
+  public profile_info = UserError;
+  public anonymCheck = false;
 
-  constructor(private route: ActivatedRoute, public detailsService: DetailsService, private sanitizer: DomSanitizer) { }
+  constructor(private route: ActivatedRoute, public detailsService: DetailsService, private sanitizer: DomSanitizer, private profileService: ProfileService) { }
 
   /**
    * Here we use the parameter we recieve to determine if it is an event or location
@@ -56,7 +60,7 @@ export class DetailsComponent implements OnInit {
     this.location = await firstValueFrom(this.detailsService.getLocationInfo(this.location.name));
     this.finished_loading = true;
 
-    this.detailsService.getRating(this.is_event, (this.is_event ? this.event.id : this.location.id), false).subscribe( (serverInfo) => {
+    this.detailsService.getRating(this.is_event, (this.is_event ? this.event.id : this.location.id), false).subscribe((serverInfo) => {
       this.ratings = serverInfo;
       this.n_ratings = this.calcMean();
     });
@@ -75,17 +79,33 @@ export class DetailsComponent implements OnInit {
    * calculates mean of ratings and returns total number of ratings
    */
   public calcMean(): number {
-    let sum = 0 ;
-    let count = 0 ;
+    let sum = 0;
+    let count = 0;
     this.ratings.forEach(rating => {
       sum += rating.stars;
       count += 1;
     });
     try {
-      this.ratingMean = sum/count;
+      this.ratingMean = sum / count;
       this.starsComponent.setRating(this.ratingMean);
     } catch (error) {
     }
     return count;
   }
+
+  public async postComment(): Promise<void> {
+    console.log('trying to post comment...');
+    try {
+      await this.profileService.addProfileInfo();
+      this.profile_info = this.profileService.profile_info;
+    } catch (error) {
+      console.error('Error retrieving profile information:', error);
+    }
+    this.finished_loading = true;
+    // inreplyto is -1, because this comment is not a reply to another comment
+    console.log('anonymCheck: ' + this.anonymCheck);
+    this.detailsService.postComment(this.profile_info.email, this.comment, true, this.event.id, this.anonymCheck, -1, true).subscribe(); 
+  }
+
+
 }

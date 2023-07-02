@@ -5,23 +5,24 @@
         <h1 [innerHTML]="is_event ? detailsService.filterTitle(this.event.title) : this.location['name']"> </h1>
 
         <div class="scrollable-container">
-                
+
                 <div class="image-container">
                         <img
-                        src="/img/{{ is_event ? 'events/' + this.event.picture : 'locations/' + this.location.picture }}" />
+                                src="/img/{{ is_event ? 'events/' + this.event.picture : 'locations/' + this.location.picture }}" />
                         <div class="transparency-div"></div>
                 </div>
-                
+
                 <app-date-and-price [event]=this.event *ngIf="is_event"></app-date-and-price>
-                
+
                 <div class="center" *ngIf="is_event">
                         <button class="btn accent" mat-flat-button color="accent" routerLink="payment">Ticket
                                 buchen</button>
-                        </div>
-                <hr>        
+                </div>
+                <hr>
                 <div class="display-rating-container" *ngIf="this.n_ratings > 0">
-                        <span style="margin-left: 10px;">{{ this.ratingMean.toFixed(1) }}</span> 
-                        <ngx-stars [readonly]="true" [color]="'#F7ECD5'" [initialStars]="this.ratingMean" [size]="3"></ngx-stars> 
+                        <span style="margin-left: 10px;">{{ this.ratingMean.toFixed(1) }}</span>
+                        <ngx-stars [readonly]="true" [color]="'#F7ECD5'" [initialStars]="this.ratingMean"
+                                [size]="3"></ngx-stars>
                         ({{ this.n_ratings }})
                 </div>
                 <hr>
@@ -34,5 +35,11 @@
                                 styles="border:1px solid #000000;">Ticket buchen</button>
                 </div>
                 <app-location-map [location]="this.location"></app-location-map>
+                <hr style="margin-top: 30px;">
+                Kommentare
+                <div class="comment-section">
+                        <app-user-input [placeholder]="'Kommentar hinzufügen'" [(text)]="this.comment" (keyup.enter)="postComment()"></app-user-input>
+                        <app-checkbox-input class="anonymCheck" label="Anonym teilen" [(isChecked)]="this.anonymCheck"></app-checkbox-input>
+                </div>
         </div>
 </div>

@@ -378,6 +378,24 @@ export class MyDatabase {
         }
     }
 
+    public async insertComment(email: string, comment: string, is_event: boolean, event_location_id: number, anonym: boolean, inreplyto: number): Promise<boolean> {
+        try {
+            await this.Comments.create({
+                email: email,
+                comment: comment,
+                is_event: is_event,
+                event_location_id: event_location_id,
+                anonym: anonym,
+                inreplyto: inreplyto
+            });
+            return true;
+
+        } catch (error) {
+            console.error('Anfrage an die DB fehlgeschlagen:', error);
+            return false;
+        }
+    }
+
     public async getBewertungen(is_event: boolean, event_location_id: number): Promise<any> {
         try {
             const ratings = await this.Bewertungen.findAll({

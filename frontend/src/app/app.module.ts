@@ -35,6 +35,7 @@ import { AboutUsComponent } from './components/about-us/about-us.component';
 import { DateAndPriceComponent } from './components/date-and-price/date-and-price.component';
 import { LocationMapComponent } from './components/location-map/location-map.component';
 import { LoadingWheelComponent } from './components/loading-wheel/loading-wheel.component';
+import { CheckboxInputComponent } from './components/input_components/checkbox-input/checkbox-input.component';
 
 import { LoginService } from './services/login.service';
 
@@ -140,7 +141,8 @@ const routes: Routes = [
         NameInputComponent,
         EditProfileComponent,
         EventSystemsComponent,
-        DetailsComponent
+        DetailsComponent,
+        CheckboxInputComponent
     ],
     imports: [
         RouterModule.forRoot(routes),

@@ -52,7 +52,7 @@ CREATE TABLE comments (
     is_event bool NOT NULL,
     event_location_id int NOT NULL,
     anonym bool NOT NULL,
-    inReplyTo int REFERENCES public.comments (id)
+    inReplyTo int --REFERENCES public.comments (id)
 );
 
 CREATE TABLE bewertungen (
