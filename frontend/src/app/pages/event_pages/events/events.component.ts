@@ -1,13 +1,17 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { DetailsService, EventModel } from 'src/app/services/details.service';
+import { DateAdapter } from '@angular/material/core';
+
 
 @Component({
   templateUrl: './events.component.html',
   styleUrls: ['./events.component.css'],
 })
 
+
 export class EventsComponent implements OnInit {
+
   public events: EventModel[] = [];
   // Will have the standard sorting (alphabetically ascending), so
   // switching filters multiple times doesn't mess with the order
@@ -28,6 +32,9 @@ export class EventsComponent implements OnInit {
   selected_max_price = 0;
   min_date = new Date().toISOString().split('T')[0];
   max_date = new Date().toISOString().split('T')[0];
+  selected_min_date = this.min_date;
+  selected_max_date = this.max_date;
+
 
   public filter = [
     { label: 'Preis', from: 0, to: this.max_price },
@@ -37,9 +44,11 @@ export class EventsComponent implements OnInit {
   public todo = 'TODO';
 
 
-  constructor(public router: Router, public detailsService: DetailsService) { }
+  constructor(public router: Router, public detailsService: DetailsService, private dateAdapter: DateAdapter<Date>) { }
 
   public ngOnInit(): void {
+    this.dateAdapter.setLocale('de-DE');
+
     this.detailsService.retrieveEvents().subscribe({
       next: (serverInfo) => {
         this.events = serverInfo;

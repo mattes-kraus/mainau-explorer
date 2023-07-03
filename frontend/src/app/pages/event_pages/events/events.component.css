@@ -104,3 +104,21 @@ mat-chip mat-icon {
     border-radius: 10px;
     margin: 0% 20px 4px 0%;
 }
+
+/* es ist nicht schön, aber ich finde keine möglichkeit es besser zu machen */
+::ng-deep .mat-calendar {
+    background-color: var(--mainau-beige);
+    color: black;
+  }
+ 
+::ng-deep .mat-calendar-body-selected {
+    background-color: rgba(12, 69, 34, 0.3);
+}
+
+::ng-deep .mat-calendar-table-header {
+    color: black !important;
+}
+
+::ng-deep .mat-calendar-body-label{
+    color: black !important;
+}
