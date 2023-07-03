@@ -43,10 +43,16 @@
         </mat-chip>
     </mat-chip-listbox>
 
-
     <div class="search">
         <app-user-input [hasError]="current_events.length === 0" [placeholder]="'Suche'" [(text)]="search"
             (input)="updateEvents()" (click)="updateEvents()"></app-user-input>
+    </div>
+
+    <div class="center">
+        <mat-slider [disableRipple]="true" [min]="this.min_price" [max]="this.max_price" [discrete]="true">
+            <input matSliderStartThumb (valueChange)="this.selected_min_price = $event">
+            <input matSliderEndThumb (valueChange)="this.selected_max_price = $event">
+        </mat-slider>
     </div>
 
     <div class="center">

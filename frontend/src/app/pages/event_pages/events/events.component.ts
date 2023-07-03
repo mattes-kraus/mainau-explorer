@@ -24,8 +24,11 @@ export class EventsComponent implements OnInit {
   public selected_sorting = { ... this.sort[0] };
   min_price = 0.00;
   max_price = 0.00;
+  selected_min_price = 0;
+  selected_max_price = 0;
   min_date = new Date().toISOString().split('T')[0];
   max_date = new Date().toISOString().split('T')[0];
+
   public filter = [
     { label: 'Preis', from: 0, to: this.max_price },
     { label: 'Zeitraum', from: this.min_date, to: this.max_date }

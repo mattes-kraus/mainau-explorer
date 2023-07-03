@@ -14,6 +14,7 @@ import { firstValueFrom } from 'rxjs';
 import { NgxStarsModule } from 'ngx-stars';
 import { MatChip, MatChipsModule } from '@angular/material/chips';
 import { MatSelectModule } from '@angular/material/select';
+import { MatSliderModule } from '@angular/material/slider'; 
 
 import { RootComponent } from './pages/root/root.component';
 import { LoginComponent } from './pages/login/login.component';
@@ -164,6 +165,7 @@ const routes: Routes = [
         MatDialogModule,
         MatSlideToggleModule,
         MatSnackBarModule,
+        MatSliderModule,
         LeafletModule,
         NgxStarsModule
 
