@@ -73,10 +73,10 @@ mat-chip mat-icon {
     line-height: 21px;
     margin: 0% 0% 5% 0%;
     padding: 4px 0% 0% 4px;
-    border-style: none;
     border-radius: 5px;
     background-color: var(--mainau-beige);
     color: var(--mainau-green);
+    position: relative;
 }
 
 .event.current {
@@ -122,3 +122,24 @@ mat-chip mat-icon {
 ::ng-deep .mat-calendar-body-label{
     color: black !important;
 }
+
+.sticker {
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 60px; /* Anpassen der Breite für den Ellipsen-Effekt */
+    height: 40px; /* Anpassen der Höhe für den Ellipsen-Effekt */
+    background-color: rgba(17, 123, 132, 0.7);
+    border-radius: 50% / 70%; /* Ellipsenform */
+    /* Weitere Styles für den Sticker */
+  }
+  
+  .text {
+    display: block;
+    text-align: center;
+    color: var(--mainau-beige); /* Textfarbe */
+    font-weight: bold;
+    padding: 10px;
+    font-size: 16px;
+    /* Weitere Styles für den Text */
+  }

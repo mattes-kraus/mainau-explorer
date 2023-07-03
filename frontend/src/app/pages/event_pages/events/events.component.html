@@ -83,6 +83,10 @@
                 <div class="event" [ngClass]="{'current': currentEvent(item['start_date'])}"
                     (click)="router.navigate(['events', item.id]);">
 
+                    <div class="sticker" *ngIf="currentEvent(item['start_date'])">
+                        <span class="text">heute!</span>
+                    </div>
+
                     <img src="/img/events/{{ item['picture'] }}" />
 
                     <div class="eventContent">
@@ -92,6 +96,7 @@
                         <span>{{ item['price'] }}€ </span>
                         <ngx-stars [initialStars]="item['stars']" [color]="'#0C4522'" [readonly]="true"></ngx-stars> 
                     </div>
+                    
                 </div>
             </div>
         </div>
