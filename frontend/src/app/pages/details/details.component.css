@@ -44,4 +44,12 @@ h1 {
 
 .anonymCheck {
     float: left;
+    padding-top: 8px;
+    padding-right: 5px;
+    padding-left: 3px;
+}
+
+.post_btn {
+    float: right;
+    padding-top: -50;
 }

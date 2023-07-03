@@ -54,7 +54,9 @@
                 Kommentare
                 <div class="comment-section">
                         <app-user-input [placeholder]="'Kommentar hinzufügen'" [(text)]="this.comment" (keyup.enter)="postComment()"></app-user-input>
-                        <app-checkbox-input class="anonymCheck" label="Anonym teilen" [(isChecked)]="this.anonymCheck"></app-checkbox-input>
+                        <!-- <app-checkbox-input class="anonymCheck" label="Anonym teilen" [(isChecked)]="this.anonymCheck"></app-checkbox-input> -->
+                        <label class="post_label"><app-checkbox-input class="anonymCheck" [(isChecked)]="this.anonymCheck"></app-checkbox-input>Anonym teilen</label>
+                        <button class="btn accent post_btn" mat-flat-button color="accent" (click)="postComment()">Teilen</button>
                 </div>
 
                 

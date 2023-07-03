@@ -36,6 +36,7 @@ export class DetailsComponent implements OnInit {
   public comment = '';
   public profile_info = UserError;
   public anonymCheck = false;
+  public maxCommentLength = 300;
 
   constructor(private route: ActivatedRoute, public detailsService: DetailsService, public profileService: ProfileService, private sanitizer: DomSanitizer,
     public dialog: MatDialog, public snackBar: MatSnackBar) { }
@@ -66,8 +67,8 @@ export class DetailsComponent implements OnInit {
       });
 
     this.location = await firstValueFrom(this.detailsService.getLocationInfo(this.location.name));
-    
-    this.detailsService.getRating(this.is_event, (this.is_event ? this.event.id : this.location.id), false).subscribe( (serverRatingList) => {
+
+    this.detailsService.getRating(this.is_event, (this.is_event ? this.event.id : this.location.id), false).subscribe((serverRatingList) => {
       // initialize rating list containing all ratings
       this.ratings = serverRatingList;
       this.n_ratings = this.calcMean();
@@ -76,7 +77,7 @@ export class DetailsComponent implements OnInit {
         this.email = profile.email;
         this.updateOwnRating();
         this.starsInputComponent.setRating(this.myRating);
-      });      
+      });
     });
 
     this.finished_loading = true;
@@ -93,7 +94,7 @@ export class DetailsComponent implements OnInit {
   /**
    * Hier wird der selber-rezensieren Part abgehandelt
    */
-  public openDialog(init_rating: number):void {
+  public openDialog(init_rating: number): void {
     console.log(this.email);
 
     const dialogRef = this.dialog.open(RatingDialogComponent, {
@@ -102,34 +103,38 @@ export class DetailsComponent implements OnInit {
       data: {
         name: (this.is_event ? this.detailsService.filterTitle(this.event.title) : this.location.name),
         initRating: init_rating,
-        inputComponent: this.starsInputComponent 
+        inputComponent: this.starsInputComponent
       },
     });
 
     dialogRef.afterClosed().subscribe((result: any) => {
       const givenRating = result;
-      if(givenRating === undefined) this.starsInputComponent.setRating(this.myRating);
+      if (givenRating === undefined) this.starsInputComponent.setRating(this.myRating);
       else {
-      this.detailsService.insertRating(this.is_event, (this.is_event? this.event.id : this.location.id), false, givenRating['stars'], givenRating['anonym']).subscribe(
-        (response) => {
-          if(response) {
-            this.detailsService.getRating(this.is_event, (this.is_event ? this.event.id : this.location.id), false).subscribe( (serverInfo) => {
-            this.ratings = serverInfo;
-            this.n_ratings = this.calcMean();
-            this.myRating = givenRating['stars'];
-            this.snackBar.open('Deine Bewertung von '+ this.myRating + ' Sternen wurde eingereicht!', undefined, {verticalPosition:'top', duration:3000});
-        });}});}
+        this.detailsService.insertRating(this.is_event, (this.is_event ? this.event.id : this.location.id), false, givenRating['stars'], givenRating['anonym']).subscribe(
+          (response) => {
+            if (response) {
+              this.detailsService.getRating(this.is_event, (this.is_event ? this.event.id : this.location.id), false).subscribe((serverInfo) => {
+                this.ratings = serverInfo;
+                this.n_ratings = this.calcMean();
+                this.myRating = givenRating['stars'];
+                this.snackBar.open('Deine Bewertung von ' + this.myRating + ' Sternen wurde eingereicht!', undefined, { verticalPosition: 'top', duration: 3000 });
+              });
+            }
+          });
+      }
     });
   }
 
   public updateOwnRating(): void {
     this.ratings.forEach(rating => {
-      if(rating.email === this.email && rating.is_event === this.is_event && rating.event_location_id === (this.is_event ? this.event.id : this.location.id)) {
+      if (rating.email === this.email && rating.is_event === this.is_event && rating.event_location_id === (this.is_event ? this.event.id : this.location.id)) {
         this.myRating = rating.stars;
-      }});
-      if(this.myRating === undefined) {
-        this.myRating = 0;
       }
+    });
+    if (this.myRating === undefined) {
+      this.myRating = 0;
+    }
     console.log(this.myRating);
   }
 
@@ -144,7 +149,7 @@ export class DetailsComponent implements OnInit {
       count += 1;
     });
     try {
-      this.ratingMean = sum/count;
+      this.ratingMean = sum / count;
       this.starsOutputComponent.setRating(this.ratingMean);
     } catch (error) {
     }
@@ -152,18 +157,33 @@ export class DetailsComponent implements OnInit {
   }
 
   public async postComment(): Promise<void> {
-    console.log('trying to post comment...');
-    try {
-      await this.profileService.addProfileInfo();
-      this.profile_info = this.profileService.profile_info;
-    } catch (error) {
-      console.error('Error retrieving profile information:', error);
+    if (this.isValid(this.comment)) {
+      console.log('trying to post comment...');
+      try {
+        await this.profileService.addProfileInfo();
+        this.profile_info = this.profileService.profile_info;
+      } catch (error) {
+        console.error('Error retrieving profile information:', error);
+      }
+      // inreplyto is -1, because this comment is not a reply to another comment
+      this.detailsService.postComment(this.profile_info.email, this.comment, true, this.event.id, this.anonymCheck, -1, true).subscribe({
+        next: () => this.comment = '',
+        error: (err) => {
+          console.log(err);
+        }
+      });
+    } else {
+      console.log('Please enter a valid comment');
     }
-    this.finished_loading = true;
-    // inreplyto is -1, because this comment is not a reply to another comment
-    console.log('anonymCheck: ' + this.anonymCheck);
-    this.detailsService.postComment(this.profile_info.email, this.comment, true, this.event.id, this.anonymCheck, -1, true).subscribe(); 
+
   }
 
+  // [TODO] Hier evtl Schimpfwörter invalide machen etc
+  public isValid(comment: string): boolean {
+    if (comment !== '') {
+      return true;
+    }
+    return false;
+  }
 
 }
