@@ -80,8 +80,7 @@ mat-chip mat-icon {
 }
 
 .event.current {
-    background-color: var(--mainau-gold);
-    color: white;
+    border: 5px solid var(--mainau-gold);
 }
 
 #title {

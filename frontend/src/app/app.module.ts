@@ -12,7 +12,7 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { LeafletModule } from '@asymmetrik/ngx-leaflet';
 import { firstValueFrom } from 'rxjs';
 import { NgxStarsModule } from 'ngx-stars';
-import { MatChipsModule } from '@angular/material/chips';
+import { MatChip, MatChipsModule } from '@angular/material/chips';
 import { MatSelectModule } from '@angular/material/select';
 
 import { RootComponent } from './pages/root/root.component';
@@ -161,7 +161,12 @@ const routes: Routes = [
         MatIconModule,
         MatChipsModule,
         MatSelectModule,
-        LeafletModule
+        MatDialogModule,
+        MatSlideToggleModule,
+        MatSnackBarModule,
+        LeafletModule,
+        NgxStarsModule
+
     ],
     providers: [HttpClientModule],
     bootstrap: [RootComponent]
