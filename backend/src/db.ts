@@ -285,6 +285,10 @@ export class MyDatabase {
                     key: 'id',
                 }
             },
+            date: {
+                type: DataTypes.DATE,
+                allowNull: true
+            },
         }, {
             // Other model options go here
             createdAt: false,
@@ -379,6 +383,7 @@ export class MyDatabase {
     }
 
     public async insertComment(email: string, comment: string, is_event: boolean, event_location_id: number, anonym: boolean, inreplyto: number | null): Promise<boolean> {
+        const cur_date = new Date();
         try {
             await this.Comments.create({
                 email: email,
@@ -386,7 +391,8 @@ export class MyDatabase {
                 is_event: is_event,
                 event_location_id: event_location_id,
                 anonym: anonym,
-                inreplyto: inreplyto
+                inreplyto: inreplyto,
+                date: cur_date
             });
             return true;
 
@@ -844,7 +850,7 @@ export class MyDatabase {
             if (!voucher) {
                 return false;
             }
-            
+
             if (voucher.uses === 0) {
                 return false; // uses already 0
             }
