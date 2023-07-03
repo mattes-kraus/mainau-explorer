@@ -2,13 +2,13 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { DetailsService, EventError, LocationError } from 'src/app/services/details.service';
-import { firstValueFrom, take } from 'rxjs';
+import { firstValueFrom} from 'rxjs';
 import { NgxStarsComponent } from 'ngx-stars';
 import { MatDialog } from '@angular/material/dialog';
 import { RatingModel } from 'src/app/models/rating';
 import { RatingDialogComponent } from 'src/app/components/rating-dialog/rating-dialog.component';
 import { ProfileService, UserModel, UserError } from 'src/app/services/profile.service';
-import { MatSnackBar, MatSnackBarConfig } from '@angular/material/snack-bar';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import {MatSlideToggleChange} from '@angular/material/slide-toggle';
 
 @Component({

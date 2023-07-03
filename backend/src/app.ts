@@ -71,7 +71,7 @@ const db = new MyDatabase();
 app.post('/api/locations', db.getLocations);
 app.post('/api/locationGetInfo', api.getLocationInfo);
 app.post('/api/eventGetInfo', api.getEventInfo);
-app.post('/api/events', db.getEvents);
+app.post('/api/events', db.getEventsAndAvgStars);
 app.get('/api/verify', api.getVerifySession);     // :email/:session_id
 app.post('/api/verifyPassword', api.postVerifyPassword); // :email/:password/:session_id
 app.post('/api/usersGetInfo', api.getUserInfo);   // :email/:session_id

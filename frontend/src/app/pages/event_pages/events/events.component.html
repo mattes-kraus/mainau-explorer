@@ -49,6 +49,11 @@
     </div>
 
     <div class="center">
+        <span class="message error" *ngIf="current_events.length === 0">Kein passendes Event gefunden!
+        </span>
+    </div>
+
+    <div class="center">
         <mat-slider [disableRipple]="true" [min]="this.min_price" [max]="this.max_price" [discrete]="true">
             <input matSliderStartThumb (valueChange)="this.selected_min_price = $event">
             <input matSliderEndThumb (valueChange)="this.selected_max_price = $event">
@@ -56,10 +61,6 @@
     </div>
 
     
-    <div class="center">
-        <span class="message error" *ngIf="current_events.length === 0">Kein passendes Event gefunden!
-        </span>
-    </div>
 
     <div class="center">
         <mat-form-field>
@@ -89,6 +90,7 @@
                         <span id="dates"
                             [innerHTML]="detailsService.formatDateRange(item['start_date'], item['end_date'])"></span>
                         <span>{{ item['price'] }}€ </span>
+                        <ngx-stars [initialStars]="item['stars']" [color]="'#0C4522'" [readonly]="true"></ngx-stars> 
                     </div>
                 </div>
             </div>

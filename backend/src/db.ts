@@ -364,6 +364,23 @@ export class MyDatabase {
             tableName: 'vouchers',
         });
 
+        this.Event.hasMany(this.Bewertungen, {
+            foreignKey: 'event_location_id',
+            sourceKey: 'id',
+            scope: {
+              is_event: true
+            }
+          });
+          
+          this.Bewertungen.belongsTo(this.Event, {
+            foreignKey: 'event_location_id',
+            targetKey: 'id',
+            scope: {
+                is_event: true
+            }
+          });
+          
+
         this.initDb();
     }
 
@@ -460,6 +477,41 @@ export class MyDatabase {
             console.error('Unable to query to the database:', error);
         }
     };
+
+    public getEventsAndAvgStars = async (req: Request,  res: Response)=> {
+        try {
+            const events = await this.Event.findAll({
+                attributes: [
+                'id',
+                'title',
+                'start_date',
+                'end_date',
+                'location',
+                'picture',
+                'price',
+                'description',
+                'description_html',
+                [
+                    this.sequelize.fn('AVG', this.sequelize.col('bewertungens.stars')),
+                    'stars'
+                ]
+                ],
+                include: [
+                {
+                    model: this.Bewertungen,
+                    as: 'bewertungens',
+                    attributes: []
+                }
+                ],
+                group: ['events.id', 'events.title'],
+                raw: true
+            });
+            res.send(events);
+        } catch (error) {
+            console.error('Unable to query to the database:', error);
+        }
+
+    }
 
     // this should never be used!!!
     public getAllUsers = async (req: Request, res: Response) => {
