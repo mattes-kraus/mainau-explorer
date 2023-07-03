@@ -9,6 +9,7 @@ import { RatingModel } from 'src/app/models/rating';
 import { RatingDialogComponent } from 'src/app/components/rating-dialog/rating-dialog.component';
 import { ProfileService, UserModel, UserError } from 'src/app/services/profile.service';
 import { MatSnackBar, MatSnackBarConfig } from '@angular/material/snack-bar';
+import {MatSlideToggleChange} from '@angular/material/slide-toggle';
 
 @Component({
   selector: 'app-details',
@@ -167,7 +168,9 @@ export class DetailsComponent implements OnInit {
       }
       // inreplyto is null, because this comment is not a reply to another comment
       this.detailsService.postComment(this.profile_info.email, this.comment, this.is_event, this.is_event ? this.event.id : this.location.id, this.anonymCheck, null, true).subscribe({
-        next: () => {this.comment = ''; console.log('comment posted successfully');},
+        next: () => {this.comment = ''; 
+        console.log('comment posted successfully');
+        this.snackBar.open('Dein Kommentar wurde erfolgreich geteilt!', undefined, { verticalPosition: 'top', duration: 3000 });},
         error: (err) => {
           console.log(err);
         }
@@ -178,9 +181,17 @@ export class DetailsComponent implements OnInit {
 
   }
 
-  // [TODO] Hier evtl Schimpfwörter invalide machen etc
+  // Hier evtl Schimpfwörter invalide machen etc
   public isValid(comment: string): boolean {
     return comment !== '' /*&& comment.length <= this.maxCommentLength*/;  // [TODO] display remaining characters
+  }
+
+  public onToggleChange(value: MatSlideToggleChange): void {
+    this.anonymCheck = value.checked;
+  }
+
+  public remainingCharacters(): number {
+    return this.maxCommentLength - this.comment.length;
   }
 
 

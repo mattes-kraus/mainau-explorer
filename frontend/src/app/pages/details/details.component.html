@@ -56,11 +56,12 @@
                 Kommentare
                 <div class="comment-section">
                         <app-user-input [placeholder]="'Kommentar hinzufügen'" [(text)]="this.comment"
-                                (keyup.enter)="postComment()"></app-user-input>
-                        <label class="post_label"><app-checkbox-input class="anonymCheck"
-                                        [(isChecked)]="this.anonymCheck"></app-checkbox-input>Anonym teilen</label>
+                                (input)="remainingCharacters()" (keyup.enter)="postComment()"></app-user-input>
                         <button class="btn accent post_btn" mat-flat-button color="accent"
                                 (click)="postComment()">Teilen</button>
+                        {{ this.remainingCharacters() }} Zeichen übrig
+                        <mat-slide-toggle [disableRipple]="true" [checked]="false" (change)="onToggleChange($event)"
+                                id="anonym_toggle" style="margin-left: 0px;">Anonym</mat-slide-toggle>
                 </div>
 
 
