@@ -19,7 +19,7 @@ export class EventsComponent implements OnInit {
     { label: 'Alphabetisch', ascending: false },
     { label: 'Preis', ascending: true },
     { label: 'Zeitpunkt', ascending: true },
-    { label: 'Bewertungen', ascending: true }
+    // { label: 'Bewertungen', ascending: true }
   ];
   public selected_sorting = { ... this.sort[0] };
   min_price = 0.00;
