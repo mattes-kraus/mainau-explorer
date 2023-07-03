@@ -6,8 +6,12 @@ import { HttpClientModule } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { LeafletModule } from '@asymmetrik/ngx-leaflet';
 import { firstValueFrom } from 'rxjs';
+import { NgxStarsModule } from 'ngx-stars';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatSelectModule } from '@angular/material/select';
 
@@ -36,8 +40,10 @@ import { AboutUsComponent } from './components/about-us/about-us.component';
 import { DateAndPriceComponent } from './components/date-and-price/date-and-price.component';
 import { LocationMapComponent } from './components/location-map/location-map.component';
 import { LoadingWheelComponent } from './components/loading-wheel/loading-wheel.component';
+import { CheckboxInputComponent } from './components/input_components/checkbox-input/checkbox-input.component';
 
 import { LoginService } from './services/login.service';
+import { RatingDialogComponent } from './components/rating-dialog/rating-dialog.component';
 
 /**
  * This Login Guard checks if user is authentificated, if not it tries to get them authenticated
@@ -141,7 +147,9 @@ const routes: Routes = [
         NameInputComponent,
         EditProfileComponent,
         EventSystemsComponent,
-        DetailsComponent
+        DetailsComponent,
+        CheckboxInputComponent,
+        RatingDialogComponent
     ],
     imports: [
         RouterModule.forRoot(routes),

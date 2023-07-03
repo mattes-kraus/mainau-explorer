@@ -1,8 +1,10 @@
 import { Injectable } from '@angular/core';
-import { Observable, shareReplay } from 'rxjs';
+import { Observable, of, shareReplay } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { EventModel, EventError } from '../models/event';
 import { LocationModel, LocationError } from '../models/location';
+import { RatingModel } from '../models/rating';
+import { CommentModel } from '../models/comment';
 
 @Injectable({
   providedIn: 'root'
@@ -27,6 +29,21 @@ export class DetailsService {
    */
   public getEventInfo(id: number): Observable<EventModel> {
     return this.http.post<EventModel>('/api/eventGetInfo', { id: id }).pipe(shareReplay());
+  }
+
+  public getRating(is_event: boolean, event_location_id: number, want_comment: boolean): Observable<RatingModel[]> {
+    return this.http.post<RatingModel[]>('/api/getForumData', {is_event: is_event, event_location_id: event_location_id, want_comment: want_comment}).pipe(shareReplay());
+  }
+
+  public insertRating(is_event: boolean, event_location_id: number, want_comment: boolean, stars: number, anonym: boolean): Observable<Boolean> {
+    if(stars !== undefined){
+    return this.http.post<Boolean>('/api/insertForumData', {
+      is_event: is_event,
+      event_location_id: event_location_id,
+      want_comment: want_comment,
+      stars: stars,
+      anonym: anonym}).pipe(shareReplay());
+    } else return of(false);
   }
 
   public filterTitle(title: string): string {
@@ -69,6 +86,11 @@ export class DetailsService {
   public getLocationInfo(name: string): Observable<LocationModel> {
     return this.http.post<LocationModel>('/api/locationGetInfo', { name: name }).pipe(shareReplay());
   }
+
+  public postComment(email: string, comment: string, is_event: boolean, event_location_id: number, anonym: boolean, inreplyto: number | null, want_comment: boolean): Observable<CommentModel>{
+    return this.http.post<CommentModel>('/api/insertForumData', {email: email, comment: comment, is_event: is_event, event_location_id: event_location_id, anonym: anonym, inreplyto: inreplyto, want_comment: want_comment});
+  }
+
 }
 
 export { EventModel, EventError, LocationModel, LocationError };

@@ -16,6 +16,7 @@ export class MyDatabase {
     Orders;
     Comments;
     Bewertungen;
+    Vouchers;
 
     constructor() {
         this.sequelize = new Sequelize('postgres://admin:CHOOSE_A_PASSWORD@localhost:5432/postgres');
@@ -174,6 +175,10 @@ export class MyDatabase {
 
         this.Location = this.sequelize.define('locations', {
             // Model attributes are defined here
+            id: {
+                type: DataTypes.NUMBER,
+                allowNull: false
+            },
             name: {
                 type: DataTypes.STRING,
                 primaryKey: true,
@@ -323,6 +328,38 @@ export class MyDatabase {
             tableName: 'bewertungen',
         });
 
+        this.Vouchers = this.sequelize.define('vouchers', {
+            id: {
+                type: DataTypes.NUMBER,
+                primaryKey: true,
+                autoIncrement: true,
+            },
+            code: {
+                type: DataTypes.STRING(255),
+                allowNull: false,
+            },
+            flat_amount: {
+                type: DataTypes.DECIMAL(10, 2),
+                allowNull: true,
+            },
+            percentage_amount: {
+                type: DataTypes.DECIMAL(5, 2),
+                allowNull: true,
+            },
+            uses: {
+                type: DataTypes.INTEGER,
+                allowNull: true,
+                validate: {
+                    min: 0,
+                },
+            },
+        }, {
+            // Other model options go here
+            createdAt: false,
+            updatedAt: false,
+            tableName: 'vouchers',
+        });
+
         this.initDb();
     }
 
@@ -341,6 +378,24 @@ export class MyDatabase {
         }
     }
 
+    public async insertComment(email: string, comment: string, is_event: boolean, event_location_id: number, anonym: boolean, inreplyto: number | null): Promise<boolean> {
+        try {
+            await this.Comments.create({
+                email: email,
+                comment: comment,
+                is_event: is_event,
+                event_location_id: event_location_id,
+                anonym: anonym,
+                inreplyto: inreplyto
+            });
+            return true;
+
+        } catch (error) {
+            console.error('Anfrage an die DB fehlgeschlagen:', error);
+            return false;
+        }
+    }
+
     public async getBewertungen(is_event: boolean, event_location_id: number): Promise<any> {
         try {
             const ratings = await this.Bewertungen.findAll({
@@ -356,7 +411,7 @@ export class MyDatabase {
         }
     }
 
-    public async insertBewertung(email: string, stars: number, is_event: boolean, event_location_id: number, anonym: boolean): Promise<boolean>{
+    public async insertBewertung(email: string, stars: number, is_event: boolean, event_location_id: number, anonym: boolean): Promise<boolean> {
         try {
             // delete old ratings from this email for given event/loc because everybody is only allowed to rate once
             await this.Bewertungen.destroy({
@@ -751,6 +806,59 @@ export class MyDatabase {
             throw new Error('Error retrieving event.');
         }
     };
+
+    public async getVoucher(code: string): Promise<JSON | null> {
+        try {
+            const voucher = await this.Vouchers.findOne({
+                where: {
+                    [Op.and]: [
+                        Sequelize.where(
+                            Sequelize.fn('LOWER', Sequelize.col('code')),
+                            Sequelize.fn('LOWER', code)
+                        ),
+                        Sequelize.or(
+                            { uses: { [Op.gt]: 0 } },
+                            { uses: null }
+                        )
+                    ]
+                }
+            });
+
+            if (voucher) {
+                return voucher.toJSON();
+            }
+
+            return null;
+        } catch (error) {
+            console.log(error);
+            return null;
+        }
+    }
+
+    public async useVoucher(code: string): Promise<boolean> {
+        try {
+            const voucher = await this.Vouchers.findOne({
+                where: { code: { [Op.iLike]: code } }
+            }) as any;
+
+            if (!voucher) {
+                return false;
+            }
+            
+            if (voucher.uses === 0) {
+                return false; // uses already 0
+            }
+
+            if (voucher.uses !== null) {
+                await this.Vouchers.update({ uses: voucher.uses - 1 }, { where: { id: voucher.id } });
+            }
+
+            return true;
+        } catch (error) {
+            console.log(error);
+            return false;
+        }
+    }
 
     private initDb = async () => {
         // Bitte Doku durchlesen: https://sequelize.org/docs/v6/
