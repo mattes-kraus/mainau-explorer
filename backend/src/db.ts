@@ -378,7 +378,7 @@ export class MyDatabase {
         }
     }
 
-    public async insertComment(email: string, comment: string, is_event: boolean, event_location_id: number, anonym: boolean, inreplyto: number): Promise<boolean> {
+    public async insertComment(email: string, comment: string, is_event: boolean, event_location_id: number, anonym: boolean, inreplyto: number | null): Promise<boolean> {
         try {
             await this.Comments.create({
                 email: email,

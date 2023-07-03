@@ -165,9 +165,9 @@ export class DetailsComponent implements OnInit {
       } catch (error) {
         console.error('Error retrieving profile information:', error);
       }
-      // inreplyto is -1, because this comment is not a reply to another comment
-      this.detailsService.postComment(this.profile_info.email, this.comment, this.is_event, this.is_event ? this.event.id : this.location.id, this.anonymCheck, -1, true).subscribe({
-        next: () => this.comment = '',
+      // inreplyto is null, because this comment is not a reply to another comment
+      this.detailsService.postComment(this.profile_info.email, this.comment, this.is_event, this.is_event ? this.event.id : this.location.id, this.anonymCheck, null, true).subscribe({
+        next: () => {this.comment = ''; console.log('comment posted successfully');},
         error: (err) => {
           console.log(err);
         }
@@ -180,10 +180,8 @@ export class DetailsComponent implements OnInit {
 
   // [TODO] Hier evtl Schimpfwörter invalide machen etc
   public isValid(comment: string): boolean {
-    if (comment !== '') {
-      return true;
-    }
-    return false;
+    return comment !== '' /*&& comment.length <= this.maxCommentLength*/;  // [TODO] display remaining characters
   }
+
 
 }
