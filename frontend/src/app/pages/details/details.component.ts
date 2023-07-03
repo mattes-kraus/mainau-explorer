@@ -166,7 +166,7 @@ export class DetailsComponent implements OnInit {
         console.error('Error retrieving profile information:', error);
       }
       // inreplyto is -1, because this comment is not a reply to another comment
-      this.detailsService.postComment(this.profile_info.email, this.comment, true, this.event.id, this.anonymCheck, -1, true).subscribe({
+      this.detailsService.postComment(this.profile_info.email, this.comment, this.is_event, this.is_event ? this.event.id : this.location.id, this.anonymCheck, -1, true).subscribe({
         next: () => this.comment = '',
         error: (err) => {
           console.log(err);
