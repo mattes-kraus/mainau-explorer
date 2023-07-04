@@ -511,7 +511,7 @@ export class MyDatabase {
             console.error('Unable to query to the database:', error);
         }
 
-    }
+    };
 
     // this should never be used!!!
     public getAllUsers = async (req: Request, res: Response) => {
