@@ -14,6 +14,7 @@ export class EventSystemsComponent implements OnInit {
   public loading = false;
   public message = 'Alle Felder müssen ausgefüllt sein.';
   private error_message = '';
+  public amount= [1,0,1,0,2];
   // bachelor
   public name = '';
   public card_number = '';

@@ -13,10 +13,33 @@
                 <tr class="bottomLine">
                     Ticketanzahl
                 </tr>
-                <tr class="bottomLine">
-                    <td style="font-weight: 550">1x Erwachsen </td>
+                <tr>
+                    <td style="font-weight: 550"><span [innerHTML]="this.amount[0]"></span> Erwachsen</td>
+                    <td style="font-weight: 550"><span [innerHTML]="'(p.P. '+ '€)'"></span></td>
                 </tr>
-                Gesamtkosten: <span [innerHTML]="this.event.price + '€'"></span>
+                <tr>
+                    <td style="font-weight: 550"><span [innerHTML]="this.amount[1]"></span> Senioren </td>
+                    <td style="font-weight: 550"><span [innerHTML]="'(p.P. ' + '€)'"></span></td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 550"><span [innerHTML]="this.amount[2]"></span> Kinder </td>
+                    <td style="font-weight: 550"><span [innerHTML]="'(p.P. ' + '€)'"></span></td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 550"><span [innerHTML]="this.amount[3]"></span> Kleinkinder </td>
+                    <td style="font-weight: 550"><span [innerHTML]="'(p.P. '+ '€)'"></span></td>
+                </tr>
+                <tr class="bottomLine">
+                    <td style="font-weight: 550"><span [innerHTML]="this.amount[4]"></span> Ermäßigt </td>
+                    <td style="font-weight: 550"><span [innerHTML]="'(p.P. ' + '€)'"></span></td>
+                </tr>
+                <tr class="bottomLine">
+                    Rabattcode
+                </tr>
+                <tr>
+                    <td>Gesamtkosten:</td>
+                    <td> €</td>
+                </tr>
             </table>
         </div>
 

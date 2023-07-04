@@ -9,6 +9,7 @@ import { DetailsService, EventModel, EventError } from 'src/app/services/details
 export class EventPaymentComponent implements OnInit {
   public event = EventError;
   public finished_loading = false;
+  public amount= [1,0,1,0,2];
 
   constructor(private route: ActivatedRoute, public detailsService: DetailsService, private router: Router) { }
 
@@ -25,6 +26,17 @@ export class EventPaymentComponent implements OnInit {
         console.error(err);
       }
     });
+  }
+
+  public specialPrice(event: EventModel, percent: number):String{
+    //const special_price= this.event.price*percent/100;
+    const special_price= (this.event.price-(this.event.price*percent)).toFixed(2);
+    return special_price;
+  }
+
+  public calculate(event: EventModel):String{
+    const cost = (this.amount[0]*Number(this.specialPrice(event,0))+this.amount[1]*Number(this.specialPrice(event,0.1))+this.amount[2]*Number(this.specialPrice(event,0.2))+this.amount[3]*Number(this.specialPrice(event,0.3))+this.amount[4]*Number(this.specialPrice(event,0.15))).toFixed(2);
+    return cost;
   }
 
   public goToBachelor(event: EventModel): void {
