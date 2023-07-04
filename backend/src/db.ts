@@ -240,6 +240,26 @@ export class MyDatabase {
             date: {
                 type: DataTypes.DATEONLY,
                 allowNull: false
+            },
+            num_infant: {
+                type: DataTypes.INTEGER,
+                allowNull: false
+            },
+            num_child: {
+                type: DataTypes.INTEGER,
+                allowNull: false
+            },
+            num_adult: {
+                type: DataTypes.INTEGER,
+                allowNull: false
+            },
+            num_senior: {
+                type: DataTypes.INTEGER,
+                allowNull: false
+            },
+            num_reduced: {
+                type: DataTypes.INTEGER,
+                allowNull: false
             }
         }, {
             // Other model options go here
@@ -368,18 +388,18 @@ export class MyDatabase {
             foreignKey: 'event_location_id',
             sourceKey: 'id',
             scope: {
-              is_event: true
+                is_event: true
             }
-          });
-          
-          this.Bewertungen.belongsTo(this.Event, {
+        });
+
+        this.Bewertungen.belongsTo(this.Event, {
             foreignKey: 'event_location_id',
             targetKey: 'id',
             scope: {
                 is_event: true
             }
-          });
-          
+        });
+
 
         this.initDb();
     }
@@ -478,30 +498,30 @@ export class MyDatabase {
         }
     };
 
-    public getEventsAndAvgStars = async (req: Request,  res: Response)=> {
+    public getEventsAndAvgStars = async (req: Request, res: Response) => {
         try {
             const events = await this.Event.findAll({
                 attributes: [
-                'id',
-                'title',
-                'start_date',
-                'end_date',
-                'location',
-                'picture',
-                'price',
-                'description',
-                'description_html',
-                [
-                    this.sequelize.fn('AVG', this.sequelize.col('bewertungens.stars')),
-                    'stars'
-                ]
+                    'id',
+                    'title',
+                    'start_date',
+                    'end_date',
+                    'location',
+                    'picture',
+                    'price',
+                    'description',
+                    'description_html',
+                    [
+                        this.sequelize.fn('AVG', this.sequelize.col('bewertungens.stars')),
+                        'stars'
+                    ]
                 ],
                 include: [
-                {
-                    model: this.Bewertungen,
-                    as: 'bewertungens',
-                    attributes: []
-                }
+                    {
+                        model: this.Bewertungen,
+                        as: 'bewertungens',
+                        attributes: []
+                    }
                 ],
                 group: ['events.id', 'events.title'],
                 raw: true
@@ -806,7 +826,7 @@ export class MyDatabase {
     }
 
 
-    public async insertOrder(email: string, eventID: number): Promise<boolean> {
+    public async insertOrder(email: string, eventID: number, infant: number, child: number, adult: number, senior: number, reduced: number): Promise<boolean> {
         if (!email || !eventID) {
             console.log('inserting didn\'t work out because email or event is null');
             return false;
@@ -818,7 +838,12 @@ export class MyDatabase {
             const out = await this.Orders.create({
                 email: email_cf,
                 event_id: eventID,
-                date: cur_date
+                date: cur_date,
+                num_infant: infant,
+                num_child: child,
+                num_adult: adult,
+                num_senior: senior,
+                num_reduced: reduced
             });
             if (out)
                 return true;
