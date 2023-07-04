@@ -12,7 +12,7 @@
 import { Request, Response } from 'express';
 import { MyDatabase } from './db';
 import { Hcipal, Bachelorcard, Swpsafe } from './payment';
-import { calculateDiscountedPrice, calculateFlatPrice, applyVoucher } from './utils';
+import { calculateDiscountedPrice, calculateFlatPrice, applyVoucher, calculateTotalPrice } from './utils';
 
 
 export class ApiController {
@@ -343,6 +343,13 @@ export class ApiController {
       const password = request.body.password;
       const dcode = request.body.discount_code;
 
+      //ticket types
+      const infant = Math.abs(request.body.num_infant);
+      const child = Math.abs(request.body.num_child);
+      const adult = Math.abs(request.body.num_adult);
+      const senior = Math.abs(request.body.num_senior);
+      const reduced = Math.abs(request.body.num_reduced);
+
       if (!email && !session_id) {
         // mail & id are not passed to request -> cannot do anything
         response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
@@ -356,13 +363,20 @@ export class ApiController {
             response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
             return;
           }
-          //apply discount code
+          if (infant + child + adult + senior + reduced === 0) {
+            response.status(400).json({ success: false, status: '400', error: 'No tickets selected.' });
+            return;
+          }
+          //apply discount code and ticked types 
           let new_amount = amount;
           const voucher = await db.getVoucher(dcode) as any;
-          if(voucher){
-            if(db.useVoucher(dcode)){
-              new_amount = applyVoucher(amount, voucher);
+          if (voucher) {
+            if (db.useVoucher(dcode)) {
+              new_amount = calculateTotalPrice(amount, voucher, infant, child, adult, senior, reduced);
             }
+          } else {
+            // no code
+            new_amount = calculateTotalPrice(amount, undefined, infant, child, adult, senior, reduced);
           }
           const hci = new Hcipal(pay_email, password, new_amount);
           if (await hci.getCountry() !== 'germany') {
@@ -374,7 +388,7 @@ export class ApiController {
           if (resp.success) {
             const resp_pay = await hci.pay(resp.token);
             if (resp_pay.success) {
-              await db.insertOrder(email, eventID);
+              await db.insertOrder(email, eventID, infant, child, adult, senior, reduced);
             } else {
               response.status(resp_pay.status).json({ success: false, status: resp_pay.status, error: resp_pay.error });
               return;
@@ -409,6 +423,13 @@ export class ApiController {
       const code = request.body.code;
       const dcode = request.body.discount_code;
 
+      //ticket types
+      const infant = Math.abs(request.body.num_infant);
+      const child = Math.abs(request.body.num_child);
+      const adult = Math.abs(request.body.num_adult);
+      const senior = Math.abs(request.body.num_senior);
+      const reduced = Math.abs(request.body.num_reduced);
+
       if (!email && !session_id) {
         // mail & id are not passed to request -> cannot do anything
         response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
@@ -422,13 +443,20 @@ export class ApiController {
             response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
             return;
           }
-          //apply discount code
+          if (infant + child + adult + senior + reduced === 0) {
+            response.status(400).json({ success: false, status: '400', error: 'No tickets selected.' });
+            return;
+          }
+          //apply discount code and ticked types 
           let new_amount = amount;
           const voucher = await db.getVoucher(dcode) as any;
-          if(voucher){
-            if(db.useVoucher(dcode)){
-              new_amount = applyVoucher(amount, voucher);
+          if (voucher) {
+            if (db.useVoucher(dcode)) {
+              new_amount = calculateTotalPrice(amount, voucher, infant, child, adult, senior, reduced);
             }
+          } else {
+            // no code
+            new_amount = calculateTotalPrice(amount, undefined, infant, child, adult, senior, reduced);
           }
           const swp = new Swpsafe(code, new_amount);
           if (await swp.getCountry() !== 'Deutschland') {
@@ -440,7 +468,7 @@ export class ApiController {
           if (resp.success) {
             const resp_pay = await swp.pay(resp.token);
             if (resp_pay.success) {
-              await db.insertOrder(email, eventID);
+              await db.insertOrder(email, eventID, infant, child, adult, senior, reduced);
             } else {
               response.status(resp_pay.status).json({ success: false, status: resp_pay.status, error: resp_pay.error });
               return;
@@ -477,6 +505,13 @@ export class ApiController {
       const expdate = request.body.expdate;
       const dcode = request.body.discount_code;
 
+      //ticket types
+      const infant = Math.abs(request.body.num_infant);
+      const child = Math.abs(request.body.num_child);
+      const adult = Math.abs(request.body.num_adult);
+      const senior = Math.abs(request.body.num_senior);
+      const reduced = Math.abs(request.body.num_reduced);
+
       if (!email && !session_id) {
         // mail & id are not passed to request -> cannot do anything
         response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
@@ -490,13 +525,20 @@ export class ApiController {
             response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
             return;
           }
-          //apply discount code
+          if (infant + child + adult + senior + reduced === 0) {
+            response.status(400).json({ success: false, status: '400', error: 'No tickets selected.' });
+            return;
+          }
+          //apply discount code and ticked types 
           let new_amount = amount;
           const voucher = await db.getVoucher(dcode) as any;
-          if(voucher){
-            if(db.useVoucher(dcode)){
-              new_amount = applyVoucher(amount, voucher);
+          if (voucher) {
+            if (db.useVoucher(dcode)) {
+              new_amount = calculateTotalPrice(amount, voucher, infant, child, adult, senior, reduced);
             }
+          } else {
+            // no code
+            new_amount = calculateTotalPrice(amount, undefined, infant, child, adult, senior, reduced);
           }
           const blc = new Bachelorcard(fullname, cardnumber, security, expdate, new_amount);
           if (await blc.getCountry() !== 'de') {
@@ -508,7 +550,7 @@ export class ApiController {
           if (resp.success) {
             const resp_pay = await blc.pay(resp.token);
             if (resp_pay.success) {
-              await db.insertOrder(email, eventID);
+              await db.insertOrder(email, eventID, infant, child, adult, senior, reduced);
             } else {
               response.status(resp_pay.status).json({ success: false, status: resp_pay.status, error: resp_pay.error });
               return;
@@ -683,7 +725,7 @@ export class ApiController {
       const db = new MyDatabase();
       const s_id = request.cookies.session_id;
       const email = request.cookies.email;
-      const want_comment = request.body.want_comment; 
+      const want_comment = request.body.want_comment;
       const is_event = request.body.is_event;
       const event_location_id = request.body.event_location_id;
 
@@ -707,7 +749,7 @@ export class ApiController {
       return;
     }
   }
-  
+
   // Probeaufruf:
   // {
   //   "is_event": true,
@@ -724,13 +766,13 @@ export class ApiController {
 
       if (await db.validateSessionID(email, s_id)) {
         let resp_status: boolean;
-        if(request.body.want_comment){
-          resp_status = await db.insertComment(email, request.body.comment, 
+        if (request.body.want_comment) {
+          resp_status = await db.insertComment(email, request.body.comment,
             request.body.is_event, request.body.event_location_id, request.body.anonym, request.body.inreplyto);
         } else {
           resp_status = await db.insertBewertung(
             email, request.body.stars, request.body.is_event, request.body.event_location_id, request.body.anonym);
-        } 
+        }
         if (resp_status !== null) {
           response.status(200);
           response.send(resp_status);
@@ -758,6 +800,13 @@ export class ApiController {
       const dcode = request.body.discount_code;
       const eventID = request.body.eventID;
 
+      //ticket types
+      const infant = Math.abs(request.body.num_infant);
+      const child = Math.abs(request.body.num_child);
+      const adult = Math.abs(request.body.num_adult);
+      const senior = Math.abs(request.body.num_senior);
+      const reduced = Math.abs(request.body.num_reduced);
+
       if (!email && !session_id) {
         // mail & id are not passed to request -> cannot do anything
         response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
@@ -772,14 +821,17 @@ export class ApiController {
             return;
           }
           const voucher = await db.getVoucher(dcode) as any;
-          if(!voucher){
+          if (!voucher) {
             response.status(400).json({ success: false, status: '400', error: 'Invalid or expired voucher.' });
             return;
           }
           let discount = 0;
-          const new_amount = applyVoucher(amount, voucher);
+          const new_amount = calculateTotalPrice(amount, voucher, infant, child, adult, senior, reduced);
           discount = amount - new_amount;
-          response.status(200).json({ success: true, status: '200', error: '', old_price: amount, new_price: new_amount, discount: discount });
+          response.status(200).json({
+            success: true, status: '200', error: '',
+            old_price: calculateTotalPrice(amount, undefined, infant, child, adult, senior, reduced), new_price: new_amount, discount: discount
+          });
           return;
         } else {
           response.status(401).json({ success: false, status: '401', error: 'Session token is invalid or has expired.' });
@@ -794,24 +846,24 @@ export class ApiController {
   }
 
   // funktion zu testzwecken der pay funktionalität
-  public async test(request: Request, response: Response) {
-    const db = new MyDatabase();
-    const code = request.body.code;
-    const m = request.body.email;
-    const pw = request.body.password;
-    const dcode = request.body.discount_code;
-    const eventID = request.body.eventID;
+  // public async test(request: Request, response: Response) {
+  //   const db = new MyDatabase();
+  //   const code = request.body.code;
+  //   const m = request.body.email;
+  //   const pw = request.body.password;
+  //   const dcode = request.body.discount_code;
+  //   const eventID = request.body.eventID;
 
-    const v = await db.getVoucher(dcode) as any;
-    console.log(v.code);
-    // const swp = new Bachelorcard('Paul Milgramm', m, '000', '04/44', 2);
-    // const c = await swp.getCountry();
-    // console.log('test-c: ' + c);
-    // const v = await swp.validate();
-    // console.log('test-v: ' + v);
-    // const p = await swp.pay(v.token);
-    // console.log('test-p: ' + p);
-    // response.status(200).json({ c: c, v: v, p: p });
-    return;
-  }
+  //   const v = await db.getVoucher(dcode) as any;
+  //   console.log(v.code);
+  //   // const swp = new Bachelorcard('Paul Milgramm', m, '000', '04/44', 2);
+  //   // const c = await swp.getCountry();
+  //   // console.log('test-c: ' + c);
+  //   // const v = await swp.validate();
+  //   // console.log('test-v: ' + v);
+  //   // const p = await swp.pay(v.token);
+  //   // console.log('test-p: ' + p);
+  //   // response.status(200).json({ c: c, v: v, p: p });
+  //   return;
+  // }
 }

@@ -38,3 +38,37 @@ export const applyVoucher = (amount: number, voucher: any): number => {
   }
   return new_amount;
 };
+
+/**
+ * calculates total price of purchase taking ticket types and voucher into account.
+ * @param amount original price of event ticket 
+ * @param voucher 
+ * @param num_infant 
+ * @param num_child 
+ * @param num_adult 
+ * @param num_senior 
+ * @param num_reduced 
+ */
+export const calculateTotalPrice = (amount: number, voucher: any, num_infant: number, num_child: number, num_adult: number, num_senior: number, num_reduced: number): number => {
+  const discounts = {
+    infant: 0.30,
+    child: 0.20,
+    adult: 0.00,
+    senior: 0.10,
+    reduced: 0.15
+  };
+
+  var total =
+  Math.round(amount * (1 - discounts.infant) * num_infant * 100) / 100 +
+  Math.round(amount * (1 - discounts.child) * num_child * 100) / 100 +
+  Math.round(amount * (1 - discounts.adult) * num_adult * 100) / 100 +
+  Math.round(amount * (1 - discounts.senior) * num_senior * 100) / 100 +
+  Math.round(amount * (1 - discounts.reduced) * num_reduced * 100) / 100;
+  
+  //apply voucher if present
+  if (voucher) {
+    total = applyVoucher(total, voucher);
+  }
+
+  return total;
+};

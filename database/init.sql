@@ -42,7 +42,12 @@ CREATE TABLE orders (
     id serial PRIMARY KEY,
     email character varying(255),
     event_id integer NOT NULL,
-    date TIMESTAMP
+    date TIMESTAMP,
+    num_infant integer NOT NULL,
+    num_child integer NOT NULL,
+    num_adult integer NOT NULL,
+    num_senior integer NOT NULL,
+    num_reduced integer NOT NULL
 );
 
 CREATE TABLE comments (
