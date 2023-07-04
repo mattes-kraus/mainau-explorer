@@ -22,8 +22,9 @@ export class PaymentService {
 
   constructor(private http: HttpClient) { }
 
-  public postBuyEventBachelorcard(fullname: string, cardnumber: string, security: string, expdate: string, eventID: number): Observable<JSON> {
-    return this.http.post<JSON>('/api/pay/bachelorcard', { fullname, cardnumber, security, expdate, eventID }).pipe(shareReplay());
+  public postBuyEventBachelorcard(fullname: string, cardnumber: string, security: string, expdate: string, eventID: number,
+    num_adult: number, num_senior: number, num_child: number, num_infant: number, num_reduced: number, discount_code: string): Observable<JSON> {
+    return this.http.post<JSON>('/api/pay/bachelorcard', { fullname, cardnumber, security, expdate, eventID, adult: num_adult, senior: num_senior, child: num_child, infant: num_infant, reduced: num_reduced, discount_code }).pipe(shareReplay());
   }
 
   public checkName(name: string): boolean {
@@ -50,8 +51,9 @@ export class PaymentService {
       security === this.wrong_security && security !== '' && exp_date === this.wrong_exp_date && exp_date !== '';
   }
 
-  public postBuyEventHcipal(email: string, eventID: number, password: string): Observable<JSON> {
-    return this.http.post<JSON>('/api/pay/hcipal', { email, eventID, password }).pipe(shareReplay());
+  public postBuyEventHcipal(email: string, eventID: number, password: string,
+    num_adult: number, num_senior: number, num_child: number, num_infant: number, num_reduced: number, discount_code: string): Observable<JSON> {
+    return this.http.post<JSON>('/api/pay/hcipal', { email, eventID, password, adult: num_adult, senior: num_senior, child: num_child, infant: num_infant, reduced: num_reduced, discount_code }).pipe(shareReplay());
   }
 
   public checkEmail(email: string): boolean {
@@ -66,8 +68,8 @@ export class PaymentService {
     return email === this.wrong_email && email !== '' && password === this.wrong_password && password !== '';
   }
 
-  public postBuyEventSwpsafe(code: string, eventID: number): Observable<JSON> {
-    return this.http.post<JSON>('/api/pay/swpsafe', { code, eventID }).pipe(shareReplay());
+  public postBuyEventSwpsafe(code: string, eventID: number, num_adult: number, num_senior: number, num_child: number, num_infant: number, num_reduced: number, discount_code: string): Observable<JSON> {
+    return this.http.post<JSON>('/api/pay/swpsafe', { code, eventID, num_adult, num_senior, num_child, num_infant, num_reduced, discount_code }).pipe(shareReplay());
   }
 
   public checkCode(code: string): boolean {
@@ -92,4 +94,22 @@ export class PaymentService {
         return message;
     }
   }
+
+  // [TODO] verifyVoucher, please don't delete
+  /*
+  public verifyVoucher(discount_code: string, eventID: number, adult: number, senior: number, child: number, infant: number,
+    reduced: number): Observable<JSON> {
+    return this.http.post<JSON>('/api/verifyVoucher', {
+      'dcode': discount_code,
+      'eventID': eventID,
+      'adult': adult,
+      'senior': senior,
+      'child': child,
+      'infant': infant,
+      'reduced': reduced
+    });
+  }
+  */
+
+
 }

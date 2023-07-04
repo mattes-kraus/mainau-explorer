@@ -9,8 +9,8 @@ import { DetailsService, EventModel, EventError } from 'src/app/services/details
 export class EventPaymentComponent implements OnInit {
   public event = EventError;
   public finished_loading = false;
-  public amount= [1,0,0,0,0];
-  public message='&nbsp';
+  public amount = [1,0,0,0,0];
+  public message ='&nbsp';
 
   constructor(private route: ActivatedRoute, public detailsService: DetailsService, private router: Router) { }
 

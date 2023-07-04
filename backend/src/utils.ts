@@ -58,7 +58,7 @@ export const calculateTotalPrice = (amount: number, voucher: any, num_infant: nu
     reduced: 0.15
   };
 
-  var total =
+  let total =
   Math.round(amount * (1 - discounts.infant) * num_infant * 100) / 100 +
   Math.round(amount * (1 - discounts.child) * num_child * 100) / 100 +
   Math.round(amount * (1 - discounts.adult) * num_adult * 100) / 100 +
