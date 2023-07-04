@@ -9,7 +9,8 @@ import { DetailsService, EventModel, EventError } from 'src/app/services/details
 export class EventPaymentComponent implements OnInit {
   public event = EventError;
   public finished_loading = false;
-  public amount= [1,0,1,0,2];
+  public amount= [1,0,0,0,0];
+  public message='&nbsp';
 
   constructor(private route: ActivatedRoute, public detailsService: DetailsService, private router: Router) { }
 
@@ -34,20 +35,47 @@ export class EventPaymentComponent implements OnInit {
     return special_price;
   }
 
+  public subtract(id: number):void{
+    this.amount[id]-=1;
+    this.ticketAmount();
+  }
+
+  public add(id: number):void{
+    this.amount[id]+=1;
+    this.ticketAmount();
+  }
+
+  public ticketAmount():boolean{
+    for(const i of this.amount){
+      if(Number(i)>0){
+        this.message='&nbsp';
+        return true;
+      }
+    }
+    this.message='Bitte wählen Sie mindestens ein Ticket aus.';
+    return false;
+  }
+
   public calculate(event: EventModel):String{
     const cost = (this.amount[0]*Number(this.specialPrice(event,0))+this.amount[1]*Number(this.specialPrice(event,0.1))+this.amount[2]*Number(this.specialPrice(event,0.2))+this.amount[3]*Number(this.specialPrice(event,0.3))+this.amount[4]*Number(this.specialPrice(event,0.15))).toFixed(2);
     return cost;
   }
 
   public goToBachelor(event: EventModel): void {
-    this.router.navigate(['events', event.id, 'payment', 'bachelorcard']);
+    if(this.ticketAmount()){
+      this.router.navigate(['events', event.id, 'payment', 'bachelorcard']);
+    }
   }
 
   public goToHci(event: EventModel): void {
-    this.router.navigate(['events', event.id, 'payment', 'hcipal']);
+    if(this.ticketAmount()){
+     this.router.navigate(['events', event.id, 'payment', 'hcipal']);
+    }
   }
 
   public goToSwp(event: EventModel): void {
-    this.router.navigate(['events', event.id, 'payment', 'swpsafe']);
+    if(this.ticketAmount()){
+      this.router.navigate(['events', event.id, 'payment', 'swpsafe']);
+    }
   }
 }
