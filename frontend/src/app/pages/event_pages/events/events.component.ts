@@ -114,4 +114,9 @@ export class EventsComponent implements OnInit {
     const regex = new RegExp(this.search, 'i');
     this.current_events = this.events.filter(event => regex.test(event['title']));
   }
+
+  public formatStars(stars: number): string {
+    if (stars=== null) return '';
+    return (Math.round(stars * 10)/10).toFixed(1);
+  }
 }

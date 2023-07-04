@@ -94,7 +94,12 @@
                         <span id="dates"
                             [innerHTML]="detailsService.formatDateRange(item['start_date'], item['end_date'])"></span>
                         <span>{{ item['price'] }}€ </span>
-                        <ngx-stars [initialStars]="item['stars']" [color]="'#0C4522'" [readonly]="true"></ngx-stars> 
+                        <div style="display: flex; align-items: center;" *ngIf="item['stars'] !== null" >
+                            <mat-icon>grade</mat-icon>
+                            <span [innerHTML]="formatStars(item['stars'])" style="margin-right: 3px;"></span>
+                            <!-- <ngx-stars [color]="'#0C4522'" [readonly]="true" [maxStars]="1"></ngx-stars>  -->
+                            <!-- <ngx-stars [initialStars]="item['stars']" [color]="'#0C4522'" [readonly]="true"></ngx-stars>  -->
+                        </div>
                     </div>
                     
                 </div>
