@@ -3,22 +3,100 @@
 <div class="page-container" *ngIf="finished_loading">
     <h1>Events</h1>
 
-    <input placeholder="Suche" id="search_input" #search_input type="text" autocomplete="off"
-        (input)="updateSortedEvents(search_input.value)">
+    <div class="flex-container">
+        <!-- <mat-form-field>
+            <mat-select [(ngModel)]="todo">
+                <mat-option [value]="todo">TODO</mat-option>
+                <mat-option [value]="option.label" *ngFor="let option of filter">
+                    {{option.label}}
+                </mat-option>
+            </mat-select>
+        </mat-form-field> -->
 
+        <mat-form-field>
+            <mat-select [(ngModel)]="selected_sorting.label">
+                <mat-select-trigger>
+                    {{selected_sorting.label}}
+                    <mat-icon>{{ !selected_sorting.ascending ? 'arrow_upward' :
+                        'arrow_downward' }}</mat-icon>
+                </mat-select-trigger>
+                <mat-option [value]="option.label" *ngFor="let option of sort" (click)="changeSort(option)">
+                    {{option.label}}
+                    <mat-icon>{{ option.ascending ? 'arrow_upward' :
+                        'arrow_downward' }}</mat-icon>
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+    </div>
+
+
+    <!-- Couldn't get them to be next to eachother yet -->
+    <mat-chip-listbox>
+        <mat-chip>
+            <mat-icon>sell</mat-icon>
+            {{min_price}} - {{max_price}} €
+        </mat-chip>
+
+        <mat-chip>
+            <mat-icon>date_range</mat-icon>
+            {{detailsService.formatDateRange(min_date, max_date)}}
+        </mat-chip>
+    </mat-chip-listbox>
+
+    <div class="search">
+        <app-user-input [hasError]="current_events.length === 0" [placeholder]="'Suche'" [(text)]="search"
+            (input)="updateEvents()" (click)="updateEvents()"></app-user-input>
+    </div>
+
+    <div class="center">
+        <span class="message error" *ngIf="current_events.length === 0">Kein passendes Event gefunden!
+        </span>
+    </div>
+
+    <div class="center">
+        <mat-slider [disableRipple]="true" [min]="this.min_price" [max]="this.max_price" [discrete]="true">
+            <input matSliderStartThumb (valueChange)="this.selected_min_price = $event">
+            <input matSliderEndThumb (valueChange)="this.selected_max_price = $event">
+        </mat-slider>
+    </div>
+
+    
+
+    <div class="center">
+        <mat-form-field>
+            <mat-label style="color:black;">Wähle dein Zeitfenster</mat-label>
+            <mat-date-range-input [rangePicker]="picker">
+                <input matStartDate placeholder="Start Date" (dateInput)="this.selected_min_date=$event.value" style="color:black">
+                <input matEndDate   placeholder="End Date"   (dateInput)="this.selected_max_date=$event.value" style="color:black">
+            </mat-date-range-input>
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-date-range-picker #picker></mat-date-range-picker>
+            <mat-hint>DD.MM.YYYY – DD.MM.YYYY</mat-hint>
+        </mat-form-field>  
+    </div>
+    
     <div class="scrollable-container">
-        <div class="event-list" *ngFor="let item of sorted_events">
-            <div *ngIf="upToDate(item['end_date'].toString())">
-                <div class="event" (click)="goToDetail(item)">
+
+
+        <div class="event-list" *ngFor="let item of current_events">
+            <div *ngIf="upToDate(item['end_date'])">
+                <div class="event" [ngClass]="{'current': currentEvent(item['start_date'])}"
+                    (click)="router.navigate(['events', item.id]);">
+
+                    <div class="sticker" *ngIf="currentEvent(item['start_date'])">
+                        <span class="text">heute!</span>
+                    </div>
 
                     <img src="/img/events/{{ item['picture'] }}" />
 
                     <div class="eventContent">
                         <span id="title" [innerHTML]="detailsService.filterTitle(item['title'])"></span>
                         <span id="dates"
-                            [innerHTML]="detailsService.changeEndDate(item['end_date'].toString(), item['start_date'].toString())"></span>
+                            [innerHTML]="detailsService.formatDateRange(item['start_date'], item['end_date'])"></span>
                         <span>{{ item['price'] }}€ </span>
+                        <ngx-stars [initialStars]="item['stars']" [color]="'#0C4522'" [readonly]="true"></ngx-stars> 
                     </div>
+                    
                 </div>
             </div>
         </div>

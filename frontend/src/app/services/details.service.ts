@@ -1,8 +1,10 @@
 import { Injectable } from '@angular/core';
-import { Observable, shareReplay } from 'rxjs';
+import { Observable, of, shareReplay } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { EventModel, EventError } from '../models/event';
 import { LocationModel, LocationError } from '../models/location';
+import { RatingModel } from '../models/rating';
+import { CommentModel } from '../models/comment';
 
 @Injectable({
   providedIn: 'root'
@@ -29,25 +31,43 @@ export class DetailsService {
     return this.http.post<EventModel>('/api/eventGetInfo', { id: id }).pipe(shareReplay());
   }
 
+  public getRating(is_event: boolean, event_location_id: number, want_comment: boolean): Observable<RatingModel[]> {
+    return this.http.post<RatingModel[]>('/api/getForumData', {is_event: is_event, event_location_id: event_location_id, want_comment: want_comment}).pipe(shareReplay());
+  }
+
+  public insertRating(is_event: boolean, event_location_id: number, want_comment: boolean, stars: number, anonym: boolean): Observable<Boolean> {
+    if(stars !== undefined){
+    return this.http.post<Boolean>('/api/insertForumData', {
+      is_event: is_event,
+      event_location_id: event_location_id,
+      want_comment: want_comment,
+      stars: stars,
+      anonym: anonym}).pipe(shareReplay());
+    } else return of(false);
+  }
+
   public filterTitle(title: string): string {
     if (title === undefined) return '';
     const regex = /\((.*?)\)/g;
     return title.replace(regex, '');
   }
 
-  public changeEndDate(date: string, start: string): string {
-    if (date === start) {
-      return this.formatDate(start);
-    }
-    else {
-      return this.formatDate(start) + ' - ' + this.formatDate(date);
-    }
-  }
-
   public formatDate(date: string): string {
     const originalDate = new Date(date);
     const formattedDate = originalDate.toLocaleDateString('de-DE', { year: 'numeric', month: 'long', day: 'numeric' });
     return formattedDate;
+  }
+
+  public formatDateRange(start: string, end: string): string {
+    const start_parts = this.formatDate(start).split(' ');
+    const end_parts = this.formatDate(end).split(' ');
+    if (start_parts[2] !== end_parts[2])
+      return start_parts.join(' ') + ' - ' + end_parts.join(' ');
+    if (start_parts[1] !== end_parts[1])
+      return start_parts.slice(0, 2).join(' ') + ' - ' + end_parts.join(' ');
+    if (start_parts[0] !== end_parts[0])
+      return start_parts.slice(0, 1) + ' - ' + end_parts.join(' ');
+    return end_parts.join(' ');
   }
 
   /**
@@ -66,6 +86,11 @@ export class DetailsService {
   public getLocationInfo(name: string): Observable<LocationModel> {
     return this.http.post<LocationModel>('/api/locationGetInfo', { name: name }).pipe(shareReplay());
   }
+
+  public postComment(email: string, comment: string, is_event: boolean, event_location_id: number, anonym: boolean, inreplyto: number | null, want_comment: boolean): Observable<CommentModel>{
+    return this.http.post<CommentModel>('/api/insertForumData', {email: email, comment: comment, is_event: is_event, event_location_id: event_location_id, anonym: anonym, inreplyto: inreplyto, want_comment: want_comment});
+  }
+
 }
 
 export { EventModel, EventError, LocationModel, LocationError };

@@ -71,7 +71,7 @@ const db = new MyDatabase();
 app.post('/api/locations', db.getLocations);
 app.post('/api/locationGetInfo', api.getLocationInfo);
 app.post('/api/eventGetInfo', api.getEventInfo);
-app.post('/api/events', db.getEvents);
+app.post('/api/events', db.getEventsAndAvgStars);
 app.get('/api/verify', api.getVerifySession);     // :email/:session_id
 app.post('/api/verifyPassword', api.postVerifyPassword); // :email/:password/:session_id
 app.post('/api/usersGetInfo', api.getUserInfo);   // :email/:session_id
@@ -87,10 +87,13 @@ app.post('/api/insertForumData', api.insertForumData);
 app.post('/api/pay/verify-country/hcipal', api.postVerifyHcipal);
 app.post('/api/pay/verify-country/swpsafe', api.postVerifySwpsafe);
 app.post('/api/pay/verify-country/bachelorcard', api.postVerifyBachelorcard);
-app.post('/api/pay/hcipal', api.postHcipal); // accountName, accountPassword, eventID
-app.post('/api/pay/swpsafe', api.postSwpsafe); // cardCode, eventID
-app.post('/api/pay/bachelorcard', api.postBachelorcard); // cardNumber, FullName, ecurityCode, expDate, eventID
-//app.post('/api/test', api.test);
+app.post('/api/pay/hcipal', api.postHcipal); // accountName, accountPassword, eventID, discount_code
+app.post('/api/pay/swpsafe', api.postSwpsafe); // cardCode, eventID, discount_code
+app.post('/api/pay/bachelorcard', api.postBachelorcard); // cardNumber, FullName, ecurityCode, expDate, eventID, discount_code
+app.post('/api/test', api.test);
+
+/* vouchers */
+app.post('/api/verifyVoucher', api.postVerifyVoucher); // discount_code, eventID
 
 
 // Falls ein Fehler auftritt, gib den Stack trace aus

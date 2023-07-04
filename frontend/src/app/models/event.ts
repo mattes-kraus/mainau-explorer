@@ -7,7 +7,8 @@ export type EventModel = {
     picture: string,
     price: number,
     description: string,
-    description_html: string
+    description_html: string,
+    stars: number,
 };
 
 export const EventError = {
@@ -19,5 +20,6 @@ export const EventError = {
     picture: '',
     price: -1,
     description: '',
-    description_html: ''
+    description_html: '',
+    stars: 0,
 };

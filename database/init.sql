@@ -52,7 +52,8 @@ CREATE TABLE comments (
     is_event bool NOT NULL,
     event_location_id int NOT NULL,
     anonym bool NOT NULL,
-    inReplyTo int REFERENCES public.comments (id)
+    inReplyTo int REFERENCES public.comments (id),
+    date TIMESTAMP
 );
 
 CREATE TABLE bewertungen (
@@ -63,6 +64,19 @@ CREATE TABLE bewertungen (
     event_location_id int NOT NULL,
     anonym bool NOT NULL
 );
+
+CREATE TABLE vouchers (
+    id serial PRIMARY KEY,
+    code character varying(255) NOT NULL,
+    flat_amount NUMERIC(10, 2),
+    percentage_amount NUMERIC(5, 2),
+    uses INTEGER,
+    CONSTRAINT non_negative_uses CHECK (uses >= 0)
+);
+
+INSERT INTO vouchers (code, flat_amount, percentage_amount, uses) VALUES ('sale', 2.00, NULL, 100), ('hubenschmid15', NULL, 15.00, 50), 
+('blckfrdy', 5.00, NULL, NULL),
+('d7b9f655-bd9f-4ab4-8b7f-711a4c1f0d2f', 25.00, NULL, 1);
 
 INSERT INTO users VALUES ('t@est.de', '$2b$10$z6VXgVIB3UXzMA8VZxUztufTiKWQdK8kSOFn9bwKIP4olbYREOI5K', 'mattes', 'kraus', 'superstreet', '1a', 'Kn', 78462); -- myPassword
 

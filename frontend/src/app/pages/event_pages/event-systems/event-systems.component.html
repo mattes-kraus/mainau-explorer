@@ -76,8 +76,8 @@
             <span class="message" [ngClass]="{'error': message !== 'Alle Felder müssen ausgefüllt sein.'}"
                 [innerHTML]="message"> </span>
 
-            <button class="btn accent" mat-flat-button color="accent" (click)="tryToPay()"
-                [disabled]="message !== '&nbsp'" *ngIf="!this.loading; else elseBlock">Jetzt Kaufen</button>
+            <button class="btn" mat-flat-button color="accent" (click)="tryToPay()" [disabled]="message !== '&nbsp'"
+                *ngIf="!this.loading; else elseBlock">Jetzt Kaufen</button>
             <ng-template #elseBlock>
                 <app-loading-wheel></app-loading-wheel>
             </ng-template>
