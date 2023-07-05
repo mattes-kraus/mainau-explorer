@@ -58,13 +58,13 @@ export const calculateTotalPrice = (amount: number, voucher: any, num_infant: nu
     reduced: 0.15
   };
 
-  var total =
-    Math.round(amount * (1 - discounts.infant) * num_infant * 100) / 100 +
-    Math.round(amount * (1 - discounts.child) * num_child * 100) / 100 +
-    Math.round(amount * (1 - discounts.adult) * num_adult * 100) / 100 +
-    Math.round(amount * (1 - discounts.senior) * num_senior * 100) / 100 +
-    Math.round(amount * (1 - discounts.reduced) * num_reduced * 100) / 100;
-
+  let total =
+  Math.round(amount * (1 - discounts.infant) * num_infant * 100) / 100 +
+  Math.round(amount * (1 - discounts.child) * num_child * 100) / 100 +
+  Math.round(amount * (1 - discounts.adult) * num_adult * 100) / 100 +
+  Math.round(amount * (1 - discounts.senior) * num_senior * 100) / 100 +
+  Math.round(amount * (1 - discounts.reduced) * num_reduced * 100) / 100;
+  
   //apply voucher if present
   if (voucher) {
     total = applyVoucher(total, voucher);
