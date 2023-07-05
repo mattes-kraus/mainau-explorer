@@ -673,8 +673,8 @@ export class ApiController {
     }
   }
 
-  // Returns a list of Tickets the user bought; 
-  // Tickets bought for the same event but in a different Order will appear separately
+  // Returns a list of orders the user made in the form of tickets; 
+  // Multiple orders of the same event are separate
   public async getUserTickets(request: Request, response: Response): Promise<void> {
     try {
       const db = new MyDatabase();
