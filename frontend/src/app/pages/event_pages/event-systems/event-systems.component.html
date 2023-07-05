@@ -34,7 +34,15 @@
                     <td style="font-weight: 550"><span [innerHTML]="'(p.P. ' + '€)'"></span></td>
                 </tr>
                 <tr class="bottomLine">
-                    Rabattcode
+                    <div class="flex-container" *ngIf="!this.hidden">
+                        <td style="font-weight: 550"><span [innerHTML]="this.discount"></span> Kleinkinder </td>
+                        <img class="icon" src="/assets/icons/x_remove_dark.png" (click)="removeDiscount()"/>
+                    </div>
+                    <div class="flex-container" *ngIf="this.hidden">
+                        <app-user-input [placeholder]="'XXXXXXXXX'" style="width: 90%" label="Rabattcode"
+                            [(text)]="discount" ></app-user-input>
+                            <img class="icon" src="/assets/icons/arrow_right.png" (click)="checkDiscount()"/>
+                    </div>
                 </tr>
                 <tr>
                     <td>Gesamtkosten:</td>

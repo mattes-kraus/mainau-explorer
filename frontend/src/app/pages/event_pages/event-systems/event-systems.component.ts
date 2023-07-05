@@ -14,7 +14,10 @@ export class EventSystemsComponent implements OnInit {
   public loading = false;
   public message = 'Alle Felder müssen ausgefüllt sein.';
   private error_message = '';
-  public amount= [1,0,1,0,2];
+  // Rabatt
+  public amount= [1,0,0,0,0];
+  public discount= '';
+  public hidden=true;
   // bachelor
   public name = '';
   public card_number = '';
@@ -163,5 +166,24 @@ export class EventSystemsComponent implements OnInit {
     }
     else
       this.message = '&nbsp';
+  }
+
+  public checkDiscount():void{
+    //Rabatt existiert
+    if(this.discount===''){
+      this.message='Bitte geben sie ein Rabattcode ein.';
+    }
+    else if(true){
+      this.hidden=false;
+      this.message = '&nbsp';
+    }
+    else{
+      this.message='Rabattcode existiert nicht';
+    }
+  }
+
+  public removeDiscount():void{
+    this.discount='';
+    this.hidden=true;
   }
 }
