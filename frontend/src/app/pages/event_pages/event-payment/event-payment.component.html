@@ -7,76 +7,85 @@
         <div class="scrollable-container">
             <div class="flex-container">
                 <app-date-and-price [event]=this.event></app-date-and-price>
+                
             </div>
-
+            <span class="message" [ngClass]="{'error':message !== 'Bitte wählen Sie mindestens ein Ticket aus.'}"
+                [innerHTML]="message">
+                </span>
             <div class="flex-container">
+                
                 <div class="border">
+                    
 
                     <table class="profile" style="width:100%">
                         <thead class="bottomLine">
                             <tr>
-                                <th colspan="3">Ticketanzahl</th>
+                                <th colspan="5">Ticketanzahl</th>
                             </tr>
                         </thead>
                         <tbody class="bottomLine">
                         <tr>
-                            <td style="font-weight: 550" [width]="20">
-                                <button class="minibutton" (click)="subtract(0)" [disabled]="this.amount[0]==0" >-</button>
+                            <td><button class="minibutton" (click)="subtract(0)" [disabled]="this.amount[0]==0" >-</button></td>
+                            <td style="font-weight: 550">
+                                
                                 <span [innerHTML]="this.amount[0]"></span>
-                                <button class="minibutton" (click)="add(0)">+</button>
+                                
                             </td>
+                            <td><button class="minibutton" (click)="add(0)">+</button></td>
                             <td style="font-weight: 550">Erwachsen</td>
                             <td style="font-weight: 550" [innerHTML]="'(p.P. '+specialPrice(this.event,0.0) + '€)'"></td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 550" [width]="20">
-                                <button class="minibutton" (click)="subtract(1)" [disabled]="this.amount[1]==0" >-</button>
+                            <td><button class="minibutton" (click)="subtract(1)" [disabled]="this.amount[1]==0" >-</button></td>
+                            <td style="font-weight: 550">
+                               
                                 <span [innerHTML]="this.amount[1]"></span>
-                                <button class="minibutton" (click)="add(1)">+</button>
+                                
                             </td>
+                            <td><button class="minibutton" (click)="add(1)">+</button></td>
                             <td style="font-weight: 550">Senioren</td>
                             <td style="font-weight: 550" [innerHTML]="'(p.P. '+specialPrice(this.event,0.1) + '€)'"></td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 550" [width]="20">
-                                <button class="minibutton" (click)="subtract(2)" [disabled]="this.amount[2]==0" >-</button>
+                            <td> <button class="minibutton" (click)="subtract(2)" [disabled]="this.amount[2]==0" >-</button></td>
+                            <td style="font-weight: 550">
                                 <span [innerHTML]="this.amount[2]"></span>
-                                <button class="minibutton" (click)="add(2)">+</button>
+                                
                             </td>
+                            <td><button class="minibutton" (click)="add(2)">+</button></td>
                             <td style="font-weight: 550">Kinder</td>
                             <td style="font-weight: 550" [innerHTML]="'(p.P. '+specialPrice(this.event,0.2) + '€)'"></td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 550" [width]="20">
-                                <button class="minibutton" (click)="subtract(3)" [disabled]="this.amount[3]==0" >-</button>
+                            <td><button class="minibutton" (click)="subtract(3)" [disabled]="this.amount[3]==0" >-</button></td>
+                            <td style="font-weight: 550">
                                 <span [innerHTML]="this.amount[3]"></span>
-                                <button class="minibutton" (click)="add(3)">+</button>
+                                
                             </td>
+                            <td><button class="minibutton" (click)="add(3)">+</button></td>
                             <td style="font-weight: 550">Kleinkinder</td>
                             <td style="font-weight: 550" [innerHTML]="'(p.P. '+specialPrice(this.event,0.3) + '€)'"></td>
                         </tr>
                         <tr>
-                            <td style="font-weight: 550" [width]="20">
-                                <button class="minibutton" (click)="subtract(4)" [disabled]="this.amount[4]==0" >-</button>
+                            <td style="font-weight: 550"><button class="minibutton" (click)="subtract(4)" [disabled]="this.amount[4]==0" >-</button></td>
+                            <td style="font-weight: 550">
                                 <span [innerHTML]="this.amount[4]"></span>
-                                <button class="minibutton" (click)="add(4)">+</button>
                             </td>
+                            <td style="font-weight: 550"><button class="minibutton" (click)="add(4)">+</button></td>
                             <td style="font-weight: 550">Ermäßigt</td>
                             <td style="font-weight: 550" [innerHTML]="'(p.P. '+specialPrice(this.event,0.15) + '€)'"></td>
                         </tr>
                     </tbody>
                     <tfoot>
                         <tr>
-                            <td colspan="2">Gesamtkosten:</td>
+                            <td colspan="4">Gesamtkosten:</td>
                             <td [innerHTML]="calculate(this.event) + '€'"></td>
                         </tr>
                     </tfoot>
                     </table>
                 </div>
             </div>
-            <span class="message" [ngClass]="{'error':message !== 'Bitte wählen Sie mindestens ein Ticket aus.'}"
-                [innerHTML]="message">
-            </span>
+            
             <div class="flex-container">
                 <div class="provider" (click)="goToBachelor(this.event)">
                     <img class="image" src="/assets/payment/bachelorcard.png" />

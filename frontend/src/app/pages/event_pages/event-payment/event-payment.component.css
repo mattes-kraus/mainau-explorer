@@ -56,4 +56,20 @@ table {
 }
 
 .minibutton {
+    background-color: #0c4522d4;
+    height: 20px;
+    line-height: 20px;  
+    width: 20px;
+    border: none;
+    color: var(--mainau-beige);
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    border-radius: 100%;
 }
+
+.minibutton:disabled{
+    background-color:#0c45227a
+}
+

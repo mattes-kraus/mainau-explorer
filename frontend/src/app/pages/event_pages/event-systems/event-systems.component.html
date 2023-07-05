@@ -35,13 +35,13 @@
                 </tr>
                 <tr class="bottomLine">
                     <div class="flex-container" *ngIf="!this.hidden">
-                        <td style="font-weight: 550"><span [innerHTML]="this.discount"></span> Kleinkinder </td>
-                        <img class="icon" src="/assets/icons/x_remove_dark.png" (click)="removeDiscount()"/>
+                        <td><span [innerHTML]="this.discount_code"></span> Kleinkinder </td>
+                        <td><img class="small-icon" src="/assets/icons/x_remove_dark.png" (click)="removeDiscount()"/></td>
                     </div>
                     <div class="flex-container" *ngIf="this.hidden">
-                        <app-user-input [placeholder]="'XXXXXXXXX'" style="width: 90%" label="Rabattcode"
-                            [(text)]="discount" ></app-user-input>
-                            <img class="icon" src="/assets/icons/arrow_right.png" (click)="checkDiscount()"/>
+                        <td ><app-user-input [placeholder]="'XXXXXXXXX'" label="Rabattcode"
+                            [(text)]="discount_code"></app-user-input></td>
+                            <td><img class="icon" src="/assets/icons/arrow_right.png" (click)="checkDiscount()"/></td>
                     </div>
                 </tr>
                 <tr>
@@ -49,6 +49,13 @@
                     <td> €</td>
                 </tr>
             </table>
+        </div>
+        <div align="center">
+            <span class="message" [ngClass]="{'error': discount_message !== '&nbsp'}"
+                [innerHTML]="discount_message"> </span>
+            <ng-template #elseBlock>
+                <app-loading-wheel></app-loading-wheel>
+            </ng-template>
         </div>
 
         <ng-container *ngIf="active === 'bachelorcard'">
