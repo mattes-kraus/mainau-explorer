@@ -420,10 +420,14 @@ export class MyDatabase {
     }
 
     public async insertComment(email: string, comment: string, is_event: boolean, event_location_id: number, anonym: boolean, inreplyto: number | null): Promise<boolean> {
+        if (!email) {
+            return false;
+        }
         const cur_date = new Date();
+        const email_cf = email.toLowerCase();
         try {
             await this.Comments.create({
-                email: email,
+                email: email_cf,
                 comment: comment,
                 is_event: is_event,
                 event_location_id: event_location_id,
@@ -455,17 +459,21 @@ export class MyDatabase {
     }
 
     public async insertBewertung(email: string, stars: number, is_event: boolean, event_location_id: number, anonym: boolean): Promise<boolean> {
+        if (!email) {
+            return false;
+        }
+        const email_cf = email.toLowerCase();
         try {
             // delete old ratings from this email for given event/loc because everybody is only allowed to rate once
             await this.Bewertungen.destroy({
                 where: {
-                    email: email,
+                    email: email_cf,
                     is_event: is_event,
                     event_location_id: event_location_id
                 }
             });
             await this.Bewertungen.create({
-                email: email,
+                email: email_cf,
                 stars: stars,
                 is_event: is_event,
                 event_location_id: event_location_id,
@@ -858,10 +866,11 @@ export class MyDatabase {
     // returns a list of orders (JSON objects) based on the email of a user 
     public async getUserOrders(email: string): Promise<JSON[]> {
         try {
+            const email_cf = email.toLowerCase();
             const orders = await this.Orders.findAll({
                 where: {
                     email: {
-                        [Op.eq]: email,
+                        [Op.eq]: email_cf,
                     },
                 },
             });
