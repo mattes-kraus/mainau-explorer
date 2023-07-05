@@ -50,11 +50,11 @@ export class TicketComponent implements OnInit {
                     num_reduced: reduced_count
                 });
                 prev_id = parsed_tickets[i].event_id;
-                adult_count = parsed_tickets[i].num_adult;
-                senior_count = parsed_tickets[i].num_senior;
-                child_count = parsed_tickets[i].num_child;
-                infant_count = parsed_tickets[i].num_infant;
-                reduced_count = parsed_tickets[i].num_reduced;
+                adult_count = 0;
+                senior_count = 0;
+                child_count = 0;
+                infant_count = 0;
+                reduced_count = 0;
             }
             adult_count += parsed_tickets[i-1].num_adult;
             senior_count += parsed_tickets[i-1].num_senior;

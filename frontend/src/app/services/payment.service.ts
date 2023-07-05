@@ -24,7 +24,7 @@ export class PaymentService {
 
   public postBuyEventBachelorcard(fullname: string, cardnumber: string, security: string, expdate: string, eventID: number,
     num_adult: number, num_senior: number, num_child: number, num_infant: number, num_reduced: number, discount_code: string): Observable<JSON> {
-    return this.http.post<JSON>('/api/pay/bachelorcard', { fullname, cardnumber, security, expdate, eventID, adult: num_adult, senior: num_senior, child: num_child, infant: num_infant, reduced: num_reduced, discount_code }).pipe(shareReplay());
+    return this.http.post<JSON>('/api/pay/bachelorcard', { fullname, cardnumber, security, expdate, eventID, num_adult, num_senior, num_child, num_infant, num_reduced, discount_code }).pipe(shareReplay());
   }
 
   public checkName(name: string): boolean {
@@ -53,7 +53,7 @@ export class PaymentService {
 
   public postBuyEventHcipal(email: string, eventID: number, password: string,
     num_adult: number, num_senior: number, num_child: number, num_infant: number, num_reduced: number, discount_code: string): Observable<JSON> {
-    return this.http.post<JSON>('/api/pay/hcipal', { email, eventID, password, adult: num_adult, senior: num_senior, child: num_child, infant: num_infant, reduced: num_reduced, discount_code }).pipe(shareReplay());
+    return this.http.post<JSON>('/api/pay/hcipal', { email, eventID, password, num_adult, num_senior, num_child, num_infant, num_reduced, discount_code }).pipe(shareReplay());
   }
 
   public checkEmail(email: string): boolean {
@@ -95,21 +95,14 @@ export class PaymentService {
     }
   }
 
-  // [TODO] verifyVoucher, please don't delete
-  /*
-  public verifyVoucher(discount_code: string, eventID: number, adult: number, senior: number, child: number, infant: number,
-    reduced: number): Observable<JSON> {
+
+  public verifyVoucher(discount_code: string, eventID: number, num_adult: number, num_senior: number, num_child: number, num_infant: number,
+    num_reduced: number): Observable<JSON> {
     return this.http.post<JSON>('/api/verifyVoucher', {
-      'dcode': discount_code,
-      'eventID': eventID,
-      'adult': adult,
-      'senior': senior,
-      'child': child,
-      'infant': infant,
-      'reduced': reduced
-    });
+      discount_code, eventID, num_adult, num_senior, num_child, num_infant, num_reduced
+    }).pipe(shareReplay());
   }
-  */
+
 
 
 }

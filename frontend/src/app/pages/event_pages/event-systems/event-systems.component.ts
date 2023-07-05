@@ -14,8 +14,10 @@ export class EventSystemsComponent implements OnInit {
   public loading = false;
   public message = 'Alle Felder müssen ausgefüllt sein.';
   private error_message = '';
-  public amount = [1,0,1,0,2];
+  public amount = [1, 0, 1, 0, 2];
   public discount_code = '';
+  public discount= '';
+  public hidden=true;
   // bachelor
   public name = '';
   public card_number = '';
@@ -47,6 +49,30 @@ export class EventSystemsComponent implements OnInit {
         console.error(err);
       }
     });
+
+    // Testing voucher -------------------------------------------------------------------------------
+    // Parameters: discount_code, eventID, num_adult, num_senior, num_child, num_infant, num_reduced
+
+    // testVoucher1 will throw an error because it's not valid
+    const testVoucher1 = this.paymentService.verifyVoucher('wrongCode', 2, 1, 0, 0, 0, 0).subscribe(response => {
+      console.log('Test voucher 1: ');
+      console.log(response);
+    }, error => {
+      console.log('Test voucher 1 error: ');
+      console.error(error);
+    });
+
+    // testVoucher2 should work because 'sale' is a valid voucher
+    const testVoucher2 = this.paymentService.verifyVoucher('sale', 2, 1, 0, 0, 0, 0).subscribe(response => {
+      console.log('Test voucher 2: ');
+      console.log(response);
+      console.log('New price: ' + JSON.parse(JSON.stringify(response)).new_price);
+    }, error => {
+      console.log('Test voucher 2 error: ');
+      console.error(error);
+    });
+    // End of testing voucher -------------------------------------------------------------------------------
+
   }
 
   public tryToPay(): void {
@@ -70,17 +96,17 @@ export class EventSystemsComponent implements OnInit {
     this.loading = true;
     this.paymentService.postBuyEventBachelorcard(this.name, this.card_number, this.security, this.exp_date, this.event.id,
       this.amount[0], this.amount[1], this.amount[2], this.amount[3], this.amount[4], this.discount_code).subscribe({
-      next: () => this.router.navigate(['events', this.event.id, 'payment', 'success']),
-      error: (err) => {
-        this.error_message = this.paymentService.translateError(JSON.parse(JSON.stringify(err)).error.error);
-        this.paymentService.wrong_name = this.name;
-        this.paymentService.wrong_card_number = this.card_number;
-        this.paymentService.wrong_security = this.security;
-        this.paymentService.wrong_exp_date = this.exp_date;
-        this.checkBachelor();
-        this.loading = false;
-      }
-    });
+        next: () => this.router.navigate(['events', this.event.id, 'payment', 'success']),
+        error: (err) => {
+          this.error_message = this.paymentService.translateError(JSON.parse(JSON.stringify(err)).error.error);
+          this.paymentService.wrong_name = this.name;
+          this.paymentService.wrong_card_number = this.card_number;
+          this.paymentService.wrong_security = this.security;
+          this.paymentService.wrong_exp_date = this.exp_date;
+          this.checkBachelor();
+          this.loading = false;
+        }
+      });
   }
 
   public checkBachelor(): void {
@@ -110,17 +136,17 @@ export class EventSystemsComponent implements OnInit {
   private payHci(): void {
     console.log('trying to pay....');
     this.loading = true;
-    this.paymentService.postBuyEventHcipal(this.email, this.event.id, this.password, 
+    this.paymentService.postBuyEventHcipal(this.email, this.event.id, this.password,
       this.amount[0], this.amount[1], this.amount[2], this.amount[3], this.amount[4], this.discount_code).subscribe({
-      next: () => this.router.navigate(['events', this.event.id, 'payment', 'success']),
-      error: (err) => {
-        this.error_message = this.paymentService.translateError(JSON.parse(JSON.stringify(err)).error.error);
-        this.paymentService.wrong_email = this.email;
-        this.paymentService.wrong_password = this.password;
-        this.checkHci();
-        this.loading = false;
-      }
-    });
+        next: () => this.router.navigate(['events', this.event.id, 'payment', 'success']),
+        error: (err) => {
+          this.error_message = this.paymentService.translateError(JSON.parse(JSON.stringify(err)).error.error);
+          this.paymentService.wrong_email = this.email;
+          this.paymentService.wrong_password = this.password;
+          this.checkHci();
+          this.loading = false;
+        }
+      });
   }
 
   public checkHci(): void {
@@ -143,16 +169,16 @@ export class EventSystemsComponent implements OnInit {
   private paySwp(): void {
     console.log('trying to pay....');
     this.loading = true;
-    this.paymentService.postBuyEventSwpsafe(this.code, this.event.id, 
+    this.paymentService.postBuyEventSwpsafe(this.code, this.event.id,
       this.amount[0], this.amount[1], this.amount[2], this.amount[3], this.amount[4], this.discount_code).subscribe({
-      next: () => this.router.navigate(['events', this.event.id, 'payment', 'success']),
-      error: (err) => {
-        this.error_message = this.paymentService.translateError(JSON.parse(JSON.stringify(err)).error.error);
-        this.paymentService.wrong_code = this.code;
-        this.checkSwp();
-        this.loading = false;
-      }
-    });
+        next: () => this.router.navigate(['events', this.event.id, 'payment', 'success']),
+        error: (err) => {
+          this.error_message = this.paymentService.translateError(JSON.parse(JSON.stringify(err)).error.error);
+          this.paymentService.wrong_code = this.code;
+          this.checkSwp();
+          this.loading = false;
+        }
+      });
   }
 
   public checkSwp(): void {
@@ -167,6 +193,25 @@ export class EventSystemsComponent implements OnInit {
     }
     else
       this.message = '&nbsp';
+  }
+
+  public checkDiscount():void{
+    //Rabatt existiert
+    if(this.discount===''){
+      this.message='Bitte geben sie ein Rabattcode ein.';
+    }
+    else if(true){
+      this.hidden=false;
+      this.message = '&nbsp';
+    }
+    else{
+      this.message='Rabattcode existiert nicht';
+    }
+  }
+
+  public removeDiscount():void{
+    this.discount='';
+    this.hidden=true;
   }
 
 
