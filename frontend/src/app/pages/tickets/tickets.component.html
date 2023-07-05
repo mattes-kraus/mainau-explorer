@@ -18,7 +18,8 @@
                     <span id="title" [innerHTML]="detailsService.filterTitle(item['title'])"></span>
                     <span id="dates"
                         [innerHTML]="detailsService.formatDateRange(item['start_date'].toString(), item['end_date'].toString())"></span>
-                    <span id="dates" [innerHTML]="'Anzahl: ' + item['amount']"></span>
+                    <span id="dates" [innerHTML]="'Anzahl: ' + item['num_adult'] + ', ' + item['num_senior'] + ', ' + 
+                    item['num_child'] + ', ' + item['num_infant'] + ', ' + item['num_reduced']"></span>
                 </div>
             </div>
         </div>

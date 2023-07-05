@@ -673,8 +673,9 @@ export class ApiController {
     }
   }
 
-  // Returns a list of Events the user bought tickets for
-  public async getUserEvents(request: Request, response: Response): Promise<void> {
+  // Returns a list of Tickets the user bought; 
+  // Tickets bought for the same event but in a different Order will appear separately
+  public async getUserTickets(request: Request, response: Response): Promise<void> {
     try {
       const db = new MyDatabase();
       const s_id = request.cookies.session_id;
@@ -684,17 +685,28 @@ export class ApiController {
         const userOrders = await db.getUserOrders(email);
         if (userOrders !== null) {
 
-          const userEvents: JSON[] = Array(userOrders.length);
+          const userTickets: JSON[] = Array(userOrders.length);
           for (let i = 0; i < userOrders.length; i++) {
             const event_id = JSON.parse(JSON.stringify(userOrders[i])).event_id;
             console.log(event_id);
-            const event = await db.getEvent(event_id);
-            userEvents[i] = event;
-            //console.log(event);
+            const event = await db.getEventinfos(event_id);
+            userTickets[i] = JSON.parse(
+              '{ "picture": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).picture) +
+              ', "event_id": ' + JSON.parse(JSON.stringify(event)).id +
+              ', "title": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).title) + 
+              ', "start_date": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).start_date) + 
+              ', "end_date": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).end_date) + 
+              ', "num_adult": ' + JSON.parse(JSON.stringify(userOrders[i])).num_adult + 
+              ', "num_senior": ' + JSON.parse(JSON.stringify(userOrders[i])).num_senior + 
+              ', "num_child": ' + JSON.parse(JSON.stringify(userOrders[i])).num_child + 
+              ', "num_infant": ' + JSON.parse(JSON.stringify(userOrders[i])).num_infant +
+              ', "num_reduced": ' + JSON.parse(JSON.stringify(userOrders[i])).num_reduced + '}');
           }
 
           response.status(200);
-          response.send(userEvents);
+          response.send(userTickets);
+          console.log('USER TICKETS: ');
+          console.log(userTickets);
           return;
         } else {
           response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Internal error, server didn\'t respond.' } });

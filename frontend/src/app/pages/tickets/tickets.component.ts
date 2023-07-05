@@ -26,33 +26,53 @@ export class TicketComponent implements OnInit {
             this.finished_loading = true;
             return;
         }
-        let events: EventModel[] = JSON.parse(JSON.stringify(tickets));
+        let parsed_tickets: TicketModel[] = JSON.parse(JSON.stringify(tickets));
         this.infos = Array(0);
-        events = events.sort((a, b) => a.id - b.id);
-        let count = 1;
-        let prev_id = events[0].id;
-        for (let i = 1; i < events.length; i++) {
-            if (events[i].id !== prev_id) {
+        parsed_tickets = parsed_tickets.sort((a, b) => a.event_id - b.event_id);
+        let prev_id = parsed_tickets[0].event_id;
+        let adult_count = parsed_tickets[0].num_adult;
+        let senior_count = parsed_tickets[0].num_senior;
+        let child_count = parsed_tickets[0].num_child;
+        let infant_count = parsed_tickets[0].num_infant;
+        let reduced_count = parsed_tickets[0].num_reduced;
+        for (let i = 1; i < parsed_tickets.length; i++) {
+            if (parsed_tickets[i].event_id !== prev_id) {
                 this.infos?.push({
-                    picture: events[i - 1].picture,
-                    amount: count,
-                    event_id: events[i - 1].id,
-                    title: events[i - 1].title,
-                    start_date: (events[i - 1].start_date),
-                    end_date: events[i - 1].end_date
+                    picture: parsed_tickets[i-1].picture,
+                    event_id: parsed_tickets[i-1].event_id,
+                    title: parsed_tickets[i-1].title,
+                    start_date: parsed_tickets[i-1].start_date,
+                    end_date: parsed_tickets[i-1].end_date,
+                    num_adult: adult_count,
+                    num_senior: senior_count,
+                    num_child: child_count,
+                    num_infant: infant_count,
+                    num_reduced: reduced_count
                 });
-                prev_id = events[i].id;
-                count = 0;
+                prev_id = parsed_tickets[i].event_id;
+                adult_count = parsed_tickets[i].num_adult;
+                senior_count = parsed_tickets[i].num_senior;
+                child_count = parsed_tickets[i].num_child;
+                infant_count = parsed_tickets[i].num_infant;
+                reduced_count = parsed_tickets[i].num_reduced;
             }
-            count++;
+            adult_count += parsed_tickets[i-1].num_adult;
+            senior_count += parsed_tickets[i-1].num_senior;
+            child_count += parsed_tickets[i-1].num_child;
+            infant_count += parsed_tickets[i-1].num_infant;
+            reduced_count += parsed_tickets[i-1].num_reduced;
         }
         this.infos?.push({
-            picture: events[events.length - 1].picture,
-            amount: count,
-            event_id: events[events.length - 1].id,
-            title: events[events.length - 1].title,
-            start_date: events[events.length - 1].start_date,
-            end_date: events[events.length - 1].end_date
+            picture: parsed_tickets[parsed_tickets.length - 1].picture,
+            event_id: parsed_tickets[parsed_tickets.length - 1].event_id,
+            title: parsed_tickets[parsed_tickets.length - 1].title,
+            start_date: parsed_tickets[parsed_tickets.length - 1].start_date,
+            end_date: parsed_tickets[parsed_tickets.length - 1].end_date,
+            num_adult: adult_count,
+            num_senior: senior_count,
+            num_child: child_count,
+            num_infant: infant_count,
+            num_reduced: reduced_count
         });
         this.finished_loading = true;
     }
