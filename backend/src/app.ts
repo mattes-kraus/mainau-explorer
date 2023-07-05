@@ -93,7 +93,7 @@ app.post('/api/pay/bachelorcard', api.postBachelorcard); // cardNumber, FullName
 //app.post('/api/test', api.test);
 
 /* vouchers */
-app.post('/api/verifyVoucher', api.postVerifyVoucher); // discount_code, eventID
+app.post('/api/verifyVoucher', api.postVerifyVoucher); // discount_code, eventID, ticketTypes
 
 
 // Falls ein Fehler auftritt, gib den Stack trace aus
