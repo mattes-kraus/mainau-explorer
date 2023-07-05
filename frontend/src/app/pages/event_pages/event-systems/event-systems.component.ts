@@ -15,7 +15,8 @@ export class EventSystemsComponent implements OnInit {
   public message = 'Alle Felder müssen ausgefüllt sein.';
   private error_message = '';
   // Rabatt
-  public amount= [1,0,0,0,0];
+  public amount = [1,0,0,0,0];
+  public discount_code = '';
   public discount= '';
   public hidden=true;
   // bachelor
@@ -70,7 +71,8 @@ export class EventSystemsComponent implements OnInit {
   private payBachelor(): void {
     console.log('trying to pay....');
     this.loading = true;
-    this.paymentService.postBuyEventBachelorcard(this.name, this.card_number, this.security, this.exp_date, this.event.id).subscribe({
+    this.paymentService.postBuyEventBachelorcard(this.name, this.card_number, this.security, this.exp_date, this.event.id,
+      this.amount[0], this.amount[1], this.amount[2], this.amount[3], this.amount[4], this.discount_code).subscribe({
       next: () => this.router.navigate(['events', this.event.id, 'payment', 'success']),
       error: (err) => {
         this.error_message = this.paymentService.translateError(JSON.parse(JSON.stringify(err)).error.error);
@@ -111,7 +113,8 @@ export class EventSystemsComponent implements OnInit {
   private payHci(): void {
     console.log('trying to pay....');
     this.loading = true;
-    this.paymentService.postBuyEventHcipal(this.email, this.event.id, this.password).subscribe({
+    this.paymentService.postBuyEventHcipal(this.email, this.event.id, this.password, 
+      this.amount[0], this.amount[1], this.amount[2], this.amount[3], this.amount[4], this.discount_code).subscribe({
       next: () => this.router.navigate(['events', this.event.id, 'payment', 'success']),
       error: (err) => {
         this.error_message = this.paymentService.translateError(JSON.parse(JSON.stringify(err)).error.error);
@@ -143,7 +146,8 @@ export class EventSystemsComponent implements OnInit {
   private paySwp(): void {
     console.log('trying to pay....');
     this.loading = true;
-    this.paymentService.postBuyEventSwpsafe(this.code, this.event.id).subscribe({
+    this.paymentService.postBuyEventSwpsafe(this.code, this.event.id, 
+      this.amount[0], this.amount[1], this.amount[2], this.amount[3], this.amount[4], this.discount_code).subscribe({
       next: () => this.router.navigate(['events', this.event.id, 'payment', 'success']),
       error: (err) => {
         this.error_message = this.paymentService.translateError(JSON.parse(JSON.stringify(err)).error.error);
@@ -186,4 +190,8 @@ export class EventSystemsComponent implements OnInit {
     this.discount='';
     this.hidden=true;
   }
+
+
+
+
 }

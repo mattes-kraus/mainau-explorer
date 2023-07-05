@@ -420,14 +420,14 @@ export class Bachelorcard {
         try {
             const data = create({
                 transactionRequest: {
-                  '@type': 'pay',
-                  version: '1.0.0',
-                  merchantInfo: {
-                    name: 'swp23-g08'
-                  },
-                  transactionCode: token
+                    '@type': 'pay',
+                    version: '1.0.0',
+                    merchantInfo: {
+                        name: 'swp23-g08'
+                    },
+                    transactionCode: token
                 }
-              }).end({ prettyPrint: true });
+            }).end({ prettyPrint: true });
 
             const options = {
                 headers: {

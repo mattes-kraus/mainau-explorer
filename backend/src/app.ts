@@ -79,7 +79,7 @@ app.post('/api/users/update', api.updateUserInfo); //:email/:session_id // huge 
 app.post('/api/login', api.postLoginInfo);        // :email/:password
 app.post('/api/logout', api.postLogout);          // :email/:session_id
 app.post('/api/register', api.postRegisterUser); // implemented but no verify of input data and sessionId, frontend!
-app.post('/api/tickets', api.getUserEvents);
+app.post('/api/tickets', api.getUserTickets);
 app.post('/api/getForumData', api.getForumData);
 app.post('/api/insertForumData', api.insertForumData);
 
@@ -93,7 +93,7 @@ app.post('/api/pay/bachelorcard', api.postBachelorcard); // cardNumber, FullName
 //app.post('/api/test', api.test);
 
 /* vouchers */
-app.post('/api/verifyVoucher', api.postVerifyVoucher); // discount_code, eventID
+app.post('/api/verifyVoucher', api.postVerifyVoucher); // discount_code, eventID, ticketTypes
 
 
 // Falls ein Fehler auftritt, gib den Stack trace aus
