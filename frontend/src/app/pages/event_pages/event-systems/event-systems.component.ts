@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { DetailsService, EventError } from 'src/app/services/details.service';
+import { DetailsService, EventError, EventModel } from 'src/app/services/details.service';
 import { PaymentService } from 'src/app/services/payment.service';
 
 @Component({
@@ -15,6 +15,7 @@ export class EventSystemsComponent implements OnInit {
   public message = 'Alle Felder müssen ausgefüllt sein.';
   private error_message = '';
   public cost='';
+  public tmp_cost='';
   public old_cost='';
   // Rabatt
   public amount = [1, 2, 3, 4, 5];
@@ -56,6 +57,7 @@ export class EventSystemsComponent implements OnInit {
       next: (serverInfo) => {
         this.event = JSON.parse(JSON.stringify(serverInfo));
         this.finished_loading = true;
+        this.cost=String(this.calculate(this.event));
       },
       error: (err) => {
         console.error(err);
@@ -220,17 +222,26 @@ export class EventSystemsComponent implements OnInit {
       this.discount_message = '&nbsp';
       this.cost=JSON.parse(JSON.stringify(response)).new_price;
     }, error => {
-      this.discount_message=error;
+      this.discount_message='Bitte geben sie einen gültigen Rabattcode ein.';
     });
+   
   }
 
   public removeDiscount():void{
-    this.cost=this.old_cost;
+    this.cost=String(this.calculate(this.event));
     this.discount_code='';
     this.hidden=true;
   }
 
+  public specialPrice(event: EventModel, percent: number):String{
+    //const special_price= this.event.price*percent/100;
+    const special_price= (this.event.price-(this.event.price*percent)).toFixed(2);
+    return special_price;
+  }
 
-
+  public calculate(event: EventModel):String{
+    const cost = (this.amount[0]*Number(this.specialPrice(event,0))+this.amount[1]*Number(this.specialPrice(event,0.1))+this.amount[2]*Number(this.specialPrice(event,0.2))+this.amount[3]*Number(this.specialPrice(event,0.3))+this.amount[4]*Number(this.specialPrice(event,0.15))).toFixed(2);
+    return cost;
+  }
 
 }
