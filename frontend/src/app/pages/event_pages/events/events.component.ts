@@ -173,7 +173,6 @@ export class EventsComponent implements OnInit {
 
   receiveValueFromBottomSheet(value: any): void {
     // Empfangen des Werts vom Bottom Sheet
-    console.log('Received value from bottom sheet:', value);
     this.selected_min_date = value.selected_min_date;
     this.selected_max_date = value.selected_max_date;
     this.selected_min_price = value.selected_min_price;
