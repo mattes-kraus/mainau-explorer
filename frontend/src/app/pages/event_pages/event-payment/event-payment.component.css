@@ -14,6 +14,7 @@ table {
     background-color: #F7EBD4;
     color: solid #F7EBD4;
     width: 100%;
+    table-layout: fixed;
 }
 
 .bottomLine {
