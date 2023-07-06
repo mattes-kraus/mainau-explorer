@@ -2,6 +2,9 @@
     padding-bottom: 470px;
 }
 
+.clear-icon {
+    color: var(--mainau-green) !important;
+}
 
 .flex-container>* {
     align-self: stretch;
@@ -55,6 +58,7 @@ mat-mdc-focus-indicator {
 #date {
     background-color: var(--mainau-beige);
     display: flex;
+    flex-direction: column;
     justify-content: center;
     border-radius: 4px;
     margin: 0% 5% 5% 5%;
@@ -170,6 +174,7 @@ mat-chip mat-icon {
 ::ng-deep .mat-calendar-body-in-range::before {
     background-color: var(--mainau-green-trans) !important;
 }
+
 ::ng-deep .mat-date-range-input-inner {
     color: black !important;
 }
@@ -181,8 +186,8 @@ mat-chip mat-icon {
     display: flex !important;
 }
 
-.today-sticker {   
-    position: relative; 
+.today-sticker {
+    position: relative;
     width: 60px;
     /* Anpassen der Breite für den Ellipsen-Effekt */
     height: 40px;
