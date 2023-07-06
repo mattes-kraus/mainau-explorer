@@ -6,6 +6,7 @@ body {
     /* Mittels dem -- Prefix können wir in CSS auch Variablen definieren, wie z.B. die Hauptfarben der App */
     /* Da die 'styles.css' global gültig ist, können die hier definierten Variablen in allen Komponenten verwendet werden */
     --mainau-green: #0C4522;
+    --mainau-green-trans: rgba(12, 69, 34, 0.2);
     --mainau-gold: #A47D11;
     --mainau-beige: #F7ECD5;
 
