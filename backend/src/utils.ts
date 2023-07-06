@@ -6,7 +6,7 @@
  * @returns price
  */
 export const calculateDiscountedPrice = (originalPrice: number, discount: number): number => {
-  const discountedPrice = originalPrice * (1 - discount);
+  const discountedPrice = originalPrice * (1 - (discount/100));
   const roundedPrice = Math.round(discountedPrice * 100) / 100; // Round to 2 decimal places
   return roundedPrice;
 };
@@ -22,6 +22,12 @@ export const calculateFlatPrice = (originalPrice: number, discount: number): num
   return Math.max(0, discountedPrice);
 };
 
+/**
+ * Applies a Voucher to a price taking different voucher types into account
+ * @param amount original price
+ * @param voucher object
+ * @returns price
+ */
 export const applyVoucher = (amount: number, voucher: any): number => {
   let new_amount = amount;
   if (voucher.flat_amount) {
@@ -64,7 +70,7 @@ export const calculateTotalPrice = (amount: number, voucher: any, num_infant: nu
   Math.round(amount * (1 - discounts.adult) * num_adult * 100) / 100 +
   Math.round(amount * (1 - discounts.senior) * num_senior * 100) / 100 +
   Math.round(amount * (1 - discounts.reduced) * num_reduced * 100) / 100;
-  
+
   //apply voucher if present
   if (voucher) {
     total = applyVoucher(total, voucher);

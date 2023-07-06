@@ -832,6 +832,7 @@ export class ApiController {
             response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
             return;
           }
+          const old_price = calculateTotalPrice(amount, undefined, infant, child, adult, senior, reduced);
           const voucher = await db.getVoucher(dcode) as any;
           if (!voucher) {
             response.status(400).json({ success: false, status: '400', error: 'Invalid or expired voucher.' });
@@ -839,10 +840,10 @@ export class ApiController {
           }
           let discount = 0;
           const new_amount = calculateTotalPrice(amount, voucher, infant, child, adult, senior, reduced);
-          discount = amount - new_amount;
+          discount = Math.round(((old_price - new_amount) + Number.EPSILON) * 100) / 100;
           response.status(200).json({
             success: true, status: '200', error: '',
-            old_price: calculateTotalPrice(amount, undefined, infant, child, adult, senior, reduced), new_price: new_amount, discount: discount
+            old_price: old_price, new_price: new_amount, discount: discount
           });
           return;
         } else {
