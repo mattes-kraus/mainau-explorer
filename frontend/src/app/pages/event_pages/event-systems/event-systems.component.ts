@@ -14,6 +14,8 @@ export class EventSystemsComponent implements OnInit {
   public loading = false;
   public message = 'Alle Felder müssen ausgefüllt sein.';
   private error_message = '';
+  public cost='';
+  public old_cost='';
   // Rabatt
   public amount = [1,2,3,4,5];
   public discount_code = '';
@@ -200,17 +202,20 @@ export class EventSystemsComponent implements OnInit {
     //Rabatt existiert
     if(this.discount_code===''){
       this.discount_message='Bitte geben sie ein Rabattcode ein.';
+      return;
     }
-    else if(true){
+    // Parameters: discount_code, eventID, num_adult, num_senior, num_child, num_infant, num_reduced
+    this.paymentService.verifyVoucher(this.discount_code, this.event.id, this.amount[0], this.amount[1], this.amount[2], this.amount[3], this.amount[4]).subscribe(response => {
       this.hidden=false;
       this.discount_message = '&nbsp';
-    }
-    else{
-      this.discount_message='Rabattcode existiert nicht';
-    }
+      this.cost=JSON.parse(JSON.stringify(response)).new_price;
+    }, error => {
+      this.discount_message=error;
+    });
   }
 
   public removeDiscount():void{
+    this.cost=this.old_cost;
     this.discount_code='';
     this.hidden=true;
   }
