@@ -12,6 +12,7 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { LeafletModule } from '@asymmetrik/ngx-leaflet';
 import { firstValueFrom } from 'rxjs';
 import { NgxStarsModule } from 'ngx-stars';
+import { MatBottomSheetModule} from '@angular/material/bottom-sheet';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatSelectModule } from '@angular/material/select';
 import { MatSliderModule } from '@angular/material/slider'; 
@@ -47,6 +48,7 @@ import { CheckboxInputComponent } from './components/input_components/checkbox-i
 
 import { LoginService } from './services/login.service';
 import { RatingDialogComponent } from './components/rating-dialog/rating-dialog.component';
+import { FilterBottomsheetComponent } from './pages/event_pages/filter-bottomsheet/filter-bottomsheet.component';
 
 /**
  * This Login Guard checks if user is authentificated, if not it tries to get them authenticated
@@ -152,7 +154,8 @@ const routes: Routes = [
         EventSystemsComponent,
         DetailsComponent,
         CheckboxInputComponent,
-        RatingDialogComponent
+        RatingDialogComponent,
+        FilterBottomsheetComponent
     ],
     imports: [
         RouterModule.forRoot(routes),
@@ -163,6 +166,7 @@ const routes: Routes = [
         ReactiveFormsModule,
         MatButtonModule,
         MatIconModule,
+        MatBottomSheetModule,
         MatChipsModule,
         MatSelectModule,
         MatDialogModule,
