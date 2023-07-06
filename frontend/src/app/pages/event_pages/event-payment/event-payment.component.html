@@ -15,8 +15,6 @@
             <div class="flex-container">
                 
                 <div class="border">
-                    
-
                     <table class="profile" style="width:100%">
                         <thead class="bottomLine">
                             <tr>
@@ -33,7 +31,7 @@
                             </td>
                             <td><button class="minibutton" (click)="add(0)">+</button></td>
                             <td style="font-weight: 550">Erwachsen</td>
-                            <td style="font-weight: 550" [innerHTML]="'(p.P. '+specialPrice(this.event,0.0) + '€)'"></td>
+                            <td style="font-weight: 550" [innerHTML]="specialPrice(this.event,0.0)+ '€'"></td>
                         </tr>
                         <tr>
                             <td><button class="minibutton" (click)="subtract(1)" [disabled]="this.amount[1]==0" >-</button></td>
@@ -44,7 +42,7 @@
                             </td>
                             <td><button class="minibutton" (click)="add(1)">+</button></td>
                             <td style="font-weight: 550">Senioren</td>
-                            <td style="font-weight: 550" [innerHTML]="'(p.P. '+specialPrice(this.event,0.1) + '€)'"></td>
+                            <td style="font-weight: 550" [innerHTML]="specialPrice(this.event,0.1)+ '€'"></td>
                         </tr>
                         <tr>
                             <td> <button class="minibutton" (click)="subtract(2)" [disabled]="this.amount[2]==0" >-</button></td>
@@ -54,7 +52,7 @@
                             </td>
                             <td><button class="minibutton" (click)="add(2)">+</button></td>
                             <td style="font-weight: 550">Kinder</td>
-                            <td style="font-weight: 550" [innerHTML]="'(p.P. '+specialPrice(this.event,0.2) + '€)'"></td>
+                            <td style="font-weight: 550" [innerHTML]="specialPrice(this.event,0.2)+ '€' "></td>
                         </tr>
                         <tr>
                             <td><button class="minibutton" (click)="subtract(3)" [disabled]="this.amount[3]==0" >-</button></td>
@@ -64,7 +62,7 @@
                             </td>
                             <td><button class="minibutton" (click)="add(3)">+</button></td>
                             <td style="font-weight: 550">Kleinkinder</td>
-                            <td style="font-weight: 550" [innerHTML]="'(p.P. '+specialPrice(this.event,0.3) + '€)'"></td>
+                            <td style="font-weight: 550" [innerHTML]="specialPrice(this.event,0.3)+ '€'"></td>
                         </tr>
                         <tr>
                             <td style="font-weight: 550"><button class="minibutton" (click)="subtract(4)" [disabled]="this.amount[4]==0" >-</button></td>
@@ -73,7 +71,7 @@
                             </td>
                             <td style="font-weight: 550"><button class="minibutton" (click)="add(4)">+</button></td>
                             <td style="font-weight: 550">Ermäßigt</td>
-                            <td style="font-weight: 550" [innerHTML]="'(p.P. '+specialPrice(this.event,0.15) + '€)'"></td>
+                            <td style="font-weight: 550" [innerHTML]="specialPrice(this.event,0.15) + '€'"></td>
                         </tr>
                     </tbody>
                     <tfoot>

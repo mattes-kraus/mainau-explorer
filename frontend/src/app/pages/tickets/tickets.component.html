@@ -18,8 +18,11 @@
                     <span id="title" [innerHTML]="detailsService.filterTitle(item['title'])"></span>
                     <span id="dates"
                         [innerHTML]="detailsService.formatDateRange(item['start_date'].toString(), item['end_date'].toString())"></span>
-                    <span id="dates" [innerHTML]="'Anzahl: ' + item['num_adult'] + ', ' + item['num_senior'] + ', ' + 
-                    item['num_child'] + ', ' + item['num_infant'] + ', ' + item['num_reduced']"></span>
+                    <span *ngIf="item['num_adult']>0" id="dates" [innerHTML]="'Erwachsen: ' + item['num_adult']"></span>
+                    <span *ngIf="item['num_senior']>0" id="dates" [innerHTML]="'Senior: ' + item['num_senior']"></span>
+                    <span *ngIf="item['num_child']>0" id="dates" [innerHTML]="'Kind: ' +  item['num_child']"></span>
+                    <span *ngIf="item['num_infant']>0"id="dates" [innerHTML]="'Kleinkind: ' + item['num_infant']"></span>
+                    <span *ngIf="item['num_reduced']>0" id="dates" [innerHTML]="'Ermäßigt: ' + item['num_reduced']"></span>
                 </div>
             </div>
         </div>
