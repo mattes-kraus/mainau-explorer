@@ -170,6 +170,9 @@ mat-chip mat-icon {
 ::ng-deep .mat-calendar-body-in-range::before {
     background-color: var(--mainau-green-trans) !important;
 }
+::ng-deep .mat-date-range-input-inner {
+    color: black !important;
+}
 
 .sticker-container {
     position: absolute;

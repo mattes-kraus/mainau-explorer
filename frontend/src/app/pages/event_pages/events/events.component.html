@@ -33,9 +33,10 @@
     <div id="date">
         <mat-form-field subscriptSizing="dynamic">
             <mat-date-range-input [rangePicker]="picker">
-                <input matStartDate placeholder="Start Datum"
+                <input matStartDate placeholder="Start Datum" [readOnly]="true"
                     (dateInput)="selected_min_date=$event.value; updateEvents()">
-                <input matEndDate placeholder="End Datum" (dateInput)="selected_max_date=$event.value; updateEvents()">
+                <input matEndDate placeholder="End Datum" [readOnly]="true" 
+                    (dateInput)="selected_max_date=$event.value; updateEvents()">
             </mat-date-range-input>
             <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
             <mat-date-range-picker #picker></mat-date-range-picker>
