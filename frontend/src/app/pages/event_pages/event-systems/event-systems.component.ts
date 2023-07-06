@@ -15,9 +15,9 @@ export class EventSystemsComponent implements OnInit {
   public message = 'Alle Felder müssen ausgefüllt sein.';
   private error_message = '';
   // Rabatt
-  public amount = [1,2,3,4,5];
+  public amount = [1, 2, 3, 4, 5];
   public discount_code = '';
-  public hidden=true;
+  public hidden = true;
   public discount_message = '&nbsp';
   // bachelor
   public name = '';
@@ -41,6 +41,15 @@ export class EventSystemsComponent implements OnInit {
     this.route.params.subscribe(params => {
       this.event = JSON.parse(JSON.stringify(params));
     });
+    this.route.queryParamMap.subscribe(params => {
+      const amountString = params.get('amount');
+      console.log(amountString);
+      // this.amount = JSON.parse(amountString) as number[];
+      if (amountString) {
+        this.amount = amountString.slice(1, -1).split(',').map((value) => parseInt(value.trim(), 10));
+      }
+      console.log(this.amount);
+    });
     this.detailsService.getEventInfo(this.event.id).subscribe({
       next: (serverInfo) => {
         this.event = JSON.parse(JSON.stringify(serverInfo));
@@ -55,6 +64,7 @@ export class EventSystemsComponent implements OnInit {
     // Parameters: discount_code, eventID, num_adult, num_senior, num_child, num_infant, num_reduced
 
     // testVoucher1 will throw an error because it's not valid
+    /*
     const testVoucher1 = this.paymentService.verifyVoucher('wrongCode', 2, 1, 0, 0, 0, 0).subscribe(response => {
       console.log('Test voucher 1: ');
       console.log(response);
@@ -62,7 +72,7 @@ export class EventSystemsComponent implements OnInit {
       console.log('Test voucher 1 error: ');
       console.error(error);
     });
-
+    */
     // testVoucher2 should work because 'sale' is a valid voucher
     const testVoucher2 = this.paymentService.verifyVoucher('sale', 2, 1, 0, 0, 0, 0).subscribe(response => {
       console.log('Test voucher 2: ');
@@ -196,23 +206,23 @@ export class EventSystemsComponent implements OnInit {
       this.message = '&nbsp';
   }
 
-  public checkDiscount():void{
+  public checkDiscount(): void {
     //Rabatt existiert
-    if(this.discount_code===''){
-      this.discount_message='Bitte geben sie ein Rabattcode ein.';
+    if (this.discount_code === '') {
+      this.discount_message = 'Bitte geben sie ein Rabattcode ein.';
     }
-    else if(true){
-      this.hidden=false;
+    else if (true) {
+      this.hidden = false;
       this.discount_message = '&nbsp';
     }
-    else{
-      this.discount_message='Rabattcode existiert nicht';
+    else {
+      this.discount_message = 'Rabattcode existiert nicht';
     }
   }
 
-  public removeDiscount():void{
-    this.discount_code='';
-    this.hidden=true;
+  public removeDiscount(): void {
+    this.discount_code = '';
+    this.hidden = true;
   }
 
 
