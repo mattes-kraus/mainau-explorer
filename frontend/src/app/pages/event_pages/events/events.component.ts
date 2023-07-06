@@ -100,8 +100,19 @@ export class EventsComponent implements OnInit {
         Number(event.price) >= Number(this.selected_min_price.replace('€', ''))
         && Number(event.price) <= Number(this.selected_max_price.replace('€', '')));
 
+      this.events.forEach(event => {
+        if(event.id === 7) {
+          console.log(new Date(this.selected_min_date).getUTCDate());
+          console.log(new Date(this.selected_max_date).getUTCDate());
+          console.log(new Date(event.end_date).getUTCDate());
+          console.log(new Date(event.start_date).getUTCDate());
+          console.log((new Date(this.selected_min_date) <= new Date(event.end_date) && new Date(event.start_date) <= new Date(this.selected_max_date)));
+        }
+      });
+
       this.events = this.events.filter(event =>
-        (new Date(this.selected_min_date) <= new Date(event.end_date) && new Date(event.start_date) <= new Date(this.selected_max_date)));
+        (new Date(this.selected_min_date) <= new Date(event.end_date) && new Date(event.start_date) <= new Date(this.selected_max_date))
+        || this.isDatesEqual(new Date(this.selected_min_date), new Date(event.start_date)));
 
       const regex = new RegExp(this.search, 'i');
       this.events = this.events.filter(event => regex.test(event['title']));
@@ -146,7 +157,11 @@ export class EventsComponent implements OnInit {
     return (Math.round(stars * 10) / 10).toFixed(1);
   }
 
-  public dateChange(): void {
-
+  public isDatesEqual(date1: Date, date2: Date): boolean {
+    return (
+      date1.getFullYear() === date2.getFullYear() &&
+      date1.getMonth() === date2.getMonth() &&
+      date1.getDate() === date2.getDate()
+    );
   }
 }
