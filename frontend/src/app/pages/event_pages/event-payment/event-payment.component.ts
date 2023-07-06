@@ -62,20 +62,33 @@ export class EventPaymentComponent implements OnInit {
   }
 
   public goToBachelor(event: EventModel): void {
-    if(this.ticketAmount()){
-      this.router.navigate(['events', event.id, 'payment', 'bachelorcard']);
+    if (this.ticketAmount()) {
+      console.log(this.amount);
+      const amountString = JSON.stringify(this.amount);
+      this.router.navigate(['events', event.id, 'payment', 'bachelorcard'], {
+        queryParams: { amount: amountString }
+      });
     }
   }
 
   public goToHci(event: EventModel): void {
-    if(this.ticketAmount()){
-     this.router.navigate(['events', event.id, 'payment', 'hcipal']);
+    if (this.ticketAmount()) {
+      console.log(this.amount);
+      const amountString = JSON.stringify(this.amount);
+      this.router.navigate(['events', event.id, 'payment', 'hcipal'], {
+        queryParams: { amount: amountString }
+      });
     }
   }
 
   public goToSwp(event: EventModel): void {
-    if(this.ticketAmount()){
-      this.router.navigate(['events', event.id, 'payment', 'swpsafe']);
+    if (this.ticketAmount()) {
+      console.log(this.amount);
+      const amountString = JSON.stringify(this.amount);
+      this.router.navigate(['events', event.id, 'payment', 'swpsafe'], {
+        queryParams: { amount: amountString }
+      });
     }
   }
+
 }
