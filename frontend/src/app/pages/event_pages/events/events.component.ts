@@ -41,6 +41,7 @@ export class EventsComponent implements OnInit {
     { label: 'Preis', from: 0, to: this.max_price },
     { label: 'Zeitraum', from: this.min_date, to: this.max_date }
   ];
+  best_3_events!: EventModel[];
 
   constructor(public router: Router, public detailsService: DetailsService, private dateAdapter: DateAdapter<Date>) { }
 
@@ -64,12 +65,18 @@ export class EventsComponent implements OnInit {
         this.selected_max_date = this.max_date;
         this.events_copy = [...this.events];
         this.current_events = [...this.events];
+        this.best_3_events = this.events.sort((a,b) => b.stars - a.stars).slice(0,3);
         this.finished_loading = true;
       },
       error: (err) => {
         console.error(err);
       }
     });
+  }
+
+  public checkForBestEvent(event: EventModel): boolean {
+    if(this.best_3_events !== null) return this.best_3_events.includes(event);
+    else return false;
   }
 
   public currentEvent(date: string): boolean {

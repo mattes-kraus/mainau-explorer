@@ -133,7 +133,7 @@ mat-chip mat-icon {
     position: relative;
 }
 
-.event.current {
+.event.best {
     border: 5px solid var(--mainau-gold);
 }
 
@@ -171,11 +171,15 @@ mat-chip mat-icon {
     background-color: var(--mainau-green-trans) !important;
 }
 
-
-.sticker {
+.sticker-container {
     position: absolute;
     top: -20px;
-    right: -20px;
+    right: -10px;
+    display: flex !important;
+}
+
+.today-sticker {   
+    position: relative; 
     width: 60px;
     /* Anpassen der Breite für den Ellipsen-Effekt */
     height: 40px;
@@ -183,7 +187,17 @@ mat-chip mat-icon {
     background-color: rgba(17, 123, 132, 0.7);
     border-radius: 50% / 70%;
     /* Ellipsenform */
-    /* Weitere Styles für den Sticker */
+}
+
+.best-sticker {
+    position: relative;
+    width: 60px;
+    /* Anpassen der Breite für den Ellipsen-Effekt */
+    height: 40px;
+    /* Anpassen der Höhe für den Ellipsen-Effekt */
+    background-color: rgba(164, 125, 17, 0.7);
+    border-radius: 50% / 70%;
+    /* Ellipsenform */
 }
 
 .text {
