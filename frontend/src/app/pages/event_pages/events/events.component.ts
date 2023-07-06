@@ -100,14 +100,8 @@ export class EventsComponent implements OnInit {
         Number(event.price) >= Number(this.selected_min_price.replace('€', ''))
         && Number(event.price) <= Number(this.selected_max_price.replace('€', '')));
 
-      const min = new Date(this.selected_min_date).toISOString().split('T')[0];
-      const max = new Date(this.selected_max_date).toISOString().split('T')[0];
-      console.log(min);
-      console.log(max);
-
       this.events = this.events.filter(event =>
-        // max/min are actual -1
-        (max >= event.start_date && event.end_date > min));
+        (new Date(this.selected_min_date) <= new Date(event.end_date) && new Date(event.start_date) <= new Date(this.selected_max_date)));
 
       const regex = new RegExp(this.search, 'i');
       this.events = this.events.filter(event => regex.test(event['title']));
