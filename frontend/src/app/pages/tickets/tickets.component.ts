@@ -56,11 +56,11 @@ export class TicketComponent implements OnInit {
                 infant_count = 0;
                 reduced_count = 0;
             }
-            adult_count += parsed_tickets[i-1].num_adult;
-            senior_count += parsed_tickets[i-1].num_senior;
-            child_count += parsed_tickets[i-1].num_child;
-            infant_count += parsed_tickets[i-1].num_infant;
-            reduced_count += parsed_tickets[i-1].num_reduced;
+            adult_count += parsed_tickets[i].num_adult;
+            senior_count += parsed_tickets[i].num_senior;
+            child_count += parsed_tickets[i].num_child;
+            infant_count += parsed_tickets[i].num_infant;
+            reduced_count += parsed_tickets[i].num_reduced;
         }
         this.infos?.push({
             picture: parsed_tickets[parsed_tickets.length - 1].picture,
