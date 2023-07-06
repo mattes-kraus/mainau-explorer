@@ -168,7 +168,9 @@ export class EventsComponent implements OnInit {
   openBottomsheet(): void {
     this.bottomsheetref = this._bottomSheet.open(FilterBottomsheetComponent, {
       data: {'min_price': this.min_price, 'max_price': this.max_price, 'min_date': this.min_date, 
-      'max_date': this.max_date, callback: this.receiveValueFromBottomSheet.bind(this), close: this.closeBottomsheet.bind(this)}});
+      'max_date': this.max_date, 'selected_min_price': this.selected_min_price, 'selected_max_price': this.selected_max_price,
+      'selected_min_date': this.selected_min_date, 'selected_max_date': this.selected_max_date, 
+      callback: this.receiveValueFromBottomSheet.bind(this), close: this.closeBottomsheet.bind(this)}});
   }
 
   receiveValueFromBottomSheet(value: any): void {
