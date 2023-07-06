@@ -69,7 +69,7 @@ export class EventsComponent implements OnInit {
         this.selected_max_date = this.max_date;
         this.events_copy = [...this.events];
         this.current_events = [...this.events];
-        this.best_3_events = this.events.sort((a,b) => b.stars - a.stars).slice(0,3);
+        this.best_3_events = this.events.sort((a, b) => b.stars - a.stars).slice(0, 3);
         this.finished_loading = true;
       },
       error: (err) => {
@@ -79,7 +79,7 @@ export class EventsComponent implements OnInit {
   }
 
   public checkForBestEvent(event: EventModel): boolean {
-    if(this.best_3_events !== null) return this.best_3_events.includes(event);
+    if (this.best_3_events !== null) return this.best_3_events.includes(event);
     else return false;
   }
 
@@ -144,6 +144,12 @@ export class EventsComponent implements OnInit {
     }
     this.last_sorting = this.sorting;
     this.current_events = [... this.events];
+  }
+
+
+  public resetDate(): void {
+    this.selected_min_date = this.min_date;
+    this.selected_max_date = this.max_date;
   }
 
   public formatStars(stars: number): string {

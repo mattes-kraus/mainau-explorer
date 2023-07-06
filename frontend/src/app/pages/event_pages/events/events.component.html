@@ -23,6 +23,30 @@
         <button class="filter-button">
             <mat-icon class="filter-icon" (click)="this.openBottomsheet()">filter_list</mat-icon>
         </button>
+
+        <div id="filter">
+            <span>Preisspanne</span>
+            <mat-slider id="slider" [disableRipple]="true" step="0.5" [min]="this.min_price" [max]="this.max_price"
+                [discrete]="true" [displayWith]="formatPrice">
+                <input matSliderStartThumb (valueChange)="selected_min_price = formatPrice($event); updateEvents()">
+                <input matSliderEndThumb (valueChange)="selected_max_price = formatPrice($event); updateEvents()">
+            </mat-slider>
+        </div>
+    </div>
+
+    <div id="date">
+        <mat-form-field subscriptSizing="dynamic">
+            <mat-date-range-input [min]="min_date" [max]="max_date" [rangePicker]="picker">
+                <input matStartDate [value]="selected_min_date" [readOnly]="true"
+                    (dateInput)="selected_min_date=$event.value; updateEvents()">
+                <input matEndDate [value]="selected_max_date" [readOnly]="true"
+                    (dateInput)="selected_max_date=$event.value; updateEvents()">
+            </mat-date-range-input>
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-date-range-picker #picker></mat-date-range-picker>
+            <mat-icon class="clear-icon" *ngIf="selected_min_date !== min_date || selected_max_date !== max_date"
+                (click)="resetDate()">close</mat-icon>
+        </mat-form-field>
     </div>
     
 
@@ -55,14 +79,14 @@
             <div class="event" [ngClass]="{'best': this.checkForBestEvent(item)}"
                 (click)="router.navigate(['events', item.id]);">
 
-            <div class="sticker-container">
-                <div class="today-sticker" *ngIf="currentEvent(item['start_date'])">
-                    <span class="text">heute!</span>
+                <div class="sticker-container">
+                    <div class="today-sticker" *ngIf="currentEvent(item['start_date'])">
+                        <span class="text">heute!</span>
+                    </div>
+                    <div class="best-sticker" *ngIf="checkForBestEvent(item)">
+                        <span class="text">best!</span>
+                    </div>
                 </div>
-                <div class="best-sticker" *ngIf="checkForBestEvent(item)">
-                    <span class="text">best!</span>
-                </div>
-            </div>
 
                 <img src="/img/events/{{ item['picture'] }}" />
 
