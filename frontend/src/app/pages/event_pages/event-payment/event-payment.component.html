@@ -52,7 +52,7 @@
                                 
                             </td>
                             <td colspan=2><button class="minibutton" (click)="add(0)">+</button></td>
-                            <td colspan=10 style="font-weight: 550; text-align: left">Erwachsen</td>
+                            <td colspan=10 class="table-text">Erwachsen</td>
                             <td colspan=4 style="font-weight: 550; text-align: right" [innerHTML]="specialPrice(this.event,0.0)+ '€'"></td>
                         </tr>
                         <tr>
@@ -63,7 +63,7 @@
                                 
                             </td>
                             <td colspan=2><button class="minibutton" (click)="add(1)">+</button></td>
-                            <td colspan=10 style="font-weight: 550; text-align: left">Senioren</td>
+                            <td colspan=10 class="table-text">Senioren</td>
                             <td colspan=4 style="font-weight: 550; text-align: right" [innerHTML]="specialPrice(this.event,0.1)+ '€'"></td>
                         </tr>
                         <tr>
@@ -73,7 +73,7 @@
                                 
                             </td>
                             <td colspan=2><button class="minibutton" (click)="add(2)">+</button></td>
-                            <td colspan=10 style="font-weight: 550; text-align: left">Kinder</td>
+                            <td colspan=10 class="table-text">Kinder</td>
                             <td colspan=4 style="font-weight: 550; text-align: right" [innerHTML]="specialPrice(this.event,0.2)+ '€' "></td>
                         </tr>
                         <tr>
@@ -83,7 +83,7 @@
                                 
                             </td>
                             <td colspan=2><button class="minibutton" (click)="add(3)">+</button></td>
-                            <td colspan=10 style="font-weight: 550; text-align: left">Kleinkinder</td>
+                            <td colspan=10 class="table-text">Kleinkinder</td>
                             <td colspan=4 style="font-weight: 550; text-align: right" [innerHTML]="specialPrice(this.event,0.3)+ '€'"></td>
                         </tr>
                         <tr>
@@ -92,7 +92,7 @@
                                 <span [innerHTML]="this.amount[4]"></span>
                             </td>
                             <td colspan=2 style="font-weight: 550"><button class="minibutton" (click)="add(4)">+</button></td>
-                            <td colspan=10 style="font-weight: 550; text-align: left">Ermäßigt</td>
+                            <td colspan=10 class="table-text">Ermäßigt</td>
                             <td colspan=4 style="font-weight: 550; text-align: right" [innerHTML]="specialPrice(this.event,0.15) + '€'"></td>
                         </tr>
                     </tbody>
