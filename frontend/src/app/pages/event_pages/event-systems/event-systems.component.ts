@@ -22,6 +22,7 @@ export class EventSystemsComponent implements OnInit {
   public discount_code = '';
   public hidden = true;
   public discount_message = '&nbsp';
+  public tt_message='';
   // bachelor
   public name = '';
   public card_number = '';
@@ -221,17 +222,38 @@ export class EventSystemsComponent implements OnInit {
     return cost;
   }
 
-  /**
-   * Übernimmt theoretisch Ticket anzahl, sorgt aber für loop
-   * @param event 
-   */
-  /*public goToSelection(event: EventModel): void {
-      console.log(this.amount);
-      const amountString = JSON.stringify(this.amount);
-      this.router.navigate(['events', event.id, 'payment'], {
-        queryParams: { amount: amountString }
-      });
-  }*/
+  public tooltip(id:number):void{
+    let tmp='';
+    
+    switch(id){
+      case 0:
+        tmp='Als Erwachsen gelten alle Personen, die keinen Sonderregularien entsprechen.';
+        break;
+      case 1:
+        tmp='Als Senioren gelten Personen, die in der Rente und/oder über 64 Jahre alt sind.';
+        break;
+      case 2:
+        tmp='Als Kind gelten Personen im Alter zwischen 4 und 14 Jahren.';
+        break;
+      case 3:
+        tmp='Als Kleinkind gelten Personen im Alter zwischen 0 und 3 Jahren.';
+        break;
+      case 4:
+        tmp='Als ermäßigte Personen gelten Schüler, Auszubildende, Vollzeitstudierende und Menschen ab einem Grad der Behinderung von 80.';
+        break;
+      default:
+        this.tt_message='';
+        break;
+    }
+    
+    if(this.tt_message===tmp){
+      this.tt_message='';
+    }
+    else{
+      this.tt_message=tmp;
+    }
+
+  }
 
 
 }
