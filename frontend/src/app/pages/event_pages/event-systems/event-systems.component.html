@@ -40,48 +40,48 @@
                 </thead>
                 <tbody class="bottomLine">
                     <tr>
-                        <td colspan=3 style="font-weight: 550; text-align: center">
+                        <td colspan=2 style="font-weight: 550; text-align: center">
 
                             <span [innerHTML]="this.amount[0]"></span>
 
                         </td>
-                        <td colspan=13 class="table-text">Erwachsen</td>
+                        <td colspan=14 class="table-text">Erwachsen</td>
                         <td colspan=4 style="font-weight: 550; text-align: right"
                             [innerHTML]="specialPrice(this.event,0.0)+ '€'"></td>
                     </tr>
                     <tr>
-                        <td colspan=3 style="font-weight: 550; text-align: center">
+                        <td colspan=2 style="font-weight: 550; text-align: center">
 
                             <span [innerHTML]="this.amount[1]"></span>
 
                         </td>
-                        <td colspan=13 class="table-text">Senioren</td>
+                        <td colspan=14 class="table-text">Senioren</td>
                         <td colspan=4 style="font-weight: 550; text-align: right"
                             [innerHTML]="specialPrice(this.event,0.1)+ '€'"></td>
                     </tr>
                     <tr>
-                        <td colspan=3 style="font-weight: 550; text-align: center">
+                        <td colspan=2 style="font-weight: 550; text-align: center">
                             <span [innerHTML]="this.amount[2]"></span>
 
                         </td>
-                        <td colspan=13 class="table-text">Kinder</td>
+                        <td colspan=14 class="table-text">Kinder</td>
                         <td colspan=4 style="font-weight: 550; text-align: right"
                             [innerHTML]="specialPrice(this.event,0.2)+ '€' "></td>
                     </tr>
                     <tr>
-                        <td colspan=3 style="font-weight: 550; text-align: center">
+                        <td colspan=2 style="font-weight: 550; text-align: center">
                             <span [innerHTML]="this.amount[3]"></span>
 
                         </td>
-                        <td colspan=13 class="table-text">Kleinkinder</td>
+                        <td colspan=14 class="table-text">Kleinkinder</td>
                         <td colspan=4 style="font-weight: 550; text-align: right"
                             [innerHTML]="specialPrice(this.event,0.3)+ '€'"></td>
                     </tr>
                     <tr>
-                        <td colspan=3 style="font-weight: 550; text-align: center">
+                        <td colspan=2 style="font-weight: 550; text-align: center">
                             <span [innerHTML]="this.amount[4]"></span>
                         </td>
-                        <td colspan=13 class="table-text">Ermäßigt</td>
+                        <td colspan=14 class="table-text">Ermäßigt</td>
                         <td colspan=4 style="font-weight: 550; text-align: right"
                             [innerHTML]="specialPrice(this.event,0.15) + '€'"></td>
                     </tr>
@@ -95,8 +95,7 @@
 
                         <td *ngIf="!this.hidden"
                             style="text-align: left; padding-top: 10px; padding-bottom: 10px; padding-right: 45px"
-                            colspan=16><app-user-input [placeholder]="'Rabattcode'"
-                                [(text)]="discount_code"></app-user-input></td>
+                            colspan=16>Code: {{ discount_code }}</td>
 
                         <td *ngIf="!this.hidden" colspan=4 style="padding-right: 35px; padding-bottom: 9px"><img
                                 class="small-icon" src="/assets/icons/x_remove_dark.png" (click)="removeDiscount()" />
@@ -110,8 +109,8 @@
                 </tbody>
                 <tfoot>
                     <tr>
-                        <td style="text-align: left" colspan=16>Gesamtkosten:</td>
-                        <td style="text-align: right" colspan=4 [innerHTML]="this.cost + '€'"></td>
+                        <td style="text-align: left; font-weight: 550" colspan=16>Gesamtkosten:</td>
+                        <td style="text-align: right; font-weight: 550" colspan=4 [innerHTML]="this.cost + '€'"></td>
                     </tr>
                 </tfoot>
             </table>
