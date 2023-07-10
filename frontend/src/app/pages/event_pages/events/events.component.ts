@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { DetailsService, EventModel } from 'src/app/services/details.service';
 import { DateAdapter } from '@angular/material/core';
+import { FilterBottomsheetComponent } from '../filter-bottomsheet/filter-bottomsheet.component';
+import { MatBottomSheet} from '@angular/material/bottom-sheet';
 
 
 @Component({
@@ -42,8 +44,10 @@ export class EventsComponent implements OnInit {
     { label: 'Zeitraum', from: this.min_date, to: this.max_date }
   ];
   best_3_events!: EventModel[];
+  bottomsheetref: any;
 
-  constructor(public router: Router, public detailsService: DetailsService, private dateAdapter: DateAdapter<Date>) { }
+  constructor(public router: Router, public detailsService: DetailsService, private dateAdapter: DateAdapter<Date>,
+    private _bottomSheet: MatBottomSheet) { }
 
   public ngOnInit(): void {
     this.dateAdapter.setLocale('de-DE');
@@ -159,5 +163,26 @@ export class EventsComponent implements OnInit {
       date1.getMonth() === date2.getMonth() &&
       date1.getDate() === date2.getDate()
     );
+  }
+
+  openBottomsheet(): void {
+    this.bottomsheetref = this._bottomSheet.open(FilterBottomsheetComponent, {
+      data: {'min_price': this.min_price, 'max_price': this.max_price, 'min_date': this.min_date, 
+      'max_date': this.max_date, 'selected_min_price': this.selected_min_price, 'selected_max_price': this.selected_max_price,
+      'selected_min_date': this.selected_min_date, 'selected_max_date': this.selected_max_date, 
+      callback: this.receiveValueFromBottomSheet.bind(this), close: this.closeBottomsheet.bind(this)}});
+  }
+
+  receiveValueFromBottomSheet(value: any): void {
+    // Empfangen des Werts vom Bottom Sheet
+    this.selected_min_date = value.selected_min_date;
+    this.selected_max_date = value.selected_max_date;
+    this.selected_min_price = value.selected_min_price;
+    this.selected_max_price = value.selected_max_price;
+    this.updateEvents();
+  }
+
+  closeBottomsheet():void {
+    this.bottomsheetref.dismiss();
   }
 }

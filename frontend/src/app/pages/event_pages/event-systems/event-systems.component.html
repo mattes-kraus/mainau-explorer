@@ -8,76 +8,123 @@
     </div>
     <div class="scrollable-container">
         <app-date-and-price [event]=this.event></app-date-and-price>
+
         <div class="border">
+            <colgroup>
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+            </colgroup>
             <table class="profile" style="width:100%">
                 <thead class="bottomLine">
                     <tr>
-                        <th colspan="3">Ticketanzahl</th>
+                        <th colspan="20">Ticketanzahl</th>
                     </tr>
                 </thead>
                 <tbody class="bottomLine">
-                <tr>
-                    <td style="font-weight: 550">
-                        <span [innerHTML]="this.amount[0]"></span>
-                    </td>
-                    <td style="font-weight: 550">Erwachsen</td>
-                    <td style="font-weight: 550" [innerHTML]="specialPrice(this.event,0.0) + '€'"></td>
-                </tr>
-                <tr>
-                    <td style="font-weight: 550">
-                        <span [innerHTML]="this.amount[1]"></span>
-                    </td>
-                    <td style="font-weight: 550">Senioren</td>
-                    <td style="font-weight: 550" [innerHTML]="specialPrice(this.event,0.1) + '€'"></td>
-                </tr>
-                <tr>
-                    <td style="font-weight: 550">
-                        <span [innerHTML]="this.amount[2]"></span>
-                    </td>
-                    <td style="font-weight: 550">Kinder</td>
-                    <td style="font-weight: 550" [innerHTML]="specialPrice(this.event,0.2) + '€'"></td>
-                </tr>
-                <tr>
-                    <td style="font-weight: 550">
-                        <span [innerHTML]="this.amount[3]"></span>
-                    </td>
-                    <td style="font-weight: 550">Kleinkinder</td>
-                    <td style="font-weight: 550" [innerHTML]="specialPrice(this.event,0.3) + '€'"></td>
-                </tr>
-                <tr class="bottomLine">
-                    <td style="font-weight: 550">
-                        <span [innerHTML]="this.amount[4]"></span>
-                    </td>
-                    <td style="font-weight: 550">Ermäßigt</td>
-                    <td style="font-weight: 550" [innerHTML]=" specialPrice(this.event,0.15) + '€'"></td>
-                </tr>
-                <tr class="bottomLine">
-                    <td></td>
-                    <div class="flex-container" *ngIf="!this.hidden">
-                        <td colspan="2"><span [innerHTML]="this.discount_code"></span></td>
-                        <td></td>
-                        <td><img class="small-icon" src="/assets/icons/x_remove_dark.png" (click)="removeDiscount()"/></td>
-                    </div>
-                    <div class="flex-container" *ngIf="this.hidden">
-                        <td><app-user-input [placeholder]="'XXXXXXXXX'" label="Rabattcode"
-                            [(text)]="discount_code"></app-user-input></td>
-                            <td><img class="icon" src="/assets/icons/arrow_right.png" (click)="checkDiscount()"/></td>
-                    </div>
-                </tr>
+                    <tr>
+                        <td colspan=3 style="font-weight: 550; text-align: center">
+
+                            <span [innerHTML]="this.amount[0]"></span>
+
+                        </td>
+                        <td colspan=13 class="table-text">Erwachsen</td>
+                        <td colspan=4 style="font-weight: 550; text-align: right"
+                            [innerHTML]="specialPrice(this.event,0.0)+ '€'"></td>
+                    </tr>
+                    <tr>
+                        <td colspan=3 style="font-weight: 550; text-align: center">
+
+                            <span [innerHTML]="this.amount[1]"></span>
+
+                        </td>
+                        <td colspan=13 class="table-text">Senioren</td>
+                        <td colspan=4 style="font-weight: 550; text-align: right"
+                            [innerHTML]="specialPrice(this.event,0.1)+ '€'"></td>
+                    </tr>
+                    <tr>
+                        <td colspan=3 style="font-weight: 550; text-align: center">
+                            <span [innerHTML]="this.amount[2]"></span>
+
+                        </td>
+                        <td colspan=13 class="table-text">Kinder</td>
+                        <td colspan=4 style="font-weight: 550; text-align: right"
+                            [innerHTML]="specialPrice(this.event,0.2)+ '€' "></td>
+                    </tr>
+                    <tr>
+                        <td colspan=3 style="font-weight: 550; text-align: center">
+                            <span [innerHTML]="this.amount[3]"></span>
+
+                        </td>
+                        <td colspan=13 class="table-text">Kleinkinder</td>
+                        <td colspan=4 style="font-weight: 550; text-align: right"
+                            [innerHTML]="specialPrice(this.event,0.3)+ '€'"></td>
+                    </tr>
+                    <tr>
+                        <td colspan=3 style="font-weight: 550; text-align: center">
+                            <span [innerHTML]="this.amount[4]"></span>
+                        </td>
+                        <td colspan=13 class="table-text">Ermäßigt</td>
+                        <td colspan=4 style="font-weight: 550; text-align: right"
+                            [innerHTML]="specialPrice(this.event,0.15) + '€'"></td>
+                    </tr>
+                </tbody>
+                <tbody class="bottomLine">
+                    <tr>
+                        <td *ngIf="this.hidden"
+                            style="text-align: left; padding-top: 10px; padding-bottom: 10px; padding-right: 40px"
+                            colspan=16><app-user-input [placeholder]="'Rabattcode'"
+                                [(text)]="discount_code"></app-user-input></td>
+
+                        <td *ngIf="!this.hidden"
+                            style="text-align: left; padding-top: 10px; padding-bottom: 10px; padding-right: 45px"
+                            colspan=16><app-user-input [placeholder]="'Rabattcode'"
+                                [(text)]="discount_code"></app-user-input></td>
+
+                        <td *ngIf="!this.hidden" colspan=4 style="padding-right: 35px; padding-bottom: 9px"><img
+                                class="small-icon" src="/assets/icons/x_remove_dark.png" (click)="removeDiscount()" />
+                        </td>
+
+
+                        <td *ngIf="this.hidden" colspan=4 style="padding-right: 20px; padding-bottom: 10px"><img
+                                class="icon" src="/assets/icons/arrow_right.png" (click)="checkDiscount()" /></td>
+
+                    </tr>
                 </tbody>
                 <tfoot>
                     <tr>
-                        <td colspan="2">Gesamtkosten:</td>
-                        <td [innerHTML]="this.cost + '€'"></td>
+                        <td style="text-align: left" colspan=16>Gesamtkosten:</td>
+                        <td style="text-align: right" colspan=4 [innerHTML]="this.cost + '€'"></td>
                     </tr>
                 </tfoot>
             </table>
         </div>
-        
 
-        <div align="center">
-            <span class="message" [ngClass]="{'error': discount_message !== '&nbsp'}"
-                [innerHTML]="discount_message"> </span>
+
+
+
+
+
+        <div style="text-align: center">
+            <span class="message" [ngClass]="{'error': discount_message !== '&nbsp'}" [innerHTML]="discount_message">
+            </span>
             <ng-template #elseBlock>
                 <app-loading-wheel></app-loading-wheel>
             </ng-template>

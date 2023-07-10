@@ -3,7 +3,7 @@
 <div class="page-container" *ngIf="finished_loading">
     <h1>Events</h1>
 
-    <div class="flex-container">
+    <div style="display: grid !important; grid-template-columns: 1fr 1fr; margin-left: 20px">
         <mat-form-field id="select" subscriptSizing="dynamic">
             <mat-select [(ngModel)]="sorting">
                 <mat-select-trigger>
@@ -20,14 +20,18 @@
             </mat-select>
         </mat-form-field>
 
-        <div id="filter">
+        <button class="filter-button">
+            <mat-icon class="filter-icon" (click)="this.openBottomsheet()">filter_list</mat-icon>
+        </button>
+
+        <!-- <div id="filter">
             <span>Preisspanne</span>
             <mat-slider id="slider" [disableRipple]="true" step="0.5" [min]="this.min_price" [max]="this.max_price"
                 [discrete]="true" [displayWith]="formatPrice">
                 <input matSliderStartThumb (valueChange)="selected_min_price = formatPrice($event); updateEvents()">
                 <input matSliderEndThumb (valueChange)="selected_max_price = formatPrice($event); updateEvents()">
             </mat-slider>
-        </div>
+        </div> 
     </div>
 
     <div id="date">
@@ -42,12 +46,13 @@
             <mat-date-range-picker #picker></mat-date-range-picker>
             <mat-icon class="clear-icon" *ngIf="selected_min_date !== min_date || selected_max_date !== max_date"
                 (click)="resetDate()">close</mat-icon>
-        </mat-form-field>
+        </mat-form-field> -->
     </div>
+    
 
     <!-- Couldn't get them to be next to eachother yet -->
     <mat-chip-listbox>
-        <mat-chip>
+        <mat-chip>  
             <mat-icon>sell</mat-icon>
             {{selected_min_price.replace('€', '')}} - {{selected_max_price}}
         </mat-chip>
