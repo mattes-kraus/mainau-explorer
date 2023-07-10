@@ -11,6 +11,7 @@ export class EventPaymentComponent implements OnInit {
   public finished_loading = false;
   public amount = [1,0,0,0,0];
   public message ='&nbsp';
+  public tt_message='';
 
   constructor(private route: ActivatedRoute, public detailsService: DetailsService, private router: Router) { }
 
@@ -18,6 +19,16 @@ export class EventPaymentComponent implements OnInit {
     this.route.params.subscribe(params => {
       this.event = JSON.parse(JSON.stringify(params));
     });
+    /*Theoretisch für amountzunahme
+    this.route.queryParamMap.subscribe(params => {
+      const amountString = params.get('amount');
+      console.log(amountString);
+      // this.amount = JSON.parse(amountString) as number[];
+      if (amountString) {
+        this.amount = amountString.slice(1, -1).split(',').map((value) => parseInt(value.trim(), 10));
+      }
+      console.log(this.amount);
+    });*/
     this.detailsService.getEventInfo(this.event.id).subscribe({
       next: (serverInfo) => {
         this.event = JSON.parse(JSON.stringify(serverInfo));
@@ -27,6 +38,40 @@ export class EventPaymentComponent implements OnInit {
         console.error(err);
       }
     });
+    
+  }
+
+  public tooltip(id:number):void{
+    let tmp='';
+    
+    switch(id){
+      case 0:
+        tmp='Als Erwachsen gelten alle Personen, die keinen Sonderregularien entsprechen.';
+        break;
+      case 1:
+        tmp='Als Senioren gelten Personen, die in der Rente und/oder über 64 Jahre alt sind.';
+        break;
+      case 2:
+        tmp='Als Kind gelten Personen im Alter zwischen 4 und 14 Jahren.';
+        break;
+      case 3:
+        tmp='Als Kleinkind gelten Personen im Alter zwischen 0 und 3 Jahren.';
+        break;
+      case 4:
+        tmp='Als ermäßigte Personen gelten Schüler, Auszubildende, Vollzeitstudierende und Menschen ab einem Grad der Behinderung von 80.';
+        break;
+      default:
+        this.tt_message='';
+        break;
+    }
+    
+    if(this.tt_message===tmp){
+      this.tt_message='';
+    }
+    else{
+      this.tt_message=tmp;
+    }
+
   }
 
   public specialPrice(event: EventModel, percent: number):String{

@@ -18,7 +18,7 @@ export class EventSystemsComponent implements OnInit {
   public tmp_cost='';
   public old_cost='';
   // Rabatt
-  public amount = [1, 2, 3, 4, 5];
+  public amount=[0,0,0,0,0];
   public discount_code = '';
   public hidden = true;
   public discount_message = '&nbsp';
@@ -37,7 +37,7 @@ export class EventSystemsComponent implements OnInit {
   public swp_error = false;
   public finished_loading = false;
 
-  constructor(private route: ActivatedRoute, public detailsService: DetailsService, private paymentService: PaymentService, private router: Router) { }
+  constructor(private route: ActivatedRoute, public detailsService: DetailsService, private paymentService: PaymentService, private router: Router) {}
 
   public ngOnInit(): void {
     this.route.url.subscribe(urlSegments => this.active = urlSegments[urlSegments.length - 1].path);
@@ -64,30 +64,7 @@ export class EventSystemsComponent implements OnInit {
       }
     });
 
-    // Testing voucher -------------------------------------------------------------------------------
-    // Parameters: discount_code, eventID, num_adult, num_senior, num_child, num_infant, num_reduced
-
-    // testVoucher1 will throw an error because it's not valid
-    /*
-    const testVoucher1 = this.paymentService.verifyVoucher('wrongCode', 2, 1, 0, 0, 0, 0).subscribe(response => {
-      console.log('Test voucher 1: ');
-      console.log(response);
-    }, error => {
-      console.log('Test voucher 1 error: '); 
-      console.error(error);
-    });
-    */
-    // testVoucher2 should work because 'sale' is a valid voucher
-    const testVoucher2 = this.paymentService.verifyVoucher('sale', 2, 1, 0, 0, 0, 0).subscribe(response => {
-      console.log('Test voucher 2: ');
-      console.log(response);
-      console.log('New price: ' + JSON.parse(JSON.stringify(response)).new_price);
-    }, error => {
-      console.log('Test voucher 2 error: ');
-      console.error(error);
-    });
-    // End of testing voucher -------------------------------------------------------------------------------
-
+    
   }
 
   public tryToPay(): void {
@@ -243,5 +220,18 @@ export class EventSystemsComponent implements OnInit {
     const cost = (this.amount[0]*Number(this.specialPrice(event,0))+this.amount[1]*Number(this.specialPrice(event,0.1))+this.amount[2]*Number(this.specialPrice(event,0.2))+this.amount[3]*Number(this.specialPrice(event,0.3))+this.amount[4]*Number(this.specialPrice(event,0.15))).toFixed(2);
     return cost;
   }
+
+  /**
+   * Übernimmt theoretisch Ticket anzahl, sorgt aber für loop
+   * @param event 
+   */
+  /*public goToSelection(event: EventModel): void {
+      console.log(this.amount);
+      const amountString = JSON.stringify(this.amount);
+      this.router.navigate(['events', event.id, 'payment'], {
+        queryParams: { amount: amountString }
+      });
+  }*/
+
 
 }

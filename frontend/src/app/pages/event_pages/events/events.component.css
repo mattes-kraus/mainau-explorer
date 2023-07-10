@@ -218,3 +218,23 @@ mat-chip mat-icon {
     font-size: 16px;
     /* Weitere Styles für den Text */
 }
+
+.filter-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--mainau-beige);
+    border: none;
+    cursor: pointer;
+    justify-self: right;
+    margin-right: 20px;
+    align-self: center;
+  }
+  
+  .filter-icon {
+    color: black;
+    font-size: 24px;
+  }
