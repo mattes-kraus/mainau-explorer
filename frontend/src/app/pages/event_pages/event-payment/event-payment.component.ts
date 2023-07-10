@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DetailsService, EventModel, EventError } from 'src/app/services/details.service';
+import { PaymentService } from 'src/app/services/payment.service';
 
 @Component({
   templateUrl: './event-payment.component.html',
@@ -13,7 +14,7 @@ export class EventPaymentComponent implements OnInit {
   public message ='&nbsp';
   public tt_message='';
 
-  constructor(private route: ActivatedRoute, public detailsService: DetailsService, private router: Router) { }
+  constructor(private payment:PaymentService, private route: ActivatedRoute, public detailsService: DetailsService, private router: Router) { }
 
   public ngOnInit(): void {
     this.route.params.subscribe(params => {
@@ -38,6 +39,10 @@ export class EventPaymentComponent implements OnInit {
         console.error(err);
       }
     });
+
+    if(this.payment.amount!==this.amount){
+      this.amount=this.payment.amount;
+    }
     
   }
 
@@ -83,11 +88,13 @@ export class EventPaymentComponent implements OnInit {
   public subtract(id: number):void{
     this.amount[id]-=1;
     this.ticketAmount();
+    this.payment.amount=this.amount;
   }
 
   public add(id: number):void{
     this.amount[id]+=1;
     this.ticketAmount();
+    this.payment.amount=this.amount;
   }
 
   public ticketAmount():boolean{

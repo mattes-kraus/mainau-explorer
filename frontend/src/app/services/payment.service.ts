@@ -19,6 +19,8 @@ export class PaymentService {
   public wrong_password = '';
   // wrong swpsafe
   public wrong_code = '';
+  // ticket-amount
+  public amount=[1,0,0,0,0];
 
   constructor(private http: HttpClient) { }
 
