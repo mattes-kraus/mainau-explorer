@@ -9,6 +9,22 @@ td {
     vertical-align: middle;
     text-align: center;
 }
+.mat-icon{
+align-self: center;
+align-items: center;
+text-align: center;
+}
+
+.tooltip {
+    position:relative;
+    top: 0%;
+    left: 0;
+    background-color: #f1f1f1;
+    padding: 8px;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    display: block;
+  }
 
 table {
     border-collapse: collapse;
@@ -62,6 +78,7 @@ table {
     margin: 0% 0% 1% 50%;
     object-fit: cover;
     border-style: solid;
+    
 }
 
 .minibutton {
@@ -80,6 +97,7 @@ table {
 }
 
 .minibutton:disabled{
-    background-color:#0c45227a
+    background-color:#0c45227a;
+    text-align: center;
 }
 

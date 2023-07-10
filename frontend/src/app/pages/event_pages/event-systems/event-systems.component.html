@@ -1,7 +1,7 @@
 <app-loading-wheel [general]="true" *ngIf="!finished_loading"></app-loading-wheel>
 
 <div class="page-container" *ngIf="finished_loading">
-    <app-back-button></app-back-button>
+    <app-back-button><!--(click)="goToSelection(this.event)"--></app-back-button>
     <h1 [innerHTML]="detailsService.filterTitle(this.event.title)"> </h1>
     <div class="provider">
         <img src="/assets/payment/{{ active }}.png" />
