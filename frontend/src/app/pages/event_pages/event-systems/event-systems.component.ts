@@ -197,7 +197,7 @@ export class EventSystemsComponent implements OnInit {
     this.paymentService.verifyVoucher(this.discount_code, this.event.id, this.amount[0], this.amount[1], this.amount[2], this.amount[3], this.amount[4]).subscribe(response => {
       this.hidden=false;
       this.discount_message = '&nbsp';
-      this.cost=JSON.parse(JSON.stringify(response)).new_price;
+      this.cost=JSON.parse(JSON.stringify(response)).new_price.toFixed(2);
     }, error => {
       this.discount_message='Bitte geben sie einen gültigen Rabattcode ein.';
     });
