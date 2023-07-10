@@ -106,3 +106,20 @@ table {
     text-align: center;
 }
 
+.remove_circle {
+    text-align: left; 
+    padding-top: 7px; 
+    padding-right: 10px;
+}
+
+.add_circle {
+    text-align: left; 
+    padding-top: 7px; 
+    padding-right: 10px;
+}
+
+.amount {
+    font-weight: 550; 
+    text-align: center; 
+    padding-left: 7px;
+}

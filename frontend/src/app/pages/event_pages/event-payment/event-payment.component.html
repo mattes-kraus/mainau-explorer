@@ -16,26 +16,16 @@
                 
                 <div class="border">
                     <colgroup>
-                        <col width="5%">
-                        <col width="5%">
-                        <col width="5%">
-                        <col width="5%">
-                        <col width="5%">
-                        <col width="5%">
-                        <col width="5%">
-                        <col width="5%">
-                        <col width="5%">
-                        <col width="5%">
-                        <col width="5%">
-                        <col width="5%">
-                        <col width="5%">
-                        <col width="5%">
-                        <col width="5%">
-                        <col width="5%">
-                        <col width="5%">
-                        <col width="5%">
-                        <col width="5%">
-                        <col width="5%">
+                        <col width="5%"><col width="5%">
+                        <col width="5%"><col width="5%">
+                        <col width="5%"><col width="5%">
+                        <col width="5%"><col width="5%">
+                        <col width="5%"><col width="5%">
+                        <col width="5%"><col width="5%">
+                        <col width="5%"><col width="5%">
+                        <col width="5%"><col width="5%">
+                        <col width="5%"><col width="5%">
+                        <col width="5%"><col width="5%">
                     </colgroup>
                     <table class="profile" style="width:100%">
                         <thead class="bottomLine">
@@ -45,17 +35,16 @@
                         </thead>
                         <tbody class="bottomLine">
                         <tr>
-                            <td colspan=2><button class="minibutton" (click)="subtract(0)" [disabled]="this.amount[0]==0" ><mat-icon>remove_circle</mat-icon></button></td>
-                            <td colspan=2 style="font-weight: 550">
+                            <td colspan=2 class="remove_circle"><button class="minibutton" (click)="subtract(0)" [disabled]="this.amount[0]==0" ><mat-icon>remove_circle</mat-icon></button></td>
+                            <td colspan=2 class="amount">
                                 
                                 <span [innerHTML]="this.amount[0]"></span>
                                 
                             </td>
-                            <td colspan=2><button class="minibutton" (click)="add(0)" [disabled]="this.amount[0]==99"><mat-icon>add_circle</mat-icon></button></td>
-                            <td colspan=10 class="table-text">
-                                Erwachsen
-                                <mat-icon (click)="tooltip(0)" >info</mat-icon>
-                            </td>
+                            <td colspan=2 class="add_circle"><button class="minibutton" (click)="add(0)" [disabled]="this.amount[0]==99"><mat-icon>add_circle</mat-icon></button></td>
+                            <td colspan=8 class="table-text">Erwachsen</td>
+                            <td colspan=2><mat-icon (click)="tooltip(0)" >info</mat-icon></td>
+                                                
                             <td colspan=4 style="font-weight: 550; text-align: right" [innerHTML]="specialPrice(this.event,0.0)+ '€'"></td>
                         </tr>
                         <tr>
@@ -64,17 +53,17 @@
                             </td>
                         </tr>
                         <tr>
-                            <td colspan=2><button class="minibutton" (click)="subtract(1)" [disabled]="this.amount[1]==0" ><mat-icon>remove_circle</mat-icon></button></td>
-                            <td colspan=2 style="font-weight: 550">
+                            <td colspan=2 class="remove_circle"><button class="minibutton" (click)="subtract(1)" [disabled]="this.amount[1]==0" ><mat-icon>remove_circle</mat-icon></button></td>
+                            <td colspan=2 class="amount" style="font-weight: 550">
+                                
                                
                                 <span [innerHTML]="this.amount[1]"></span>
                                 
                             </td>
-                            <td colspan=2><button class="minibutton" (click)="add(1)" [disabled]="this.amount[1]==99"><mat-icon>add_circle</mat-icon></button></td>
-                            <td colspan=10 class="table-text">
-                                Senioren
-                                <mat-icon (click)="tooltip(1)" >info</mat-icon>
-                            </td>
+                            <td colspan=2 class="add_circle"><button class="minibutton" (click)="add(1)" [disabled]="this.amount[1]==99"><mat-icon>add_circle</mat-icon></button></td>
+                            <td colspan=8 class="table-text">Senioren</td>
+                            <td colspan=2><mat-icon (click)="tooltip(1)" >info</mat-icon></td>
+                            
                             <td colspan=4 style="font-weight: 550; text-align: right" [innerHTML]="specialPrice(this.event,0.1)+ '€'"></td>
                         </tr>
                         <tr>
@@ -83,16 +72,15 @@
                             </td>
                         </tr>
                         <tr>
-                            <td colspan=2> <button class="minibutton" (click)="subtract(2)" [disabled]="this.amount[2]==0" ><mat-icon>remove_circle</mat-icon></button></td>
-                            <td colspan=2 style="font-weight: 550">
+                            <td colspan=2 class="remove_circle"> <button class="minibutton" (click)="subtract(2)" [disabled]="this.amount[2]==0" ><mat-icon>remove_circle</mat-icon></button></td>
+                            <td colspan=2 class="amount" style="font-weight: 550">
                                 <span [innerHTML]="this.amount[2]"></span>
                                 
                             </td>
-                            <td colspan=2><button class="minibutton" (click)="add(2)" [disabled]="this.amount[2]==99"><mat-icon>add_circle</mat-icon></button></td>
-                            <td colspan=10 class="table-text">
-                                Kinder
-                                <mat-icon (click)="tooltip(2)" >info</mat-icon>
-                            </td>
+                            <td colspan=2 class="add_circle"><button class="minibutton" (click)="add(2)" [disabled]="this.amount[2]==99"><mat-icon>add_circle</mat-icon></button></td>
+                            <td colspan=8 class="table-text">Kinder</td>
+                            <td colspan=2><mat-icon (click)="tooltip(2)" >info</mat-icon></td>
+                            
                             <td colspan=4 style="font-weight: 550; text-align: right" [innerHTML]="specialPrice(this.event,0.2)+ '€' "></td>
                         </tr>
                         <tr>
@@ -101,16 +89,15 @@
                             </td>
                         </tr>
                         <tr>
-                            <td colspan=2><button class="minibutton" (click)="subtract(3)" [disabled]="this.amount[3]==0" ><mat-icon>remove_circle</mat-icon></button></td>
-                            <td colspan=2 style="font-weight: 550">
+                            <td colspan=2 class="remove_circle"><button class="minibutton" (click)="subtract(3)" [disabled]="this.amount[3]==0" ><mat-icon>remove_circle</mat-icon></button></td>
+                            <td colspan=2 class="amount" style="font-weight: 550">
                                 <span [innerHTML]="this.amount[3]"></span>
                                 
                             </td>
-                            <td colspan=2><button class="minibutton" (click)="add(3)" [disabled]="this.amount[3]==99"><mat-icon>add_circle</mat-icon></button></td>
-                            <td colspan=10 class="table-text">
-                                Kleinkinder
-                                <mat-icon (click)="tooltip(3)" >info</mat-icon>
-                            </td>
+                            <td colspan=2 class="add_circle"><button class="minibutton" (click)="add(3)" [disabled]="this.amount[3]==99"><mat-icon>add_circle</mat-icon></button></td>
+                            <td colspan=8 class="table-text">Kleinkinder</td>
+                            <td colspan=2><mat-icon (click)="tooltip(3)" >info</mat-icon></td>
+                            
                             
                             <td colspan=4 style="font-weight: 550; text-align: right" [innerHTML]="specialPrice(this.event,0.3)+ '€'"></td>
                         </tr>
@@ -120,16 +107,15 @@
                             </td>
                         </tr>
                         <tr>
-                            <td colspan=2 style="font-weight: 550"><button class="minibutton" (click)="subtract(4)" [disabled]="this.amount[4]==0" ><mat-icon>remove_circle</mat-icon></button></td>
-                            <td colspan=2 style="font-weight: 550">
+                            <td colspan=2 class="remove_circle" style="font-weight: 550"><button class="minibutton" (click)="subtract(4)" [disabled]="this.amount[4]==0" ><mat-icon>remove_circle</mat-icon></button></td>
+                            <td colspan=2 class="amount" style="font-weight: 550">
                                 <span [innerHTML]="this.amount[4]"></span>
                             </td>
-                            <td colspan=2 style="font-weight: 550"><button class="minibutton" (click)="add(4)" [disabled]="this.amount[4]==99"><mat-icon>add_circle</mat-icon></button></td>
-                            <td colspan=10 class="table-text">
-                                Ermäßigt
-                                <mat-icon (click)="tooltip(4)" >info</mat-icon>
-                            </td>
-                            
+                            <td colspan=2 class="add_circle" style="font-weight: 550"><button class="minibutton" (click)="add(4)" [disabled]="this.amount[4]==99"><mat-icon>add_circle</mat-icon></button></td>
+                            <td colspan=8 class="table-text">Ermäßigt</td>
+                                
+                            <td colspan=2><mat-icon (click)="tooltip(4)" >info</mat-icon></td>
+
                             <td colspan=4 style="font-weight: 550; text-align: right" [innerHTML]="specialPrice(this.event,0.15) + '€'"></td>
                         </tr>
                         <tr>
