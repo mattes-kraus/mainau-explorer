@@ -73,7 +73,7 @@ export class EventSystemsComponent implements OnInit {
       console.log('Test voucher 1: ');
       console.log(response);
     }, error => {
-      console.log('Test voucher 1 error: ');
+      console.log('Test voucher 1 error: '); 
       console.error(error);
     });
     */
