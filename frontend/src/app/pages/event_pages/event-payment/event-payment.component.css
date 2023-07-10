@@ -15,6 +15,11 @@ align-items: center;
 text-align: center;
 }
 
+.mat-icon :disabled{
+    background-color:#0c45227a;
+    text-align: center;
+}
+
 .tooltip {
     position:relative;
     top: 0%;
@@ -82,12 +87,12 @@ table {
 }
 
 .minibutton {
-    background-color: #0c4522d4;
+    background-color:var(--mainau-beige);
     height: 20px;
     line-height: 20px;  
     width: 20px;
     border: none;
-    color: var(--mainau-beige);
+    color:  #0c4522d4;
     text-align: center;
     text-decoration: none;
     display: inline-block;
@@ -97,7 +102,7 @@ table {
 }
 
 .minibutton:disabled{
-    background-color:#0c45227a;
+    color:#0c45227a;
     text-align: center;
 }
 
