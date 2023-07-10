@@ -3,5 +3,6 @@
     <span *ngIf="event">{{ detailsService.formatDateRange(this.event.start_date, this.event.end_date) }}</span>
 
     <img src="/assets/icons/price_light.png">
-    <span *ngIf="event">{{ this.event.price + '€'}}</span>
+    <span *ngIf="event">{{ this.event.price + '€'}} <mat-icon (click)="tooltip()">info</mat-icon> </span>
+    <span class="tooltip" *ngIf="this.tt_message" > &nbsp;Der genannte Preis bezieht sich nur auf <br>&nbsp;Erwachsene. Senioren erhalten beim <br>&nbsp;Preis eine Reduzierung von etwa 10%. <br>&nbsp;Kinder erhalten beim Preis eine <br>&nbsp;Reduzierung von etwa 20%. Kleinkinder <br>&nbsp;erhalten eine Reduzierung von etwa 30%. <br>&nbsp;Ermäßigte Personen erhalten eine <br>&nbsp;Reduzierung von etwa 15%.</span>
 </div>

@@ -10,3 +10,18 @@
     margin-right: 10px;
     margin-left: 20px;
 }
+
+.tooltip {
+    align-self:center;
+    align-items: center;
+    align-content: center;
+    position:relative;
+    top: 0%;
+    padding-right: 350px;
+    background-color: #f1f1f1;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    display: block;
+    color: var(--mainau-green);
+    white-space:nowrap;
+  }
