@@ -1,12 +1,17 @@
 <br><br>
 <div class="flexcontainer">
 <div id="filter">
-    <span>Preisspanne</span>
-    <mat-slider id="slider" [disableRipple]="true" step="0.5" [min]="this.min_price" [max]="this.max_price"
-        [discrete]="true" [displayWith]="formatPrice">
-        <input matSliderStartThumb (valueChange)="selected_min_price = formatPrice($event); this.valueChanged()">
-        <input matSliderEndThumb (valueChange)="selected_max_price = formatPrice($event); this.valueChanged()">
-    </mat-slider>
+    <!-- <span style="color:black; font-size: 16px;">Preisspanne</span> -->
+    <div>
+        <span  style="color: black; font-size: 16px; margin-right: 5px">{{this.min_price}}€  </span>
+        <mat-slider id="slider" [disableRipple]="true" step="0.5" [min]="this.min_price" [max]="this.max_price"
+            [discrete]="true" [displayWith]="formatPrice">
+            <input matSliderStartThumb (valueChange)="selected_min_price = formatPrice($event); this.valueChanged()">
+            <input matSliderEndThumb (valueChange)="selected_max_price = formatPrice($event); this.valueChanged()">
+        </mat-slider>
+        <span  style="color: black; font-size: 16px; margin-left: 5px;">{{this.max_price}}€</span>
+    </div>
+    
 </div>
 
 <div id="date">
