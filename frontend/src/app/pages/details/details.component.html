@@ -59,7 +59,8 @@
                                 (input)="remainingCharacters()" (keyup.enter)="postComment()"></app-user-input>
                         <button class="btn accent post_btn" mat-flat-button color="accent"
                                 (click)="postComment()">Teilen</button>
-                        {{ this.remainingCharacters() }} Zeichen übrig
+                        <span *ngIf="this.remainingCharacters() >= 0">{{ this.remainingCharacters() }} Zeichen übrig</span>
+                        <span style="color:red;" *ngIf="this.remainingCharacters() < 0">{{ this.remainingCharacters() }} Zeichen übrig</span><br>
                         <mat-slide-toggle [disableRipple]="true" [checked]="false" (change)="onToggleChange($event)"
                                 id="anonym_toggle" style="margin-left: 0px;">Anonym</mat-slide-toggle>
                 </div>

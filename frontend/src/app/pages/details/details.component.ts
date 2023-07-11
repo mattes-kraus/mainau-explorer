@@ -183,7 +183,7 @@ export class DetailsComponent implements OnInit {
 
   // Hier evtl Schimpfwörter invalide machen etc
   public isValid(comment: string): boolean {
-    return comment !== '' /*&& comment.length <= this.maxCommentLength*/;  // [TODO] display remaining characters
+    return comment !== '' && comment.length <= this.maxCommentLength;  // [TODO] display remaining characters
   }
 
   public onToggleChange(value: MatSlideToggleChange): void {
