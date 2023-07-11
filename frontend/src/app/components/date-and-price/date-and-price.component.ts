@@ -8,10 +8,15 @@ import { DetailsService, EventError } from 'src/app/services/details.service';
 })
 
 export class DateAndPriceComponent {
+  public tt_message=false;
 
   @Input()
   event = EventError;
 
   constructor(public detailsService: DetailsService) { }
+
+  public tooltip():void{
+    this.tt_message=!this.tt_message;
+  }
 
 }
