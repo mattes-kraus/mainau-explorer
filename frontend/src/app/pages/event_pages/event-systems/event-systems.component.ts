@@ -199,7 +199,7 @@ export class EventSystemsComponent implements OnInit {
       this.hidden=false;
       this.discount_message = '&nbsp';
       this.cost=JSON.parse(JSON.stringify(response)).new_price.toFixed(2);
-      this.discount_cost=((Number(JSON.parse(JSON.stringify(response)).old_price.toFixed(2))-Number(this.cost))*-1).toFixed(2);
+      this.discount_cost=JSON.parse(JSON.stringify(response)).discount.toFixed(2);
     }, error => {
       this.discount_message='Bitte geben sie einen gültigen Rabattcode ein.';
     });
