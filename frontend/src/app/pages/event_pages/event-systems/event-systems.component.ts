@@ -15,7 +15,7 @@ export class EventSystemsComponent implements OnInit {
   public message = 'Alle Felder müssen ausgefüllt sein.';
   private error_message = '';
   public cost='';
-  public tmp_cost='';
+  public discount_cost='';
   public old_cost='';
   // Rabatt
   public amount=[0,0,0,0,0];
@@ -199,6 +199,7 @@ export class EventSystemsComponent implements OnInit {
       this.hidden=false;
       this.discount_message = '&nbsp';
       this.cost=JSON.parse(JSON.stringify(response)).new_price.toFixed(2);
+      this.discount_cost=((Number(JSON.parse(JSON.stringify(response)).old_price.toFixed(2))-Number(this.cost))*-1).toFixed(2);
     }, error => {
       this.discount_message='Bitte geben sie einen gültigen Rabattcode ein.';
     });
