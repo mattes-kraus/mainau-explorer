@@ -55,12 +55,15 @@
                 <hr style="margin-top: 30px;">
                 Kommentare
                 <div class="comment-section">
-                        <app-user-input [placeholder]="'Kommentar hinzufügen'" [(text)]="this.comment"
-                                (input)="remainingCharacters()" (keyup.enter)="postComment()"></app-user-input>
+                        <textarea class="comment-box" [(ngModel)]="this.comment" [placeholder]="'Kommentar hinzufügen'"
+                                (input)="remainingCharacters()" (keyup.enter)="postComment()" name="text" cols="42"
+                                rows="5"></textarea>
                         <button class="btn accent post_btn" mat-flat-button color="accent"
                                 (click)="postComment()">Teilen</button>
-                        <span *ngIf="this.remainingCharacters() >= 0">{{ this.remainingCharacters() }} Zeichen übrig</span>
-                        <span style="color:red;" *ngIf="this.remainingCharacters() < 0">{{ -this.remainingCharacters() }} Zeichen zu viel</span><br>
+                        <span *ngIf="this.remainingCharacters() >= 0">{{ this.remainingCharacters() }} Zeichen
+                                übrig</span>
+                        <span style="color:red;" *ngIf="this.remainingCharacters() < 0">{{ -this.remainingCharacters()
+                                }} Zeichen zu viel</span><br>
                         <mat-slide-toggle [disableRipple]="true" [checked]="false" (change)="onToggleChange($event)"
                                 id="anonym_toggle" style="margin-left: 0px;">Anonym</mat-slide-toggle>
                 </div>

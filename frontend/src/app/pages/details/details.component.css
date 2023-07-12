@@ -52,3 +52,13 @@ h1 {
 .post_btn {
     float: right;
 }
+
+.comment-box {
+    font-size: x-large; 
+    font: message-box;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    background: rgba(247, 236, 213, 0.7);
+    color: var(--background);
+}
