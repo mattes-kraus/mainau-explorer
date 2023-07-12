@@ -51,6 +51,8 @@ h1 {
 
 .post_btn {
     float: right;
+    margin-right: auto;
+    display: block;
 }
 
 .comment-box {
