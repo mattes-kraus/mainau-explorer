@@ -1,10 +1,16 @@
+<app-loading-wheel [general]="true" *ngIf="!finished_loading"></app-loading-wheel>
+
 <div class="page-container" *ngIf="finished_loading">
+    <app-back-button></app-back-button>
+
     <h1>Kommentare</h1>
 
     <div class="scrollable-container">
 
-        <div class="center">
-            <i>Hier werden alle Kommentare stehen</i>
+        <div class="comment-container" *ngFor="let item of comments">
+            <span class="username">{{ this.getUserName(item)}}</span>
+            <span class="date">{{ item.date.toLocaleString() }}</span><br>
+            <span class="comment" [innerHTML]="item['comment']"></span>
         </div>
 
     </div>
