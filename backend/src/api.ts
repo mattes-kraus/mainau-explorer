@@ -295,8 +295,9 @@ export class ApiController {
     try {
       const db = new MyDatabase();
       const name = request.body.name;
+      const id = request.body.id;
 
-      const locationinfos = await db.getLocationinfos(name);
+      const locationinfos = (name === '' ? await db.getLocationinfosById(id) : await db.getLocationinfos(name));
       if (locationinfos !== null) {
         response.status(200);
         response.send(locationinfos);
@@ -742,7 +743,7 @@ export class ApiController {
       const event_location_id = request.body.event_location_id;
 
       if (await db.validateSessionID(email, s_id)) {
-        const data_list = (want_comment ? await db.getComments(is_event, event_location_id) : await db.getBewertungen(is_event, event_location_id));
+        const data_list = (want_comment ? await db.getCommentbyId(is_event, event_location_id) : await db.getBewertungen(is_event, event_location_id));
         if (data_list !== null) {
           response.status(200);
           response.send(data_list);

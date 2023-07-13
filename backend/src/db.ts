@@ -2,10 +2,11 @@
  * Hier wollen wir später alle Datenbank-Requests abhandeln
  */
 
-import { DataTypes, Sequelize, Op, ModelCtor } from 'sequelize';
+import { DataTypes, Sequelize, Op, ModelCtor, where } from 'sequelize';
 import { Request, Response } from 'express';
 import { SessionToken } from './session';
 import bcrypt from 'bcrypt';
+import { Where } from 'sequelize/types/utils';
 
 export class MyDatabase {
     sequelize: Sequelize;
@@ -404,7 +405,7 @@ export class MyDatabase {
         this.initDb();
     }
 
-    public async getComments(is_event: boolean, event_location_id: number): Promise<any> {
+    public async getCommentbyId(is_event: boolean, event_location_id: number): Promise<any> {
         try {
             const comments = await this.Comments.findAll({
                 where: {
@@ -457,6 +458,15 @@ export class MyDatabase {
             console.error('Anfrage an die DB fehlgeschlagen:', error);
         }
     }
+    
+    public getcommentsByEmail = async (req: Request, res: Response): Promise<void> => {
+        try {
+            const comments = await this.Comments.findAll({where: {email: req.cookies.email}});
+            res.send(comments);
+        } catch (error) {
+            console.error('db konnte nicht erreicht werden:', error);
+        }
+    };
 
     public async insertBewertung(email: string, stars: number, is_event: boolean, event_location_id: number, anonym: boolean): Promise<boolean> {
         if (!email) {
@@ -816,6 +826,16 @@ export class MyDatabase {
     public async getLocationinfos(name: string): Promise<JSON> {
         try {
             const location = await this.Location.findByPk(name);
+            return location.toJSON();
+        } catch (error) {
+            console.log(error);
+            return null;
+        }
+    }
+
+    public async getLocationinfosById(id: number): Promise<JSON> {
+        try {
+            const location = await this.Location.findOne({where : {id: id}});
             return location.toJSON();
         } catch (error) {
             console.log(error);
