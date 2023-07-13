@@ -1,15 +1,16 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { DetailsService, EventError, LocationError } from 'src/app/services/details.service';
-import { firstValueFrom} from 'rxjs';
+import { firstValueFrom } from 'rxjs';
 import { NgxStarsComponent } from 'ngx-stars';
 import { MatDialog } from '@angular/material/dialog';
 import { RatingModel } from 'src/app/models/rating';
 import { RatingDialogComponent } from 'src/app/components/rating-dialog/rating-dialog.component';
 import { ProfileService, UserModel, UserError } from 'src/app/services/profile.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import {MatSlideToggleChange} from '@angular/material/slide-toggle';
+import { MatSlideToggleChange } from '@angular/material/slide-toggle';
+import { CommentModel } from 'src/app/models/comment';
 
 @Component({
   selector: 'app-details',
@@ -38,9 +39,15 @@ export class DetailsComponent implements OnInit {
   public profile_info = UserError;
   public anonymCheck = false;
   public maxCommentLength = 300;
+  public comments?: CommentModel[] = [];
+  public comment1?: CommentModel;
+  public comment2?: CommentModel;
+  public firstCommentExists = false;
+  public secondCommentExists = false;
+  public moreCommentsExist = false;
 
   constructor(private route: ActivatedRoute, public detailsService: DetailsService, public profileService: ProfileService, private sanitizer: DomSanitizer,
-    public dialog: MatDialog, public snackBar: MatSnackBar) { }
+    public dialog: MatDialog, public snackBar: MatSnackBar, public router: Router) { }
 
   /**
    * Here we use the parameter we recieve to determine if it is an event or location
@@ -67,7 +74,7 @@ export class DetailsComponent implements OnInit {
         this.location.name = loc.name.replace(/_/g, ' ').replace(/'/g, '&quot;');
       });
 
-    this.location = await firstValueFrom(this.detailsService.getLocationInfo(this.location.name));
+    this.location = await firstValueFrom(this.detailsService.getLocationInfo(this.location.name, -1));
 
     this.detailsService.getRating(this.is_event, (this.is_event ? this.event.id : this.location.id), false).subscribe((serverRatingList) => {
       // initialize rating list containing all ratings
@@ -80,6 +87,8 @@ export class DetailsComponent implements OnInit {
         this.starsInputComponent.setRating(this.myRating);
       });
     });
+
+    this.loadFirstComments();
 
     this.finished_loading = true;
 
@@ -168,9 +177,12 @@ export class DetailsComponent implements OnInit {
       }
       // inreplyto is null, because this comment is not a reply to another comment
       this.detailsService.postComment(this.profile_info.email, this.comment, this.is_event, this.is_event ? this.event.id : this.location.id, this.anonymCheck, null, true).subscribe({
-        next: () => {this.comment = ''; 
-        console.log('comment posted successfully');
-        this.snackBar.open('Dein Kommentar wurde erfolgreich geteilt!', undefined, { verticalPosition: 'top', duration: 3000 });},
+        next: () => {
+          this.comment = '';
+          console.log('comment posted successfully');
+          this.snackBar.open('Dein Kommentar wurde erfolgreich geteilt!', undefined, { verticalPosition: 'top', duration: 3000 });
+          this.loadFirstComments(); // Comments should be refreshed
+        },
         error: (err) => {
           console.log(err);
         }
@@ -192,6 +204,44 @@ export class DetailsComponent implements OnInit {
 
   public remainingCharacters(): number {
     return this.maxCommentLength - this.comment.length;
+  }
+
+  public loadFirstComments(): void {
+    this.detailsService.getComment(this.is_event, (this.is_event ? this.event.id : this.location.id), true).subscribe((serverComments) => {
+      this.comments = serverComments;
+      this.comments.sort((a, b) => a.date < b.date ? 1 : (a.date > b.date ? -1 : 0));
+      if (this.comments) {
+        if (this.comments.length > 0) {
+          this.firstCommentExists = true;
+          this.comment1 = this.comments[0];
+          this.comment1.date = new Date(this.comment1.date);
+        }
+        if (this.comments.length > 1) {
+          this.secondCommentExists = true;
+          this.comment2 = this.comments[1];
+          this.comment2.date = new Date(this.comment2.date);
+        }
+        if (this.comments.length > 2) {
+          this.moreCommentsExist = true;
+        }
+      }
+    });
+  }
+
+  public getUserName(comment: CommentModel | undefined): string {
+    if (comment) {
+      if (comment.anonym) {
+        return 'Anonym';
+      } else {
+        // [TODO] get user info and return name
+        return comment.email;
+      }
+    }
+    return 'error';
+  }
+
+  public goToComments(): void {
+    this.router.navigate([(this.is_event ? 'events' : 'map'), (this.is_event ? this.event.id : this.location.name), 'comments']);
   }
 
 

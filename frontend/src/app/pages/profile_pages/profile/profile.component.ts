@@ -1,32 +1,35 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { Router } from '@angular/router';
-import { LoginService } from 'src/app/services/login.service';
-import { ProfileService, UserError } from 'src/app/services/profile.service';
+import { CommentModel } from 'src/app/models/comment';
+import { LoginService, UserModel } from 'src/app/services/login.service';
+import { UserError } from 'src/app/services/profile.service';
 
 @Component({
+  selector: 'app-profile-component',
   templateUrl: './profile.component.html',
   styleUrls: ['./profile.component.css']
 })
-export class ProfileComponent implements OnInit {
-  public profile_info = UserError;
+export class ProfileComponent implements OnChanges {
+  
+  @Input() user_info!: UserModel;
+  @Input() comments: CommentModel[] = [];
+  @Output() user_infoChange = new EventEmitter<UserModel>();
+
   public censoredPw = '•'.repeat(8);
   public finished_loading = false;
 
-  constructor(private router: Router, private loginService: LoginService, private profileService: ProfileService) { }
+  constructor(private router: Router, private loginService: LoginService) { }
 
-  public async ngOnInit(): Promise<void> {
-    try {
-      await this.profileService.addProfileInfo();
-      this.profile_info = this.profileService.profile_info;
-    } catch (error) {
-      console.error('Error retrieving profile information:', error);
-    }
-    this.finished_loading = true;
-  }
-
-  public logout(): void {
-    this.loginService.logout().subscribe({
-      next: () => this.router.navigateByUrl('/login')
-    });
-  }
+    ngOnChanges() : void{
+      if ((this.comments && this.comments !== undefined) &&
+      (this.user_info && this.user_info !== undefined)) {
+        this.finished_loading = true;
+      }
+    }   
+    
+    public logout(): void {
+      this.loginService.logout().subscribe({
+        next: () => this.router.navigateByUrl('/login')
+      });
+    } 
 }

@@ -1,9 +1,10 @@
-<app-loading-wheel [general]="true" *ngIf="!finished_loading"></app-loading-wheel>
 
-<div class="page-container" *ngIf="finished_loading">
-    <h1>Profil</h1>
+<div class="page-container">
+    <div style="justify-content: center; align-items: center;">
+        <app-loading-wheel *ngIf="!finished_loading"></app-loading-wheel>
+    </div>
 
-    <div class="scrollable-container center">
+    <div class="scrollable-container center" *ngIf="finished_loading">
 
         <div class="border">
 
@@ -32,7 +33,7 @@
                 </colgroup>
                 <tr class="bottom-line">
                     <td class="highlight" colspan=6>Name</td>
-                    <td colspan=11>{{ profile_info.first_name }} {{ profile_info.last_name }}</td>
+                    <td colspan=11>{{ user_info.first_name }} {{ user_info.last_name }}</td>
                     <td colspan=3>
                         <button class="btn edit" routerLink="name">
                             <mat-icon>edit</mat-icon>
@@ -41,8 +42,8 @@
                 </tr>
                 <tr class="bottom-line">
                     <td class="highlight" colspan=6>Adresse</td>
-                    <td colspan=11>{{ profile_info.street }} {{ profile_info.house_number }}<br>{{
-                        profile_info.postal_number }} {{ profile_info.city }}</td>
+                    <td colspan=11>{{ user_info.street }} {{ user_info.house_number }}<br>{{
+                        user_info.postal_number }} {{ user_info.city }}</td>
                     <td colspan=3>
                         <button class="btn edit" routerLink="address">
                             <mat-icon>edit</mat-icon>
@@ -51,7 +52,7 @@
                 </tr>
                 <tr class="bottom-line">
                     <td class="highlight" colspan=6>Email</td>
-                    <td colspan=14>{{ profile_info.email }}</td>
+                    <td colspan=14>{{ user_info.email }}</td>
                 </tr>
                 <tr>
                     <td class="highlight" colspan=6>Passwort</td>
@@ -66,8 +67,8 @@
 
         </div>
 
+        <!-- abmelden -->
         <button class="btn logout" (click)="logout()">
-
             <div class="btn-layout">
                 <div class="icon">
                     <mat-icon>logout</mat-icon>
@@ -75,6 +76,6 @@
                 <div class="text">Abmelden</div>
             </div>
         </button>
-        <div class="about">Mehr Informationen <a routerLink="/about">über uns</a></div>
+
     </div>
 </div>

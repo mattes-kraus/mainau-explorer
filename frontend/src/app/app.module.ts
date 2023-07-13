@@ -18,6 +18,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatSliderModule } from '@angular/material/slider'; 
 import { MatDatepickerModule } from '@angular/material/datepicker'; 
 import { MatNativeDateModule } from '@angular/material/core';
+import { MatTabsModule } from '@angular/material/tabs'; 
 
 import { RootComponent } from './pages/root/root.component';
 import { LoginComponent } from './pages/login/login.component';
@@ -32,6 +33,7 @@ import { EventPaymentComponent } from './pages/event_pages/event-payment/event-p
 import { EventSystemsComponent } from './pages/event_pages/event-systems/event-systems.component';
 import { EventSuccessComponent } from './pages/event_pages/event-success/event-success.component';
 import { TicketComponent } from './pages/tickets/tickets.component';
+import { CommentsComponent } from './pages/comments/comments.component';
 import { TodoComponent } from './pages/todo/todo.component';
 
 import { NavigationBarComponent } from './components/navigation-bar/navigation-bar.component';
@@ -49,6 +51,9 @@ import { CheckboxInputComponent } from './components/input_components/checkbox-i
 import { LoginService } from './services/login.service';
 import { RatingDialogComponent } from './components/rating-dialog/rating-dialog.component';
 import { FilterBottomsheetComponent } from './pages/event_pages/filter-bottomsheet/filter-bottomsheet.component';
+import { CommentBoxComponent } from './components/comment-box/comment-box.component';
+import { ProfileOverviewComponent } from './pages/profile_pages/profile-overview/profile-overview.component';
+import { MyCommentsComponent } from './pages/profile_pages/my-comments/my-comments.component';
 import { TicketsDetailsComponent } from './pages/tickets-details/tickets-details.component';
 
 /**
@@ -106,16 +111,18 @@ const routes: Routes = [
     { path: 'about', component: AboutComponent },
 
     // Everything else can only be accessed when authenticated
-    { path: 'profile', component: ProfileComponent, canActivate: [loginGuard] },
+    { path: 'profile', component: ProfileOverviewComponent, canActivate: [loginGuard] },
     { path: 'profile/name', component: EditProfileComponent, canActivate: [loginGuard] },
     { path: 'profile/address', component: EditProfileComponent, canActivate: [loginGuard] },
     { path: 'profile/password', component: EditProfileComponent, canActivate: [loginGuard] },
 
     { path: 'map', component: MapComponent, canActivate: [loginGuard] },
     { path: 'map/:name', component: DetailsComponent, canActivate: [loginGuard] },
+    { path: 'map/:name/comments', component: CommentsComponent, canActivate: [loginGuard]},
 
     { path: 'events', component: EventsComponent, canActivate: [loginGuard] },
     { path: 'events/:id', component: DetailsComponent, canActivate: [loginGuard] },
+    { path: 'events/:id/comments', component: CommentsComponent, canActivate: [loginGuard]},
     { path: 'events/:id/payment', component: EventPaymentComponent, canActivate: [loginGuard] },
     { path: 'events/:id/payment/bachelorcard', component: EventSystemsComponent, canActivate: [loginGuard] },
     { path: 'events/:id/payment/hcipal', component: EventSystemsComponent, canActivate: [loginGuard] },
@@ -155,9 +162,13 @@ const routes: Routes = [
         EditProfileComponent,
         EventSystemsComponent,
         DetailsComponent,
+        CommentsComponent,
         CheckboxInputComponent,
         RatingDialogComponent,
         FilterBottomsheetComponent,
+        CommentBoxComponent,
+        ProfileOverviewComponent,
+        MyCommentsComponent,
         TicketsDetailsComponent
     ],
     imports: [
@@ -176,6 +187,7 @@ const routes: Routes = [
         MatSlideToggleModule,
         MatSnackBarModule,
         MatSliderModule,
+        MatTabsModule,
         MatDatepickerModule,
         MatNativeDateModule,
         LeafletModule,
