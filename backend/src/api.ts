@@ -695,7 +695,8 @@ export class ApiController {
               ', "event_id": ' + JSON.parse(JSON.stringify(event)).id +
               ', "title": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).title) + 
               ', "start_date": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).start_date) + 
-              ', "end_date": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).end_date) + 
+              ', "end_date": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).end_date) +
+              ', "id": ' + JSON.parse(JSON.stringify(userOrders[i])).id +  
               ', "num_adult": ' + JSON.parse(JSON.stringify(userOrders[i])).num_adult + 
               ', "num_senior": ' + JSON.parse(JSON.stringify(userOrders[i])).num_senior + 
               ', "num_child": ' + JSON.parse(JSON.stringify(userOrders[i])).num_child + 

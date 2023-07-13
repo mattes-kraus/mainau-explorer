@@ -49,6 +49,7 @@ import { CheckboxInputComponent } from './components/input_components/checkbox-i
 import { LoginService } from './services/login.service';
 import { RatingDialogComponent } from './components/rating-dialog/rating-dialog.component';
 import { FilterBottomsheetComponent } from './pages/event_pages/filter-bottomsheet/filter-bottomsheet.component';
+import { TicketsDetailsComponent } from './pages/tickets-details/tickets-details.component';
 
 /**
  * This Login Guard checks if user is authentificated, if not it tries to get them authenticated
@@ -122,6 +123,7 @@ const routes: Routes = [
     { path: 'events/:id/payment/success', component: EventSuccessComponent, canActivate: [loginGuard] },
 
     { path: 'tickets', component: TicketComponent, canActivate: [loginGuard] },
+    { path: 'tickets/:id', component: TicketsDetailsComponent, canActivate: [loginGuard] },
 
     // This will redirect to map if the user is logged in, else the Login Guard will redirect to login
     { path: '**', redirectTo: '/map' }
@@ -155,7 +157,8 @@ const routes: Routes = [
         DetailsComponent,
         CheckboxInputComponent,
         RatingDialogComponent,
-        FilterBottomsheetComponent
+        FilterBottomsheetComponent,
+        TicketsDetailsComponent
     ],
     imports: [
         RouterModule.forRoot(routes),
