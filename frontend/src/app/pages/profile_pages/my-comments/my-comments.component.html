@@ -7,7 +7,9 @@
     <app-comment-box [comment]="comment" [userInfos]="this.profile_info" (click)="this.goToComments(comment)"></app-comment-box>
 </div>
 
-<span *ngIf="!comments"> Hier werden deine Kommentare stehen!</span>
+<div  class="center"><i [hidden]="firstTwoComments">
+    Hier werden deine Kommentare stehen!
+</i></div>
 
 <div class="show-more" (click)="this.showMore = !this.showMore;" *ngIf="this.comments.length > 2">
     <div *ngIf="!showMore" class="more">
