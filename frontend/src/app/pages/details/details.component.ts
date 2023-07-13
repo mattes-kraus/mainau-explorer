@@ -67,7 +67,7 @@ export class DetailsComponent implements OnInit {
         this.location.name = loc.name.replace(/_/g, ' ').replace(/'/g, '&quot;');
       });
 
-    this.location = await firstValueFrom(this.detailsService.getLocationInfo(this.location.name));
+    this.location = await firstValueFrom(this.detailsService.getLocationInfo(this.location.name, -1));
 
     this.detailsService.getRating(this.is_event, (this.is_event ? this.event.id : this.location.id), false).subscribe((serverRatingList) => {
       // initialize rating list containing all ratings

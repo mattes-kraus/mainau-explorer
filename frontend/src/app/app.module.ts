@@ -18,6 +18,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatSliderModule } from '@angular/material/slider'; 
 import { MatDatepickerModule } from '@angular/material/datepicker'; 
 import { MatNativeDateModule } from '@angular/material/core';
+import { MatTabsModule } from '@angular/material/tabs'; 
 
 import { RootComponent } from './pages/root/root.component';
 import { LoginComponent } from './pages/login/login.component';
@@ -49,6 +50,9 @@ import { CheckboxInputComponent } from './components/input_components/checkbox-i
 import { LoginService } from './services/login.service';
 import { RatingDialogComponent } from './components/rating-dialog/rating-dialog.component';
 import { FilterBottomsheetComponent } from './pages/event_pages/filter-bottomsheet/filter-bottomsheet.component';
+import { CommentBoxComponent } from './components/comment-box/comment-box.component';
+import { ProfileOverviewComponent } from './pages/profile_pages/profile-overview/profile-overview.component';
+import { MyCommentsComponent } from './pages/profile_pages/my-comments/my-comments.component';
 
 /**
  * This Login Guard checks if user is authentificated, if not it tries to get them authenticated
@@ -105,7 +109,7 @@ const routes: Routes = [
     { path: 'about', component: AboutComponent },
 
     // Everything else can only be accessed when authenticated
-    { path: 'profile', component: ProfileComponent, canActivate: [loginGuard] },
+    { path: 'profile', component: ProfileOverviewComponent, canActivate: [loginGuard] },
     { path: 'profile/name', component: EditProfileComponent, canActivate: [loginGuard] },
     { path: 'profile/address', component: EditProfileComponent, canActivate: [loginGuard] },
     { path: 'profile/password', component: EditProfileComponent, canActivate: [loginGuard] },
@@ -155,7 +159,10 @@ const routes: Routes = [
         DetailsComponent,
         CheckboxInputComponent,
         RatingDialogComponent,
-        FilterBottomsheetComponent
+        FilterBottomsheetComponent,
+        CommentBoxComponent,
+        ProfileOverviewComponent,
+        MyCommentsComponent
     ],
     imports: [
         RouterModule.forRoot(routes),
@@ -173,6 +180,7 @@ const routes: Routes = [
         MatSlideToggleModule,
         MatSnackBarModule,
         MatSliderModule,
+        MatTabsModule,
         MatDatepickerModule,
         MatNativeDateModule,
         LeafletModule,

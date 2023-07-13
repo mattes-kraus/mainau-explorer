@@ -1,0 +1,18 @@
+<div class="page-container">
+    
+    <h1>Profil</h1>
+    
+    <mat-tab-group>
+        <mat-tab label="Informationen">  
+            <app-profile-component [comments]="this.comments" [(user_info)]="profile_info"></app-profile-component>
+        </mat-tab>
+        <mat-tab label="Meine Kommentare">
+            <div class="scrollable-container" style="height: 710px;">
+                <app-my-comments [comments]="this.comments" [profile_info]="this.profile_info"></app-my-comments>    
+            </div>
+        </mat-tab>
+    </mat-tab-group>
+
+    <div class="about">Mehr Informationen <a routerLink="/about">über uns</a></div>
+</div>
+  

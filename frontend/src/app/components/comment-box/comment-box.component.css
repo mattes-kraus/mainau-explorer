@@ -1,0 +1,38 @@
+img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-style: solid;
+    border-radius: 10px;
+    margin: 0% 20px 4px 0%;
+}
+
+.header-container {
+    display: flex;
+    color: var(--mainau-green);
+}
+
+.comment-container {
+    border-style: solid;
+    border-radius: 5px;
+    background-color: var(--mainau-beige);
+    margin-bottom: 10px;
+    width: 340.5px;
+}
+
+.title {
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 21px;
+}
+
+.text {
+    color: var(--mainau-green);
+    font-size: 16px;
+    line-height: 21px;
+}
+
+.comment-infos{
+    display: grid;
+    grid-template-columns: 1fr;
+}

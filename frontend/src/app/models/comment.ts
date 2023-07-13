@@ -6,5 +6,5 @@ export type CommentModel = {
     event_location_id: number,
     anonym: boolean,
     inreplyto: number,
-    date: string
+    date: Date
 };
