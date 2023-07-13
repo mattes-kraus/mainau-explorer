@@ -1,6 +1,8 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Router } from '@angular/router';
 import { CommentModel } from 'src/app/models/comment';
 import { UserModel } from 'src/app/models/user';
+import { DetailsService } from 'src/app/services/details.service';
 
 @Component({
   selector: 'app-my-comments',
@@ -9,6 +11,8 @@ import { UserModel } from 'src/app/models/user';
 })
 export class MyCommentsComponent implements OnInit, OnChanges {
   
+  constructor(private route: Router, private detailService: DetailsService) {}
+
   ngOnInit(): void {
     this.firstTwoComments = [];  
   }
@@ -31,5 +35,13 @@ export class MyCommentsComponent implements OnInit, OnChanges {
   public showMore = false;
   public firstTwoComments! : CommentModel[];
   
-  
+  public goToComments(comment: CommentModel): void {
+    if(comment.is_event) {
+      this.route.navigate(['events/' + comment.event_location_id + '/comments']);
+    } else {
+      this.detailService.getLocationInfo('', comment.event_location_id).subscribe((serverInfo) => {
+        this.route.navigate(['map/' + serverInfo.name + '/comments']);
+      });
+    }
+  }
 }

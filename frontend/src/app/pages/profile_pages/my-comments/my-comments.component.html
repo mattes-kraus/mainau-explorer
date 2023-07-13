@@ -1,10 +1,10 @@
 <!-- Geschriebene Kommentare -->
-<div *ngFor="let comment of comments" [hidden]="!showMore">
+<div *ngFor="let comment of comments" [hidden]="!showMore" (click)="this.goToComments(comment)">
     <app-comment-box [comment]="comment" [userInfos]="this.profile_info"></app-comment-box>
 </div>
 
 <div *ngFor="let comment of firstTwoComments" [hidden]="showMore">
-    <app-comment-box [comment]="comment" [userInfos]="this.profile_info"></app-comment-box>
+    <app-comment-box [comment]="comment" [userInfos]="this.profile_info" (click)="this.goToComments(comment)"></app-comment-box>
 </div>
 
 <span *ngIf="!comments"> Hier werden deine Kommentare stehen!</span>
