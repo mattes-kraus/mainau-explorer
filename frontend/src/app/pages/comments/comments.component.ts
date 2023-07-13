@@ -82,7 +82,7 @@ export class CommentsComponent implements OnInit {
           }
         }
         return 'error';
-      }
+    }
 
 
 }
