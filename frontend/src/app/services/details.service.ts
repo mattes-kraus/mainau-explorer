@@ -91,6 +91,10 @@ export class DetailsService {
     return this.http.post<CommentModel>('/api/insertForumData', {email: email, comment: comment, is_event: is_event, event_location_id: event_location_id, anonym: anonym, inreplyto: inreplyto, want_comment: want_comment});
   }
 
+  public getComment(is_event: boolean, event_location_id: number, want_comment: boolean): Observable<CommentModel[]> {
+    return this.http.post<CommentModel[]>('/api/getForumData', {is_event: is_event, event_location_id: event_location_id, want_comment: want_comment}).pipe(shareReplay());
+  }
+
 }
 
 export { EventModel, EventError, LocationModel, LocationError };

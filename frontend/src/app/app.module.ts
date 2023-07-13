@@ -32,6 +32,7 @@ import { EventPaymentComponent } from './pages/event_pages/event-payment/event-p
 import { EventSystemsComponent } from './pages/event_pages/event-systems/event-systems.component';
 import { EventSuccessComponent } from './pages/event_pages/event-success/event-success.component';
 import { TicketComponent } from './pages/tickets/tickets.component';
+import { CommentsComponent } from './pages/comments/comments.component';
 import { TodoComponent } from './pages/todo/todo.component';
 
 import { NavigationBarComponent } from './components/navigation-bar/navigation-bar.component';
@@ -112,9 +113,11 @@ const routes: Routes = [
 
     { path: 'map', component: MapComponent, canActivate: [loginGuard] },
     { path: 'map/:name', component: DetailsComponent, canActivate: [loginGuard] },
+    { path: 'map/:name/comments', component: CommentsComponent, canActivate: [loginGuard]},
 
     { path: 'events', component: EventsComponent, canActivate: [loginGuard] },
     { path: 'events/:id', component: DetailsComponent, canActivate: [loginGuard] },
+    { path: 'events/:id/comments', component: CommentsComponent, canActivate: [loginGuard]},
     { path: 'events/:id/payment', component: EventPaymentComponent, canActivate: [loginGuard] },
     { path: 'events/:id/payment/bachelorcard', component: EventSystemsComponent, canActivate: [loginGuard] },
     { path: 'events/:id/payment/hcipal', component: EventSystemsComponent, canActivate: [loginGuard] },
@@ -153,6 +156,7 @@ const routes: Routes = [
         EditProfileComponent,
         EventSystemsComponent,
         DetailsComponent,
+        CommentsComponent,
         CheckboxInputComponent,
         RatingDialogComponent,
         FilterBottomsheetComponent
