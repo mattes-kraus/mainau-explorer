@@ -3,12 +3,20 @@
     <app-comment-box [comment]="comment" [userInfos]="this.profile_info"></app-comment-box>
 </div>
 
-<div *ngFor="let comment of shownComments" [hidden]="showMore">
+<div *ngFor="let comment of firstTwoComments" [hidden]="showMore">
     <app-comment-box [comment]="comment" [userInfos]="this.profile_info"></app-comment-box>
 </div>
 
 <span *ngIf="!comments"> Hier werden deine Kommentare stehen!</span>
 
-<div class="show-more" (click)="this.showMore = !this.showMore;" *ngIf="this.comments.length > 2"><u>
-    {{ (showMore? 'Weniger anzeigen' : 'Mehr anzeigen') }}
-</u></div>
+<div class="show-more" (click)="this.showMore = !this.showMore;" *ngIf="this.comments.length > 2">
+    <div *ngIf="!showMore" class="more">
+        <span [innerHTML]="(this.comments.length - this.firstTwoComments.length)"></span>
+        <mat-icon>expand_more</mat-icon> 
+    </div>
+    
+    <div *ngIf="showMore" class="more">
+        <span [innerHTML]="'-' + (this.comments.length - this.firstTwoComments.length)"></span>
+        <mat-icon>expand_less</mat-icon>
+    </div>
+</div>

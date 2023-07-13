@@ -2,3 +2,9 @@
     width: 340.5px;
     text-align: right;
 }
+
+.more {
+    display: flex;
+    align-items: center;
+    justify-content: right;
+}

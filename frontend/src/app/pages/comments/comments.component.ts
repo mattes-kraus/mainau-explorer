@@ -45,7 +45,7 @@ export class CommentsComponent implements OnInit {
                 this.location.name = loc.name.replace(/_/g, ' ').replace(/'/g, '&quot;');
             });
 
-        this.location = await firstValueFrom(this.detailsService.getLocationInfo(this.location.name));
+        this.location = await firstValueFrom(this.detailsService.getLocationInfo(this.location.name, -1));
 
         console.log('is_event: ' + this.is_event);
         console.log((this.is_event ? 'event-id: ' : 'location-id: ') + (this.is_event ? this.event.id : this.location.id));

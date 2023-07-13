@@ -10,7 +10,7 @@ import { UserModel } from 'src/app/models/user';
 export class MyCommentsComponent implements OnInit, OnChanges {
   
   ngOnInit(): void {
-    this.shownComments = [];  
+    this.firstTwoComments = [];  
   }
 
   @Input() comments!: CommentModel[];
@@ -21,13 +21,15 @@ export class MyCommentsComponent implements OnInit, OnChanges {
    * @param changes 
    */
   ngOnChanges(changes: SimpleChanges) : void{
+    console.log('yeah');
     if (changes['comments'] && changes['comments'].currentValue !== undefined) {
-      this.shownComments  = this.comments.slice(0,2);
+      this.firstTwoComments  = this.comments.reverse().slice(0,2);
+      // sort((a,b) => {return a.date.toISOString().localeCompare(b.date.toISOString());})
     }
   }
 
   public showMore = false;
-  public shownComments! : CommentModel[];
+  public firstTwoComments! : CommentModel[];
   
   
 }
