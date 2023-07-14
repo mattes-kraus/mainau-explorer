@@ -84,8 +84,8 @@ export class DetailsService {
    * @param name 
    * @returns Matching location
    */
-  public getLocationInfo(name: string): Observable<LocationModel> {
-    return this.http.post<LocationModel>('/api/locationGetInfo', { name: name }).pipe(shareReplay());
+  public getLocationInfo(name: string, id: number): Observable<LocationModel> {
+    return this.http.post<LocationModel>('/api/locationGetInfo', { name: name, id: id }).pipe(shareReplay());
   }
 
   public postComment(email: string, comment: string, is_event: boolean, event_location_id: number, anonym: boolean, inreplyto: number | null, want_comment: boolean): Observable<CommentModel>{
