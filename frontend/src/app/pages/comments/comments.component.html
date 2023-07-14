@@ -13,9 +13,9 @@
             <div class="transparency-div"></div>
         </div>
 
-        <div class="comment-container" *ngFor="let item of comments">
-            <span class="username">{{ this.getUserName(item)}}</span>
-            <span class="date">{{ item.date.toLocaleString() }}</span><br>
+        <div class="comment-container" *ngFor="let item of comments; index as i">
+            <span class="username">{{ this.userNames[i]}}</span>
+            <span class="date">{{ item.date.toLocaleString().slice(0, -3) }}</span><br>
             <span class="comment" [innerHTML]="item['comment']"></span>
         </div>
 

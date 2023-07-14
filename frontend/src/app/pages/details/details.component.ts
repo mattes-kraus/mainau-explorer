@@ -2,7 +2,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { DetailsService, EventError, LocationError } from 'src/app/services/details.service';
-import { firstValueFrom } from 'rxjs';
+import { Observable, firstValueFrom } from 'rxjs';
 import { NgxStarsComponent } from 'ngx-stars';
 import { MatDialog } from '@angular/material/dialog';
 import { RatingModel } from 'src/app/models/rating';
@@ -45,6 +45,8 @@ export class DetailsComponent implements OnInit {
   public firstCommentExists = false;
   public secondCommentExists = false;
   public moreCommentsExist = false;
+  public userName1 = '';
+  public userName2 = '';
 
   constructor(private route: ActivatedRoute, public detailsService: DetailsService, public profileService: ProfileService, private sanitizer: DomSanitizer,
     public dialog: MatDialog, public snackBar: MatSnackBar, public router: Router) { }
@@ -89,6 +91,10 @@ export class DetailsComponent implements OnInit {
     });
 
     this.loadFirstComments();
+    console.log('first comment exists: ' + this.firstCommentExists);
+    console.log('second comment exists: ' + this.secondCommentExists);
+    console.log('comment1: ' + this.comment1?.comment);
+    console.log('comment2: ' + this.comment2?.comment);
 
     this.finished_loading = true;
 
@@ -195,7 +201,8 @@ export class DetailsComponent implements OnInit {
 
   // Hier evtl Schimpfwörter invalide machen etc
   public isValid(comment: string): boolean {
-    return comment !== '' && comment.length <= this.maxCommentLength;  // [TODO] display remaining characters
+    const whiteSpaceRegex = /.*\S.*/;
+    return comment !== '' && whiteSpaceRegex.test(comment) && comment.length <= this.maxCommentLength;  // [TODO] display remaining characters
   }
 
   public onToggleChange(value: MatSlideToggleChange): void {
@@ -214,11 +221,18 @@ export class DetailsComponent implements OnInit {
         if (this.comments.length > 0) {
           this.firstCommentExists = true;
           this.comment1 = this.comments[0];
+          console.log('comment1: ' + this.comment1.comment);
+          this.comment1.anonym ? this.userName1 = 'Anonym' : this.detailsService.getUserName(this.comment1.email).subscribe((serverUser) => {
+            this.userName1 = serverUser.first_name + ' ' + serverUser.last_name;});
           this.comment1.date = new Date(this.comment1.date);
+          console.log('comment1.date: ' + this.comment1.date);
         }
         if (this.comments.length > 1) {
           this.secondCommentExists = true;
           this.comment2 = this.comments[1];
+          console.log('comment2: ' + this.comment2.comment);
+          this.comment2.anonym ? this.userName2 = 'Anonym' : this.detailsService.getUserName(this.comment2.email).subscribe((serverUser) => {
+            this.userName2 = serverUser.first_name + ' ' + serverUser.last_name;});
           this.comment2.date = new Date(this.comment2.date);
         }
         if (this.comments.length > 2) {
@@ -228,17 +242,29 @@ export class DetailsComponent implements OnInit {
     });
   }
 
-  public getUserName(comment: CommentModel | undefined): string {
+/* public getUsername(comment: CommentModel | undefined): Observable<string> {
     if (comment) {
       if (comment.anonym) {
         return 'Anonym';
       } else {
         // [TODO] get user info and return name
-        return comment.email;
+
+        this.detailsService.getUserName(comment.email).subscribe({
+          next: (serverName) => {
+            const first_name = JSON.parse(JSON.stringify(serverName)).first_name;
+            const last_name = JSON.parse(JSON.stringify(serverName)).last_name;
+            return first_name + ' ' + last_name;
+          }, 
+          error: (err) => {
+            console.log(err);
+          }
+        });
       }
+    } else {
+      return 'test';
     }
-    return 'error';
-  }
+  } */
+
 
   public goToComments(): void {
     this.router.navigate([(this.is_event ? 'events' : 'map'), (this.is_event ? this.event.id : this.location.name), 'comments']);

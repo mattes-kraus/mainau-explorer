@@ -154,6 +154,41 @@ export class ApiController {
     }
   }
 
+  /* moin  siehst  du das hier?  ^^ nice
+  */ 
+  
+  /*also am anfang scheinen email und userinfos richtig zu sein
+  aber dann wird iwie die fkt 10000 mal aufgerufen und die db crashed
+  und ganz viele errors
+  
+  hast du schon einen service geschrieben dafpr
+  
+  alkright, welcher ist des?
+  in detailsservice, heisst auch getusername*/
+
+  public async getUserName(request: Request, response: Response): Promise<void> {
+    try {
+      const db = new MyDatabase();
+      const email = request.body.email;
+
+        const userinfos = await db.getUserinfos(email);
+        console.log('userinfos: ' + userinfos);
+        console.log('userinfos stringify: ' + JSON.stringify(userinfos));
+        if (userinfos !== null) {
+          response.status(200);
+          response.send(userinfos);
+        } else {
+          response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Interner Fehler, Server hat nicht geantwortet' } });
+
+        }
+
+    } catch (error) {
+      console.log(error);
+      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Interner Fehler, Server hat nicht geantwortet' } });
+    }
+  }
+  
+
   public async postLogout(request: Request, response: Response): Promise<void> {
     try {
       const db = new MyDatabase();
@@ -693,12 +728,12 @@ export class ApiController {
             userTickets[i] = JSON.parse(
               '{ "picture": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).picture) +
               ', "event_id": ' + JSON.parse(JSON.stringify(event)).id +
-              ', "title": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).title) + 
-              ', "start_date": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).start_date) + 
-              ', "end_date": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).end_date) + 
-              ', "num_adult": ' + JSON.parse(JSON.stringify(userOrders[i])).num_adult + 
-              ', "num_senior": ' + JSON.parse(JSON.stringify(userOrders[i])).num_senior + 
-              ', "num_child": ' + JSON.parse(JSON.stringify(userOrders[i])).num_child + 
+              ', "title": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).title) +
+              ', "start_date": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).start_date) +
+              ', "end_date": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).end_date) +
+              ', "num_adult": ' + JSON.parse(JSON.stringify(userOrders[i])).num_adult +
+              ', "num_senior": ' + JSON.parse(JSON.stringify(userOrders[i])).num_senior +
+              ', "num_child": ' + JSON.parse(JSON.stringify(userOrders[i])).num_child +
               ', "num_infant": ' + JSON.parse(JSON.stringify(userOrders[i])).num_infant +
               ', "num_reduced": ' + JSON.parse(JSON.stringify(userOrders[i])).num_reduced + '}');
           }

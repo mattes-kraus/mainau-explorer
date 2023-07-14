@@ -58,7 +58,7 @@
                         <div class="post-comments">
                                 <textarea class="comment-box" [(ngModel)]="this.comment"
                                         [placeholder]="'Kommentar hinzufügen'" (input)="remainingCharacters()"
-                                        (keyup.enter)="postComment()" name="text" cols="42" rows="5"></textarea>
+                                        name="text" cols="42" rows="5"></textarea>
                                 <button class="btn accent post_btn" mat-flat-button color="accent"
                                         (click)="postComment()">Teilen</button>
                                 <span *ngIf="this.remainingCharacters() >= 0">{{ this.remainingCharacters() }} Zeichen
@@ -73,8 +73,8 @@
                         <div class="view-comments">
                                 <div *ngIf="firstCommentExists" style="margin-top: 30px">
                                         <span style="font-weight: 600; padding-bottom: 10px;">{{
-                                                this.getUserName(comment1) }}</span>
-                                        <span style="float: right;">{{ comment1?.date?.toLocaleString() }}</span><br>
+                                                this.userName1 }}</span>
+                                        <span style="float: right;">{{ comment1?.date?.toLocaleString()?.slice(0, -3) }}</span><br>
                                         <span
                                                 style="line-break: auto; width: 100%; display: block; word-wrap: break-word">{{
                                                 comment1?.comment }}</span><br>
@@ -82,16 +82,19 @@
 
                                 <div *ngIf="secondCommentExists">
                                         <span style="font-weight: 600; padding-bottom: 10px">{{
-                                                this.getUserName(comment2) }}</span>
-                                        <span style="float: right;">{{ comment2?.date?.toLocaleString() }}</span><br>
+                                                this.userName2 }}</span>
+                                        <span style="float: right;">{{ comment2?.date?.toLocaleString()?.slice(0, -3) }}</span><br>
                                         <span
                                                 style="line-break: auto; width: 100%; display: block; word-wrap: break-word">{{
                                                 comment2?.comment }}</span>
                                 </div>
-                                <div class="center" *ngIf="moreCommentsExist" style="margin-top: 30px; font-size: medium">
-                                        <span style="text-decoration: underline;" (click)="goToComments()">Alle Kommentare anzeigen</span>
+                                <div class="center" *ngIf="moreCommentsExist"
+                                        style="margin-top: 30px; font-size: medium">
+                                        <span style="text-decoration: underline;" (click)="goToComments()">Alle
+                                                Kommentare anzeigen</span>
                                 </div>
-                                <div class="center" *ngIf="!firstCommentExists" style="margin-top: 30px; font-size: medium">
+                                <div class="center" *ngIf="!firstCommentExists"
+                                        style="margin-top: 30px; font-size: medium">
                                         <span style="font-style: italic;">Es existieren noch keine Kommentare</span>
                                 </div>
 

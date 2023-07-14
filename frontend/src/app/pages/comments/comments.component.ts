@@ -21,6 +21,7 @@ export class CommentsComponent implements OnInit {
     public location = LocationError;
     public finished_loading = false;
     public comments?: CommentModel[] = [];
+    public userNames: string[] = [];
 
 
     constructor(private route: ActivatedRoute, public detailsService: DetailsService, public profileService: ProfileService, private sanitizer: DomSanitizer,
@@ -53,6 +54,7 @@ export class CommentsComponent implements OnInit {
         this.loadComments();
 
         if (this.comments) {
+            this.userNames = new Array<string>(this.comments.length);
             for (let i = 0; i < this.comments.length; i++) {
                 console.log(this.comments[i].comment);
             }
@@ -66,23 +68,32 @@ export class CommentsComponent implements OnInit {
         this.detailsService.getComment(this.is_event, (this.is_event ? this.event.id : this.location.id), true).subscribe((serverComments) => {
             this.comments = serverComments;
             this.comments.sort((a, b) => a.date < b.date ? 1 : (a.date > b.date ? -1 : 0));
-            for (let i = 0; i < this.comments.length; i ++) {
+            for (let i = 0; i < this.comments.length; i++) {
                 this.comments[i].date = new Date(this.comments[i].date);
+                this.comments[i].anonym ? this.userNames[i] = 'Anonym' : this.detailsService.getUserName(this.comments[i].email).subscribe((serverUser) => {
+                    this.userNames[i] = serverUser.first_name + ' ' + serverUser.last_name;
+                });
             }
         });
     }
 
     public getUserName(comment: CommentModel | undefined): string {
         if (comment) {
-          if (comment.anonym) {
-            return 'Anonym';
-          } else {
-            // [TODO] get user info and return name
-            return comment.email;
-          }
+            if (comment.anonym) {
+                return 'Anonym';
+            } else {
+                // [TODO] get user info and return name
+                /*
+                this.detailsService.getUserName(comment.email).subscribe((serverName) => {
+                    const userName = serverName;
+                    return userName;
+                });
+                */
+                return comment.email;
+            }
         }
-        return 'error';
-      }
+        return 'test';
+    }
 
 
 }
