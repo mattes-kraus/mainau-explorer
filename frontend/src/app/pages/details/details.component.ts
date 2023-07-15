@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, AfterViewChecked } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { DetailsService, EventError, LocationError } from 'src/app/services/details.service';
@@ -18,7 +18,7 @@ import { CommentModel } from 'src/app/models/comment';
   styleUrls: ['./details.component.css']
 })
 
-export class DetailsComponent implements OnInit {
+export class DetailsComponent implements OnInit, AfterViewChecked {
 
   @ViewChild('ratingOutput')
   starsOutputComponent!: NgxStarsComponent;
@@ -47,6 +47,8 @@ export class DetailsComponent implements OnInit {
   public moreCommentsExist = false;
   public userName1 = '';
   public userName2 = '';
+  public postClicked = false;
+  private modified_comments = false;
 
   constructor(private route: ActivatedRoute, public detailsService: DetailsService, public profileService: ProfileService, private sanitizer: DomSanitizer,
     public dialog: MatDialog, public snackBar: MatSnackBar, public router: Router) { }
@@ -97,7 +99,6 @@ export class DetailsComponent implements OnInit {
     console.log('comment2: ' + this.comment2?.comment);
 
     this.finished_loading = true;
-
   }
 
   /**
@@ -173,6 +174,7 @@ export class DetailsComponent implements OnInit {
   }
 
   public async postComment(): Promise<void> {
+    this.postClicked = true;
     if (this.isValid(this.comment)) {
       console.log('trying to post comment...');
       try {
@@ -182,19 +184,23 @@ export class DetailsComponent implements OnInit {
         console.error('Error retrieving profile information:', error);
       }
       // inreplyto is null, because this comment is not a reply to another comment
-      this.detailsService.postComment(this.profile_info.email, this.comment, this.is_event, this.is_event ? this.event.id : this.location.id, this.anonymCheck, null, true).subscribe({
+      const trimmedComment = this.comment.trim();
+      this.detailsService.postComment(this.profile_info.email, trimmedComment, this.is_event, this.is_event ? this.event.id : this.location.id, this.anonymCheck, null, true).subscribe({
         next: () => {
           this.comment = '';
           console.log('comment posted successfully');
           this.snackBar.open('Dein Kommentar wurde erfolgreich geteilt!', undefined, { verticalPosition: 'top', duration: 3000 });
           this.loadFirstComments(); // Comments should be refreshed
+          this.postClicked = false;
         },
         error: (err) => {
           console.log(err);
+          this.postClicked = false;
         }
       });
     } else {
       console.log('Please enter a valid comment');
+      this.postClicked = false;
     }
 
   }
@@ -221,53 +227,70 @@ export class DetailsComponent implements OnInit {
         if (this.comments.length > 0) {
           this.firstCommentExists = true;
           this.comment1 = this.comments[0];
+          //this.comment1.comment = this.comment1.comment.replace('\n', '<br>');
           console.log('comment1: ' + this.comment1.comment);
           this.comment1.anonym ? this.userName1 = 'Anonym' : this.detailsService.getUserName(this.comment1.email).subscribe((serverUser) => {
-            this.userName1 = serverUser.first_name + ' ' + serverUser.last_name;});
+            this.userName1 = serverUser.first_name + ' ' + serverUser.last_name;
+          });
           this.comment1.date = new Date(this.comment1.date);
           console.log('comment1.date: ' + this.comment1.date);
         }
         if (this.comments.length > 1) {
           this.secondCommentExists = true;
           this.comment2 = this.comments[1];
+          //this.comment2.comment = this.comment2.comment.replace('\n', '<br>');
           console.log('comment2: ' + this.comment2.comment);
           this.comment2.anonym ? this.userName2 = 'Anonym' : this.detailsService.getUserName(this.comment2.email).subscribe((serverUser) => {
-            this.userName2 = serverUser.first_name + ' ' + serverUser.last_name;});
+            this.userName2 = serverUser.first_name + ' ' + serverUser.last_name;
+          });
           this.comment2.date = new Date(this.comment2.date);
         }
         if (this.comments.length > 2) {
           this.moreCommentsExist = true;
         }
       }
+      this.modified_comments = false;
     });
   }
 
-/* public getUsername(comment: CommentModel | undefined): Observable<string> {
-    if (comment) {
-      if (comment.anonym) {
-        return 'Anonym';
-      } else {
-        // [TODO] get user info and return name
-
-        this.detailsService.getUserName(comment.email).subscribe({
-          next: (serverName) => {
-            const first_name = JSON.parse(JSON.stringify(serverName)).first_name;
-            const last_name = JSON.parse(JSON.stringify(serverName)).last_name;
-            return first_name + ' ' + last_name;
-          }, 
-          error: (err) => {
-            console.log(err);
-          }
-        });
-      }
-    } else {
-      return 'test';
+  // For showing and hiding long comments
+  public async ngAfterViewChecked(): Promise<void> {
+    if (this.modified_comments) {
+      return;
     }
-  } */
 
+    const comment_divs = document.getElementsByClassName('comment-div');
+    if (comment_divs.length === 0) {
+      return;
+    }
+
+    for (let i = 0; i < comment_divs.length; i++) {
+      comment_divs[i].children[0].className = 'comment-expanded';
+      const computedStyle = getComputedStyle(comment_divs[i].children[0]);
+      const lineHeight = parseFloat(computedStyle.lineHeight);
+      const height = parseFloat(computedStyle.height);
+      const numberOfLines = Math.round(height / lineHeight);
+      const more_element = comment_divs[i].children[1] as HTMLElement;
+      if (numberOfLines > 2) {
+        comment_divs[i].children[0].className = 'comment-hidden';
+        more_element.style.display = 'block';
+      } else {
+        comment_divs[i].children[0].className = 'comment-expanded';
+        more_element.style.display = 'none';
+      }
+    }
+
+    this.modified_comments = true;
+
+  }
 
   public goToComments(): void {
     this.router.navigate([(this.is_event ? 'events' : 'map'), (this.is_event ? this.event.id : this.location.name), 'comments']);
+  }
+
+  public expand(more_ref: HTMLElement, comment_ref: HTMLElement): void {
+    more_ref.style.display = 'none';
+    comment_ref.className = 'comment-expanded';
   }
 
 

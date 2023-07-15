@@ -154,17 +154,6 @@ export class ApiController {
     }
   }
 
-  /* moin  siehst  du das hier?  ^^ nice
-  */ 
-  
-  /*also am anfang scheinen email und userinfos richtig zu sein
-  aber dann wird iwie die fkt 10000 mal aufgerufen und die db crashed
-  und ganz viele errors
-  
-  hast du schon einen service geschrieben dafpr
-  
-  alkright, welcher ist des?
-  in detailsservice, heisst auch getusername*/
 
   public async getUserName(request: Request, response: Response): Promise<void> {
     try {
@@ -176,7 +165,16 @@ export class ApiController {
         console.log('userinfos stringify: ' + JSON.stringify(userinfos));
         if (userinfos !== null) {
           response.status(200);
-          response.send(userinfos);
+          response.send({
+            first_name: JSON.parse(JSON.stringify(userinfos)).first_name,
+            last_name: JSON.parse(JSON.stringify(userinfos)).last_name,
+            email: email,
+            password: 'dummy', // dummies for privacy purposes of not logged in users
+            street: 'dummy',
+            house_number: 'dummy',
+            city: 'dummy',
+            postal_number: 0,
+          });
         } else {
           response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Interner Fehler, Server hat nicht geantwortet' } });
 
