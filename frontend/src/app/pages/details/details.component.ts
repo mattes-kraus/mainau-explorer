@@ -2,14 +2,14 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { DetailsService, EventError, LocationError } from 'src/app/services/details.service';
-import { firstValueFrom} from 'rxjs';
+import { firstValueFrom } from 'rxjs';
 import { NgxStarsComponent } from 'ngx-stars';
 import { MatDialog } from '@angular/material/dialog';
 import { RatingModel } from 'src/app/models/rating';
 import { RatingDialogComponent } from 'src/app/components/rating-dialog/rating-dialog.component';
 import { ProfileService, UserModel, UserError } from 'src/app/services/profile.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import {MatSlideToggleChange} from '@angular/material/slide-toggle';
+import { MatSlideToggleChange } from '@angular/material/slide-toggle';
 
 @Component({
   selector: 'app-details',
@@ -59,6 +59,8 @@ export class DetailsComponent implements OnInit {
         this.event = JSON.parse(JSON.stringify(params));
       });
       this.event = await firstValueFrom(this.detailsService.getEventInfo(this.event.id));
+      this.event.start_date = this.formatDate(new Date(this.event.start_date));
+      this.event.end_date = this.formatDate(new Date(this.event.end_date));
     }
 
     this.is_event ? this.location.name = this.event.location :
@@ -83,6 +85,13 @@ export class DetailsComponent implements OnInit {
 
     this.finished_loading = true;
 
+  }
+
+  public formatDate(date: Date): Date {
+    const year = date.getFullYear();
+    const month = date.getMonth();
+    const day = date.getDate();
+    return new Date(year, month, day, 0, 0, 0, 0);
   }
 
   /**
@@ -168,9 +177,11 @@ export class DetailsComponent implements OnInit {
       }
       // inreplyto is null, because this comment is not a reply to another comment
       this.detailsService.postComment(this.profile_info.email, this.comment, this.is_event, this.is_event ? this.event.id : this.location.id, this.anonymCheck, null, true).subscribe({
-        next: () => {this.comment = ''; 
-        console.log('comment posted successfully');
-        this.snackBar.open('Dein Kommentar wurde erfolgreich geteilt!', undefined, { verticalPosition: 'top', duration: 3000 });},
+        next: () => {
+          this.comment = '';
+          console.log('comment posted successfully');
+          this.snackBar.open('Dein Kommentar wurde erfolgreich geteilt!', undefined, { verticalPosition: 'top', duration: 3000 });
+        },
         error: (err) => {
           console.log(err);
         }

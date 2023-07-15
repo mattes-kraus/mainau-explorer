@@ -2,9 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { DetailsService, EventModel } from 'src/app/services/details.service';
 import { DateAdapter } from '@angular/material/core';
-import { FilterBottomsheetComponent } from '../filter-bottomsheet/filter-bottomsheet.component';
-import { MatBottomSheet} from '@angular/material/bottom-sheet';
-
+import { FilterBottomSheetComponent } from 'src/app/components/filter-bottomsheet/filter-bottomsheet.component';
+import { MatBottomSheet } from '@angular/material/bottom-sheet';
+import { faStar } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
   templateUrl: './events.component.html',
@@ -13,41 +13,29 @@ import { MatBottomSheet} from '@angular/material/bottom-sheet';
 
 
 export class EventsComponent implements OnInit {
+  public faStar = faStar;
   public events: EventModel[] = [];
-  // Will have the standard sorting (alphabetically ascending), so
-  // switching filters multiple times doesn't mess with the order
-  public events_copy: EventModel[] = [];
+  public copy_events: EventModel[] = [];
   public current_events: EventModel[] = [];
   public finished_loading = false;
   public search = '';
-  // public sort = [
-  //   { label: 'Alphabetisch', ascending: false },
-  //   { label: 'Preis', ascending: true },
-  //   { label: 'Zeitpunkt', ascending: true },
-  //   { label: 'Bewertungen', ascending: true }
-  // ];
-  // public selected_sorting = { ... this.sort[0] };
   public sort = ['Alphabetisch', 'Preis', 'Zeitpunkt', 'Bewertungen'];
-  public sorting = 'Alphabetisch';
-  private last_sorting = 'Alphabetisch';
+  public sorting = 'Zeitpunkt';
+  private last_sorting = 'Zeitpunkt';
   public ascending = true;
   min_price = 0.00;
   max_price = 0.00;
-  selected_min_price = '0.00';
-  selected_max_price = '0.00';
-  min_date = new Date().toISOString().split('T')[0];
-  max_date = new Date().toISOString().split('T')[0];
+  selected_min_price = 0.00;
+  selected_max_price = 0.00;
+  today = new Date();
+  min_date = this.today;
+  max_date = this.today;
   selected_min_date = this.min_date;
   selected_max_date = this.max_date;
-  public filter = [
-    { label: 'Preis', from: 0, to: this.max_price },
-    { label: 'Zeitraum', from: this.min_date, to: this.max_date }
-  ];
   best_3_events!: EventModel[];
-  bottomsheetref: any;
 
   constructor(public router: Router, public detailsService: DetailsService, private dateAdapter: DateAdapter<Date>,
-    private _bottomSheet: MatBottomSheet) { }
+    private bottomSheet: MatBottomSheet) { }
 
   public ngOnInit(): void {
     this.dateAdapter.setLocale('de-DE');
@@ -55,21 +43,25 @@ export class EventsComponent implements OnInit {
     this.detailsService.retrieveEvents().subscribe({
       next: (serverInfo) => {
         this.events = serverInfo;
-        this.events = this.events.sort((a, b) => a.title.localeCompare(b.title));
+        this.events.map(event => {
+          event.start_date = this.formatDate(new Date(event.start_date));
+          event.end_date = this.formatDate(new Date(event.end_date));
+        });
+        this.events = this.events.sort((a, b) => a.start_date.getTime() - b.start_date.getTime());
         this.events = this.events.filter(event => this.min_date <= event.end_date);
-        this.min_price = this.events.sort((a, b) => a.price - b.price)[0].price;
-        this.selected_min_price = this.formatPrice(this.min_price);
-        this.max_price = this.events.sort((a, b) => b.price - a.price)[0].price;
-        this.selected_max_price = this.formatPrice(this.max_price);
-        this.min_date = this.events.sort((a, b) => a.start_date.localeCompare(b.start_date))[0].start_date;
-        if (this.min_date < new Date().toISOString().split('T')[0])
-          this.min_date = new Date().toISOString().split('T')[0];
-        this.selected_min_date = this.min_date;
-        this.max_date = this.events.sort((a, b) => b.end_date.localeCompare(a.end_date))[0].end_date;
-        this.selected_max_date = this.max_date;
-        this.events_copy = [...this.events];
+        this.copy_events = [...this.events];
         this.current_events = [...this.events];
-        this.best_3_events = this.events.sort((a, b) => b.stars - a.stars).slice(0, 3);
+        this.min_date = this.events[0].start_date;
+        if (this.min_date < this.formatDate(this.today))
+          this.min_date = this.formatDate(this.today);
+        this.selected_min_date = this.min_date;
+        this.max_date = [...this.events].sort((a, b) => b.end_date.getTime() - a.end_date.getTime())[0].end_date;
+        this.selected_max_date = this.max_date;
+        this.min_price = Math.floor([...this.events].sort((a, b) => a.price - b.price)[0].price);
+        this.selected_min_price = this.min_price;
+        this.max_price = Math.ceil([...this.events].sort((a, b) => b.price - a.price)[0].price);
+        this.selected_max_price = this.max_price;
+        this.best_3_events = [...this.events].sort((a, b) => b.stars - a.stars).slice(0, 3);
         this.finished_loading = true;
       },
       error: (err) => {
@@ -78,13 +70,16 @@ export class EventsComponent implements OnInit {
     });
   }
 
+  public formatDate(date: Date): Date {
+    const year = date.getFullYear();
+    const month = date.getMonth();
+    const day = date.getDate();
+    return new Date(year, month, day, 0, 0, 0, 0);
+  }
+
   public checkForBestEvent(event: EventModel): boolean {
     if (this.best_3_events !== null) return this.best_3_events.includes(event);
     else return false;
-  }
-
-  public currentEvent(date: string): boolean {
-    return date <= this.min_date;
   }
 
   public formatPrice(value: number): string {
@@ -96,60 +91,9 @@ export class EventsComponent implements OnInit {
     return value + '€';
   }
 
-  public updateEvents(sorting?: boolean): void {
-    if (!sorting) {
-      this.events = [...this.events_copy];
-
-      this.events = this.events.filter(event =>
-        Number(event.price) >= Number(this.selected_min_price.replace('€', ''))
-        && Number(event.price) <= Number(this.selected_max_price.replace('€', '')));
-
-      this.events = this.events.filter(event =>
-        (new Date(this.selected_min_date) <= new Date(event.end_date) && new Date(event.start_date) <= new Date(this.selected_max_date))
-        || this.isDatesEqual(new Date(this.selected_min_date), new Date(event.start_date)));
-
-      const regex = new RegExp(this.search, 'i');
-      this.events = this.events.filter(event => regex.test(event['title']));
-    }
-
-    if (sorting) {
-      (this.last_sorting === this.sorting) ?
-        this.ascending = !this.ascending :
-        this.ascending = true;
-    }
-
-    switch (this.sorting) {
-      case 'Alphabetisch':
-        (this.ascending) ? this.events.sort((a, b) => a.title.localeCompare(b.title)) :
-          this.events.sort((a, b) => b.title.localeCompare(a.title));
-        break;
-      case 'Preis':
-        (this.ascending) ? this.events.sort((a, b) => a.price - b.price) :
-          this.events.sort((a, b) => b.price - a.price);
-        break;
-      case 'Zeitpunkt':
-        (this.ascending) ? this.events.sort((a, b) => a.start_date.localeCompare(b.start_date)) :
-          this.events.sort((a, b) => b.start_date.localeCompare(a.start_date));
-        break;
-      case 'Bewertungen':
-        (this.ascending) ? this.events.sort((a, b) => {
-          if (a.stars === null)
-            return 1;
-          else if (b.stars === null)
-            return -1;
-          else
-            return a.stars - b.stars;
-        }) :
-          this.events.sort((a, b) => b.stars - a.stars);
-    }
-    this.last_sorting = this.sorting;
-    this.current_events = [... this.events];
-  }
-
-
-  public resetDate(): void {
-    this.selected_min_date = this.min_date;
-    this.selected_max_date = this.max_date;
+  public updateEvents(): void {
+    const regex = new RegExp(this.search, 'i');
+    this.current_events = [...this.events].filter(event => regex.test(event['title']));
   }
 
   public formatStars(stars: number): string {
@@ -166,23 +110,38 @@ export class EventsComponent implements OnInit {
   }
 
   openBottomsheet(): void {
-    this.bottomsheetref = this._bottomSheet.open(FilterBottomsheetComponent, {
-      data: {'min_price': this.min_price, 'max_price': this.max_price, 'min_date': this.min_date, 
-      'max_date': this.max_date, 'selected_min_price': this.selected_min_price, 'selected_max_price': this.selected_max_price,
-      'selected_min_date': this.selected_min_date, 'selected_max_date': this.selected_max_date, 
-      callback: this.receiveValueFromBottomSheet.bind(this), close: this.closeBottomsheet.bind(this)}});
+    this.bottomSheet.open(FilterBottomSheetComponent, {
+      data: {
+        'events': this.copy_events,
+        'sorting': this.sorting, 'ascending': this.ascending,
+        'min_price': this.min_price, 'max_price': this.max_price, 'selected_min_price': this.selected_min_price, 'selected_max_price': this.selected_max_price,
+        'min_date': this.min_date, 'max_date': this.max_date, 'selected_min_date': this.selected_min_date, 'selected_max_date': this.selected_max_date,
+        callback: this.receiveValueFromBottomSheet.bind(this), close: this.closeBottomsheet.bind(this)
+      }
+    });
   }
 
   receiveValueFromBottomSheet(value: any): void {
     // Empfangen des Werts vom Bottom Sheet
-    this.selected_min_date = value.selected_min_date;
-    this.selected_max_date = value.selected_max_date;
-    this.selected_min_price = value.selected_min_price;
-    this.selected_max_price = value.selected_max_price;
+    this.events = value.events;
     this.updateEvents();
+    if (value.sorting) {
+      this.sorting = value.sorting;
+      this.ascending = value.ascending;
+      console.log(this.sorting);
+      console.log(this.ascending);
+    }
+    if (value.selected_min_date) {
+      this.selected_min_date = value.selected_min_date;
+      this.selected_max_date = value.selected_max_date;
+    }
+    if (value.selected_min_price) {
+      this.selected_min_price = value.selected_min_price;
+      this.selected_max_price = value.selected_max_price;
+    }
   }
 
-  closeBottomsheet():void {
-    this.bottomsheetref.dismiss();
+  closeBottomsheet(): void {
+    this.bottomSheet.dismiss();
   }
 }

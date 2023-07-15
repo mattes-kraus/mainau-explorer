@@ -15,7 +15,7 @@
 
                 <!-- Overview -->
                 <hr *ngIf="is_event">
-                <app-date-and-price [event]=this.event *ngIf="is_event"></app-date-and-price>
+                <app-date-and-price [event]="this.event" *ngIf="is_event"></app-date-and-price>
                 <div class="center" *ngIf="is_event">
                         <button class="btn" mat-flat-button color="accent" routerLink="payment">Ticket
                                 buchen</button>

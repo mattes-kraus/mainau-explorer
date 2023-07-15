@@ -1,8 +1,8 @@
 export type EventModel = {
     id: number,
     title: string,
-    start_date: string,
-    end_date: string,
+    start_date: Date,
+    end_date: Date,
     location: string,
     picture: string,
     price: number,
@@ -14,8 +14,8 @@ export type EventModel = {
 export const EventError = {
     id: -1,
     title: '',
-    start_date: '',
-    end_date: '',
+    start_date: new Date(),
+    end_date: new Date(),
     location: '',
     picture: '',
     price: -1,

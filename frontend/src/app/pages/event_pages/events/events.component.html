@@ -3,70 +3,38 @@
 <div class="page-container" *ngIf="finished_loading">
     <h1>Events</h1>
 
-    <div style="display: grid !important; grid-template-columns: 1fr 1fr; margin-left: 20px">
-        <mat-form-field id="select" subscriptSizing="dynamic">
-            <mat-select [(ngModel)]="sorting">
-                <mat-select-trigger>
-                    {{sorting}}
-                    <mat-icon>{{ ascending ? 'arrow_upward' :
-                        'arrow_downward' }}</mat-icon>
-                </mat-select-trigger>
-                <mat-option [value]="option" *ngFor="let option of sort" (click)="sorting = option; updateEvents(true)">
-                    {{option}}
-                    <mat-icon>{{ ((option === sorting) && ascending) ?
-                        'arrow_downward' :
-                        'arrow_upward'}}</mat-icon>
-                </mat-option>
-            </mat-select>
-        </mat-form-field>
+    <div class="flex-container">
+        <div class="search">
+            <app-user-input [hasError]="current_events.length === 0" [placeholder]="'Suche'" [(text)]="search"
+                (input)="updateEvents()" (click)="updateEvents()"></app-user-input>
+        </div>
 
         <button class="filter-button">
             <mat-icon class="filter-icon" (click)="this.openBottomsheet()">filter_list</mat-icon>
         </button>
-
-        <!-- <div id="filter">
-            <span>Preisspanne</span>
-            <mat-slider id="slider" [disableRipple]="true" step="0.5" [min]="this.min_price" [max]="this.max_price"
-                [discrete]="true" [displayWith]="formatPrice">
-                <input matSliderStartThumb (valueChange)="selected_min_price = formatPrice($event); updateEvents()">
-                <input matSliderEndThumb (valueChange)="selected_max_price = formatPrice($event); updateEvents()">
-            </mat-slider>
-        </div> 
     </div>
 
-    <div id="date">
-        <mat-form-field subscriptSizing="dynamic">
-            <mat-date-range-input [min]="min_date" [max]="max_date" [rangePicker]="picker">
-                <input matStartDate [value]="selected_min_date" [readOnly]="true"
-                    (dateInput)="selected_min_date=$event.value; updateEvents()">
-                <input matEndDate [value]="selected_max_date" [readOnly]="true"
-                    (dateInput)="selected_max_date=$event.value; updateEvents()">
-            </mat-date-range-input>
-            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
-            <mat-date-range-picker #picker></mat-date-range-picker>
-            <mat-icon class="clear-icon" *ngIf="selected_min_date !== min_date || selected_max_date !== max_date"
-                (click)="resetDate()">close</mat-icon>
-        </mat-form-field> -->
-    </div>
-    
-
-    <!-- Couldn't get them to be next to eachother yet -->
     <mat-chip-listbox>
-        <mat-chip>  
-            <mat-icon>sell</mat-icon>
-            {{selected_min_price.replace('€', '')}} - {{selected_max_price}}
+
+        <mat-chip *ngIf="sorting !== 'Zeitpunkt' || !ascending">
+            <mat-icon>sort</mat-icon>
+            {{sorting}}
+            <mat-icon>{{ (!ascending || sorting === 'Bewertungen') ? 'arrow_downward' :
+                'arrow_upward' }}</mat-icon>
         </mat-chip>
 
-        <mat-chip>
+        <mat-chip *ngIf="selected_min_price !== min_price || selected_max_price !== max_price">
+            <mat-icon>sell</mat-icon>
+            {{selected_min_price}}.00 {{(selected_min_price !== selected_max_price) ? ('-' + selected_max_price +
+            '.00€') : '€'}}
+        </mat-chip>
+
+        <mat-chip *ngIf="selected_min_date !== min_date || selected_max_date !== max_date">
             <mat-icon>date_range</mat-icon>
             {{detailsService.formatDateRange(selected_min_date, selected_max_date)}}
         </mat-chip>
     </mat-chip-listbox>
 
-    <div class="search">
-        <app-user-input [hasError]="current_events.length === 0" [placeholder]="'Suche'" [(text)]="search"
-            (input)="updateEvents()" (click)="updateEvents()"></app-user-input>
-    </div>
 
     <div class="center">
         <span class="message error" *ngIf="current_events.length === 0">Kein passendes Event gefunden!
@@ -75,12 +43,11 @@
 
     <div class="scrollable-container">
         <div class="event-list" *ngFor="let item of current_events">
-            <!-- <div class="event" [ngClass]="{'current': currentEvent(item['start_date'])}" -->
             <div class="event" [ngClass]="{'best': this.checkForBestEvent(item)}"
                 (click)="router.navigate(['events', item.id]);">
 
                 <div class="sticker-container">
-                    <div class="today-sticker" *ngIf="currentEvent(item['start_date'])">
+                    <div class="today-sticker" *ngIf="item['start_date'] <= today">
                         <span class="text">heute!</span>
                     </div>
                     <div class="best-sticker" *ngIf="checkForBestEvent(item)">
@@ -96,11 +63,8 @@
                         [innerHTML]="detailsService.formatDateRange(item['start_date'], item['end_date'])"></span>
                     <span>{{ item['price'] }}€ </span>
                     <div style="display: flex; align-items: center;" *ngIf="item['stars'] !== null">
-                        <!-- <mat-icon>grade</mat-icon> -->
-                        &#9733;
+                        <fa-icon [icon]="faStar"></fa-icon>
                         <span [innerHTML]="formatStars(item['stars'])" style="margin-right: 3px;"></span>
-                        <!-- <ngx-stars [color]="'#0C4522'" [readonly]="true" [maxStars]="1"></ngx-stars>  -->
-                        <!-- <ngx-stars [initialStars]="item['stars']" [color]="'#0C4522'" [readonly]="true"></ngx-stars>  -->
                     </div>
                 </div>
             </div>

@@ -1,0 +1,49 @@
+<br><br>
+<div class="flex-container">
+
+    <div id="sorting">
+        <mat-form-field id="select" subscriptSizing="dynamic">
+            <mat-select [(ngModel)]="sorting">
+                <mat-select-trigger>
+                    {{sorting}}
+                    <mat-icon>{{ (!ascending || sorting === 'Bewertungen') ? 'arrow_downward' :
+                        'arrow_upward' }}</mat-icon>
+                </mat-select-trigger>
+                <mat-option [value]="option" *ngFor="let option of sort"
+                    (click)="sorting = option; updateEvents('sorting')">
+                    {{option}}
+                    <mat-icon>{{ ((option === sorting && ascending) || option === 'Bewertungen') ?
+                        'arrow_downward' :
+                        'arrow_upward'}}</mat-icon>
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+    </div>
+
+    <div id="filter">
+        <span>Preisspanne</span>
+        <mat-slider id="slider" [disableRipple]="true" step="5" [min]="this.min_price" [max]="this.max_price"
+            [discrete]="true" [displayWith]="formatPrice">
+            <input matSliderStartThumb [value]="selected_min_price"
+                (valueChange)="selected_min_price = $event; updateEvents('price')">
+            <input matSliderEndThumb [value]="selected_max_price"
+                (valueChange)="selected_max_price = $event; updateEvents('price')">
+        </mat-slider>
+    </div>
+
+    <div id="date">
+        <mat-form-field subscriptSizing="dynamic">
+            <mat-date-range-input [min]="min_date" [max]="max_date" [rangePicker]="picker">
+                <input matStartDate [value]="selected_min_date" [readOnly]="true"
+                    (dateInput)="selected_min_date=$event.value;">
+                <input matEndDate [value]="selected_max_date" [readOnly]="true"
+                    (dateInput)="selected_max_date=$event.value; updateEvents('date')">
+            </mat-date-range-input>
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-date-range-picker #picker></mat-date-range-picker>
+            <mat-icon class="clear-icon" *ngIf="selected_min_date !== min_date || selected_max_date !== max_date"
+                (click)="resetDate()">close</mat-icon>
+        </mat-form-field>
+    </div>
+</div>
+<br><br><br><br><br>

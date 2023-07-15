@@ -1,7 +1,7 @@
 <app-loading-wheel [general]="true" *ngIf="!finished_loading"></app-loading-wheel>
 
 <div class="page-container" *ngIf="finished_loading">
-    <app-back-button><!--(click)="goToSelection(this.event)"--></app-back-button>
+    <app-back-button></app-back-button>
     <h1 [innerHTML]="detailsService.filterTitle(this.event.title)"> </h1>
     <div class="provider">
         <img src="/assets/payment/{{ active }}.png" />
@@ -52,7 +52,9 @@
                     </tr>
                     <tr>
                         <td colspan=20 class="table-text">
-                            <div class="tooltip" *ngIf="this.tt_message =='Als Erwachsen gelten alle Personen, die keinen Sonderregularien entsprechen.'">Als Erwachsen gelten alle Personen, die keinen Sonderregularien entsprechen.</div>
+                            <div class="tooltip"
+                                *ngIf="this.tt_message =='Als Erwachsen gelten alle Personen, die keinen Sonderregularien entsprechen.'">
+                                Als Erwachsen gelten alle Personen, die keinen Sonderregularien entsprechen.</div>
                         </td>
                     </tr>
                     <tr>
@@ -85,7 +87,9 @@
                     </tr>
                     <tr>
                         <td colspan=20 class="table-text">
-                            <div class="tooltip" *ngIf="this.tt_message =='Als Kind gelten Personen im Alter zwischen 4 und 14 Jahren.'">Als Kinder gelten Personen im Alter zwischen 4 und 14 Jahren.</div>
+                            <div class="tooltip"
+                                *ngIf="this.tt_message =='Als Kind gelten Personen im Alter zwischen 4 und 14 Jahren.'">
+                                Als Kinder gelten Personen im Alter zwischen 4 und 14 Jahren.</div>
                         </td>
                     </tr>
                     <tr>
@@ -100,7 +104,9 @@
                     </tr>
                     <tr>
                         <td colspan=20 class="table-text">
-                            <div class="tooltip" *ngIf="this.tt_message =='Als Kleinkind gelten Personen im Alter zwischen 0 und 3 Jahren.'">Als Kleinkinder gelten Personen im Alter zwischen 0 und 3 Jahren.</div>
+                            <div class="tooltip"
+                                *ngIf="this.tt_message =='Als Kleinkind gelten Personen im Alter zwischen 0 und 3 Jahren.'">
+                                Als Kleinkinder gelten Personen im Alter zwischen 0 und 3 Jahren.</div>
                         </td>
                     </tr>
                     <tr>
@@ -114,7 +120,10 @@
                     </tr>
                     <tr>
                         <td colspan=20 class="table-text">
-                            <div class="tooltip" *ngIf="this.tt_message =='Als ermäßigte Personen gelten Schüler, Auszubildende, Vollzeitstudierende und Menschen ab einem Grad der Behinderung von 80.'">Als ermäßigte Personen gelten Schüler, Auszubildende, Vollzeitstudierende und Menschen ab einem Grad der Behinderung von 80.</div>
+                            <div class="tooltip"
+                                *ngIf="this.tt_message =='Als ermäßigte Personen gelten Schüler, Auszubildende, Vollzeitstudierende und Menschen ab einem Grad der Behinderung von 80.'">
+                                Als ermäßigte Personen gelten Schüler, Auszubildende, Vollzeitstudierende und Menschen
+                                ab einem Grad der Behinderung von 80.</div>
                         </td>
                     </tr>
                 </tbody>

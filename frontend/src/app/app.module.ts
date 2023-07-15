@@ -12,12 +12,13 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { LeafletModule } from '@asymmetrik/ngx-leaflet';
 import { firstValueFrom } from 'rxjs';
 import { NgxStarsModule } from 'ngx-stars';
-import { MatBottomSheetModule} from '@angular/material/bottom-sheet';
+import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatSelectModule } from '@angular/material/select';
-import { MatSliderModule } from '@angular/material/slider'; 
-import { MatDatepickerModule } from '@angular/material/datepicker'; 
+import { MatSliderModule } from '@angular/material/slider';
+import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 
 import { RootComponent } from './pages/root/root.component';
 import { LoginComponent } from './pages/login/login.component';
@@ -45,10 +46,10 @@ import { DateAndPriceComponent } from './components/date-and-price/date-and-pric
 import { LocationMapComponent } from './components/location-map/location-map.component';
 import { LoadingWheelComponent } from './components/loading-wheel/loading-wheel.component';
 import { CheckboxInputComponent } from './components/input_components/checkbox-input/checkbox-input.component';
+import { RatingDialogComponent } from './components/rating-dialog/rating-dialog.component';
+import { FilterBottomSheetComponent } from './components/filter-bottomsheet/filter-bottomsheet.component';
 
 import { LoginService } from './services/login.service';
-import { RatingDialogComponent } from './components/rating-dialog/rating-dialog.component';
-import { FilterBottomsheetComponent } from './pages/event_pages/filter-bottomsheet/filter-bottomsheet.component';
 
 /**
  * This Login Guard checks if user is authentificated, if not it tries to get them authenticated
@@ -155,7 +156,7 @@ const routes: Routes = [
         DetailsComponent,
         CheckboxInputComponent,
         RatingDialogComponent,
-        FilterBottomsheetComponent
+        FilterBottomSheetComponent
     ],
     imports: [
         RouterModule.forRoot(routes),
@@ -176,7 +177,8 @@ const routes: Routes = [
         MatDatepickerModule,
         MatNativeDateModule,
         LeafletModule,
-        NgxStarsModule
+        NgxStarsModule,
+        FontAwesomeModule
 
     ],
     providers: [HttpClientModule],

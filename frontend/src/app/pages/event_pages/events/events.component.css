@@ -1,18 +1,25 @@
 .scrollable-container {
-    padding-bottom: 470px;
+    padding-bottom: 200px;
 }
 
 .clear-icon {
     color: var(--mainau-green) !important;
 }
 
-.flex-container>* {
-    align-self: stretch;
-    flex: 1;
-    margin: 0% 5% 5% 5%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.search {
+    flex-grow: 1;
+    margin: 0% 2% 0% 5%;
+}
+
+.filter-button {
+    margin-right: 6%;
+    border-radius: 50%;
+    background-color: var(--mainau-beige);
+}
+
+.filter-icon {
+    color: black;
+    font-size: 24px;
 }
 
 ::ng-deep .mdc-text-field {
@@ -109,11 +116,6 @@ mat-chip {
 
 mat-chip mat-icon {
     scale: 0.7;
-}
-
-.search {
-    width: 90%;
-    margin: 5%;
 }
 
 .eventContent {
@@ -218,23 +220,3 @@ mat-chip mat-icon {
     font-size: 16px;
     /* Weitere Styles für den Text */
 }
-
-.filter-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background-color: var(--mainau-beige);
-    border: none;
-    cursor: pointer;
-    justify-self: right;
-    margin-right: 20px;
-    align-self: center;
-  }
-  
-  .filter-icon {
-    color: black;
-    font-size: 24px;
-  }
