@@ -82,7 +82,6 @@ app.post('/api/register', api.postRegisterUser); // implemented but no verify of
 app.post('/api/tickets', api.getUserTickets);
 app.post('/api/getForumData', api.getForumData);
 app.post('/api/insertForumData', api.insertForumData);
-app.post('/api/getUserName', api.getUserName); // For Comments
 app.post('/api/getAllComments', db.getcommentsByEmail);
 
 /* payments */

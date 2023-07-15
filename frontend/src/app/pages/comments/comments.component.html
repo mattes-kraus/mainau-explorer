@@ -14,7 +14,7 @@
         </div>
 
         <div class="comment-container" *ngFor="let item of comments; index as i">
-            <span class="username">{{ this.userNames[i]}}</span>
+            <span class="username">{{ item.commenter_name }}</span>
             <span class="date">{{ item.date.toLocaleString().slice(0, -3) }}</span><br>
             <div class="comment-div">
                 <span class="comment-expanded" #comment_ref [innerHTML]="item['comment']"></span>

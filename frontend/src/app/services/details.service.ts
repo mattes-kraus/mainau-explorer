@@ -96,10 +96,6 @@ export class DetailsService {
     return this.http.post<CommentModel[]>('/api/getForumData', {is_event: is_event, event_location_id: event_location_id, want_comment: want_comment}).pipe(shareReplay());
   }
 
-  public getUserName(email: string): Observable<UserModel> {
-    return this.http.post<UserModel>('/api/getUserName', {email: email}).pipe(shareReplay());
-  }
-  
 }
 
 export { EventModel, EventError, LocationModel, LocationError };

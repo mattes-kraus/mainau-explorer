@@ -22,7 +22,6 @@ export class CommentsComponent implements OnInit, AfterViewChecked {
     public location = LocationError;
     public finished_loading = false;
     public comments?: CommentModel[] = [];
-    public userNames: string[] = [];
 
 
     constructor(private route: ActivatedRoute, public detailsService: DetailsService, public profileService: ProfileService, private sanitizer: DomSanitizer,
@@ -49,17 +48,7 @@ export class CommentsComponent implements OnInit, AfterViewChecked {
 
         this.location = await firstValueFrom(this.detailsService.getLocationInfo(this.location.name, -1));
 
-        console.log('is_event: ' + this.is_event);
-        console.log((this.is_event ? 'event-id: ' : 'location-id: ') + (this.is_event ? this.event.id : this.location.id));
-
         this.loadComments();
-
-        if (this.comments) {
-            this.userNames = new Array<string>(this.comments.length);
-            for (let i = 0; i < this.comments.length; i++) {
-                console.log(this.comments[i].comment);
-            }
-        }
 
     }
 
@@ -97,9 +86,6 @@ export class CommentsComponent implements OnInit, AfterViewChecked {
         this.comments.sort((a, b) => a.date < b.date ? 1 : (a.date > b.date ? -1 : 0));
         for (let i = 0; i < this.comments.length; i++) {
             this.comments[i].date = new Date(this.comments[i].date);
-            this.comments[i].anonym ? this.userNames[i] = 'Anonym' : this.detailsService.getUserName(this.comments[i].email).subscribe((serverUser) => {
-                this.userNames[i] = serverUser.first_name + ' ' + serverUser.last_name;
-            });
         }
         this.finished_loading = true;
         this.modify_comments = true;

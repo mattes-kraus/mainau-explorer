@@ -2,7 +2,7 @@ import { Component, OnInit, ViewChild, AfterViewChecked } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { DetailsService, EventError, LocationError } from 'src/app/services/details.service';
-import { Observable, firstValueFrom } from 'rxjs';
+import { firstValueFrom } from 'rxjs';
 import { NgxStarsComponent } from 'ngx-stars';
 import { MatDialog } from '@angular/material/dialog';
 import { RatingModel } from 'src/app/models/rating';
@@ -45,8 +45,6 @@ export class DetailsComponent implements OnInit, AfterViewChecked {
   public firstCommentExists = false;
   public secondCommentExists = false;
   public moreCommentsExist = false;
-  public userName1 = '';
-  public userName2 = '';
   public postClicked = false;
   private modified_comments = false;
 
@@ -93,10 +91,6 @@ export class DetailsComponent implements OnInit, AfterViewChecked {
     });
 
     this.loadFirstComments();
-    console.log('first comment exists: ' + this.firstCommentExists);
-    console.log('second comment exists: ' + this.secondCommentExists);
-    console.log('comment1: ' + this.comment1?.comment);
-    console.log('comment2: ' + this.comment2?.comment);
 
     this.finished_loading = true;
   }
@@ -227,22 +221,12 @@ export class DetailsComponent implements OnInit, AfterViewChecked {
         if (this.comments.length > 0) {
           this.firstCommentExists = true;
           this.comment1 = this.comments[0];
-          //this.comment1.comment = this.comment1.comment.replace('\n', '<br>');
-          console.log('comment1: ' + this.comment1.comment);
-          this.comment1.anonym ? this.userName1 = 'Anonym' : this.detailsService.getUserName(this.comment1.email).subscribe((serverUser) => {
-            this.userName1 = serverUser.first_name + ' ' + serverUser.last_name;
-          });
           this.comment1.date = new Date(this.comment1.date);
-          console.log('comment1.date: ' + this.comment1.date);
         }
         if (this.comments.length > 1) {
           this.secondCommentExists = true;
           this.comment2 = this.comments[1];
-          //this.comment2.comment = this.comment2.comment.replace('\n', '<br>');
-          console.log('comment2: ' + this.comment2.comment);
-          this.comment2.anonym ? this.userName2 = 'Anonym' : this.detailsService.getUserName(this.comment2.email).subscribe((serverUser) => {
-            this.userName2 = serverUser.first_name + ' ' + serverUser.last_name;
-          });
+          
           this.comment2.date = new Date(this.comment2.date);
         }
         if (this.comments.length > 2) {

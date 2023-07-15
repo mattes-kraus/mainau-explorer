@@ -69,7 +69,7 @@
             <div class="view-comments">
                 <div *ngIf="firstCommentExists" style="margin-top: 30px">
                     <div class="comment-container">
-                        <span class="username">{{ this.userName1 }}</span>
+                        <span class="username">{{ this.comment1?.commenter_name }}</span>
                         <span class="date">{{ comment1?.date?.toLocaleString()?.slice(0, -3)
                             }}</span><br>
                         <div class="comment-div">
@@ -82,7 +82,7 @@
 
                 <div *ngIf="secondCommentExists">
                     <div class="comment-container">
-                        <span class="username">{{ this.userName2 }}</span>
+                        <span class="username">{{ this.comment2?.commenter_name }}</span>
                         <span class="date">{{ comment2?.date?.toLocaleString()?.slice(0, -3)
                             }}</span><br>
                         <div class="comment-div">

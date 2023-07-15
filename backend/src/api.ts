@@ -153,39 +153,7 @@ export class ApiController {
       response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Interner Fehler, Server hat nicht geantwortet' } });
     }
   }
-
-
-  public async getUserName(request: Request, response: Response): Promise<void> {
-    try {
-      const db = new MyDatabase();
-      const email = request.body.email;
-
-        const userinfos = await db.getUserinfos(email);
-        console.log('userinfos: ' + userinfos);
-        console.log('userinfos stringify: ' + JSON.stringify(userinfos));
-        if (userinfos !== null) {
-          response.status(200);
-          response.send({
-            first_name: JSON.parse(JSON.stringify(userinfos)).first_name,
-            last_name: JSON.parse(JSON.stringify(userinfos)).last_name,
-            email: email,
-            password: 'dummy', // dummies for privacy purposes of not logged in users
-            street: 'dummy',
-            house_number: 'dummy',
-            city: 'dummy',
-            postal_number: 0,
-          });
-        } else {
-          response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Interner Fehler, Server hat nicht geantwortet' } });
-
-        }
-
-    } catch (error) {
-      console.log(error);
-      response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Interner Fehler, Server hat nicht geantwortet' } });
-    }
-  }
-  
+ 
 
   public async postLogout(request: Request, response: Response): Promise<void> {
     try {
