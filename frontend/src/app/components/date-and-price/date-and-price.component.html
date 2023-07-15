@@ -1,7 +1,7 @@
 <div class="date-and-price">
-    <ng-container *ngIf="event.stars !== null">
+    <ng-container *ngIf="this.formatted_stars !== ''">
         <fa-icon [icon]="faStar"></fa-icon>
-        <span style="margin-left: 3px;">{{formatStars()}}</span>
+        <span [innerHTML]="this.formatted_stars"></span>
     </ng-container>
 
     <mat-icon>{{(this.event.start_date.getTime() === this.event.end_date.getTime()) ? 'event' :

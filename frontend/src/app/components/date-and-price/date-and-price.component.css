@@ -8,8 +8,13 @@
 
 .date-and-price>mat-icon,
 .date-and-price>fa-icon {
-    margin-right: 10px;
+    /* margin-right: 10px; */
     margin-left: 20px;
+}
+
+::ng-deep .fa-star {
+    position: relative;
+    left: 2px;
 }
 
 #info {

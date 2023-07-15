@@ -30,7 +30,7 @@ export class DetailsComponent implements OnInit {
   public location = LocationError;
   public finished_loading = false;
   public ratings!: RatingModel[];
-  public ratingMean = 0;
+  public ratingMean = Number.NaN;
   public n_ratings = 0;
   public email?: string;
   public myRating!: number;

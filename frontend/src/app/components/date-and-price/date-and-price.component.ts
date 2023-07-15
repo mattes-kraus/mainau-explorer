@@ -1,5 +1,5 @@
-import { Component, Input } from '@angular/core';
-import { DetailsService, EventError } from 'src/app/services/details.service';
+import { Component, Input, OnChanges } from '@angular/core';
+import { DetailsService, EventModel } from 'src/app/services/details.service';
 import { faStar } from '@fortawesome/free-solid-svg-icons';
 @Component({
   selector: 'app-date-and-price',
@@ -7,21 +7,23 @@ import { faStar } from '@fortawesome/free-solid-svg-icons';
   styleUrls: ['./date-and-price.component.css']
 })
 
-export class DateAndPriceComponent {
+export class DateAndPriceComponent implements OnChanges{
   public faStar = faStar;
   public tt_message = false;
+  public formatted_stars = '';
 
-  @Input()
-  event = EventError;
+  @Input() event! : EventModel;
+  @Input() meanStars!: number; 
 
   constructor(public detailsService: DetailsService) { }
+  
+  ngOnChanges(): void {
+    console.log(this.meanStars.toString() + (!Number.isNaN(this.meanStars)));
+    if (this.meanStars !== null && this.meanStars !== undefined && !Number.isNaN(this.meanStars)) {
+    this.formatted_stars = Math.round((this.meanStars * 10) / 10).toFixed(1); }
+  }
 
   public tooltip(): void {
     this.tt_message = !this.tt_message;
-  }
-
-  public formatStars(): string {
-    if (this.event.stars === null) return '';
-    return (Math.round(this.event.stars * 10) / 10).toFixed(1);
   }
 }
