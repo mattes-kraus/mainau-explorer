@@ -31,6 +31,7 @@ export class FilterBottomSheetComponent {
   max_date = this.data.max_date;
   selected_min_date = this.data.selected_min_date;
   selected_max_date = this.data.selected_max_date;
+  sliderActive = false;
 
   public formatPrice(value: number): string {
     const priceRegex = /^(\d+)?\.[0-9]$/;
@@ -50,6 +51,7 @@ export class FilterBottomSheetComponent {
   }
 
   public updateEvents(type: string): void {
+    this.sliderActive = false;
     if (!this.selected_max_date)
       return;
 
@@ -80,12 +82,12 @@ export class FilterBottomSheetComponent {
         (this.ascending) ? this.events.sort((a, b) => a.price - b.price) :
           this.events.sort((a, b) => b.price - a.price);
         break;
-      // case 'Zeitpunkt':
-      //   (this.ascending) ? this.events.sort((a, b) => a.start_date.localeCompare(b.start_date)) :
-      //     this.events.sort((a, b) => b.start_date.localeCompare(a.start_date));
-      //   break;
+      case 'Zeitpunkt':
+        (this.ascending) ? this.events.sort((a, b) => a.start_date.getTime() - b.start_date.getTime()) :
+          this.events.sort((a, b) => b.start_date.getTime() - a.start_date.getTime());
+        break;
       case 'Bewertungen':
-        this.events.sort((a, b) => a.stars - b.stars);
+        this.events.sort((a, b) => b.stars - a.stars);
     }
     this.last_sorting = this.sorting;
 
@@ -96,7 +98,6 @@ export class FilterBottomSheetComponent {
     if (type === 'sorting')
       this.sortingChanged();
   }
-
 
   public resetDate(): void {
     this.selected_min_date = this.min_date;

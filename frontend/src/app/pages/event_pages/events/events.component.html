@@ -64,7 +64,7 @@
                     <span>{{ item['price'] }}€ </span>
                     <div style="display: flex; align-items: center;" *ngIf="item['stars'] !== null">
                         <fa-icon [icon]="faStar"></fa-icon>
-                        <span [innerHTML]="formatStars(item['stars'])" style="margin-right: 3px;"></span>
+                        <span style="margin-left: 3px;">{{formatStars(item['stars'])}}</span>
                     </div>
                 </div>
             </div>

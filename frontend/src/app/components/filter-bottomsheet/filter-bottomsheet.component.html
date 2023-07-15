@@ -24,7 +24,8 @@
         <span>Preisspanne</span>
         <mat-slider id="slider" [disableRipple]="true" step="5" [min]="this.min_price" [max]="this.max_price"
             [discrete]="true" [displayWith]="formatPrice">
-            <input matSliderStartThumb [value]="selected_min_price"
+            <input matSliderStartThumb [class.mat-slider-active]="sliderActive"
+                [class.mat-slider-inactive]="!sliderActive" (change)="sliderActive = false" [value]="selected_min_price"
                 (valueChange)="selected_min_price = $event; updateEvents('price')">
             <input matSliderEndThumb [value]="selected_max_price"
                 (valueChange)="selected_max_price = $event; updateEvents('price')">

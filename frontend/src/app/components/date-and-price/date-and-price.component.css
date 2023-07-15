@@ -2,20 +2,25 @@
     display: grid;
     grid-template-columns: 3em 1fr;
     justify-content: center;
-    align-self: flex-start;
+    align-items: center;
     margin-bottom: 1em;
 }
 
-.date-and-price img {
+.date-and-price>mat-icon,
+.date-and-price>fa-icon {
     margin-right: 10px;
     margin-left: 20px;
 }
 
+#info {
+    transform: scale(0.8);
+}
+
 .tooltip {
-    align-self:center;
+    align-self: center;
     align-items: center;
     align-content: center;
-    position:relative;
+    position: relative;
     top: 0%;
     padding-right: 350px;
     background-color: #f1f1f1;
@@ -23,5 +28,5 @@
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
     display: block;
     color: var(--mainau-green);
-    white-space:nowrap;
-  }
+    white-space: nowrap;
+}

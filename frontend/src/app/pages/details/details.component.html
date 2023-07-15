@@ -21,7 +21,7 @@
                                 buchen</button>
                 </div>
 
-                <!-- Display Current Rating -->
+                <!-- Display Current Rating
                 <hr *ngIf="this.n_ratings > 0">
                 <div class="display-rating-container" *ngIf="this.n_ratings > 0"
                         (click)="this.openDialog(this.myRating)">
@@ -29,7 +29,7 @@
                         <ngx-stars [readonly]="true" [color]="'#F7ECD5'" [initialStars]="this.ratingMean" [size]="3"
                                 #ratingOutput></ngx-stars>
                         ({{ this.n_ratings }})
-                </div>
+                </div> -->
                 <hr>
 
                 <!-- Description  -->
@@ -64,7 +64,7 @@
                                 übrig</span>
                         <span style="color:red;" *ngIf="this.remainingCharacters() < 0">{{ -this.remainingCharacters()
                                 }} Zeichen zu viel</span><br>
-                        <mat-slide-toggle [disableRipple]="true" [checked]="false" (change)="onToggleChange($event)"
+                        <mat-slide-toggle disableRipple [checked]="false" (change)="onToggleChange($event)"
                                 id="anonym_toggle" style="margin-left: 0px;">Anonym</mat-slide-toggle>
                 </div>
 
