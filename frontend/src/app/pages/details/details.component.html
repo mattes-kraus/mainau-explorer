@@ -47,7 +47,6 @@
                 <!-- Rezension -->
                 <hr>
                 <h2> Deine Bewertung:</h2>
-                <!-- [TODO] Initialisieren mit echter deiner Bewertung! -->
                 <ngx-stars [initialStars]="this.myRating" [color]="'#F7ECD5'" [size]="3" [wholeStars]="true"
                         (ratingOutput)="this.openDialog($event)" #ratingInput></ngx-stars>
                 <!-- Hier dann noch das Fragenfeld?-->
@@ -56,12 +55,11 @@
                 Kommentare
                 <div class="comment-section">
                         <textarea class="comment-box" [(ngModel)]="this.comment" [placeholder]="'Kommentar hinzufügen'"
-                                (input)="remainingCharacters()" (keyup.enter)="postComment()" name="text" cols="42"
-                                rows="5"></textarea>
+                                (input)="remainingCharacters()" name="text" cols="41"
+                                rows="5" style="border-radius: 20px; padding: 1em 0em 1em 1em"></textarea>
                         <button class="btn accent post_btn" mat-flat-button color="accent"
                                 (click)="postComment()">Teilen</button>
-                        <span *ngIf="this.remainingCharacters() >= 0">{{ this.remainingCharacters() }} Zeichen
-                                übrig</span>
+                        <!-- <span *ngIf="this.remainingCharacters() >= 0" [innerHTML]="this.remainingCharacters() + ' Zeichen übrig'"></span>  -->
                         <span style="color:red;" *ngIf="this.remainingCharacters() < 0">{{ -this.remainingCharacters()
                                 }} Zeichen zu viel</span><br>
                         <mat-slide-toggle disableRipple [checked]="false" (change)="onToggleChange($event)"
