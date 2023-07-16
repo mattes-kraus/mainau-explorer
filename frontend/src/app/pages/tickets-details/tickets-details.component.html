@@ -40,7 +40,7 @@
             <table class="profile" style="width:100%">
                 <thead class="bottomLine">
                     <tr>
-                        <th colspan="20" [innerHTML]="this.ticketcode"></th>
+                        <th colspan="20"><qrcode [qrdata]="this.ticketcode" [width]="128" [errorCorrectionLevel]="'M'"></qrcode></th>
                     </tr>
                 </thead>
                 <tbody class="bottomLine">
