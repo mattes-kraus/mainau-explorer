@@ -63,7 +63,7 @@
                         [innerHTML]="detailsService.formatDateRange(item['start_date'], item['end_date'])"></span>
                     <span>{{ item['price'] }}€ </span>
                     <div style="display: flex; align-items: center;" *ngIf="item['stars'] !== null">
-                        <fa-icon [icon]="faStar"></fa-icon>
+                        <fa-icon [icon]="star"></fa-icon>
                         <span style="margin-left: 3px;">{{formatStars(item['stars'])}}</span>
                     </div>
                 </div>

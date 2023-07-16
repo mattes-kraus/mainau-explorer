@@ -1,8 +1,8 @@
 <div class="date-and-price">
     <!-- NaN is unique and does not equal itself -->
     <ng-container *ngIf="mean_ratings === mean_ratings">
-        <fa-icon [icon]="['far', 'star']"></fa-icon>
-        <span>{{mean_ratings}} ({{amount_ratings}} Bewertungen)</span>
+        <fa-icon [icon]="star"></fa-icon>
+        <span>{{mean_ratings.toFixed(1)}} ({{amount_ratings}})</span>
     </ng-container>
 
     <mat-icon>{{(this.event.start_date.getTime() === this.event.end_date.getTime()) ? 'event' :

@@ -41,7 +41,7 @@
                     (dateInput)="selected_max_date=$event.value; updateEvents('date')">
             </mat-date-range-input>
             <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
-            <mat-date-range-picker #picker></mat-date-range-picker>
+            <mat-date-range-picker disableRipple #picker></mat-date-range-picker>
             <mat-icon class="clear-icon" *ngIf="selected_min_date !== min_date || selected_max_date !== max_date"
                 (click)="resetDate()">close</mat-icon>
         </mat-form-field>

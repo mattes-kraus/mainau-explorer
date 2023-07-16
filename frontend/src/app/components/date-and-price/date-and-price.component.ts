@@ -1,5 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { DetailsService, EventModel } from 'src/app/services/details.service';
+import { faStar } from '@fortawesome/free-regular-svg-icons';
 @Component({
   selector: 'app-date-and-price',
   templateUrl: './date-and-price.component.html',
@@ -7,6 +8,7 @@ import { DetailsService, EventModel } from 'src/app/services/details.service';
 })
 
 export class DateAndPriceComponent {
+  public star = faStar;
   public tt_message = false;
   public formatted_stars = '';
 

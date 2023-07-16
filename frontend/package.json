@@ -22,6 +22,7 @@
     "@asymmetrik/ngx-leaflet": "^15.0.1",
     "@fortawesome/angular-fontawesome": "^0.12.1",
     "@fortawesome/fontawesome-svg-core": "^6.4.0",
+    "@fortawesome/free-regular-svg-icons": "^6.4.0",
     "@fortawesome/free-solid-svg-icons": "^6.4.0",
     "@types/validator": "^13.7.17",
     "angular2-text-mask": "^9.0.0",

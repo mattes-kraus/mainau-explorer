@@ -13,7 +13,7 @@ import { faStar } from '@fortawesome/free-solid-svg-icons';
 
 
 export class EventsComponent implements OnInit {
-  public faStar = faStar;
+  public star = faStar;
   public events: EventModel[] = [];
   public copy_events: EventModel[] = [];
   public current_events: EventModel[] = [];

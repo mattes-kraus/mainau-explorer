@@ -161,6 +161,17 @@ mat-option,
     background-color: var(--mainau-green-trans) !important;
 }
 
+::ng-deep mat-datepicker-toggle .mat-mdc-icon-button {
+    --mat-mdc-button-persistent-ripple-color: transparent;
+    --mat-mdc-button-ripple-color: transparent;
+    color: var(--mainau-green) !important;
+}
+
+.clear-icon {
+    position: absolute;
+    right: 0%;
+    top: 30%;
+}
 
 .text {
     display: block;
