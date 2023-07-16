@@ -76,3 +76,14 @@ table {
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
     display: block;
 }
+.big-tooltip {
+    position: relative;
+    top: 0%;
+    left: 0;
+    color: var(--mainau-green);
+    background-color: #F7EBD4;
+    padding: 8px;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    display: block;
+}
