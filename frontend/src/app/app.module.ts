@@ -56,6 +56,7 @@ import { ProfileOverviewComponent } from './pages/profile_pages/profile-overview
 import { MyCommentsComponent } from './pages/profile_pages/my-comments/my-comments.component';
 import { TicketsDetailsComponent } from './pages/tickets-details/tickets-details.component';
 import { QRCodeModule } from 'angularx-qrcode';
+
 /**
  * This Login Guard checks if user is authentificated, if not it tries to get them authenticated
  * If everything fails, pages having the Login Guard can't be accessed
@@ -169,8 +170,7 @@ const routes: Routes = [
         CommentBoxComponent,
         ProfileOverviewComponent,
         MyCommentsComponent,
-        TicketsDetailsComponent,
-        QrCodeComponent
+        TicketsDetailsComponent
     ],
     imports: [
         RouterModule.forRoot(routes),
