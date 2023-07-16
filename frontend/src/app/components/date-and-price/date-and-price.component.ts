@@ -13,10 +13,11 @@ export class DateAndPriceComponent {
   public formatted_stars = '';
 
   @Input() event!: EventModel;
-  @Input() mean_ratings!: number;
-  @Input() amount_ratings!: number;
+  @Input() ratings!: { total: number, mean: number };
 
   constructor(public detailsService: DetailsService) { }
+
+
 
   public tooltip(): void {
     this.tt_message = !this.tt_message;

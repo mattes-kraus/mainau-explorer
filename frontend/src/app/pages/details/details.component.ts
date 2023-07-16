@@ -18,9 +18,6 @@ import { MatSlideToggleChange } from '@angular/material/slide-toggle';
 })
 
 export class DetailsComponent implements OnInit {
-
-  @ViewChild('ratingOutput')
-  starsOutputComponent!: NgxStarsComponent;
   @ViewChild('ratingInput')
   starsInputComponent!: NgxStarsComponent;
 
@@ -30,8 +27,7 @@ export class DetailsComponent implements OnInit {
   public location = LocationError;
   public finished_loading = false;
   public ratings!: RatingModel[];
-  public mean_ratings = Number.NaN;
-  public amount_ratings = 0;
+  public ratings_info = { total: 0, mean: NaN };
   public email?: string;
   public myRating!: number;
   public comment = '';
@@ -74,7 +70,7 @@ export class DetailsComponent implements OnInit {
     this.detailsService.getRating(this.is_event, (this.is_event ? this.event.id : this.location.id), false).subscribe((serverRatingList) => {
       // initialize rating list containing all ratings
       this.ratings = serverRatingList;
-      this.amount_ratings = this.calcMean();
+      this.calcRatingsInfo();
       // initialize given rating of current email address
       this.profileService.getProfileInfo().subscribe((profile: UserModel) => {
         this.email = profile.email;
@@ -105,8 +101,6 @@ export class DetailsComponent implements OnInit {
    * Hier wird der selber-rezensieren Part abgehandelt
    */
   public openDialog(init_rating: number): void {
-    console.log(this.email);
-
     const dialogRef = this.dialog.open(RatingDialogComponent, {
       height: '320px',
       width: '600px',
@@ -126,7 +120,7 @@ export class DetailsComponent implements OnInit {
             if (response) {
               this.detailsService.getRating(this.is_event, (this.is_event ? this.event.id : this.location.id), false).subscribe((serverInfo) => {
                 this.ratings = serverInfo;
-                this.amount_ratings = this.calcMean();
+                this.calcRatingsInfo();
                 this.myRating = givenRating['stars'];
                 this.snackBar.open('Deine Bewertung von ' + this.myRating + ' Sternen wurde eingereicht!', undefined, { verticalPosition: 'top', duration: 3000 });
               });
@@ -145,30 +139,21 @@ export class DetailsComponent implements OnInit {
     if (this.myRating === undefined) {
       this.myRating = 0;
     }
-    console.log(this.myRating);
   }
 
   /**
-   * calculates mean of ratings and returns total number of ratings
+   * Sets amount and mean of ratings
    */
-  public calcMean(): number {
+  public calcRatingsInfo(): void {
     let sum = 0;
-    let count = 0;
-    this.ratings.forEach(rating => {
-      sum += rating.stars;
-      count += 1;
-    });
-    try {
-      this.mean_ratings = sum / count;
-      this.starsOutputComponent.setRating(this.mean_ratings);
-    } catch (error) {
-    }
-    return count;
+    this.ratings.forEach(rating => sum += rating.stars);
+    this.ratings_info.mean = sum / this.ratings.length;
+    this.ratings_info.total = this.ratings.length;
   }
 
   public async postComment(): Promise<void> {
     if (this.isValid(this.comment)) {
-      console.log('trying to post comment...');
+      console.log('Trying to post comment...');
       try {
         await this.profileService.addProfileInfo();
         this.profile_info = this.profileService.profile_info;
@@ -179,22 +164,20 @@ export class DetailsComponent implements OnInit {
       this.detailsService.postComment(this.profile_info.email, this.comment, this.is_event, this.is_event ? this.event.id : this.location.id, this.anonymCheck, null, true).subscribe({
         next: () => {
           this.comment = '';
-          console.log('comment posted successfully');
           this.snackBar.open('Dein Kommentar wurde erfolgreich geteilt!', undefined, { verticalPosition: 'top', duration: 3000 });
         },
         error: (err) => {
           console.log(err);
         }
       });
-    } else {
-      console.log('Please enter a valid comment');
     }
+    else
+      this.snackBar.open('Bitte gib einen validen Kommentar ein!', undefined, { verticalPosition: 'top', duration: 3000 });
 
   }
 
-  // Hier evtl Schimpfwörter invalide machen etc
   public isValid(comment: string): boolean {
-    return comment !== '' && comment.length <= this.maxCommentLength;  // [TODO] display remaining characters
+    return comment !== '' && comment.length <= this.maxCommentLength;
   }
 
   public onToggleChange(value: MatSlideToggleChange): void {
@@ -204,6 +187,4 @@ export class DetailsComponent implements OnInit {
   public remainingCharacters(): number {
     return this.maxCommentLength - this.comment.length;
   }
-
-
 }

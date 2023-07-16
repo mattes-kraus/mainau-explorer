@@ -693,12 +693,12 @@ export class ApiController {
             userTickets[i] = JSON.parse(
               '{ "picture": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).picture) +
               ', "event_id": ' + JSON.parse(JSON.stringify(event)).id +
-              ', "title": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).title) + 
-              ', "start_date": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).start_date) + 
-              ', "end_date": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).end_date) + 
-              ', "num_adult": ' + JSON.parse(JSON.stringify(userOrders[i])).num_adult + 
-              ', "num_senior": ' + JSON.parse(JSON.stringify(userOrders[i])).num_senior + 
-              ', "num_child": ' + JSON.parse(JSON.stringify(userOrders[i])).num_child + 
+              ', "title": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).title) +
+              ', "start_date": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).start_date) +
+              ', "end_date": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).end_date) +
+              ', "num_adult": ' + JSON.parse(JSON.stringify(userOrders[i])).num_adult +
+              ', "num_senior": ' + JSON.parse(JSON.stringify(userOrders[i])).num_senior +
+              ', "num_child": ' + JSON.parse(JSON.stringify(userOrders[i])).num_child +
               ', "num_infant": ' + JSON.parse(JSON.stringify(userOrders[i])).num_infant +
               ', "num_reduced": ' + JSON.parse(JSON.stringify(userOrders[i])).num_reduced + '}');
           }

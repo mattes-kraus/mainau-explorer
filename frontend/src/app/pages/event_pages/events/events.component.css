@@ -23,18 +23,52 @@
     align-items: center !important;
 }
 
+/* mat-chip-listbox {
+    display: inline-flex;
+    width: 90%;
+    margin: 0% 5%;
+} */
+
 mat-chip-listbox {
     display: inline-flex;
     width: 90%;
     margin: 0% 5%;
 }
 
-mat-chip {
+/* mat-chip {
+    background-color: var(--mainau-gold) !important;
+} */
+
+mat-chip-row {
     background-color: var(--mainau-gold) !important;
 }
 
-mat-chip mat-icon {
+::ng-deep .mdc-evolution-chip__text-label {
+    display: flex !important;
+    align-items: center !important;
+}
+
+
+/* mat-chip mat-icon {
     scale: 0.7;
+}
+
+mat-chip button mat-icon {
+    font-family: 'Material Icons';
+    transform: scale(1.5);
+} */
+
+mat-chip-row mat-icon {
+    scale: 0.7;
+}
+
+mat-chip-row button mat-icon {
+    font-family: 'Material Icons';
+    transform: scale(1.5);
+}
+
+.mat-mdc-chip-remove {
+    opacity: 1;
 }
 
 .eventContent {

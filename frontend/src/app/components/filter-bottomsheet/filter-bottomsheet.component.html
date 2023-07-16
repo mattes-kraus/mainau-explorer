@@ -3,16 +3,16 @@
 
     <div id="sorting">
         <mat-form-field id="select" subscriptSizing="dynamic">
-            <mat-select [(ngModel)]="sorting">
+            <mat-select [(ngModel)]="filter.sorting">
                 <mat-select-trigger>
-                    {{sorting}}
-                    <mat-icon>{{ (!ascending || sorting === 'Bewertungen') ? 'arrow_downward' :
+                    {{filter.sorting}}
+                    <mat-icon>{{ (!filter.ascending || filter.sorting === 'Bewertungen') ? 'arrow_downward' :
                         'arrow_upward' }}</mat-icon>
                 </mat-select-trigger>
                 <mat-option [value]="option" *ngFor="let option of sort"
-                    (click)="sorting = option; updateEvents('sorting')">
+                    (click)="filter.sorting = option; updateEvents('sorting')">
                     {{option}}
-                    <mat-icon>{{ ((option === sorting && ascending) || option === 'Bewertungen') ?
+                    <mat-icon>{{ ((option === filter.sorting && filter.ascending) || option === 'Bewertungen') ?
                         'arrow_downward' :
                         'arrow_upward'}}</mat-icon>
                 </mat-option>
@@ -22,28 +22,28 @@
 
     <div id="filter">
         <span>Preisspanne</span>
-        <mat-slider id="slider" [disableRipple]="true" step="5" [min]="this.min_price" [max]="this.max_price"
-            [discrete]="true" [displayWith]="formatPrice">
-            <input matSliderStartThumb [class.mat-slider-active]="sliderActive"
-                [class.mat-slider-inactive]="!sliderActive" (change)="sliderActive = false" [value]="selected_min_price"
-                (valueChange)="selected_min_price = $event; updateEvents('price')">
-            <input matSliderEndThumb [value]="selected_max_price"
-                (valueChange)="selected_max_price = $event; updateEvents('price')">
+        <mat-slider id="slider" [disableRipple]="true" step="5" [min]="filter.original_price_range[0]"
+            [max]="filter.original_price_range[1]" [discrete]="true" [displayWith]="detailService.formatPrice">
+            <input matSliderStartThumb [value]="filter.price_range[0]"
+                (valueChange)="filter.price_range[0] = $event; updateEvents('price')">
+            <input matSliderEndThumb [value]="filter.price_range[1]"
+                (valueChange)="filter.price_range[1] = $event; updateEvents('price')">
         </mat-slider>
     </div>
 
     <div id="date">
         <mat-form-field subscriptSizing="dynamic">
-            <mat-date-range-input [min]="min_date" [max]="max_date" [rangePicker]="picker">
-                <input matStartDate [value]="selected_min_date" [readOnly]="true"
-                    (dateInput)="selected_min_date=$event.value;">
-                <input matEndDate [value]="selected_max_date" [readOnly]="true"
-                    (dateInput)="selected_max_date=$event.value; updateEvents('date')">
+            <mat-date-range-input [min]="filter.original_date_range[0]" [max]="filter.original_date_range[1]"
+                [rangePicker]="picker">
+                <input matStartDate [readOnly]="true" [value]="filter.date_range[0]"
+                    (dateChange)="filter.date_range[0] = $event.value">
+                <input matEndDate [readOnly]="true" [value]="filter.date_range[1]"
+                    (dateChange)="filter.date_range[1] = $event.value; updateEvents('date')">
             </mat-date-range-input>
             <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
             <mat-date-range-picker disableRipple #picker></mat-date-range-picker>
-            <mat-icon class="clear-icon" *ngIf="selected_min_date !== min_date || selected_max_date !== max_date"
-                (click)="resetDate()">close</mat-icon>
+            <mat-icon class="clear-icon" *ngIf="filter.changed[2] || filter.date_range[1] === null"
+                (click)="updateEvents('reset')">close</mat-icon>
         </mat-form-field>
     </div>
 </div>

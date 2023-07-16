@@ -53,8 +53,17 @@ export class DetailsService {
     return title.replace(regex, '');
   }
 
+  public formatPrice(price: number): string {
+    if (/^(\d+)?\.[0-9]{2}$/.test(price.toString()))
+      return price + '€';
+    if (/^(\d+)?\.[0-9]$/.test(price.toString()))
+      return price + '0€';
+    return price + '.00€';
+  }
+
   public formatDate(date: Date): string {
-    return date.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+    return (date === null) ? '' :
+      date.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
   }
 
   public formatDateRange(start: Date, end: Date): string {
