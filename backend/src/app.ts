@@ -90,7 +90,7 @@ app.post('/api/pay/verify-country/bachelorcard', api.postVerifyBachelorcard);
 app.post('/api/pay/hcipal', api.postHcipal); // accountName, accountPassword, eventID, discount_code, ticketTypes
 app.post('/api/pay/swpsafe', api.postSwpsafe); // cardCode, eventID, discount_code, ticketTypes
 app.post('/api/pay/bachelorcard', api.postBachelorcard); // cardNumber, FullName, ecurityCode, expDate, eventID, discount_code, ticketTypes
-//app.post('/api/test', api.test);
+app.post('/api/test', api.test);
 
 /* vouchers */
 app.post('/api/verifyVoucher', api.postVerifyVoucher); // discount_code, eventID, ticketTypes

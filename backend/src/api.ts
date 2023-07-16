@@ -13,6 +13,7 @@ import { Request, Response } from 'express';
 import { MyDatabase } from './db';
 import { Hcipal, Bachelorcard, Swpsafe } from './payment';
 import { calculateDiscountedPrice, calculateFlatPrice, applyVoucher, calculateTotalPrice } from './utils';
+import { Comment } from './models/comment';
 
 
 export class ApiController {
@@ -859,24 +860,24 @@ export class ApiController {
   }
 
   // funktion zu testzwecken der pay funktionalität
-  // public async test(request: Request, response: Response) {
-  //   const db = new MyDatabase();
-  //   const code = request.body.code;
-  //   const m = request.body.email;
-  //   const pw = request.body.password;
-  //   const dcode = request.body.discount_code;
-  //   const eventID = request.body.eventID;
+  public async test(request: Request, response: Response) {
+    const db = new MyDatabase();
+    const code = request.body.code;
+    const m = request.body.email;
+    const pw = request.body.password;
+    const dcode = request.body.discount_code;
+    const eventID = request.body.eventID;
 
-  //   const v = await db.getVoucher(dcode) as any;
-  //   console.log(v.code);
-  //   // const swp = new Bachelorcard('Paul Milgramm', m, '000', '04/44', 2);
-  //   // const c = await swp.getCountry();
-  //   // console.log('test-c: ' + c);
-  //   // const v = await swp.validate();
-  //   // console.log('test-v: ' + v);
-  //   // const p = await swp.pay(v.token);
-  //   // console.log('test-p: ' + p);
-  //   // response.status(200).json({ c: c, v: v, p: p });
-  //   return;
-  // }
+    const c = new Comment();
+    response.status(200).send(await c.getComments(true, 1));
+    // const swp = new Bachelorcard('Paul Milgramm', m, '000', '04/44', 2);
+    // const c = await swp.getCountry();
+    // console.log('test-c: ' + c);
+    // const v = await swp.validate();
+    // console.log('test-v: ' + v);
+    // const p = await swp.pay(v.token);
+    // console.log('test-p: ' + p);
+    // response.status(200).json({ c: c, v: v, p: p });
+    return;
+  }
 }
