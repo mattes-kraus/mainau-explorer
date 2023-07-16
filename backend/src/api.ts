@@ -28,7 +28,7 @@ export class ApiController {
       first_name: 'Mattes',
       last_name: 'Kraus',
       semester: 4,
-      course: 'B.Sc. Computer Science',
+      course: 'B.Sc. Informatik',
       email: 'mattes.kraus@uni-konstanz.de'
     });
   }
@@ -39,7 +39,7 @@ export class ApiController {
       first_name: 'Bjarne',
       last_name: 'Klar',
       semester: 6,
-      course: 'B.Sc. Computer Science',
+      course: 'B.Sc. Informatik',
       email: 'leiv.klar@uni-konstanz.de'
     });
   }
@@ -50,7 +50,7 @@ export class ApiController {
       first_name: 'Helen',
       last_name: 'Magel',
       semester: 5,
-      course: 'B.Sc. Computer Science',
+      course: 'B.Sc. Informatik',
       email: 'helen.magel@uni-konstanz.de'
     });
   }
@@ -61,7 +61,7 @@ export class ApiController {
       first_name: 'Annalena',
       last_name: 'Gerweck',
       semester: 4,
-      course: 'B.Sc. Computer Science',
+      course: 'B.Sc. Informatik',
       email: 'annalena.gerweck@uni-konstanz.de'
     });
   }
@@ -72,7 +72,7 @@ export class ApiController {
       first_name: 'Arissa',
       last_name: 'Powell Terao',
       semester: 4,
-      course: 'B.Sc. Computer Science',
+      course: 'B.Sc. Informatik',
       email: 'arissa.powell-terao@uni-konstanz.de'
     });
   }
@@ -694,13 +694,13 @@ export class ApiController {
             userTickets[i] = JSON.parse(
               '{ "picture": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).picture) +
               ', "event_id": ' + JSON.parse(JSON.stringify(event)).id +
-              ', "title": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).title) + 
-              ', "start_date": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).start_date) + 
+              ', "title": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).title) +
+              ', "start_date": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).start_date) +
               ', "end_date": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).end_date) +
-              ', "id": ' + JSON.parse(JSON.stringify(userOrders[i])).id +  
-              ', "num_adult": ' + JSON.parse(JSON.stringify(userOrders[i])).num_adult + 
-              ', "num_senior": ' + JSON.parse(JSON.stringify(userOrders[i])).num_senior + 
-              ', "num_child": ' + JSON.parse(JSON.stringify(userOrders[i])).num_child + 
+              ', "id": ' + JSON.parse(JSON.stringify(userOrders[i])).id +
+              ', "num_adult": ' + JSON.parse(JSON.stringify(userOrders[i])).num_adult +
+              ', "num_senior": ' + JSON.parse(JSON.stringify(userOrders[i])).num_senior +
+              ', "num_child": ' + JSON.parse(JSON.stringify(userOrders[i])).num_child +
               ', "num_infant": ' + JSON.parse(JSON.stringify(userOrders[i])).num_infant +
               ', "num_reduced": ' + JSON.parse(JSON.stringify(userOrders[i])).num_reduced + '}');
           }

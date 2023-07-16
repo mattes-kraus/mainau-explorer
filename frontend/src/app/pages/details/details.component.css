@@ -17,9 +17,9 @@ img {
     height: 50%;
 }
 
-.transparency-div:hover {
+/* .transparency-div:hover {
     background: rgba(255, 255, 255, 0);
-}
+} */
 
 .image-container {
     overflow: hidden;
@@ -28,7 +28,7 @@ img {
 }
 
 .display-rating-container {
-    display: grid; 
+    display: grid;
     grid-template-columns: 2.5em 1fr 1fr;
 }
 
@@ -57,7 +57,7 @@ h1 {
 
 .comment-box {
     resize: vertical;
-    font-size: x-large; 
+    font-size: x-large;
     font: message-box;
     display: block;
     margin-left: auto;
