@@ -55,6 +55,7 @@ import { CommentBoxComponent } from './components/comment-box/comment-box.compon
 import { ProfileOverviewComponent } from './pages/profile_pages/profile-overview/profile-overview.component';
 import { MyCommentsComponent } from './pages/profile_pages/my-comments/my-comments.component';
 import { TicketsDetailsComponent } from './pages/tickets-details/tickets-details.component';
+import { QrCodeComponent } from './components/qr-code/qr-code.component';
 
 /**
  * This Login Guard checks if user is authentificated, if not it tries to get them authenticated
@@ -169,7 +170,8 @@ const routes: Routes = [
         CommentBoxComponent,
         ProfileOverviewComponent,
         MyCommentsComponent,
-        TicketsDetailsComponent
+        TicketsDetailsComponent,
+        QrCodeComponent
     ],
     imports: [
         RouterModule.forRoot(routes),

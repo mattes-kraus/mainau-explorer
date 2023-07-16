@@ -1,20 +1,15 @@
-import { Component, OnInit,/*qr code kram AfterViewInit, ViewChild, ElementRef*/  } from '@angular/core';
+import { Component, OnInit} from '@angular/core';
 import { Router } from '@angular/router';
 import { TicketError } from 'src/app/models/ticket';
 import { DetailsService, EventError, EventModel } from 'src/app/services/details.service';
 import { LoginService } from 'src/app/services/login.service';
 import { TicketService, TicketModel } from 'src/app/services/tickets.service';
-//qr-code der nicht funktioniert
-//import * as qrCode from 'qrcode';	
-//import fs from 'fs';				
-//import path from 'path';
 
 @Component({
   templateUrl: './tickets-details.component.html',
   styleUrls: ['./tickets-details.component.css']
 })
-export class TicketsDetailsComponent /*implements AfterViewInit*/ {
-  /*noch mehr qr code try and errror @ViewChild('qrContainer', { static: true }) qrContainer!: ElementRef;*/
+export class TicketsDetailsComponent {
   public finished_loading = false;
   public ticket= TicketError;
   public event= EventError;
@@ -30,24 +25,18 @@ export class TicketsDetailsComponent /*implements AfterViewInit*/ {
       this.detailsService.getEventInfo(this.ticket.event_id).subscribe({
         next: (serverInfo) => {
           this.event = JSON.parse(JSON.stringify(serverInfo));
-          this.ticketcode=this.generateTicketcode();
+          this.ticketcode=this.generateTicketcode(); 
           this.finished_loading=true;
-          //qr code der nicht funktioniert
-          //this.getQR();
         },
         error: (err) => {
           console.error(err);
         }
-      });      
+      });    
+    
+    
     }
-    /*für qr code
-    public ngAfterViewInit(): void {
-      console.log('ngAfterViewInit called.');
-      this.getQR();
-    }*/
 
     public specialPrice(event: EventModel, percent: number):String{
-      //const special_price= this.event.price*percent/100;
       const special_price= (this.event.price-(this.event.price*percent)).toFixed(2);
       return special_price;
     }
@@ -157,42 +146,6 @@ export class TicketsDetailsComponent /*implements AfterViewInit*/ {
     public toHex(number:number):string{
       return number.toString(16).toUpperCase();
     }
-
-    /*Nicht funktionierender qr code macher
-    public async getQR():Promise<void>{
-      try {
-        this.ticketcode = this.generateTicketcode();
-  
-        // QR-Code generieren
-        const qr_canvas = await qrCode.toCanvas(this.ticketcode, {
-          width: 200, // Ändern Sie die Breite und Höhe nach Bedarf
-          errorCorrectionLevel: 'H' // Fehlerkorrekturstufe, 'H' steht für High
-        });
-  
-        // Das generierte QR-Code-Canvas-Element in das DOM einfügen
-        if (this.qrContainer && this.qrContainer.nativeElement) {
-          this.qrContainer.nativeElement.innerHTML = ''; // Zur Sicherheit das Container-Element leeren
-          this.qrContainer.nativeElement.appendChild(qr_canvas);
-          this.finished_loading = true; // Markieren Sie das Laden als abgeschlossen
-        } else {
-          console.error('Element "qrContainer" not found.');
-        }
-      } catch (err) {
-        console.error(err);
-      }
-      /*try{
-      const path='/assets/'+this.ticket.id+'.png';
-      //const path= fs.path('.');
-      const qr_buffer = await qrCode.toBuffer(this.ticketcode, {
-        color: { dark: '#000000', light: '#00000000' },});
-        fs.writeFileSync(path, qr_buffer);
-        console.log(path);}
-      
-      catch(err){
-        console.error(err);
-        return;
-      }
-    }*/
 
     public goToBuy():void{
       this.router.navigate(['events', this.event.id, 'payment']);
