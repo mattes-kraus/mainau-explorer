@@ -65,3 +65,88 @@ h1 {
     background: rgba(247, 236, 213, 0.7);
     color: var(--background);
 }
+
+.comment-container {
+    margin-top: 20px;
+    margin-bottom: 30px;
+    width: 100%;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    border-style: solid;
+    border-radius: 5px;
+    background-color: var(--mainau-beige);
+    padding: 8px;
+}
+
+.comment {
+    line-break: auto; 
+    width: 100%; 
+    display: block; 
+    word-wrap: break-word;
+    margin-top: 5px;
+    color: var(--mainau-green);
+    white-space: pre-line;
+}
+
+.username {
+    font-weight: 600; 
+    color: var(--mainau-green);
+}
+
+.date {
+    float: right;
+    color: var(--mainau-green);
+}
+
+.comment-container {
+    margin-top: 20px;
+    margin-bottom: 40px;
+    width: 100%;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    border-style: solid;
+    border-radius: 5px;
+    background-color: var(--mainau-beige);
+    padding: 8px;
+}
+
+.comment-hidden {
+    line-break: auto; 
+    width: 100%; 
+    display: block; 
+    word-wrap: break-word;
+    line-height: 1.4em;
+    max-height: 2.8em;
+    overflow: hidden;
+    margin-top: 5px;
+    color: var(--mainau-green);
+    white-space: pre-line;
+}
+
+.comment-expanded {
+    line-break: auto; 
+    width: 100%; 
+    display: block; 
+    word-wrap: break-word;
+    line-height: 1.4em;
+    margin-top: 5px;
+    color: var(--mainau-green);
+    white-space: pre-line;
+}
+
+.username {
+    font-weight: 600; 
+    color: var(--mainau-green);
+}
+
+.date {
+    float: right;
+    color: var(--mainau-green);
+}
+
+.more {
+    color: var(--mainau-gold); 
+    text-decoration: underline;
+}

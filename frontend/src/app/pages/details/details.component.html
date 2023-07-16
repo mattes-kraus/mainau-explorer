@@ -1,104 +1,109 @@
 <app-loading-wheel [general]="true" *ngIf="!finished_loading"></app-loading-wheel>
 
 <div class="page-container" *ngIf="finished_loading">
-        <app-back-button></app-back-button>
-        <h1 [innerHTML]="is_event ? detailsService.filterTitle(this.event.title) : this.location['name']"> </h1>
+    <app-back-button></app-back-button>
+    <h1 [innerHTML]="is_event ? detailsService.filterTitle(this.event.title) : this.location['name']"> </h1>
 
-        <div class="scrollable-container">
+    <div class="scrollable-container">
 
-                <!-- Image -->
-                <div class="image-container">
-                        <img
-                                src="/img/{{ is_event ? 'events/' + this.event.picture : 'locations/' + this.location.picture }}" />
-                        <div class="transparency-div"></div>
-                </div>
+        <!-- Image -->
+        <div class="image-container">
+            <img src="/img/{{ is_event ? 'events/' + this.event.picture : 'locations/' + this.location.picture }}" />
+            <div class="transparency-div"></div>
+        </div>
 
-                <!-- Overview -->
-                <hr *ngIf="is_event">
-                <app-date-and-price [event]=this.event *ngIf="is_event"></app-date-and-price>
-                <div class="center" *ngIf="is_event">
-                        <button class="btn" mat-flat-button color="accent" routerLink="payment">Ticket
-                                buchen</button>
-                </div>
+        <!-- Overview -->
+        <hr *ngIf="is_event">
+        <app-date-and-price [event]=this.event *ngIf="is_event"></app-date-and-price>
+        <div class="center" *ngIf="is_event">
+            <button class="btn" mat-flat-button color="accent" routerLink="payment">Ticket
+                buchen</button>
+        </div>
 
-                <!-- Display Current Rating -->
-                <hr *ngIf="this.n_ratings > 0">
-                <div class="display-rating-container" *ngIf="this.n_ratings > 0"
-                        (click)="this.openDialog(this.myRating)">
-                        <span style="margin-left: 10px;">{{ this.ratingMean.toFixed(1) }}</span>
-                        <ngx-stars [readonly]="true" [color]="'#F7ECD5'" [initialStars]="this.ratingMean" [size]="3"
-                                #ratingOutput></ngx-stars>
-                        ({{ this.n_ratings }})
-                </div>
-                <hr>
+        <!-- Display Current Rating -->
+        <hr *ngIf="this.n_ratings > 0">
+        <div class="display-rating-container" *ngIf="this.n_ratings > 0" (click)="this.openDialog(this.myRating)">
+            <span style="margin-left: 10px;">{{ this.ratingMean.toFixed(1) }}</span>
+            <ngx-stars [readonly]="true" [color]="'#F7ECD5'" [initialStars]="this.ratingMean" [size]="3"
+                #ratingOutput></ngx-stars>
+            ({{ this.n_ratings }})
+        </div>
+        <hr>
 
-                <!-- Description  -->
-                <div id="desc"
-                        [innerHTML]="safeHtml(is_event ? this.event['description_html'] : this.location['description_html'])">
-                </div>
-                <div class="center" *ngIf="is_event">
-                        <button class="btn" mat-flat-button color="accent" routerLink="payment"
-                                styles="border:1px solid #000000;">Ticket buchen</button>
-                </div>
+        <!-- Description  -->
+        <div id="desc"
+            [innerHTML]="safeHtml(is_event ? this.event['description_html'] : this.location['description_html'])">
+        </div>
+        <div class="center" *ngIf="is_event">
+            <button class="btn" mat-flat-button color="accent" routerLink="payment"
+                styles="border:1px solid #000000;">Ticket buchen</button>
+        </div>
 
-                <!-- Location -->
-                <app-location-map [location]="this.location"></app-location-map>
+        <!-- Location -->
+        <app-location-map [location]="this.location"></app-location-map>
 
-                <!-- Rezension -->
-                <hr>
-                <h2> Deine Bewertung:</h2>
-                <!-- [TODO] Initialisieren mit echter deiner Bewertung! -->
-                <ngx-stars [initialStars]="this.myRating" [color]="'#F7ECD5'" [size]="3" [wholeStars]="true"
-                        (ratingOutput)="this.openDialog($event)" #ratingInput></ngx-stars>
-                <!-- Hier dann noch das Fragenfeld?-->
+        <!-- Rezension -->
+        <hr>
+        <h2> Deine Bewertung:</h2>
+        <!-- [TODO] Initialisieren mit echter deiner Bewertung! -->
+        <ngx-stars [initialStars]="this.myRating" [color]="'#F7ECD5'" [size]="3" [wholeStars]="true"
+            (ratingOutput)="this.openDialog($event)" #ratingInput></ngx-stars>
+        <!-- Hier dann noch das Fragenfeld?-->
 
-                <hr style="margin-top: 30px;">
-                <h2>Kommentare</h2>
-                <div class="comment-section">
-                        <div class="post-comments">
-                                <textarea class="comment-box" [(ngModel)]="this.comment"
-                                        [placeholder]="'Kommentar hinzufügen'" (input)="remainingCharacters()"
-                                        (keyup.enter)="postComment()" name="text" cols="42" rows="5"></textarea>
-                                <button class="btn accent post_btn" mat-flat-button color="accent"
-                                        (click)="postComment()">Teilen</button>
-                                <span *ngIf="this.remainingCharacters() >= 0">{{ this.remainingCharacters() }} Zeichen
-                                        übrig</span>
-                                <span style="color:red;" *ngIf="this.remainingCharacters() < 0">{{
-                                        -this.remainingCharacters()
-                                        }} Zeichen zu viel</span><br>
-                                <mat-slide-toggle [disableRipple]="true" [checked]="false"
-                                        (change)="onToggleChange($event)" id="anonym_toggle"
-                                        style="margin-left: 0px;">Anonym</mat-slide-toggle>
+        <hr style="margin-top: 30px;">
+        <h2>Kommentare</h2>
+        <div class="comment-section">
+            <div class="post-comments">
+                <textarea class="comment-box" [(ngModel)]="this.comment" [placeholder]="'Kommentar hinzufügen'"
+                    (input)="remainingCharacters()" name="text" cols="42" rows="5"></textarea>
+                <button class="btn accent post_btn" mat-flat-button color="accent" [disabled]="this.postClicked"
+                    (click)="postComment()">Teilen</button>
+                <span *ngIf="this.remainingCharacters() >= 0">{{ this.remainingCharacters() }} Zeichen
+                    übrig</span>
+                <span style="color:red;" *ngIf="this.remainingCharacters() < 0">{{
+                    -this.remainingCharacters()
+                    }} Zeichen zu viel</span><br>
+                <mat-slide-toggle [disableRipple]="true" [checked]="false" (change)="onToggleChange($event)"
+                    id="anonym_toggle" style="margin-left: 0px;">Anonym</mat-slide-toggle>
+            </div>
+            <div class="view-comments">
+                <div *ngIf="firstCommentExists" style="margin-top: 30px">
+                    <div class="comment-container">
+                        <span class="username">{{ this.comment1?.commenter_name }}</span>
+                        <span class="date">{{ comment1?.date?.toLocaleString()?.slice(0, -3)
+                            }}</span><br>
+                        <div class="comment-div">
+                            <span class="comment-expanded" #comment_ref [innerHTML]="comment1?.comment"></span>
+                            <span class="more" #more_ref (click)="this.expand(more_ref, comment_ref)">mehr
+                                anzeigen...</span>
                         </div>
-                        <div class="view-comments">
-                                <div *ngIf="firstCommentExists" style="margin-top: 30px">
-                                        <span style="font-weight: 600; padding-bottom: 10px;">{{
-                                                this.getUserName(comment1) }}</span>
-                                        <span style="float: right;">{{ comment1?.date?.toLocaleString() }}</span><br>
-                                        <span
-                                                style="line-break: auto; width: 100%; display: block; word-wrap: break-word">{{
-                                                comment1?.comment }}</span><br>
-                                </div>
-
-                                <div *ngIf="secondCommentExists">
-                                        <span style="font-weight: 600; padding-bottom: 10px">{{
-                                                this.getUserName(comment2) }}</span>
-                                        <span style="float: right;">{{ comment2?.date?.toLocaleString() }}</span><br>
-                                        <span
-                                                style="line-break: auto; width: 100%; display: block; word-wrap: break-word">{{
-                                                comment2?.comment }}</span>
-                                </div>
-                                <div class="center" *ngIf="moreCommentsExist" style="margin-top: 30px; font-size: medium">
-                                        <span style="text-decoration: underline;" (click)="goToComments()">Alle Kommentare anzeigen</span>
-                                </div>
-                                <div class="center" *ngIf="!firstCommentExists" style="margin-top: 30px; font-size: medium">
-                                        <span style="font-style: italic;">Es existieren noch keine Kommentare</span>
-                                </div>
-
-                        </div>
-
+                    </div>
                 </div>
 
+                <div *ngIf="secondCommentExists">
+                    <div class="comment-container">
+                        <span class="username">{{ this.comment2?.commenter_name }}</span>
+                        <span class="date">{{ comment2?.date?.toLocaleString()?.slice(0, -3)
+                            }}</span><br>
+                        <div class="comment-div">
+                            <span class="comment-expanded" #comment_ref [innerHTML]="comment2?.comment"></span>
+                            <span class="more" #more_ref (click)="this.expand(more_ref, comment_ref)">mehr
+                                anzeigen...</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="center" *ngIf="moreCommentsExist" style="margin-top: 30px; font-size: medium">
+                    <span style="text-decoration: underline;" (click)="goToComments()">Alle
+                        Kommentare anzeigen</span>
+                </div>
+                <div class="center" *ngIf="!firstCommentExists" style="margin-top: 30px; font-size: medium">
+                    <span style="font-style: italic;">Es existieren noch keine Kommentare</span>
+                </div>
+
+            </div>
 
         </div>
+
+
+    </div>
 </div>

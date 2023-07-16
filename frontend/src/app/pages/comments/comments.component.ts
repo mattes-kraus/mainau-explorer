@@ -1,10 +1,10 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, AfterViewChecked } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { DomSanitizer } from '@angular/platform-browser';
 import { DetailsService, EventError, LocationError } from 'src/app/services/details.service';
 import { firstValueFrom } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
-import { ProfileService, UserModel, UserError } from 'src/app/services/profile.service';
+import { ProfileService } from 'src/app/services/profile.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { CommentModel } from 'src/app/models/comment';
 
@@ -14,8 +14,9 @@ import { CommentModel } from 'src/app/models/comment';
     styleUrls: ['./comments.component.css']
 })
 
-export class CommentsComponent implements OnInit {
+export class CommentsComponent implements OnInit, AfterViewChecked {
     private numberRegex = /^[0-9]+$/;
+    private modify_comments = false;
     public is_event = false;
     public event = EventError;
     public location = LocationError;
@@ -47,41 +48,52 @@ export class CommentsComponent implements OnInit {
 
         this.location = await firstValueFrom(this.detailsService.getLocationInfo(this.location.name, -1));
 
-        console.log('is_event: ' + this.is_event);
-        console.log((this.is_event ? 'event-id: ' : 'location-id: ') + (this.is_event ? this.event.id : this.location.id));
-
         this.loadComments();
 
-        if (this.comments) {
-            for (let i = 0; i < this.comments.length; i++) {
-                console.log(this.comments[i].comment);
+    }
+
+    // For showing and hiding long comments
+    public async ngAfterViewChecked(): Promise<void> {
+        if (!this.modify_comments) {
+            return;
+        }
+
+        const comment_divs = document.getElementsByClassName('comment-div');
+
+        for (let i = 0; i < comment_divs.length; i++) {
+            comment_divs[i].children[0].className = 'comment-expanded';
+            const computedStyle = getComputedStyle(comment_divs[i].children[0]);
+            const lineHeight = parseFloat(computedStyle.lineHeight);
+            const height = parseFloat(computedStyle.height);
+            const numberOfLines = Math.round(height / lineHeight);
+            const more_element = comment_divs[i].children[1] as HTMLElement;
+            if (numberOfLines > 2) {
+                comment_divs[i].children[0].className = 'comment-hidden';
+                more_element.style.display = 'block';
+            } else {
+                comment_divs[i].children[0].className = 'comment-expanded';
+                more_element.style.display = 'none';
             }
         }
 
+        this.modify_comments = false;
 
+    }
+
+    public async loadComments(): Promise<void> {
+        this.comments = await firstValueFrom(this.detailsService.getComment(this.is_event, (this.is_event ? this.event.id : this.location.id), true));
+
+        this.comments.sort((a, b) => a.date < b.date ? 1 : (a.date > b.date ? -1 : 0));
+        for (let i = 0; i < this.comments.length; i++) {
+            this.comments[i].date = new Date(this.comments[i].date);
+        }
         this.finished_loading = true;
+        this.modify_comments = true;
     }
 
-    public loadComments(): void {
-        this.detailsService.getComment(this.is_event, (this.is_event ? this.event.id : this.location.id), true).subscribe((serverComments) => {
-            this.comments = serverComments;
-            this.comments.sort((a, b) => a.date < b.date ? 1 : (a.date > b.date ? -1 : 0));
-            for (let i = 0; i < this.comments.length; i ++) {
-                this.comments[i].date = new Date(this.comments[i].date);
-            }
-        });
-    }
-
-    public getUserName(comment: CommentModel | undefined): string {
-        if (comment) {
-          if (comment.anonym) {
-            return 'Anonym';
-          } else {
-            // [TODO] get user info and return name
-            return comment.email;
-          }
-        }
-        return 'error';
+    public expand(more_ref: HTMLElement, comment_ref: HTMLElement): void {
+        more_ref.style.display = 'none';
+        comment_ref.className = 'comment-expanded';
     }
 
 
