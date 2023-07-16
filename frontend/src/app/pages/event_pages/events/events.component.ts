@@ -5,36 +5,27 @@ import { DateAdapter } from '@angular/material/core';
 import { FilterBottomSheetComponent } from 'src/app/components/filter-bottomsheet/filter-bottomsheet.component';
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
 import { faStar } from '@fortawesome/free-solid-svg-icons';
+import { FilterService } from 'src/app/services/filter.service';
 
 @Component({
   templateUrl: './events.component.html',
   styleUrls: ['./events.component.css'],
 })
 
-
 export class EventsComponent implements OnInit {
   public star = faStar;
-  public events: EventModel[] = [];
-  public copy_events: EventModel[] = [];
-  public current_events: EventModel[] = [];
-  public finished_loading = false;
-  public search = '';
-  public sort = ['Alphabetisch', 'Preis', 'Zeitpunkt', 'Bewertungen'];
-  public sorting = 'Zeitpunkt';
-  public ascending = true;
-  min_price = 0.00;
-  max_price = 0.00;
-  selected_min_price = 0.00;
-  selected_max_price = 0.00;
   today = new Date();
-  min_date = this.today;
-  max_date = this.today;
-  selected_min_date = this.min_date;
-  selected_max_date = this.max_date;
-  best_3_events!: EventModel[];
+  public search = '';
+  public events: EventModel[] = [];
+  best: EventModel[] = [];
+  options = ['sorting', 'price', 'date'];
+  selected_options: string[] = [];
+  public finished_loading = false;
+  sorting = 'Zeitpunkt';
+  ascending = false;
 
   constructor(public router: Router, public detailsService: DetailsService, private dateAdapter: DateAdapter<Date>,
-    private bottomSheet: MatBottomSheet) { }
+    public filter: FilterService, private bottomSheet: MatBottomSheet) { }
 
   public ngOnInit(): void {
     this.dateAdapter.setLocale('de-DE');
@@ -43,30 +34,62 @@ export class EventsComponent implements OnInit {
       next: (serverInfo) => {
         this.events = serverInfo;
         this.events.map(event => {
+          event.price = Number(event.price);
           event.start_date = this.formatDate(new Date(event.start_date));
           event.end_date = this.formatDate(new Date(event.end_date));
         });
-        this.events = this.events.sort((a, b) => a.start_date.getTime() - b.start_date.getTime());
-        this.events = this.events.filter(event => this.min_date <= event.end_date);
-        this.copy_events = [...this.events];
-        this.current_events = [...this.events];
-        this.min_date = this.events[0].start_date;
-        if (this.min_date < this.formatDate(this.today))
-          this.min_date = this.formatDate(this.today);
-        this.selected_min_date = this.min_date;
-        this.max_date = [...this.events].sort((a, b) => b.end_date.getTime() - a.end_date.getTime())[0].end_date;
-        this.selected_max_date = this.max_date;
-        this.min_price = Math.floor([...this.events].sort((a, b) => a.price - b.price)[0].price);
-        this.selected_min_price = this.min_price;
-        this.max_price = Math.ceil([...this.events].sort((a, b) => b.price - a.price)[0].price);
-        this.selected_max_price = this.max_price;
-        this.best_3_events = [...this.events].sort((a, b) => b.stars - a.stars).slice(0, 3);
+        // this.events = this.events.sort((a, b) => a.start_date.getTime() - b.start_date.getTime());
+        this.events = this.events.filter(event => this.today <= event.end_date);
+        this.setVars();
         this.finished_loading = true;
       },
       error: (err) => {
         console.error(err);
       }
     });
+  }
+
+  public setVars(): void {
+    let min_price = Number(this.events[0].price);
+    let max_price = 0.00;
+    let min_date = this.events[0].start_date;
+    let max_date = this.today;
+
+    this.filter.events_copy = [...this.events];
+    this.filter.events = [...this.events];
+
+    this.filter.last_sorting = this.sorting;
+    this.filter.sorting = this.sorting;
+    this.filter.ascending = this.ascending;
+    this.filter.changeSort();
+    this.searchEvents();
+
+    this.events.forEach(event => {
+      if (event.price < min_price)
+        min_price = event.price;
+      if (event.price > max_price)
+        max_price = event.price;
+
+      if (event.start_date < min_date)
+        min_date = event.start_date;
+      if (event.end_date > max_date)
+        max_date = event.end_date;
+
+      if (event.stars !== null && (this.best.length < 3 || event.stars > this.best[2].stars)) {
+        if (this.best.length >= 3)
+          this.best.pop();
+        this.best.push(event);
+        this.best.sort((a, b) => b.stars - a.stars);
+      }
+    });
+
+    this.filter.original_price_range = [min_price, max_price];
+    this.filter.price_range = [min_price, max_price];
+
+    if (min_date < this.today)
+      min_date = this.today;
+    this.filter.original_date_range = [min_date, max_date];
+    this.filter.date_range = [min_date, max_date];
   }
 
   public formatDate(date: Date): Date {
@@ -77,22 +100,15 @@ export class EventsComponent implements OnInit {
   }
 
   public checkForBestEvent(event: EventModel): boolean {
-    if (this.best_3_events !== null) return this.best_3_events.includes(event);
-    else return false;
+    if (this.best.length !== 0)
+      return this.best.includes(event);
+    else
+      return false;
   }
 
-  public formatPrice(value: number): string {
-    const priceRegex = /^(\d+)?\.[0-9]$/;
-    if (priceRegex.test(value.toString()))
-      return value + '0€';
-    if (Number.isInteger(value))
-      return value + '.00€';
-    return value + '€';
-  }
-
-  public updateEvents(): void {
+  public searchEvents(): void {
     const regex = new RegExp(this.search, 'i');
-    this.current_events = [...this.events].filter(event => regex.test(event['title']));
+    this.events = [...this.filter.events].filter(event => regex.test(event['title']));
   }
 
   public formatStars(stars: number): string {
@@ -103,36 +119,66 @@ export class EventsComponent implements OnInit {
   openBottomsheet(): void {
     this.bottomSheet.open(FilterBottomSheetComponent, {
       data: {
-        'events': this.copy_events,
-        'sorting': this.sorting, 'ascending': this.ascending,
-        'min_price': this.min_price, 'max_price': this.max_price, 'selected_min_price': this.selected_min_price, 'selected_max_price': this.selected_max_price,
-        'min_date': this.min_date, 'max_date': this.max_date, 'selected_min_date': this.selected_min_date, 'selected_max_date': this.selected_max_date,
         callback: this.receiveValueFromBottomSheet.bind(this), close: this.closeBottomsheet.bind(this)
       }
     });
   }
 
-  receiveValueFromBottomSheet(value: any): void {
-    // Empfangen des Werts vom Bottom Sheet
-    this.events = value.events;
-    this.updateEvents();
-    if (value.sorting) {
-      this.sorting = value.sorting;
-      this.ascending = value.ascending;
-      console.log(this.sorting);
-      console.log(this.ascending);
+  receiveValueFromBottomSheet(type: string): void {
+    let changed = false;
+    switch (type) {
+      case 'sorting':
+        this.filter.changeSort();
+        changed = this.filter.changed[0];
+        break;
+      case 'price':
+        this.filter.changePrice();
+        changed = this.filter.changed[1];
+        break;
+      case 'date':
+        this.filter.changeDate();
+        changed = this.filter.changed[2];
+        break;
+      case 'reset':
+        type = 'date';
+        this.filter.date_range = [...this.filter.original_date_range];
+        this.filter.changeDate();
     }
-    if (value.selected_min_date) {
-      this.selected_min_date = value.selected_min_date;
-      this.selected_max_date = value.selected_max_date;
-    }
-    if (value.selected_min_price) {
-      this.selected_min_price = value.selected_min_price;
-      this.selected_max_price = value.selected_max_price;
-    }
+
+    this.searchEvents();
+
+    if (!this.selected_options.includes(type) && changed)
+      this.selected_options.push(type);
+
+    else if (this.selected_options.includes(type) && !changed)
+      this.selected_options.splice(this.selected_options.indexOf(type), 1);
   }
 
   closeBottomsheet(): void {
     this.bottomSheet.dismiss();
+  }
+
+  remove(option: string): void {
+    switch (option) {
+      case 'sorting':
+        this.filter.sorting = this.sorting;
+        this.filter.ascending = this.ascending;
+        this.filter.changeSort();
+        break;
+      case 'price':
+        this.filter.price_range = [...this.filter.original_price_range];
+        this.filter.changePrice();
+        break;
+      case 'date':
+        this.filter.date_range = [...this.filter.original_date_range];
+        this.filter.changeDate();
+    }
+
+    this.searchEvents();
+
+    const index = this.selected_options.indexOf(option);
+    if (index >= 0) {
+      this.selected_options.splice(index, 1);
+    }
   }
 }
