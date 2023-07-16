@@ -12,8 +12,7 @@
             <app-date-and-price [event]=this.event></app-date-and-price>
         </div>
 
-        <!--div #qrContainer></div-->
-
+        
         <div class="border">
             <colgroup>
                 <col width="5%">
@@ -40,7 +39,7 @@
             <table class="profile" style="width:100%">
                 <thead class="bottomLine">
                     <tr>
-                        <th colspan="20"><qrcode [qrdata]="this.ticketcode" [width]="128" [errorCorrectionLevel]="'M'"></qrcode></th>
+                        <th colspan="20" [innerHTML]="this.ticketcode" (click)="this.showQr=!this.showQr"></th>
                     </tr>
                 </thead>
                 <tbody class="bottomLine">
@@ -119,6 +118,9 @@
         <div class="big-tooltip" *ngIf="hasSpecialTickets()" align="center" style="font-weight: 550">
             Bitte bringen Sie für jede Person ein Personalausweis und/oder weitere Ausweise(z.B. Studentenausweis) mit, die die Spezialtickets rechtfertigen können.
         </div>
+
+        <qrcode *ngIf="this.showQr" [colorDark]="'#0C4522'" [colorLight]="'#F7ECD5'" [qrdata]="this.ticketcode" [width]="350" [errorCorrectionLevel]="'H'"></qrcode>
+
 
         <div class="center">
             <button class="btn" mat-flat-button color="accent" (click)="goToBuy()">Weitere Tickets kaufen</button>

@@ -15,6 +15,7 @@ export class TicketsDetailsComponent {
   public event= EventError;
   public tt_message='';
   public ticketcode ='';
+  public showQr=false;
 
   constructor(private router: Router, private loginService: LoginService, private ticketService: TicketService,
     public detailsService: DetailsService) { }
