@@ -21,7 +21,6 @@ export class EventsComponent implements OnInit {
   public search = '';
   public sort = ['Alphabetisch', 'Preis', 'Zeitpunkt', 'Bewertungen'];
   public sorting = 'Zeitpunkt';
-  private last_sorting = 'Zeitpunkt';
   public ascending = true;
   min_price = 0.00;
   max_price = 0.00;
@@ -99,14 +98,6 @@ export class EventsComponent implements OnInit {
   public formatStars(stars: number): string {
     if (stars === null) return '';
     return (Math.round(stars * 10) / 10).toFixed(1);
-  }
-
-  public isDatesEqual(date1: Date, date2: Date): boolean {
-    return (
-      date1.getFullYear() === date2.getFullYear() &&
-      date1.getMonth() === date2.getMonth() &&
-      date1.getDate() === date2.getDate()
-    );
   }
 
   openBottomsheet(): void {

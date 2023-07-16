@@ -30,8 +30,8 @@ export class DetailsComponent implements OnInit {
   public location = LocationError;
   public finished_loading = false;
   public ratings!: RatingModel[];
-  public ratingMean = Number.NaN;
-  public n_ratings = 0;
+  public mean_ratings = Number.NaN;
+  public amount_ratings = 0;
   public email?: string;
   public myRating!: number;
   public comment = '';
@@ -74,7 +74,7 @@ export class DetailsComponent implements OnInit {
     this.detailsService.getRating(this.is_event, (this.is_event ? this.event.id : this.location.id), false).subscribe((serverRatingList) => {
       // initialize rating list containing all ratings
       this.ratings = serverRatingList;
-      this.n_ratings = this.calcMean();
+      this.amount_ratings = this.calcMean();
       // initialize given rating of current email address
       this.profileService.getProfileInfo().subscribe((profile: UserModel) => {
         this.email = profile.email;
@@ -126,7 +126,7 @@ export class DetailsComponent implements OnInit {
             if (response) {
               this.detailsService.getRating(this.is_event, (this.is_event ? this.event.id : this.location.id), false).subscribe((serverInfo) => {
                 this.ratings = serverInfo;
-                this.n_ratings = this.calcMean();
+                this.amount_ratings = this.calcMean();
                 this.myRating = givenRating['stars'];
                 this.snackBar.open('Deine Bewertung von ' + this.myRating + ' Sternen wurde eingereicht!', undefined, { verticalPosition: 'top', duration: 3000 });
               });
@@ -159,8 +159,8 @@ export class DetailsComponent implements OnInit {
       count += 1;
     });
     try {
-      this.ratingMean = sum / count;
-      this.starsOutputComponent.setRating(this.ratingMean);
+      this.mean_ratings = sum / count;
+      this.starsOutputComponent.setRating(this.mean_ratings);
     } catch (error) {
     }
     return count;

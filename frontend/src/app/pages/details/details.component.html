@@ -15,7 +15,8 @@
 
                 <!-- Overview -->
                 <hr *ngIf="is_event">
-                <app-date-and-price [event]="this.event" [meanStars]="this.ratingMean" *ngIf="is_event"></app-date-and-price>
+                <app-date-and-price [event]="this.event" [mean_ratings]="this.mean_ratings"
+                        [amount_ratings]="this.amount_ratings" *ngIf="is_event"></app-date-and-price>
                 <div class="center" *ngIf="is_event">
                         <button class="btn" mat-flat-button color="accent" routerLink="payment">Ticket
                                 buchen</button>
@@ -55,8 +56,8 @@
                 Kommentare
                 <div class="comment-section">
                         <textarea class="comment-box" [(ngModel)]="this.comment" [placeholder]="'Kommentar hinzufügen'"
-                                (input)="remainingCharacters()" name="text" cols="41"
-                                rows="5" style="border-radius: 20px; padding: 1em 0em 1em 1em"></textarea>
+                                (input)="remainingCharacters()" name="text" cols="41" rows="5"
+                                style="border-radius: 20px; padding: 1em 0em 1em 1em"></textarea>
                         <button class="btn accent post_btn" mat-flat-button color="accent"
                                 (click)="postComment()">Teilen</button>
                         <!-- <span *ngIf="this.remainingCharacters() >= 0" [innerHTML]="this.remainingCharacters() + ' Zeichen übrig'"></span>  -->
