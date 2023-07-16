@@ -154,6 +154,7 @@ export class ApiController {
     }
   }
 
+
   public async postLogout(request: Request, response: Response): Promise<void> {
     try {
       const db = new MyDatabase();

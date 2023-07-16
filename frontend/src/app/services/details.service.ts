@@ -5,6 +5,7 @@ import { EventModel, EventError } from '../models/event';
 import { LocationModel, LocationError } from '../models/location';
 import { RatingModel } from '../models/rating';
 import { CommentModel } from '../models/comment';
+import { UserModel } from '../models/user';
 
 @Injectable({
   providedIn: 'root'

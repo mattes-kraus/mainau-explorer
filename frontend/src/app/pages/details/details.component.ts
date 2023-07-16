@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, AfterViewChecked } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { DetailsService, EventError, LocationError } from 'src/app/services/details.service';
@@ -18,7 +18,7 @@ import { CommentModel } from 'src/app/models/comment';
   styleUrls: ['./details.component.css']
 })
 
-export class DetailsComponent implements OnInit {
+export class DetailsComponent implements OnInit, AfterViewChecked {
 
   @ViewChild('ratingOutput')
   starsOutputComponent!: NgxStarsComponent;
@@ -45,6 +45,8 @@ export class DetailsComponent implements OnInit {
   public firstCommentExists = false;
   public secondCommentExists = false;
   public moreCommentsExist = false;
+  public postClicked = false;
+  private modified_comments = false;
 
   constructor(private route: ActivatedRoute, public detailsService: DetailsService, public profileService: ProfileService, private sanitizer: DomSanitizer,
     public dialog: MatDialog, public snackBar: MatSnackBar, public router: Router) { }
@@ -91,7 +93,6 @@ export class DetailsComponent implements OnInit {
     this.loadFirstComments();
 
     this.finished_loading = true;
-
   }
 
   /**
@@ -167,6 +168,7 @@ export class DetailsComponent implements OnInit {
   }
 
   public async postComment(): Promise<void> {
+    this.postClicked = true;
     if (this.isValid(this.comment)) {
       console.log('trying to post comment...');
       try {
@@ -176,26 +178,31 @@ export class DetailsComponent implements OnInit {
         console.error('Error retrieving profile information:', error);
       }
       // inreplyto is null, because this comment is not a reply to another comment
-      this.detailsService.postComment(this.profile_info.email, this.comment, this.is_event, this.is_event ? this.event.id : this.location.id, this.anonymCheck, null, true).subscribe({
+      const trimmedComment = this.comment.trim();
+      this.detailsService.postComment(this.profile_info.email, trimmedComment, this.is_event, this.is_event ? this.event.id : this.location.id, this.anonymCheck, null, true).subscribe({
         next: () => {
           this.comment = '';
           console.log('comment posted successfully');
           this.snackBar.open('Dein Kommentar wurde erfolgreich geteilt!', undefined, { verticalPosition: 'top', duration: 3000 });
           this.loadFirstComments(); // Comments should be refreshed
+          this.postClicked = false;
         },
         error: (err) => {
           console.log(err);
+          this.postClicked = false;
         }
       });
     } else {
       console.log('Please enter a valid comment');
+      this.postClicked = false;
     }
 
   }
 
   // Hier evtl Schimpfwörter invalide machen etc
   public isValid(comment: string): boolean {
-    return comment !== '' && comment.length <= this.maxCommentLength;  // [TODO] display remaining characters
+    const whiteSpaceRegex = /.*\S.*/;
+    return comment !== '' && whiteSpaceRegex.test(comment) && comment.length <= this.maxCommentLength;  // [TODO] display remaining characters
   }
 
   public onToggleChange(value: MatSlideToggleChange): void {
@@ -219,29 +226,55 @@ export class DetailsComponent implements OnInit {
         if (this.comments.length > 1) {
           this.secondCommentExists = true;
           this.comment2 = this.comments[1];
+          
           this.comment2.date = new Date(this.comment2.date);
         }
         if (this.comments.length > 2) {
           this.moreCommentsExist = true;
         }
       }
+      this.modified_comments = false;
     });
   }
 
-  public getUserName(comment: CommentModel | undefined): string {
-    if (comment) {
-      if (comment.anonym) {
-        return 'Anonym';
+  // For showing and hiding long comments
+  public async ngAfterViewChecked(): Promise<void> {
+    if (this.modified_comments) {
+      return;
+    }
+
+    const comment_divs = document.getElementsByClassName('comment-div');
+    if (comment_divs.length === 0) {
+      return;
+    }
+
+    for (let i = 0; i < comment_divs.length; i++) {
+      comment_divs[i].children[0].className = 'comment-expanded';
+      const computedStyle = getComputedStyle(comment_divs[i].children[0]);
+      const lineHeight = parseFloat(computedStyle.lineHeight);
+      const height = parseFloat(computedStyle.height);
+      const numberOfLines = Math.round(height / lineHeight);
+      const more_element = comment_divs[i].children[1] as HTMLElement;
+      if (numberOfLines > 2) {
+        comment_divs[i].children[0].className = 'comment-hidden';
+        more_element.style.display = 'block';
       } else {
-        // [TODO] get user info and return name
-        return comment.email;
+        comment_divs[i].children[0].className = 'comment-expanded';
+        more_element.style.display = 'none';
       }
     }
-    return 'error';
+
+    this.modified_comments = true;
+
   }
 
   public goToComments(): void {
     this.router.navigate([(this.is_event ? 'events' : 'map'), (this.is_event ? this.event.id : this.location.name), 'comments']);
+  }
+
+  public expand(more_ref: HTMLElement, comment_ref: HTMLElement): void {
+    more_ref.style.display = 'none';
+    comment_ref.className = 'comment-expanded';
   }
 
 
