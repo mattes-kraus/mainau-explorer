@@ -14,20 +14,21 @@
 
         <!-- Overview -->
         <hr *ngIf="is_event">
-        <app-date-and-price [event]=this.event *ngIf="is_event"></app-date-and-price>
+        <app-date-and-price [event]="this.event" [ratings]="ratings_info" *ngIf="is_event"></app-date-and-price>
         <div class="center" *ngIf="is_event">
             <button class="btn" mat-flat-button color="accent" routerLink="payment">Ticket
                 buchen</button>
         </div>
 
-        <!-- Display Current Rating -->
-        <hr *ngIf="this.n_ratings > 0">
-        <div class="display-rating-container" *ngIf="this.n_ratings > 0" (click)="this.openDialog(this.myRating)">
-            <span style="margin-left: 10px;">{{ this.ratingMean.toFixed(1) }}</span>
-            <ngx-stars [readonly]="true" [color]="'#F7ECD5'" [initialStars]="this.ratingMean" [size]="3"
-                #ratingOutput></ngx-stars>
-            ({{ this.n_ratings }})
-        </div>
+        <!-- Display Current Rating
+                <hr *ngIf="this.n_ratings > 0">
+                <div class="display-rating-container" *ngIf="this.n_ratings > 0"
+                        (click)="this.openDialog(this.myRating)">
+                        <span style="margin-left: 10px;">{{ this.ratingMean.toFixed(1) }}</span>
+                        <ngx-stars [readonly]="true" [color]="'#F7ECD5'" [initialStars]="this.ratingMean" [size]="3"
+                                #ratingOutput></ngx-stars>
+                        ({{ this.n_ratings }})
+                </div> -->
         <hr>
 
         <!-- Description  -->
@@ -45,7 +46,6 @@
         <!-- Rezension -->
         <hr>
         <h2> Deine Bewertung:</h2>
-        <!-- [TODO] Initialisieren mit echter deiner Bewertung! -->
         <ngx-stars [initialStars]="this.myRating" [color]="'#F7ECD5'" [size]="3" [wholeStars]="true"
             (ratingOutput)="this.openDialog($event)" #ratingInput></ngx-stars>
         <!-- Hier dann noch das Fragenfeld?-->

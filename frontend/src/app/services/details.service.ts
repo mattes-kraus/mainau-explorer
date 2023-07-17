@@ -33,17 +33,18 @@ export class DetailsService {
   }
 
   public getRating(is_event: boolean, event_location_id: number, want_comment: boolean): Observable<RatingModel[]> {
-    return this.http.post<RatingModel[]>('/api/getForumData', {is_event: is_event, event_location_id: event_location_id, want_comment: want_comment}).pipe(shareReplay());
+    return this.http.post<RatingModel[]>('/api/getForumData', { is_event: is_event, event_location_id: event_location_id, want_comment: want_comment }).pipe(shareReplay());
   }
 
   public insertRating(is_event: boolean, event_location_id: number, want_comment: boolean, stars: number, anonym: boolean): Observable<Boolean> {
-    if(stars !== undefined){
-    return this.http.post<Boolean>('/api/insertForumData', {
-      is_event: is_event,
-      event_location_id: event_location_id,
-      want_comment: want_comment,
-      stars: stars,
-      anonym: anonym}).pipe(shareReplay());
+    if (stars !== undefined) {
+      return this.http.post<Boolean>('/api/insertForumData', {
+        is_event: is_event,
+        event_location_id: event_location_id,
+        want_comment: want_comment,
+        stars: stars,
+        anonym: anonym
+      }).pipe(shareReplay());
     } else return of(false);
   }
 
@@ -53,13 +54,20 @@ export class DetailsService {
     return title.replace(regex, '');
   }
 
-  public formatDate(date: string): string {
-    const originalDate = new Date(date);
-    const formattedDate = originalDate.toLocaleDateString('de-DE', { year: 'numeric', month: 'long', day: 'numeric' });
-    return formattedDate;
+  public formatPrice(price: number): string {
+    if (/^(\d+)?\.[0-9]{2}$/.test(price.toString()))
+      return price + '€';
+    if (/^(\d+)?\.[0-9]$/.test(price.toString()))
+      return price + '0€';
+    return price + '.00€';
   }
 
-  public formatDateRange(start: string, end: string): string {
+  public formatDate(date: Date): string {
+    return (date === null) ? '' :
+      date.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  public formatDateRange(start: Date, end: Date): string {
     const start_parts = this.formatDate(start).split(' ');
     const end_parts = this.formatDate(end).split(' ');
     if (start_parts[2] !== end_parts[2])
@@ -88,8 +96,8 @@ export class DetailsService {
     return this.http.post<LocationModel>('/api/locationGetInfo', { name: name, id: id }).pipe(shareReplay());
   }
 
-  public postComment(email: string, comment: string, is_event: boolean, event_location_id: number, anonym: boolean, inreplyto: number | null, want_comment: boolean): Observable<CommentModel>{
-    return this.http.post<CommentModel>('/api/insertForumData', {email: email, comment: comment, is_event: is_event, event_location_id: event_location_id, anonym: anonym, inreplyto: inreplyto, want_comment: want_comment});
+  public postComment(email: string, comment: string, is_event: boolean, event_location_id: number, anonym: boolean, inreplyto: number | null, want_comment: boolean): Observable<CommentModel> {
+    return this.http.post<CommentModel>('/api/insertForumData', { email: email, comment: comment, is_event: is_event, event_location_id: event_location_id, anonym: anonym, inreplyto: inreplyto, want_comment: want_comment });
   }
 
   public getComment(is_event: boolean, event_location_id: number, want_comment: boolean): Observable<CommentModel[]> {

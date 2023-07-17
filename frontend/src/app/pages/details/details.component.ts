@@ -18,10 +18,7 @@ import { CommentModel } from 'src/app/models/comment';
   styleUrls: ['./details.component.css']
 })
 
-export class DetailsComponent implements OnInit, AfterViewChecked {
-
-  @ViewChild('ratingOutput')
-  starsOutputComponent!: NgxStarsComponent;
+export class DetailsComponent implements OnInit {
   @ViewChild('ratingInput')
   starsInputComponent!: NgxStarsComponent;
 
@@ -31,8 +28,7 @@ export class DetailsComponent implements OnInit, AfterViewChecked {
   public location = LocationError;
   public finished_loading = false;
   public ratings!: RatingModel[];
-  public ratingMean = 0;
-  public n_ratings = 0;
+  public ratings_info = { total: 0, mean: NaN };
   public email?: string;
   public myRating!: number;
   public comment = '';
@@ -68,6 +64,8 @@ export class DetailsComponent implements OnInit, AfterViewChecked {
         this.event = JSON.parse(JSON.stringify(params));
       });
       this.event = await firstValueFrom(this.detailsService.getEventInfo(this.event.id));
+      this.event.start_date = this.formatDate(new Date(this.event.start_date));
+      this.event.end_date = this.formatDate(new Date(this.event.end_date));
     }
 
     this.is_event ? this.location.name = this.event.location :
@@ -81,7 +79,7 @@ export class DetailsComponent implements OnInit, AfterViewChecked {
     this.detailsService.getRating(this.is_event, (this.is_event ? this.event.id : this.location.id), false).subscribe((serverRatingList) => {
       // initialize rating list containing all ratings
       this.ratings = serverRatingList;
-      this.n_ratings = this.calcMean();
+      this.calcRatingsInfo();
       // initialize given rating of current email address
       this.profileService.getProfileInfo().subscribe((profile: UserModel) => {
         this.email = profile.email;
@@ -89,10 +87,15 @@ export class DetailsComponent implements OnInit, AfterViewChecked {
         this.starsInputComponent.setRating(this.myRating);
       });
     });
-
     this.loadFirstComments();
-
     this.finished_loading = true;
+  }
+
+  public formatDate(date: Date): Date {
+    const year = date.getFullYear();
+    const month = date.getMonth();
+    const day = date.getDate();
+    return new Date(year, month, day, 0, 0, 0, 0);
   }
 
   /**
@@ -106,8 +109,6 @@ export class DetailsComponent implements OnInit, AfterViewChecked {
    * Hier wird der selber-rezensieren Part abgehandelt
    */
   public openDialog(init_rating: number): void {
-    console.log(this.email);
-
     const dialogRef = this.dialog.open(RatingDialogComponent, {
       height: '320px',
       width: '600px',
@@ -127,7 +128,7 @@ export class DetailsComponent implements OnInit, AfterViewChecked {
             if (response) {
               this.detailsService.getRating(this.is_event, (this.is_event ? this.event.id : this.location.id), false).subscribe((serverInfo) => {
                 this.ratings = serverInfo;
-                this.n_ratings = this.calcMean();
+                this.calcRatingsInfo();
                 this.myRating = givenRating['stars'];
                 this.snackBar.open('Deine Bewertung von ' + this.myRating + ' Sternen wurde eingereicht!', undefined, { verticalPosition: 'top', duration: 3000 });
               });
@@ -146,31 +147,22 @@ export class DetailsComponent implements OnInit, AfterViewChecked {
     if (this.myRating === undefined) {
       this.myRating = 0;
     }
-    console.log(this.myRating);
   }
 
   /**
-   * calculates mean of ratings and returns total number of ratings
+   * Sets amount and mean of ratings
    */
-  public calcMean(): number {
+  public calcRatingsInfo(): void {
     let sum = 0;
-    let count = 0;
-    this.ratings.forEach(rating => {
-      sum += rating.stars;
-      count += 1;
-    });
-    try {
-      this.ratingMean = sum / count;
-      this.starsOutputComponent.setRating(this.ratingMean);
-    } catch (error) {
-    }
-    return count;
+    this.ratings.forEach(rating => sum += rating.stars);
+    this.ratings_info.mean = sum / this.ratings.length;
+    this.ratings_info.total = this.ratings.length;
   }
 
   public async postComment(): Promise<void> {
     this.postClicked = true;
     if (this.isValid(this.comment)) {
-      console.log('trying to post comment...');
+      console.log('Trying to post comment...');
       try {
         await this.profileService.addProfileInfo();
         this.profile_info = this.profileService.profile_info;
@@ -192,14 +184,13 @@ export class DetailsComponent implements OnInit, AfterViewChecked {
           this.postClicked = false;
         }
       });
-    } else {
-      console.log('Please enter a valid comment');
-      this.postClicked = false;
     }
-
+    else {
+      this.postClicked = false;
+      this.snackBar.open('Bitte gib einen validen Kommentar ein!', undefined, { verticalPosition: 'top', duration: 3000 });
+    }
   }
 
-  // Hier evtl Schimpfwörter invalide machen etc
   public isValid(comment: string): boolean {
     const whiteSpaceRegex = /.*\S.*/;
     return comment !== '' && whiteSpaceRegex.test(comment) && comment.length <= this.maxCommentLength;  // [TODO] display remaining characters
@@ -226,7 +217,7 @@ export class DetailsComponent implements OnInit, AfterViewChecked {
         if (this.comments.length > 1) {
           this.secondCommentExists = true;
           this.comment2 = this.comments[1];
-          
+
           this.comment2.date = new Date(this.comment2.date);
         }
         if (this.comments.length > 2) {

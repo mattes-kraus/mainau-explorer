@@ -33,6 +33,8 @@ export class EventPaymentComponent implements OnInit {
     this.detailsService.getEventInfo(this.event.id).subscribe({
       next: (serverInfo) => {
         this.event = JSON.parse(JSON.stringify(serverInfo));
+        this.event.start_date = this.formatDate(new Date(this.event.start_date));
+        this.event.end_date = this.formatDate(new Date(this.event.end_date));
         this.finished_loading = true;
       },
       error: (err) => {
@@ -44,6 +46,13 @@ export class EventPaymentComponent implements OnInit {
       this.amount = this.payment.amount;
     }
 
+  }
+
+  public formatDate(date: Date): Date {
+    const year = date.getFullYear();
+    const month = date.getMonth();
+    const day = date.getDate();
+    return new Date(year, month, day, 0, 0, 0, 0);
   }
 
   public tooltip(id: number): void {

@@ -2,10 +2,9 @@
     background-color: var(--mainau-green);
 }
 
-.scrollable-container {
-    padding-bottom: 470px;
+.flex-container {
+    flex-direction: column;
 }
-
 
 .flex-container>* {
     align-self: stretch;
@@ -16,14 +15,23 @@
     justify-content: center;
 }
 
+#sorting {
+    margin: 0% 5% 5% 5%;
+}
+
+#sorting>* {
+    width: 100%;
+    border-radius: 4px;
+    background-color: var(--mainau-beige);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
 ::ng-deep .mdc-text-field {
     background-color: var(--mainau-beige) !important;
     align-items: center !important;
-}
-
-#date .mat-mdc-icon-button {
-    --mat-mdc-button-persistent-ripple-color: red !important;
-    --mat-mdc-button-ripple-color: blue !important;
 }
 
 mat-mdc-focus-indicator {
@@ -47,13 +55,17 @@ mat-mdc-focus-indicator {
     --mdc-slider-hover-handle-color: var(--mainau-green);
     --mdc-slider-active-track-color: var(--mainau-green);
     --mdc-slider-inactive-track-color: var(--mainau-green);
-    --mdc-slider-with-tick-marks-active-container-color: var(--mainau-green);
-    --mdc-slider-with-tick-marks-inactive-container-color: var(--mainau-green);
     --mat-mdc-slider-ripple-color: var(--mainau-green);
     --mdc-slider-label-container-color: var(--mainau-green);
     --mdc-slider-label-label-text-color: var(--mainau-beige);
     --mat-mdc-slider-hover-ripple-color: transparent;
-    --mat-mdc-slider-focus-ripple-color: var(--mainau-green-trans);
+    --mat-mdc-slider-focus-ripple-color: transparent;
+    --mat-mdc-slider-value-indicator-opacity: 0.7;
+}
+
+
+::ng-deep .mdc-slider .mdc-slider__value-indicator-container {
+    transform: translateY(30%) translateX(-50%) scale(0.8) !important;
 }
 
 #date {
@@ -63,6 +75,29 @@ mat-mdc-focus-indicator {
     border-radius: 4px;
     margin: 0% 5% 5% 5%;
 }
+
+.mat-calendar-body-disabled,
+::ng-deep .mat-calendar-body-disabled>.mat-calendar-body-cell-content:not(.mat-calendar-body-selected):not(.mat-calendar-body-comparison-identical) {
+    color: var(--mainau-beige) !important;
+}
+
+::ng-deep .mat-mdc-icon-button[disabled][disabled] {
+    --mdc-icon-button-icon-color: var(--mainau-beige);
+    --mdc-icon-button-disabled-icon-color: var(--mainau-beige);
+}
+
+::ng-deep .mat-calendar-body-cell:not(.mat-calendar-body-disabled):hover>.mat-calendar-body-cell-content:not(.mat-calendar-body-selected):not(.mat-calendar-body-comparison-identical) {
+    background-color: var(--mainau-gold-trans) !important;
+}
+
+::ng-deep .mdc-slider .mdc-slider__value-indicator {
+    transform: none !important;
+}
+
+mat-slider {
+    width: 80%;
+}
+
 
 mat-select-trigger mat-icon {
     transform: scale(0.9);
@@ -75,6 +110,10 @@ mat-option mat-icon {
     position: absolute;
     right: 0%;
     top: 20%;
+}
+
+::ng-deep .mat-calendar-body-today:not(.mat-calendar-body-selected):not(.mat-calendar-body-comparison-identical) {
+    border-color: var(--mainau-beige);
 }
 
 mat-select,
@@ -97,48 +136,9 @@ mat-option,
     border: none;
 }
 
-mat-chip-listbox {
-    display: inline-flex;
-    width: 90%;
-    margin: 0% 5%;
-}
-
-mat-chip {
-    background-color: var(--mainau-gold) !important;
-}
-
-mat-chip mat-icon {
-    scale: 0.7;
-}
-
 .search {
     width: 90%;
     margin: 5%;
-}
-
-.eventContent {
-    display: flex;
-    flex-direction: column;
-}
-
-.event {
-    display: flex;
-    flex-direction: row;
-    width: 100%;
-    font-style: normal;
-    font-weight: 400;
-    font-size: 16px;
-    line-height: 21px;
-    margin: 0% 0% 5% 0%;
-    padding: 4px 0% 0% 4px;
-    border-radius: 5px;
-    background-color: var(--mainau-beige);
-    color: var(--mainau-green);
-    position: relative;
-}
-
-.event.best {
-    border: 5px solid var(--mainau-gold);
 }
 
 #title {
@@ -148,63 +148,29 @@ mat-chip mat-icon {
     line-height: 21px;
 }
 
-.event-list {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-}
-
-.event img {
-    width: 80px;
-    height: 80px;
-    object-fit: cover;
-    border-style: solid;
-    border-radius: 10px;
-    margin: 0% 20px 4px 0%;
-}
-
 ::ng-deep .mat-calendar,
 ::ng-deep .mat-calendar-table-header,
-::ng-deep .mat-calendar-body-label {
+::ng-deep .mat-calendar-body-label,
+::ng-deep .mat-date-range-input-inner {
     background-color: var(--mainau-beige);
     color: var(--mainau-green);
 }
 
-::ng-deep .mat-calendar-body-selected,
-::ng-deep .mat-calendar-body-in-range::before {
+::ng-deep .mat-calendar-body-in-range::before,
+::ng-deep .mat-calendar-body-selected {
     background-color: var(--mainau-green-trans) !important;
 }
-::ng-deep .mat-date-range-input-inner {
-    color: black !important;
+
+::ng-deep mat-datepicker-toggle .mat-mdc-icon-button {
+    --mat-mdc-button-persistent-ripple-color: transparent;
+    --mat-mdc-button-ripple-color: transparent;
+    color: var(--mainau-green) !important;
 }
 
-.sticker-container {
+.clear-icon {
     position: absolute;
-    top: -20px;
-    right: -10px;
-    display: flex !important;
-}
-
-.today-sticker {   
-    position: relative; 
-    width: 60px;
-    /* Anpassen der Breite für den Ellipsen-Effekt */
-    height: 40px;
-    /* Anpassen der Höhe für den Ellipsen-Effekt */
-    background-color: rgba(17, 123, 132, 0.7);
-    border-radius: 50% / 70%;
-    /* Ellipsenform */
-}
-
-.best-sticker {
-    position: relative;
-    width: 60px;
-    /* Anpassen der Breite für den Ellipsen-Effekt */
-    height: 40px;
-    /* Anpassen der Höhe für den Ellipsen-Effekt */
-    background-color: rgba(164, 125, 17, 0.7);
-    border-radius: 50% / 70%;
-    /* Ellipsenform */
+    right: 0%;
+    top: 30%;
 }
 
 .text {

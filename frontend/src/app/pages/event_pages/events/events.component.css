@@ -1,18 +1,21 @@
 .scrollable-container {
-    padding-bottom: 470px;
+    padding-bottom: 200px;
 }
 
-.clear-icon {
-    color: var(--mainau-green) !important;
+.search {
+    flex-grow: 1;
+    margin: 0% 2% 0% 5%;
 }
 
-.flex-container>* {
-    align-self: stretch;
-    flex: 1;
-    margin: 0% 5% 5% 5%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.filter-button {
+    margin-right: 6%;
+    border-radius: 50%;
+    background-color: var(--mainau-beige);
+}
+
+.filter-icon {
+    color: black;
+    font-size: 24px;
 }
 
 ::ng-deep .mdc-text-field {
@@ -20,82 +23,11 @@
     align-items: center !important;
 }
 
-#date .mat-mdc-icon-button {
-    --mat-mdc-button-persistent-ripple-color: red !important;
-    --mat-mdc-button-ripple-color: blue !important;
-}
-
-mat-mdc-focus-indicator {
-    fill: none;
-}
-
-#filter {
-    background-color: var(--mainau-beige);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    border-radius: 4px;
-    margin: 0% 5% 5% 5%;
-}
-
-#filter * {
-    color: var(--mainau-green);
-    --mdc-slider-handle-color: var(--mainau-green);
-    --mdc-slider-focus-handle-color: var(--mainau-green);
-    --mdc-slider-hover-handle-color: var(--mainau-green);
-    --mdc-slider-active-track-color: var(--mainau-green);
-    --mdc-slider-inactive-track-color: var(--mainau-green);
-    --mdc-slider-with-tick-marks-active-container-color: var(--mainau-green);
-    --mdc-slider-with-tick-marks-inactive-container-color: var(--mainau-green);
-    --mat-mdc-slider-ripple-color: var(--mainau-green);
-    --mdc-slider-label-container-color: var(--mainau-green);
-    --mdc-slider-label-label-text-color: var(--mainau-beige);
-    --mat-mdc-slider-hover-ripple-color: transparent;
-    --mat-mdc-slider-focus-ripple-color: var(--mainau-green-trans);
-}
-
-#date {
-    background-color: var(--mainau-beige);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    border-radius: 4px;
-    margin: 0% 5% 5% 5%;
-}
-
-mat-select-trigger mat-icon {
-    transform: scale(0.9);
-    position: absolute;
-    right: 0%;
-}
-
-mat-option mat-icon {
-    transform: scale(0.9);
-    position: absolute;
-    right: 0%;
-    top: 20%;
-}
-
-mat-select,
-mat-option,
-::ng-deep .mat-mdc-form-field-focus-overlay,
-::ng-deep .mdc-menu-surface {
-    background-color: var(--mainau-beige) !important;
-}
-
-::ng-deep .mat-mdc-select-value,
-.mdc-text-field__input,
-::ng-deep .mdc-list-item__primary-text,
-.mat-mdc-option .mat-icon {
-    color: var(--mainau-green) !important;
-}
-
-::ng-deep .mat-mdc-select-arrow svg,
-::ng-deep .cdk-overlay-pane .mat-pseudo-checkbox::after {
-    color: transparent;
-    border: none;
-}
+/* mat-chip-listbox {
+    display: inline-flex;
+    width: 90%;
+    margin: 0% 5%;
+} */
 
 mat-chip-listbox {
     display: inline-flex;
@@ -103,17 +35,40 @@ mat-chip-listbox {
     margin: 0% 5%;
 }
 
-mat-chip {
+/* mat-chip {
+    background-color: var(--mainau-gold) !important;
+} */
+
+mat-chip-row {
     background-color: var(--mainau-gold) !important;
 }
 
-mat-chip mat-icon {
+::ng-deep .mdc-evolution-chip__text-label {
+    display: flex !important;
+    align-items: center !important;
+}
+
+
+/* mat-chip mat-icon {
     scale: 0.7;
 }
 
-.search {
-    width: 90%;
-    margin: 5%;
+mat-chip button mat-icon {
+    font-family: 'Material Icons';
+    transform: scale(1.5);
+} */
+
+mat-chip-row mat-icon {
+    scale: 0.7;
+}
+
+mat-chip-row button mat-icon {
+    font-family: 'Material Icons';
+    transform: scale(1.5);
+}
+
+.mat-mdc-chip-remove {
+    opacity: 1;
 }
 
 .eventContent {
@@ -163,22 +118,6 @@ mat-chip mat-icon {
     margin: 0% 20px 4px 0%;
 }
 
-::ng-deep .mat-calendar,
-::ng-deep .mat-calendar-table-header,
-::ng-deep .mat-calendar-body-label {
-    background-color: var(--mainau-beige);
-    color: var(--mainau-green);
-}
-
-::ng-deep .mat-calendar-body-selected,
-::ng-deep .mat-calendar-body-in-range::before {
-    background-color: var(--mainau-green-trans) !important;
-}
-
-::ng-deep .mat-date-range-input-inner {
-    color: black !important;
-}
-
 .sticker-container {
     position: absolute;
     top: -20px;
@@ -192,7 +131,7 @@ mat-chip mat-icon {
     /* Anpassen der Breite für den Ellipsen-Effekt */
     height: 40px;
     /* Anpassen der Höhe für den Ellipsen-Effekt */
-    background-color: rgba(17, 123, 132, 0.7);
+    background-color: var(--accent-trans);
     border-radius: 50% / 70%;
     /* Ellipsenform */
 }
@@ -203,7 +142,7 @@ mat-chip mat-icon {
     /* Anpassen der Breite für den Ellipsen-Effekt */
     height: 40px;
     /* Anpassen der Höhe für den Ellipsen-Effekt */
-    background-color: rgba(164, 125, 17, 0.7);
+    background-color: var(--mainau-gold-trans);
     border-radius: 50% / 70%;
     /* Ellipsenform */
 }
@@ -218,23 +157,3 @@ mat-chip mat-icon {
     font-size: 16px;
     /* Weitere Styles für den Text */
 }
-
-.filter-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background-color: var(--mainau-beige);
-    border: none;
-    cursor: pointer;
-    justify-self: right;
-    margin-right: 20px;
-    align-self: center;
-  }
-  
-  .filter-icon {
-    color: black;
-    font-size: 24px;
-  }

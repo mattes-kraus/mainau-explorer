@@ -12,13 +12,14 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { LeafletModule } from '@asymmetrik/ngx-leaflet';
 import { firstValueFrom } from 'rxjs';
 import { NgxStarsModule } from 'ngx-stars';
-import { MatBottomSheetModule} from '@angular/material/bottom-sheet';
+import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatSelectModule } from '@angular/material/select';
-import { MatSliderModule } from '@angular/material/slider'; 
-import { MatDatepickerModule } from '@angular/material/datepicker'; 
+import { MatSliderModule } from '@angular/material/slider';
+import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
-import { MatTabsModule } from '@angular/material/tabs'; 
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { MatTabsModule } from '@angular/material/tabs';
 
 import { RootComponent } from './pages/root/root.component';
 import { LoginComponent } from './pages/login/login.component';
@@ -47,6 +48,8 @@ import { DateAndPriceComponent } from './components/date-and-price/date-and-pric
 import { LocationMapComponent } from './components/location-map/location-map.component';
 import { LoadingWheelComponent } from './components/loading-wheel/loading-wheel.component';
 import { CheckboxInputComponent } from './components/input_components/checkbox-input/checkbox-input.component';
+import { RatingDialogComponent } from './components/rating-dialog/rating-dialog.component';
+import { FilterBottomSheetComponent } from './components/filter-bottomsheet/filter-bottomsheet.component';
 
 import { LoginService } from './services/login.service';
 import { RatingDialogComponent } from './components/rating-dialog/rating-dialog.component';
@@ -118,11 +121,11 @@ const routes: Routes = [
 
     { path: 'map', component: MapComponent, canActivate: [loginGuard] },
     { path: 'map/:name', component: DetailsComponent, canActivate: [loginGuard] },
-    { path: 'map/:name/comments', component: CommentsComponent, canActivate: [loginGuard]},
+    { path: 'map/:name/comments', component: CommentsComponent, canActivate: [loginGuard] },
 
     { path: 'events', component: EventsComponent, canActivate: [loginGuard] },
     { path: 'events/:id', component: DetailsComponent, canActivate: [loginGuard] },
-    { path: 'events/:id/comments', component: CommentsComponent, canActivate: [loginGuard]},
+    { path: 'events/:id/comments', component: CommentsComponent, canActivate: [loginGuard] },
     { path: 'events/:id/payment', component: EventPaymentComponent, canActivate: [loginGuard] },
     { path: 'events/:id/payment/bachelorcard', component: EventSystemsComponent, canActivate: [loginGuard] },
     { path: 'events/:id/payment/hcipal', component: EventSystemsComponent, canActivate: [loginGuard] },
@@ -192,6 +195,7 @@ const routes: Routes = [
         MatNativeDateModule,
         LeafletModule,
         NgxStarsModule,
+        FontAwesomeModule,
         QRCodeModule
 
     ],

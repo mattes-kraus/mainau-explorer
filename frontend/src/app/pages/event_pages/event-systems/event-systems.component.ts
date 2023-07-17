@@ -14,15 +14,15 @@ export class EventSystemsComponent implements OnInit {
   public loading = false;
   public message = 'Alle Felder müssen ausgefüllt sein.';
   private error_message = '';
-  public cost='';
-  public discount_cost='';
-  public old_cost='';
+  public cost = '';
+  public discount_cost = '';
+  public old_cost = '';
   // Rabatt
-  public amount=[0,0,0,0,0];
+  public amount = [0, 0, 0, 0, 0];
   public discount_code = '';
   public hidden = true;
   public discount_message = '&nbsp';
-  public tt_message='';
+  public tt_message = '';
   // bachelor
   public name = '';
   public card_number = '';
@@ -38,7 +38,7 @@ export class EventSystemsComponent implements OnInit {
   public swp_error = false;
   public finished_loading = false;
 
-  constructor(private route: ActivatedRoute, public detailsService: DetailsService, private paymentService: PaymentService, private router: Router) {}
+  constructor(private route: ActivatedRoute, public detailsService: DetailsService, private paymentService: PaymentService, private router: Router) { }
 
   public ngOnInit(): void {
     this.route.url.subscribe(urlSegments => this.active = urlSegments[urlSegments.length - 1].path);
@@ -57,15 +57,22 @@ export class EventSystemsComponent implements OnInit {
     this.detailsService.getEventInfo(this.event.id).subscribe({
       next: (serverInfo) => {
         this.event = JSON.parse(JSON.stringify(serverInfo));
+        this.event.start_date = this.formatDate(new Date(this.event.start_date));
+        this.event.end_date = this.formatDate(new Date(this.event.end_date));
         this.finished_loading = true;
-        this.cost=String(this.calculate(this.event));
+        this.cost = String(this.calculate(this.event));
       },
       error: (err) => {
         console.error(err);
       }
     });
+  }
 
-    
+  public formatDate(date: Date): Date {
+    const year = date.getFullYear();
+    const month = date.getMonth();
+    const day = date.getDate();
+    return new Date(year, month, day, 0, 0, 0, 0);
   }
 
   public tryToPay(): void {
@@ -190,69 +197,69 @@ export class EventSystemsComponent implements OnInit {
 
   public checkDiscount(): void {
     //Rabatt existiert
-    if(this.discount_code===''){
-      this.discount_message='Bitte geben sie ein Rabattcode ein.';
+    if (this.discount_code === '') {
+      this.discount_message = 'Bitte geben sie ein Rabattcode ein.';
       return;
     }
     // Parameters: discount_code, eventID, num_adult, num_senior, num_child, num_infant, num_reduced
     this.paymentService.verifyVoucher(this.discount_code, this.event.id, this.amount[0], this.amount[1], this.amount[2], this.amount[3], this.amount[4]).subscribe(response => {
-      this.hidden=false;
+      this.hidden = false;
       this.discount_message = '&nbsp';
-      this.cost=JSON.parse(JSON.stringify(response)).new_price.toFixed(2);
-      this.old_cost=JSON.parse(JSON.stringify(response)).old_price.toFixed(2);
-      this.discount_cost=JSON.parse(JSON.stringify(response)).discount.toFixed(2);
+      this.cost = JSON.parse(JSON.stringify(response)).new_price.toFixed(2);
+      this.old_cost = JSON.parse(JSON.stringify(response)).old_price.toFixed(2);
+      this.discount_cost = JSON.parse(JSON.stringify(response)).discount.toFixed(2);
     }, error => {
-      this.discount_message='Bitte geben sie einen gültigen Rabattcode ein.';
+      this.discount_message = 'Bitte geben sie einen gültigen Rabattcode ein.';
     });
-   
+
   }
 
-  public removeDiscount():void{
-    this.cost=String(this.calculate(this.event));
-    this.discount_code='';
-    this.hidden=true;
+  public removeDiscount(): void {
+    this.cost = String(this.calculate(this.event));
+    this.discount_code = '';
+    this.hidden = true;
   }
 
-  public specialPrice(event: EventModel, percent: number):String{
+  public specialPrice(event: EventModel, percent: number): String {
     //const special_price= this.event.price*percent/100;
-    const special_price= (this.event.price-(this.event.price*percent)).toFixed(2);
+    const special_price = (this.event.price - (this.event.price * percent)).toFixed(2);
     return special_price;
   }
 
-  public calculate(event: EventModel):String{
-    const cost = (this.amount[0]*Number(this.specialPrice(event,0))+this.amount[1]*Number(this.specialPrice(event,0.1))+this.amount[2]*Number(this.specialPrice(event,0.2))+this.amount[3]*Number(this.specialPrice(event,0.3))+this.amount[4]*Number(this.specialPrice(event,0.15))).toFixed(2);
+  public calculate(event: EventModel): String {
+    const cost = (this.amount[0] * Number(this.specialPrice(event, 0)) + this.amount[1] * Number(this.specialPrice(event, 0.1)) + this.amount[2] * Number(this.specialPrice(event, 0.2)) + this.amount[3] * Number(this.specialPrice(event, 0.3)) + this.amount[4] * Number(this.specialPrice(event, 0.15))).toFixed(2);
     return cost;
   }
 
-  public tooltip(id:number):void{
-    let tmp='';
-    
-    switch(id){
+  public tooltip(id: number): void {
+    let tmp = '';
+
+    switch (id) {
       case 0:
-        tmp='Als Erwachsen gelten alle Personen, die keinen Sonderregularien entsprechen.';
+        tmp = 'Als Erwachsen gelten alle Personen, die keinen Sonderregularien entsprechen.';
         break;
       case 1:
-        tmp='Als Senioren gelten Personen, die in der Rente und/oder über 64 Jahre alt sind.';
+        tmp = 'Als Senioren gelten Personen, die in der Rente und/oder über 64 Jahre alt sind.';
         break;
       case 2:
-        tmp='Als Kind gelten Personen im Alter zwischen 4 und 14 Jahren.';
+        tmp = 'Als Kind gelten Personen im Alter zwischen 4 und 14 Jahren.';
         break;
       case 3:
-        tmp='Als Kleinkind gelten Personen im Alter zwischen 0 und 3 Jahren.';
+        tmp = 'Als Kleinkind gelten Personen im Alter zwischen 0 und 3 Jahren.';
         break;
       case 4:
-        tmp='Als ermäßigte Personen gelten Schüler, Auszubildende, Vollzeitstudierende und Menschen ab einem Grad der Behinderung von 80.';
+        tmp = 'Als ermäßigte Personen gelten Schüler, Auszubildende, Vollzeitstudierende und Menschen ab einem Grad der Behinderung von 80.';
         break;
       default:
-        this.tt_message='';
+        this.tt_message = '';
         break;
     }
-    
-    if(this.tt_message===tmp){
-      this.tt_message='';
+
+    if (this.tt_message === tmp) {
+      this.tt_message = '';
     }
-    else{
-      this.tt_message=tmp;
+    else {
+      this.tt_message = tmp;
     }
 
   }
