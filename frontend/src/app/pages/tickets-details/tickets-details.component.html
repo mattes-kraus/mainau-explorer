@@ -1,4 +1,3 @@
-
 <app-loading-wheel [general]="true" *ngIf="!finished_loading"></app-loading-wheel>
 
 <div class="page-container" *ngIf="finished_loading">
@@ -8,9 +7,7 @@
 
     <div class="scrollable-container">
 
-        <div class="flex-container">
-            <app-date-and-price [event]=this.event></app-date-and-price>
-        </div>
+        <app-date-and-price [event]="event" [ratings]="ratings_info"></app-date-and-price>
 
         <!--div #qrContainer></div-->
 
@@ -40,7 +37,9 @@
             <table class="profile" style="width:100%">
                 <thead class="bottomLine">
                     <tr>
-                        <th colspan="20"><qrcode [qrdata]="this.ticketcode" [width]="128" [errorCorrectionLevel]="'M'"></qrcode></th>
+                        <th colspan="20">
+                            <qrcode [qrdata]="this.ticketcode" [width]="128" [errorCorrectionLevel]="'M'"></qrcode>
+                        </th>
                     </tr>
                 </thead>
                 <tbody class="bottomLine">
@@ -55,7 +54,9 @@
                     </tr>
                     <tr *ngIf="this.ticket.num_adult>0">
                         <td style="font-weight: 550; text-align: center" colspan=20 class="table-text">
-                            <div class="tooltip" *ngIf="this.tt_message =='Als Erwachsen gelten alle Personen, die keinen Sonderregularien entsprechen.'">Als Erwachsen gelten alle Personen, die keinen Sonderregularien entsprechen.</div>
+                            <div class="tooltip"
+                                *ngIf="this.tt_message =='Als Erwachsen gelten alle Personen, die keinen Sonderregularien entsprechen.'">
+                                Als Erwachsen gelten alle Personen, die keinen Sonderregularien entsprechen.</div>
                         </td>
                     </tr>
                     <tr *ngIf="this.ticket.num_senior>0">
@@ -84,7 +85,9 @@
                     </tr>
                     <tr *ngIf="this.ticket.num_child>0">
                         <td colspan=20 class="table-text">
-                            <div style="font-weight: 550; text-align: center" class="tooltip" *ngIf="this.tt_message =='Als Kind gelten Personen im Alter zwischen 4 und 14 Jahren.'">Als Kinder gelten Personen im Alter zwischen 4 und 14 Jahren.</div>
+                            <div style="font-weight: 550; text-align: center" class="tooltip"
+                                *ngIf="this.tt_message =='Als Kind gelten Personen im Alter zwischen 4 und 14 Jahren.'">
+                                Als Kinder gelten Personen im Alter zwischen 4 und 14 Jahren.</div>
                         </td>
                     </tr>
                     <tr *ngIf="this.ticket.num_infant>0">
@@ -97,7 +100,9 @@
                     </tr>
                     <tr *ngIf="this.ticket.num_infant>0">
                         <td colspan=20 class="table-text">
-                            <div style="font-weight: 550; text-align: center" class="tooltip" *ngIf="this.tt_message =='Als Kleinkind gelten Personen im Alter zwischen 0 und 3 Jahren.'">Als Kleinkinder gelten Personen im Alter zwischen 0 und 3 Jahren.</div>
+                            <div style="font-weight: 550; text-align: center" class="tooltip"
+                                *ngIf="this.tt_message =='Als Kleinkind gelten Personen im Alter zwischen 0 und 3 Jahren.'">
+                                Als Kleinkinder gelten Personen im Alter zwischen 0 und 3 Jahren.</div>
                         </td>
                     </tr>
                     <tr *ngIf="this.ticket.num_reduced>0">
@@ -109,15 +114,19 @@
                     </tr>
                     <tr *ngIf="this.ticket.num_reduced>0">
                         <td colspan=20 class="table-text">
-                            <div style="font-weight: 550; text-align: center" class="tooltip" *ngIf="this.tt_message =='Als ermäßigte Personen gelten Schüler, Auszubildende, Vollzeitstudierende und Menschen ab einem Grad der Behinderung von 80.'">Als ermäßigte Personen gelten Schüler, Auszubildende, Vollzeitstudierende und Menschen ab einem Grad der Behinderung von 80.</div>
+                            <div style="font-weight: 550; text-align: center" class="tooltip"
+                                *ngIf="this.tt_message =='Als ermäßigte Personen gelten Schüler, Auszubildende, Vollzeitstudierende und Menschen ab einem Grad der Behinderung von 80.'">
+                                Als ermäßigte Personen gelten Schüler, Auszubildende, Vollzeitstudierende und Menschen
+                                ab einem Grad der Behinderung von 80.</div>
                         </td>
                     </tr>
                 </tbody>
-                
+
             </table>
         </div>
         <div class="big-tooltip" *ngIf="hasSpecialTickets()" align="center" style="font-weight: 550">
-            Bitte bringen Sie für jede Person ein Personalausweis und/oder weitere Ausweise(z.B. Studentenausweis) mit, die die Spezialtickets rechtfertigen können.
+            Bitte bringen Sie für jede Person ein Personalausweis und/oder weitere Ausweise(z.B. Studentenausweis) mit,
+            die die Spezialtickets rechtfertigen können.
         </div>
 
         <div class="center">
@@ -127,4 +136,3 @@
 
     </div>
 </div>
-

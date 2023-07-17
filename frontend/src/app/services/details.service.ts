@@ -5,7 +5,6 @@ import { EventModel, EventError } from '../models/event';
 import { LocationModel, LocationError } from '../models/location';
 import { RatingModel } from '../models/rating';
 import { CommentModel } from '../models/comment';
-import { UserModel } from '../models/user';
 
 @Injectable({
   providedIn: 'root'
@@ -46,6 +45,15 @@ export class DetailsService {
         anonym: anonym
       }).pipe(shareReplay());
     } else return of(false);
+  }
+
+  /**
+ * Sets amount and mean of ratings
+ */
+  public calcRatingsInfo(ratings: RatingModel[]): { total: number, mean: number } {
+    let sum = 0;
+    ratings.forEach(rating => sum += rating.stars);
+    return { total: ratings.length, mean: sum / ratings.length };
   }
 
   public filterTitle(title: string): string {
@@ -101,7 +109,7 @@ export class DetailsService {
   }
 
   public getComment(is_event: boolean, event_location_id: number, want_comment: boolean): Observable<CommentModel[]> {
-    return this.http.post<CommentModel[]>('/api/getForumData', {is_event: is_event, event_location_id: event_location_id, want_comment: want_comment}).pipe(shareReplay());
+    return this.http.post<CommentModel[]>('/api/getForumData', { is_event: is_event, event_location_id: event_location_id, want_comment: want_comment }).pipe(shareReplay());
   }
 
 }

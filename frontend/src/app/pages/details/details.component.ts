@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, AfterViewChecked } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { DetailsService, EventError, LocationError } from 'src/app/services/details.service';
@@ -79,7 +79,7 @@ export class DetailsComponent implements OnInit {
     this.detailsService.getRating(this.is_event, (this.is_event ? this.event.id : this.location.id), false).subscribe((serverRatingList) => {
       // initialize rating list containing all ratings
       this.ratings = serverRatingList;
-      this.calcRatingsInfo();
+      this.ratings_info = this.detailsService.calcRatingsInfo(this.ratings);
       // initialize given rating of current email address
       this.profileService.getProfileInfo().subscribe((profile: UserModel) => {
         this.email = profile.email;
@@ -128,7 +128,7 @@ export class DetailsComponent implements OnInit {
             if (response) {
               this.detailsService.getRating(this.is_event, (this.is_event ? this.event.id : this.location.id), false).subscribe((serverInfo) => {
                 this.ratings = serverInfo;
-                this.calcRatingsInfo();
+                this.detailsService.calcRatingsInfo(this.ratings);
                 this.myRating = givenRating['stars'];
                 this.snackBar.open('Deine Bewertung von ' + this.myRating + ' Sternen wurde eingereicht!', undefined, { verticalPosition: 'top', duration: 3000 });
               });
@@ -147,16 +147,6 @@ export class DetailsComponent implements OnInit {
     if (this.myRating === undefined) {
       this.myRating = 0;
     }
-  }
-
-  /**
-   * Sets amount and mean of ratings
-   */
-  public calcRatingsInfo(): void {
-    let sum = 0;
-    this.ratings.forEach(rating => sum += rating.stars);
-    this.ratings_info.mean = sum / this.ratings.length;
-    this.ratings_info.total = this.ratings.length;
   }
 
   public async postComment(): Promise<void> {

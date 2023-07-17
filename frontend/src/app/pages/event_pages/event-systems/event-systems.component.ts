@@ -37,6 +37,7 @@ export class EventSystemsComponent implements OnInit {
   public code = '';
   public swp_error = false;
   public finished_loading = false;
+  public ratings_info = { total: 0, mean: NaN };
 
   constructor(private route: ActivatedRoute, public detailsService: DetailsService, private paymentService: PaymentService, private router: Router) { }
 
@@ -61,6 +62,8 @@ export class EventSystemsComponent implements OnInit {
         this.event.end_date = this.formatDate(new Date(this.event.end_date));
         this.finished_loading = true;
         this.cost = String(this.calculate(this.event));
+
+        this.detailsService.getRating(true, this.event.id, false).subscribe((serverRatingList) => this.ratings_info = this.detailsService.calcRatingsInfo(serverRatingList));
       },
       error: (err) => {
         console.error(err);

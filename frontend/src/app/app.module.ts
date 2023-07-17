@@ -20,6 +20,7 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { MatTabsModule } from '@angular/material/tabs';
+import { QRCodeModule } from 'angularx-qrcode';
 
 import { RootComponent } from './pages/root/root.component';
 import { LoginComponent } from './pages/login/login.component';
@@ -36,6 +37,9 @@ import { EventSuccessComponent } from './pages/event_pages/event-success/event-s
 import { TicketComponent } from './pages/tickets/tickets.component';
 import { CommentsComponent } from './pages/comments/comments.component';
 import { TodoComponent } from './pages/todo/todo.component';
+import { ProfileOverviewComponent } from './pages/profile_pages/profile-overview/profile-overview.component';
+import { MyCommentsComponent } from './pages/profile_pages/my-comments/my-comments.component';
+import { TicketsDetailsComponent } from './pages/tickets-details/tickets-details.component';
 
 import { NavigationBarComponent } from './components/navigation-bar/navigation-bar.component';
 import { UserInputComponent } from './components/input_components/user-input/user-input.component';
@@ -50,15 +54,10 @@ import { LoadingWheelComponent } from './components/loading-wheel/loading-wheel.
 import { CheckboxInputComponent } from './components/input_components/checkbox-input/checkbox-input.component';
 import { RatingDialogComponent } from './components/rating-dialog/rating-dialog.component';
 import { FilterBottomSheetComponent } from './components/filter-bottomsheet/filter-bottomsheet.component';
+import { CommentBoxComponent } from './components/comment-box/comment-box.component';
 
 import { LoginService } from './services/login.service';
-import { RatingDialogComponent } from './components/rating-dialog/rating-dialog.component';
-import { FilterBottomsheetComponent } from './pages/event_pages/filter-bottomsheet/filter-bottomsheet.component';
-import { CommentBoxComponent } from './components/comment-box/comment-box.component';
-import { ProfileOverviewComponent } from './pages/profile_pages/profile-overview/profile-overview.component';
-import { MyCommentsComponent } from './pages/profile_pages/my-comments/my-comments.component';
-import { TicketsDetailsComponent } from './pages/tickets-details/tickets-details.component';
-import { QRCodeModule } from 'angularx-qrcode';
+
 /**
  * This Login Guard checks if user is authentificated, if not it tries to get them authenticated
  * If everything fails, pages having the Login Guard can't be accessed
@@ -168,7 +167,7 @@ const routes: Routes = [
         CommentsComponent,
         CheckboxInputComponent,
         RatingDialogComponent,
-        FilterBottomsheetComponent,
+        FilterBottomSheetComponent,
         CommentBoxComponent,
         ProfileOverviewComponent,
         MyCommentsComponent,
@@ -197,7 +196,6 @@ const routes: Routes = [
         NgxStarsModule,
         FontAwesomeModule,
         QRCodeModule
-
     ],
     providers: [HttpClientModule],
     bootstrap: [RootComponent]
