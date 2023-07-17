@@ -3,8 +3,10 @@
 <div class="page-container" *ngIf="finished_loading">
     <app-back-button></app-back-button>
 
-    <h1>Kommentare zu:</h1>
-    <h1 [innerHTML]="is_event ? detailsService.filterTitle(this.event.title) : this.location['name']"></h1>
+    <h1>Kommentare zu:
+        <h1 [innerHTML]="is_event ? detailsService.filterTitle(this.event.title) : this.location['name']"></h1>
+    </h1>
+    
 
     <div class="scrollable-container">
 

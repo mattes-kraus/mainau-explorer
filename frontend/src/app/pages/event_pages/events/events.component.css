@@ -96,6 +96,12 @@ mat-chip-row button mat-icon {
     border: 5px solid var(--mainau-gold);
 }
 
+h1 {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    font-weight: 900;
+}
+
 #title {
     font-style: normal;
     font-weight: 600;

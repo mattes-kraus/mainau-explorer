@@ -40,7 +40,7 @@ table {
 
 .center {
     margin: 0% 0% 5% 0%;
-    padding-bottom: 140px;
+    padding-bottom: 7%;
 }
 
 
@@ -87,4 +87,10 @@ table {
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
     display: block;
     margin-bottom: 5%;
+}
+
+h1 {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    font-weight: 900;
 }

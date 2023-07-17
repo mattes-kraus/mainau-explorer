@@ -13,6 +13,12 @@ img {
     position: relative;
 }
 
+h1 {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    font-weight: 900;
+}
+
 .transparency-div {
     position: absolute;
     left: 0;
@@ -24,8 +30,7 @@ img {
 }
 
 .comment-container {
-    margin-top: 20px;
-    margin-bottom: 40px;
+    margin-bottom: 5%;
     width: 100%;
     display: block;
     margin-left: auto;
