@@ -1,10 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { Component, OnInit,/*qr code kram AfterViewInit, ViewChild, ElementRef*/ } from '@angular/core';
 import { Router } from '@angular/router';
 import { TicketError } from 'src/app/models/ticket';
 import { DetailsService, EventError, EventModel } from 'src/app/services/details.service';
-import { LoginService } from 'src/app/services/login.service';
-import { TicketService, TicketModel } from 'src/app/services/tickets.service';
 
 @Component({
   templateUrl: './tickets-details.component.html',

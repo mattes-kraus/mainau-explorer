@@ -36,8 +36,10 @@
             <table class="profile" style="width:100%">
                 <thead class="bottomLine">
                     <tr>
-                        <th colspan="20">
-                            <qrcode [qrdata]="this.ticketcode" [width]="128" [errorCorrectionLevel]="'M'"></qrcode>
+                        <th colspan="20" (click)="this.showQr=!this.showQr">
+                            <qrcode [qrdata]="this.ticketcode" [width]="128" [colorDark]="'#0C4522'"
+                                [colorLight]="'#F7ECD5'" [errorCorrectionLevel]="'M'"></qrcode>
+                            <span [innerHTML]="this.ticketcode"></span>
                         </th>
                     </tr>
                 </thead>
