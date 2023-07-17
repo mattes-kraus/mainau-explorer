@@ -202,7 +202,7 @@
         </ng-container>
 
         <ng-container *ngIf="active === 'swpsafe'">
-            <app-user-input [hasError]="swp_error" [placeholder]="'!m#aiN1aU42%'" style=width:100% label="Code eingeben"
+            <app-user-input [hasError]="swp_error" [placeholder]="'!m#aiN1aU42%'" style=width:100% label="SWPsafe-Code eingeben"
                 type="text" [(text)]="code" (input)="checkSwp()" (click)="checkSwp()"
                 (keyup.enter)="tryToPay()"></app-user-input>
         </ng-container>

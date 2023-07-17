@@ -17,7 +17,7 @@ img {
     border-radius: 5px;
     background-color: var(--mainau-beige);
     margin-bottom: 10px;
-    width: 340.5px;
+    width: 100%;
 }
 
 .title {

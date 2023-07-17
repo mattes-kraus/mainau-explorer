@@ -79,7 +79,7 @@ CREATE TABLE vouchers (
     CONSTRAINT non_negative_uses CHECK (uses >= 0)
 );
 
-INSERT INTO vouchers (code, flat_amount, percentage_amount, uses) VALUES ('sale', 2.00, NULL, 100), ('hubenschmid15', NULL, 15.00, 50), 
+INSERT INTO vouchers (code, flat_amount, percentage_amount, uses) VALUES ('mainau-atlas', NULL, 20.00, 100), ('hubenschmid15', NULL, 15.00, 50), 
 ('blckfrdy', 5.00, NULL, NULL),
 ('d7b9f655-bd9f-4ab4-8b7f-711a4c1f0d2f', 25.00, NULL, 1);
 
