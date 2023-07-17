@@ -55,7 +55,8 @@
         <div class="comment-section">
             <div class="post-comments">
                 <textarea class="comment-box" [(ngModel)]="this.comment" [placeholder]="'Kommentar hinzufügen'"
-                    (input)="remainingCharacters()" name="text" cols="42" rows="5"></textarea>
+                    (input)="remainingCharacters()" name="text" cols="42" rows="5"
+                    style="padding: 8px; border-radius: 10px; resize: none"></textarea>
                 <button class="btn accent post_btn" mat-flat-button color="accent" [disabled]="this.postClicked"
                     (click)="postComment()">Teilen</button>
                 <span *ngIf="this.remainingCharacters() >= 0">{{ this.remainingCharacters() }} Zeichen
@@ -80,7 +81,7 @@
                     </div>
                 </div>
 
-                <div *ngIf="secondCommentExists" >
+                <div *ngIf="secondCommentExists">
                     <div class="comment-container">
                         <span class="username">{{ this.comment2?.commenter_name }}</span>
                         <span class="date">{{ comment2?.date?.toLocaleString()?.slice(0, -3)
@@ -92,11 +93,13 @@
                         </div>
                     </div>
                 </div>
-                <div class="center" *ngIf="moreCommentsExist" style="margin-top: 30px; font-size: medium;padding-bottom: 5%;">
+                <div class="center" *ngIf="moreCommentsExist"
+                    style="margin-top: 30px; font-size: medium;padding-bottom: 5%;">
                     <span style="text-decoration: underline;" (click)="goToComments()">Alle
                         Kommentare anzeigen</span>
                 </div>
-                <div class="center" *ngIf="!firstCommentExists" style="margin-top: 30px; font-size: medium;padding-bottom: 5%;">
+                <div class="center" *ngIf="!firstCommentExists"
+                    style="margin-top: 30px; font-size: medium;padding-bottom: 5%;">
                     <span style="font-style: italic;">Es existieren noch keine Kommentare</span>
                 </div>
 
