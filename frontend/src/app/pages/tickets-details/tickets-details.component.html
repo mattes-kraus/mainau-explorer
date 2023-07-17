@@ -9,7 +9,6 @@
 
         <app-date-and-price [event]="event" [ratings]="ratings_info"></app-date-and-price>
 
-        <!--div #qrContainer></div-->
 
         <div class="border">
             <colgroup>
@@ -42,7 +41,7 @@
                         </th>
                     </tr>
                 </thead>
-                <tbody class="bottomLine">
+                <tbody>
                     <tr *ngIf="this.ticket.num_adult>0">
                         <td colspan=3 style="font-weight: 550; text-align: center">
 
@@ -53,7 +52,7 @@
                         <td colspan=3 style="padding-top: 7px"><mat-icon (click)="tooltip(0)">info</mat-icon></td>
                     </tr>
                     <tr *ngIf="this.ticket.num_adult>0">
-                        <td style="font-weight: 550; text-align: center" colspan=20 class="table-text">
+                        <td style="font-weight: 550; text-align: left" colspan=20 class="table-text">
                             <div class="tooltip"
                                 *ngIf="this.tt_message =='Als Erwachsen gelten alle Personen, die keinen Sonderregularien entsprechen.'">
                                 Als Erwachsen gelten alle Personen, die keinen Sonderregularien entsprechen.</div>
@@ -70,7 +69,7 @@
                     </tr>
                     <tr *ngIf="this.ticket.num_senior>0">
                         <td colspan=20 class="table-text">
-                            <div class="tooltip" style="font-weight: 550; text-align: center"
+                            <div class="tooltip" style="font-weight: 550; text-align: left"
                                 *ngIf="this.tt_message =='Als Senioren gelten Personen, die in der Rente und/oder über 64 Jahre alt sind.'">
                                 Als Senioren gelten Personen, die in der Rente und/oder über 64 Jahre alt sind.</div>
                         </td>
@@ -85,7 +84,7 @@
                     </tr>
                     <tr *ngIf="this.ticket.num_child>0">
                         <td colspan=20 class="table-text">
-                            <div style="font-weight: 550; text-align: center" class="tooltip"
+                            <div style="font-weight: 550; text-align: left" class="tooltip"
                                 *ngIf="this.tt_message =='Als Kind gelten Personen im Alter zwischen 4 und 14 Jahren.'">
                                 Als Kinder gelten Personen im Alter zwischen 4 und 14 Jahren.</div>
                         </td>
@@ -100,7 +99,7 @@
                     </tr>
                     <tr *ngIf="this.ticket.num_infant>0">
                         <td colspan=20 class="table-text">
-                            <div style="font-weight: 550; text-align: center" class="tooltip"
+                            <div style="font-weight: 550; text-align: left" class="tooltip"
                                 *ngIf="this.tt_message =='Als Kleinkind gelten Personen im Alter zwischen 0 und 3 Jahren.'">
                                 Als Kleinkinder gelten Personen im Alter zwischen 0 und 3 Jahren.</div>
                         </td>
@@ -114,7 +113,7 @@
                     </tr>
                     <tr *ngIf="this.ticket.num_reduced>0">
                         <td colspan=20 class="table-text">
-                            <div style="font-weight: 550; text-align: center" class="tooltip"
+                            <div style="font-weight: 550; text-align: left" class="tooltip"
                                 *ngIf="this.tt_message =='Als ermäßigte Personen gelten Schüler, Auszubildende, Vollzeitstudierende und Menschen ab einem Grad der Behinderung von 80.'">
                                 Als ermäßigte Personen gelten Schüler, Auszubildende, Vollzeitstudierende und Menschen
                                 ab einem Grad der Behinderung von 80.</div>
@@ -124,10 +123,13 @@
 
             </table>
         </div>
-        <div class="big-tooltip" *ngIf="hasSpecialTickets()" align="center" style="font-weight: 550">
+        <div class="big-tooltip" *ngIf="hasSpecialTickets()" align="left" style="font-weight: 550">
             Bitte bringen Sie für jede Person ein Personalausweis und/oder weitere Ausweise(z.B. Studentenausweis) mit,
             die die Spezialtickets rechtfertigen können.
         </div>
+
+        <!-- <qrcode *ngIf="this.showQr" [colorDark]="'#0C4522'" [colorLight]="'#F7ECD5'" [qrdata]="this.ticketcode" [width]="350" [errorCorrectionLevel]="'H'"></qrcode> -->
+
 
         <div class="center">
             <button class="btn" mat-flat-button color="accent" (click)="goToBuy()">Weitere Tickets kaufen</button>

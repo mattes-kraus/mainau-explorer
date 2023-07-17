@@ -1,7 +1,10 @@
+import { Component, OnInit } from '@angular/core';
 import { Component, OnInit,/*qr code kram AfterViewInit, ViewChild, ElementRef*/ } from '@angular/core';
 import { Router } from '@angular/router';
 import { TicketError } from 'src/app/models/ticket';
 import { DetailsService, EventError, EventModel } from 'src/app/services/details.service';
+import { LoginService } from 'src/app/services/login.service';
+import { TicketService, TicketModel } from 'src/app/services/tickets.service';
 
 @Component({
   templateUrl: './tickets-details.component.html',
@@ -13,6 +16,7 @@ export class TicketsDetailsComponent implements OnInit {
   public event = EventError;
   public tt_message = '';
   public ticketcode = '';
+  public showQr = false;
   public ratings_info = { total: 0, mean: NaN };
 
   constructor(private router: Router, public detailsService: DetailsService) { }
@@ -152,42 +156,6 @@ export class TicketsDetailsComponent implements OnInit {
   public toHex(number: number): string {
     return number.toString(16).toUpperCase();
   }
-
-  /*Nicht funktionierender qr code macher
-  public async getQR():Promise<void>{
-    try {
-      this.ticketcode = this.generateTicketcode();
- 
-      // QR-Code generieren
-      const qr_canvas = await qrCode.toCanvas(this.ticketcode, {
-        width: 200, // Ändern Sie die Breite und Höhe nach Bedarf
-        errorCorrectionLevel: 'H' // Fehlerkorrekturstufe, 'H' steht für High
-      });
- 
-      // Das generierte QR-Code-Canvas-Element in das DOM einfügen
-      if (this.qrContainer && this.qrContainer.nativeElement) {
-        this.qrContainer.nativeElement.innerHTML = ''; // Zur Sicherheit das Container-Element leeren
-        this.qrContainer.nativeElement.appendChild(qr_canvas);
-        this.finished_loading = true; // Markieren Sie das Laden als abgeschlossen
-      } else {
-        console.error('Element "qrContainer" not found.');
-      }
-    } catch (err) {
-      console.error(err);
-    }
-    /*try{
-    const path='/assets/'+this.ticket.id+'.png';
-    //const path= fs.path('.');
-    const qr_buffer = await qrCode.toBuffer(this.ticketcode, {
-      color: { dark: '#000000', light: '#00000000' },});
-      fs.writeFileSync(path, qr_buffer);
-      console.log(path);}
-    
-    catch(err){
-      console.error(err);
-      return;
-    }
-  }*/
 
   public goToBuy(): void {
     this.router.navigate(['events', this.event.id, 'payment']);

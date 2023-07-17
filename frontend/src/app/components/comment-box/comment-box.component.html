@@ -5,16 +5,14 @@
         <img src="/img/locations/{{ this.locationInfos.picture }}" *ngIf="!this.comment.is_event"/>
         <div class="comment-infos">
             <span class="title" [innerHTML]="(this.comment.is_event? detailService.filterTitle(this.eventInfos.title) : this.locationInfos.name)"></span>
-            <span class="text" [innerHTML]="this.userInfos.first_name + ' ' + this.userInfos.last_name"></span>
-            <span class="text" *ngIf="this.comment.date" [innerHTML]="this.formatDate(this.comment.date.toString())"></span>
+            <span class="text" *ngIf="this.comment.date" [innerHTML]="'<i>' + this.formatDate(this.comment.date.toString()) + '</i>'"></span>
         </div>
     </div>
-    <hr>
-    <div>
+    <!-- <hr style="border-color: var(--mainau-gold)"> -->
+    <div style="padding: 8px 8px 8px 8px;">
         <span class="text" [innerHTML]="this.comment.comment"></span>
     </div>
 
 </div>
 
-<app-loading-wheel *ngIf="!this.finishedLoading"></app-loading-wheel>
-
+<!-- <app-loading-wheel *ngIf="!this.finishedLoading"></app-loading-wheel> -->
