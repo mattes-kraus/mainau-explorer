@@ -11,18 +11,19 @@ export interface SessionAttributes {
 }
 
 export class Session extends Model {
-    // functions
+
     /** generates a new SessionToken and stores it in the database
      *  if valid session to that user does not already exist.
      * 
      * @param email 
-     * @returns 
+     * @returns Session
      */
     public async generateNewSessionID(email: string) {
         if (!email) {
             return null;
         }
         const email_cf = email.toLowerCase();
+        let  ret = null;
         try {
             // create session if valid session with that email doesnt already exist
             const count_of_tokens = await Session.count({
@@ -31,7 +32,6 @@ export class Session extends Model {
                 },
             });
 
-            var ret = null
             if (count_of_tokens === 0) {
                 ret = await Session.create({ session_id: uuidv4(), email: email_cf, start_date: new Date() });
                 // delete old session if new one is requested
@@ -47,6 +47,11 @@ export class Session extends Model {
         return ret;
     }
 
+    /**
+     * deletes a session from the db, if it exists
+     * @param email 
+     * @returns true, if successful
+     */
     public async deleteSessionID(email: string) {
         if (!email) {
             return false;

@@ -6,7 +6,7 @@ services:
         restart: unless-stopped
         environment:
             - POSTGRES_USER=admin
-            - POSTGRES_PASSWORD=CHOOSE_A_PASSWORD
+            - POSTGRES_PASSWORD=Gruppe-08
             - POSTGRES_DB=postgres
         ports:
             - 5432:5432

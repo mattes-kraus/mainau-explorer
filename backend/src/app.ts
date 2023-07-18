@@ -12,8 +12,15 @@ import path from 'path';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 
-import { ApiController } from './api';
-import { MyDatabase } from './db';
+// import { ApiController } from './api';
+// import { MyDatabase } from './db';
+import { EventController } from './api-controllers/eventController';
+import { ForumController } from './api-controllers/forumController';
+import { NameController } from './api-controllers/nameController';
+import { OrderController } from './api-controllers/orderController';
+import { PaymentController } from './api-controllers/paymentController';
+import { SessionController } from './api-controllers/sessionController';
+import { UserController } from './api-controllers/userController';
 
 // Express server instanziieren
 const app = express();
@@ -30,6 +37,21 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cors({ origin: '*' }));
 // erlaube cookie parsing
 app.use(cookieParser());
+
+
+/**
+ *  init controllers
+ */
+
+const ec = new EventController();
+const fc = new ForumController();
+const nc = new NameController();
+const oc = new OrderController();
+const pc = new PaymentController();
+const sc = new SessionController();
+const uc = new UserController();
+//const api = new ApiController();
+//const db = new MyDatabase();
 
 /**
  *  API Routen festlegen
@@ -57,43 +79,42 @@ app.use(cookieParser());
  * 
  * Für DB: Datenbank dem APIController Konstruktor mitgeben
  */
-const api = new ApiController();
-app.get('/api', api.getInfo);
+app.get('/api', nc.getInfo);
 /* about us */
-app.get('/api/mattes-kraus', api.getMattesKrausInfo);
-app.get('/api/bjarne-klar', api.getBjarneKlarInfo);
-app.get('/api/arissa-powell-terao', api.getArissaPowellTeraoInfo);
-app.get('/api/helen-magel', api.getHelenMagelInfo);
-app.get('/api/annalena-gerweck', api.getAnnalenaGerweckInfo);
-app.post('/api/name/:id', api.postNameInfo);
+app.get('/api/mattes-kraus', nc.getMattesKrausInfo);
+app.get('/api/bjarne-klar', nc.getBjarneKlarInfo);
+app.get('/api/arissa-powell-terao', nc.getArissaPowellTeraoInfo);
+app.get('/api/helen-magel', nc.getHelenMagelInfo);
+app.get('/api/annalena-gerweck', nc.getAnnalenaGerweckInfo);
+//app.post('/api/name/:id', nc.postNameInfo);
 
-const db = new MyDatabase();
-app.post('/api/locations', db.getLocations);
-app.post('/api/locationGetInfo', api.getLocationInfo);
-app.post('/api/eventGetInfo', api.getEventInfo);
-app.post('/api/events', db.getEventsAndAvgStars);
-app.get('/api/verify', api.getVerifySession);     // :email/:session_id
-app.post('/api/verifyPassword', api.postVerifyPassword); // :email/:password/:session_id
-app.post('/api/usersGetInfo', api.getUserInfo);   // :email/:session_id
-app.post('/api/users/update', api.updateUserInfo); //:email/:session_id // huge issue: passwords
-app.post('/api/login', api.postLoginInfo);        // :email/:password
-app.post('/api/logout', api.postLogout);          // :email/:session_id
-app.post('/api/register', api.postRegisterUser); // implemented but no verify of input data and sessionId, frontend!
-app.post('/api/tickets', api.getUserTickets);
-app.post('/api/getForumData', api.getForumData);
-app.post('/api/insertForumData', api.insertForumData);
+app.post('/api/locations', ec.postGetLocations);
+app.post('/api/locationGetInfo', ec.getLocationInfo);
+app.post('/api/eventGetInfo', ec.getEventInfo);
+app.post('/api/events', ec.postGetEventsAndAvgStars);
+app.get('/api/verify', sc.getVerifySession);     // :email/:session_id
+app.post('/api/verifyPassword', uc.postVerifyPassword); // :email/:password/:session_id
+app.post('/api/usersGetInfo', uc.getUserInfo);   // :email/:session_id
+app.post('/api/users/update', uc.updateUserInfo); //:email/:session_id // huge issue: passwords
+app.post('/api/login', sc.postLoginInfo);        // :email/:password
+app.post('/api/logout', sc.postLogout);          // :email/:session_id
+app.post('/api/register', uc.postRegisterUser); // implemented but no verify of input data and sessionId, frontend!
+app.post('/api/tickets', oc.getUserTickets);
+app.post('/api/getForumData', fc.getForumData);
+app.post('/api/insertForumData', fc.insertForumData);
+app.post('/api/getAllComments', fc.getCommentsByEmail);
 
 /* payments */
-app.post('/api/pay/verify-country/hcipal', api.postVerifyHcipal);
-app.post('/api/pay/verify-country/swpsafe', api.postVerifySwpsafe);
-app.post('/api/pay/verify-country/bachelorcard', api.postVerifyBachelorcard);
-app.post('/api/pay/hcipal', api.postHcipal); // accountName, accountPassword, eventID, discount_code, ticketTypes
-app.post('/api/pay/swpsafe', api.postSwpsafe); // cardCode, eventID, discount_code, ticketTypes
-app.post('/api/pay/bachelorcard', api.postBachelorcard); // cardNumber, FullName, ecurityCode, expDate, eventID, discount_code, ticketTypes
-app.post('/api/test', api.test);
+app.post('/api/pay/verify-country/hcipal', pc.postVerifyHcipal);
+app.post('/api/pay/verify-country/swpsafe', pc.postVerifySwpsafe);
+app.post('/api/pay/verify-country/bachelorcard', pc.postVerifyBachelorcard);
+app.post('/api/pay/hcipal', pc.postHcipal); // accountName, accountPassword, eventID, discount_code, ticketTypes
+app.post('/api/pay/swpsafe', pc.postSwpsafe); // cardCode, eventID, discount_code, ticketTypes
+app.post('/api/pay/bachelorcard', pc.postBachelorcard); // cardNumber, FullName, ecurityCode, expDate, eventID, discount_code, ticketTypes
+//app.post('/api/test', api.test);
 
 /* vouchers */
-app.post('/api/verifyVoucher', api.postVerifyVoucher); // discount_code, eventID, ticketTypes
+app.post('/api/verifyVoucher', pc.postVerifyVoucher); // discount_code, eventID, ticketTypes
 
 
 // Falls ein Fehler auftritt, gib den Stack trace aus

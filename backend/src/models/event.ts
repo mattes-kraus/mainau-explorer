@@ -17,6 +17,11 @@ export interface EventAttributes {
 
 export class Event extends Model { 
     // functions
+
+    /**
+     *  fetches all events
+     * @returns events
+     */
     public async getEvents() {
         try {
             const events = await Event.findAll();
@@ -27,6 +32,10 @@ export class Event extends Model {
         }
     }
 
+    /**
+     * fetches all events and their ratings
+     * @returns events with ratings
+     */
     public async getEventsAndAvgStars() {
         try {
             const events = await Event.findAll({
@@ -61,6 +70,11 @@ export class Event extends Model {
         }
     }
 
+    /**
+     * fetches the price of a specific event, if it exists
+     * @param id 
+     * @returns number | null
+     */
     public async getPrice(id: number): Promise<number | null> {
         try {
             const event = await Event.findByPk(id);
@@ -74,16 +88,26 @@ export class Event extends Model {
         }
     }
 
-    public async getEventinfos(id: number): Promise<JSON> {
+    /**
+     * returns all stored info to a specific event
+     * @param id 
+     * @returns Event
+     */
+    public async getEventinfos(id: number) {
         try {
             const event = await Event.findByPk(id);
-            return event.toJSON();
+            return event;   //.toJSON();
         } catch (error) {
             console.log(error);
             return null;
         }
     }
 
+    /**
+     * returns all stored info in JSON to a specific event
+     * @param event_id 
+     * @returns JSON
+     */
     public async getEvent(event_id: number): Promise<JSON> {
         try {
             const event = await Event.findByPk(event_id);

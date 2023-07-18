@@ -1,4 +1,4 @@
-import { DataTypes, Sequelize, Model, BuildOptions } from 'sequelize';
+import { DataTypes, Op, Model } from 'sequelize';
 import { Event } from './event';
 import { sequelize } from '../database';
 
@@ -14,7 +14,13 @@ export interface RatingAttributes {
 
 
 export class Rating extends Model {
-    // functions
+    
+    /**
+     * fetches all ratings to a specific event or location
+     * @param is_event boolean
+     * @param event_location_id number
+     * @returns List of Rating
+     */
     public async getBewertungen(is_event: boolean, event_location_id: number) {
         try {
             const ratings = await Rating.findAll({
@@ -30,6 +36,15 @@ export class Rating extends Model {
         }
     }
 
+    /**
+     * inserts a rating to a specific event or location in the db
+     * @param email 
+     * @param stars number
+     * @param is_event boolean
+     * @param event_location_id 
+     * @param anonym boolean
+     * @returns true, if successful
+     */
     public async insertBewertung(email: string, stars: number, is_event: boolean, event_location_id: number, anonym: boolean) {
         if (!email) {
             return false;
@@ -98,10 +113,11 @@ Rating.init({
     updatedAt: false,
 });
 
-Rating.belongsTo(Event, {
-    foreignKey: 'event_location_id',
-    targetKey: 'id',
-    scope: {
-        is_event: true,
-    },
-});
+// for some reason this does not work
+// Rating.belongsTo(Event, {
+//     foreignKey: 'event_location_id',
+//     targetKey: 'id',
+//     scope: {
+//         is_event: true,
+//     },
+// });

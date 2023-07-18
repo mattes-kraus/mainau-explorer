@@ -16,11 +16,21 @@ export interface UserAttributes {
 
 
 export class User extends Model {
-    // functions
+    /**
+     * checks if a password is valid by length
+     * @param pw 
+     * @returns boolean
+     */
     public passwordChecker(pw: string): boolean {
         return pw.length >= 8;
     }
 
+    /**
+     * checks if the login credetials of a user are valid
+     * @param email 
+     * @param password 
+     * @returns boolean
+     */
     public async validateLogin(email: string, password: string) {
         if (!email) {
             return false;
@@ -44,8 +54,20 @@ export class User extends Model {
         }
     }
 
+    /**
+     * insert a new user in the database, if its password is valid
+     * @param email 
+     * @param pw string
+     * @param f_name 
+     * @param l_name 
+     * @param street 
+     * @param house_number string
+     * @param city 
+     * @param postal_number 
+     * @returns true, if successful
+     */
     public async insertUser(email: string, pw: string, f_name: string, l_name: string,
-        street: string, house_number: number, city: string, postal_number: number) {
+        street: string, house_number: string, city: string, postal_number: number) {
 
         if (!email || !this.passwordChecker(pw)) {
             return false; // dont insert if password is invalid
@@ -82,7 +104,7 @@ export class User extends Model {
      * {
      *    email: "t@est.de", //diese Zeile ist verpflichtend!! 
      *    l_name: "Doe",     // das hier wurde geändert
-     *    house_number: 9      // das hier auch   
+     *    house_number: "9"      // das hier auch   
      * }
      */
 

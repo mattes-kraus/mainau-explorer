@@ -1,4 +1,6 @@
 /**
+ * Note: due to the refactoring this file has been deprecated
+ * 
  * Hier wollen wir später alle Datenbank-Requests abhandeln
  */
 
@@ -7,6 +9,10 @@ import { Request, Response } from 'express';
 import { SessionToken } from './session';
 import bcrypt from 'bcrypt';
 
+
+/**
+ * @deprecated The class should not be used anymore
+ */
 export class MyDatabase {
     sequelize: Sequelize;
     Event;

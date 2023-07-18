@@ -186,7 +186,6 @@ export class Swpsafe {
 
             const response = await axios.get(url);
             const resp_obj = this.parseCSV(response.data);
-            console.log(resp_obj);
             if (resp_obj.responseCode === '200') {
                 this.country = resp_obj.country;
                 return resp_obj.country;

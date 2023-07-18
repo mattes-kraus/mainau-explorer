@@ -1,4 +1,6 @@
 /**
+ *  Note: due to the refactoring this file has been deprecated
+ * 
  *  In dieser Datei schreiben wir einen Controller, der Webrequests von
  *  dem in "app.ts" definierten Webserver beantwortet. Die Methoden werden
  *  in "app.ts" mit einer entsprechenden Webroute verknüpft.
@@ -12,10 +14,12 @@
 import { Request, Response } from 'express';
 import { MyDatabase } from './db';
 import { Hcipal, Bachelorcard, Swpsafe } from './payment';
-import { calculateDiscountedPrice, calculateFlatPrice, applyVoucher, calculateTotalPrice } from './utils';
+import { calculateTotalPrice } from './utils';
 import { Comment } from './models/comment';
 
-
+/**
+ * @deprecated The class should not be used anymore
+ */
 export class ApiController {
   public getInfo(request: Request, response: Response): void {
     response.status(200);
@@ -694,12 +698,12 @@ export class ApiController {
             userTickets[i] = JSON.parse(
               '{ "picture": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).picture) +
               ', "event_id": ' + JSON.parse(JSON.stringify(event)).id +
-              ', "title": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).title) + 
-              ', "start_date": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).start_date) + 
-              ', "end_date": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).end_date) + 
-              ', "num_adult": ' + JSON.parse(JSON.stringify(userOrders[i])).num_adult + 
-              ', "num_senior": ' + JSON.parse(JSON.stringify(userOrders[i])).num_senior + 
-              ', "num_child": ' + JSON.parse(JSON.stringify(userOrders[i])).num_child + 
+              ', "title": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).title) +
+              ', "start_date": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).start_date) +
+              ', "end_date": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).end_date) +
+              ', "num_adult": ' + JSON.parse(JSON.stringify(userOrders[i])).num_adult +
+              ', "num_senior": ' + JSON.parse(JSON.stringify(userOrders[i])).num_senior +
+              ', "num_child": ' + JSON.parse(JSON.stringify(userOrders[i])).num_child +
               ', "num_infant": ' + JSON.parse(JSON.stringify(userOrders[i])).num_infant +
               ', "num_reduced": ' + JSON.parse(JSON.stringify(userOrders[i])).num_reduced + '}');
           }

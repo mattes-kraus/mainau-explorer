@@ -11,7 +11,11 @@ export interface VoucherAttributes {
 }
 
 export class Voucher extends Model {
-    // functions
+    /**
+     * fetches a voucher as JSON if it exists
+     * @param code 
+     * @returns JOSON | null
+     */
     public async getVoucher(code: string): Promise<JSON | null> {
         try {
             const voucher = await Voucher.findOne({
@@ -40,22 +44,27 @@ export class Voucher extends Model {
         }
     }
 
+    /**
+     * removes a use from a voucher, if the voucher has limited uses
+     * @param code 
+     * @returns true, if successful
+     */
     public async useVoucher(code: string): Promise<boolean> {
         try {
             const voucher = await Voucher.findOne({
                 where: { code: { [Op.iLike]: code } }
-            }) as any;
-
+            });
+            
             if (!voucher) {
                 return false;
             }
 
-            if (voucher.uses === 0) {
+            if (voucher.get().uses === 0) {
                 return false; // uses already 0
             }
 
-            if (voucher.uses !== null) {
-                await Voucher.update({ uses: voucher.uses - 1 }, { where: { id: voucher.id } });
+            if (voucher.get().uses !== null) {
+                await Voucher.update({ uses: voucher.get().uses - 1 }, { where: { id: voucher.get().id } });
             }
 
             return true;

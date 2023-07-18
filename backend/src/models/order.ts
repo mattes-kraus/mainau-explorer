@@ -16,7 +16,18 @@ export interface OrderAttributes {
 
 
 export class Order extends Model {
-    // functions
+    
+    /**
+     * inserts a new order in the db
+     * @param email 
+     * @param eventID 
+     * @param infant 
+     * @param child 
+     * @param adult 
+     * @param senior 
+     * @param reduced 
+     * @returns true, if successful
+     */
     public async insertOrder(email: string, eventID: number, infant: number, child: number, adult: number, senior: number, reduced: number): Promise<boolean> {
         if (!email || !eventID) {
             console.log('inserting didn\'t work out because email or event is null');
@@ -46,8 +57,12 @@ export class Order extends Model {
         }
     }
 
-    // returns a list of orders (JSON objects) based on the email of a user 
-    public async getUserOrders(email: string): Promise<JSON[]> {
+    /**
+     * returns a list of orders based on the email of a user 
+     * @param email 
+     * @returns List of Order
+     */
+    public async getUserOrders(email: string) {
         try {
             const email_cf = email.toLowerCase();
             const orders = await Order.findAll({
@@ -59,12 +74,12 @@ export class Order extends Model {
             });
 
             // Convert the Sequelize models to JSON objects
-            const ordersData = orders.map((order: any) => order.toJSON());
-
-            return ordersData;
+            //const ordersData = orders.map((order: any) => order.toJSON());
+            return orders;
+            //return ordersData;
         } catch (error) {
             console.error(error);
-            throw new Error('Error retrieving orders.');
+            return null;
         }
     }
 }

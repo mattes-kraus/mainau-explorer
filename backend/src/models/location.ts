@@ -1,4 +1,4 @@
-import { DataTypes, Sequelize, Model, BuildOptions } from 'sequelize';
+import { DataTypes, Op, Model } from 'sequelize';
 import { sequelize } from '../database';
 
 
@@ -14,7 +14,11 @@ export interface LocationAttributes {
 
 
 export class Location extends Model {
-    // functions
+    
+    /**
+     * fetches all locations from the db
+     * @returns List of Location
+     */
     public async getLocations() {
         try {
             const locations = await Location.findAll();
@@ -24,15 +28,31 @@ export class Location extends Model {
         }
     }
 
-    public async getLocationinfos(name: string): Promise<JSON> {
+    /**
+     * retrives a specific location by name as JSON
+     * @param name 
+     * @returns JSON
+     */
+    public async getLocationinfos(name: string) {
         try {
             const location = await Location.findByPk(name);
-            return location.toJSON();
+            return location;
         } catch (error) {
             console.log(error);
             return null;
         }
     }
+
+    public async getLocationinfosById(id: number) {
+        try {
+            const location = await Location.findOne({where : {id: id}});
+            return location;
+        } catch (error) {
+            console.log(error);
+            return null;
+        }
+    }
+
 }
 
 Location.init({

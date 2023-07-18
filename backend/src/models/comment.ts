@@ -1,35 +1,54 @@
-import { DataTypes, Sequelize, Model, BuildOptions } from 'sequelize';
+import { DataTypes, Op, Model, where } from 'sequelize';
 import { sequelize } from '../database';
+import { Where } from 'sequelize/types/utils';
+import { User } from './user';
 
 
-// export interface CommentAttributes {
-//     id: number;
-//     email: string;
-//     comment: string;
-//     is_event: boolean;
-//     event_location_id: number;
-//     anonym: boolean;
-//     inreplyto?: number;
-//     date?: Date;
-// }
+export interface CommentAttributes {
+    id: number;
+    email: string;
+    comment: string;
+    is_event: boolean;
+    event_location_id: number;
+    anonym: boolean;
+    inreplyto?: number;
+    date?: Date;
+}
 
 
-export class Comment extends Model { 
+export class Comment extends Model {
+
+    /**
+     * fetches all comments to a specific event or location
+     * @param is_event boolean
+     * @param event_location_id number
+     * @returns List of Comment
+     */
     public async getComments(is_event: boolean, event_location_id: number) {
         try {
-          const comments = await Comment.findAll({
-            where: {
-              is_event: is_event,
-              event_location_id: event_location_id,
-            },
-          });
-          return comments;
+            const comments = await Comment.findAll({
+                where: {
+                    is_event: is_event,
+                    event_location_id: event_location_id,
+                },
+            });
+            return comments;
         } catch (error) {
-          console.error('Anfrage an die DB fehlgeschlagen:', error);
+            console.error('Anfrage an die DB fehlgeschlagen:', error);
         }
-      }
+    }
 
-      public async insertComment(email: string, comment: string, is_event: boolean, event_location_id: number, anonym: boolean, inreplyto: number | null): Promise<boolean> {
+    /**
+     * inserts a comment to an event or location in the db
+     * @param email 
+     * @param comment string
+     * @param is_event boolean
+     * @param event_location_id number
+     * @param anonym boolean
+     * @param inreplyto 
+     * @returns true, if successful
+     */
+    public async insertComment(email: string, comment: string, is_event: boolean, event_location_id: number, anonym: boolean, inreplyto: number | null): Promise<boolean> {
         if (!email) {
             return false;
         }
@@ -53,7 +72,57 @@ export class Comment extends Model {
         }
     }
 
+    public async getCommentbyId(is_event: boolean, event_location_id: number) {
+        try {
+            const comments = await Comment.findAll({
+                where: {
+                    is_event: is_event,
+                    event_location_id: event_location_id,
+                },
+            });
+
+            // Fetch commenters' names using the emails from the comments
+            const commentersEmails = comments.map((comment: any) => comment.email);
+            const commenters = await User.findAll({
+                where: {
+                    email: commentersEmails,
+                },
+            });
+
+            // Merge the commenters' names with the comments
+            const commentsWithNames = comments.map((comment: any) => {
+                const commenter = commenters.find((user: any) => user.email === comment.email);
+                return {
+                    ...comment.toJSON(),
+                    commenter_name: commenter ? (comment.anonym ? 'Anonym' : `${commenter.get().first_name} ${commenter.get().last_name}`) : 'Unknown',
+                };
+            });
+
+            return commentsWithNames;
+
+        } catch (error) {
+            console.error('Anfrage an die DB fehlgeschlagen:', error);
+        }
+    }
+
+    public async getcommentsByEmail(email: string) {
+        if (!email) {
+            return null;
+        }
+        const email_cf = email.toLowerCase();
+
+        try {
+            const comments = await Comment.findAll({where: {email: email_cf}});
+            return comments;
+        } catch (error) {
+            console.error('db konnte nicht erreicht werden:', error);
+            return null;
+        }
+    }
+
 }
+
+
 
 Comment.init({
     id: {
