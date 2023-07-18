@@ -6,10 +6,21 @@
     margin-bottom: 1em;
 }
 
-.date-and-price>mat-icon,
-.date-and-price>fa-icon {
+.date-and-price>mat-icon {
     /* margin-right: 10px; */
     margin-left: 20px;
+}
+
+.stars {
+    margin-right: 0.25em;
+}
+
+.icon-pos {
+    margin-left: 20px;
+}
+
+#smallStars {
+    margin-right: 0.25em;
 }
 
 ::ng-deep .fa-star {
