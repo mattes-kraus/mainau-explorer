@@ -22,16 +22,6 @@ export class EventPaymentComponent implements OnInit {
       this.event = JSON.parse(JSON.stringify(params));
       console.log(this.event);
     });
-    /*Theoretisch für amountzunahme
-    this.route.queryParamMap.subscribe(params => {
-      const amountString = params.get('amount');
-      console.log(amountString);
-      // this.amount = JSON.parse(amountString) as number[];
-      if (amountString) {
-        this.amount = amountString.slice(1, -1).split(',').map((value) => parseInt(value.trim(), 10));
-      }
-      console.log(this.amount);
-    });*/
 
     this.detailsService.getRating(true, this.event.id, false).subscribe((serverRatingList) => this.ratings_info = this.detailsService.calcRatingsInfo(serverRatingList));
 

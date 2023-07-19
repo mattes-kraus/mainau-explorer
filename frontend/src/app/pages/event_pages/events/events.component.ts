@@ -6,6 +6,7 @@ import { FilterBottomSheetComponent } from 'src/app/components/filter-bottomshee
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
 import { faStar } from '@fortawesome/free-solid-svg-icons';
 import { FilterService } from 'src/app/services/filter.service';
+import { PaymentService } from 'src/app/services/payment.service';
 
 @Component({
   templateUrl: './events.component.html',
@@ -25,7 +26,7 @@ export class EventsComponent implements OnInit {
   ascending = false;
 
   constructor(public router: Router, public detailsService: DetailsService, private dateAdapter: DateAdapter<Date>,
-    public filter: FilterService, private bottomSheet: MatBottomSheet) { }
+    public filter: FilterService, private bottomSheet: MatBottomSheet, private payment: PaymentService) { }
 
   public ngOnInit(): void {
     this.dateAdapter.setLocale('de-DE');
@@ -41,6 +42,7 @@ export class EventsComponent implements OnInit {
         // this.events = this.events.sort((a, b) => a.start_date.getTime() - b.start_date.getTime());
         this.events = this.events.filter(event => this.today <= event.end_date);
         this.setVars();
+        this.payment.amount=[0,0,0,0,0];
         this.finished_loading = true;
       },
       error: (err) => {
