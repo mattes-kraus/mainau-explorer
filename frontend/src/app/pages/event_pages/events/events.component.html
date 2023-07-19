@@ -14,14 +14,13 @@
         </button>
     </div>
 
-    <mat-chip-listbox>
-        <mat-chip-row *ngFor="let option of selected_options" (removed)="remove(option)">
+    <mat-chip-set>
+        <mat-chip *ngFor="let option of selected_options" (removed)="remove(option)">
 
             <ng-container *ngIf="option === 'sorting'">
-                <mat-icon>sort</mat-icon>
-                {{filter.sorting}}
                 <mat-icon>{{ (!filter.ascending || filter.sorting === 'Bewertungen') ? 'arrow_downward' :
                     'arrow_upward' }}</mat-icon>
+                {{filter.sorting}}
             </ng-container>
 
             <ng-container *ngIf="option === 'price'">
@@ -30,18 +29,18 @@
             </ng-container>
 
             <ng-container *ngIf="option === 'date'">
-                <mat-icon>date_range</mat-icon>
+                <mat-icon>{{ filter.date_range[0] === filter.date_range[1] ? 'date_range' : 'event'}}</mat-icon>
                 {{filter.formatDateRange()}}
             </ng-container>
+
             <button matChipRemove>
                 <mat-icon>cancel</mat-icon>
             </button>
-        </mat-chip-row>
-    </mat-chip-listbox>
+        </mat-chip>
+    </mat-chip-set>
 
     <div class="center">
-        <span class="message error" *ngIf="events.length === 0">Kein passendes Event gefunden!
-        </span>
+        <span class="message error" *ngIf="events.length === 0">Kein passendes Event gefunden!</span>
     </div>
 
     <div class="scrollable-container">

@@ -70,7 +70,7 @@ export class DetailsComponent implements OnInit {
     this.detailsService.getRating(this.is_event, (this.is_event ? this.event.id : this.location.id), false).subscribe((serverRatingList) => {
       // initialize rating list containing all ratings
       this.ratings = serverRatingList;
-      this.calcRatingsInfo();
+      this.ratings_info = this.detailsService.calcRatingsInfo(this.ratings);
       // initialize given rating of current email address
       this.profileService.getProfileInfo().subscribe((profile: UserModel) => {
         this.email = profile.email;
@@ -102,6 +102,7 @@ export class DetailsComponent implements OnInit {
    */
   public openDialog(init_rating: number): void {
     const dialogRef = this.dialog.open(RatingDialogComponent, {
+      autoFocus: false,
       height: '320px',
       width: '600px',
       data: {
@@ -120,7 +121,7 @@ export class DetailsComponent implements OnInit {
             if (response) {
               this.detailsService.getRating(this.is_event, (this.is_event ? this.event.id : this.location.id), false).subscribe((serverInfo) => {
                 this.ratings = serverInfo;
-                this.calcRatingsInfo();
+                this.detailsService.calcRatingsInfo(this.ratings);
                 this.myRating = givenRating['stars'];
                 this.snackBar.open('Deine Bewertung von ' + this.myRating + ' Sternen wurde eingereicht!', undefined, { verticalPosition: 'top', duration: 3000 });
               });
@@ -141,16 +142,6 @@ export class DetailsComponent implements OnInit {
     }
   }
 
-  /**
-   * Sets amount and mean of ratings
-   */
-  public calcRatingsInfo(): void {
-    let sum = 0;
-    this.ratings.forEach(rating => sum += rating.stars);
-    this.ratings_info.mean = sum / this.ratings.length;
-    this.ratings_info.total = this.ratings.length;
-  }
-
   public async postComment(): Promise<void> {
     if (this.isValid(this.comment)) {
       console.log('Trying to post comment...');
@@ -161,7 +152,8 @@ export class DetailsComponent implements OnInit {
         console.error('Error retrieving profile information:', error);
       }
       // inreplyto is null, because this comment is not a reply to another comment
-      this.detailsService.postComment(this.profile_info.email, this.comment, this.is_event, this.is_event ? this.event.id : this.location.id, this.anonymCheck, null, true).subscribe({
+      const trimmedComment = this.comment.trim();
+      this.detailsService.postComment(this.profile_info.email, trimmedComment, this.is_event, this.is_event ? this.event.id : this.location.id, this.anonymCheck, null, true).subscribe({
         next: () => {
           this.comment = '';
           this.snackBar.open('Dein Kommentar wurde erfolgreich geteilt!', undefined, { verticalPosition: 'top', duration: 3000 });
@@ -177,7 +169,8 @@ export class DetailsComponent implements OnInit {
   }
 
   public isValid(comment: string): boolean {
-    return comment !== '' && comment.length <= this.maxCommentLength;
+    const whiteSpaceRegex = /.*\S.*/;
+    return comment !== '' && whiteSpaceRegex.test(comment) && comment.length <= this.maxCommentLength;  // [TODO] display remaining characters
   }
 
   public onToggleChange(value: MatSlideToggleChange): void {

@@ -32,12 +32,6 @@ img:hover {
     opacity: 1.0;
 }
 
-h1 {
-    margin-bottom: 0;
-    padding-bottom: 0;
-    font-weight: 900;
-}
-
 .anonymCheck {
     float: left;
     padding-top: 8px;
@@ -52,6 +46,7 @@ h1 {
 }
 
 .comment-box {
+    resize: vertical;
     font-size: x-large;
     font: message-box;
     display: block;

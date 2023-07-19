@@ -1,5 +1,5 @@
 .scrollable-container {
-    padding-bottom: 200px;
+    padding-bottom: 230px;
 }
 
 .search {
@@ -10,12 +10,13 @@
 .filter-button {
     margin-right: 6%;
     border-radius: 50%;
+    /* height: 36px;
+    width: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center; */
     background-color: var(--mainau-beige);
-}
-
-.filter-icon {
-    color: black;
-    font-size: 24px;
 }
 
 ::ng-deep .mdc-text-field {
@@ -23,23 +24,20 @@
     align-items: center !important;
 }
 
-/* mat-chip-listbox {
-    display: inline-flex;
-    width: 90%;
-    margin: 0% 5%;
-} */
-
-mat-chip-listbox {
+mat-chip-set {
     display: inline-flex;
     width: 90%;
     margin: 0% 5%;
 }
 
-/* mat-chip {
-    background-color: var(--mainau-gold) !important;
-} */
+::ng-deep .mdc-evolution-chip-set__chips {
+    flex-wrap: unset !important;
+    width: 100px;
+    overflow-x: scroll;
+    padding: 2% 0% 2% 0%;
+}
 
-mat-chip-row {
+mat-chip {
     background-color: var(--mainau-gold) !important;
 }
 
@@ -48,21 +46,11 @@ mat-chip-row {
     align-items: center !important;
 }
 
-
-/* mat-chip mat-icon {
+mat-chip mat-icon {
     scale: 0.7;
 }
 
 mat-chip button mat-icon {
-    font-family: 'Material Icons';
-    transform: scale(1.5);
-} */
-
-mat-chip-row mat-icon {
-    scale: 0.7;
-}
-
-mat-chip-row button mat-icon {
     font-family: 'Material Icons';
     transform: scale(1.5);
 }

@@ -92,9 +92,7 @@ export class TicketComponent implements OnInit {
         this.router.navigate(['events', id]);
     }
 
-    public logout(): void {
-        this.loginService.logout().subscribe({
-            next: () => this.router.navigateByUrl('/login')
-        });
+    public calculateAmount(ticket: TicketModel): Number {
+        return ticket.num_adult + ticket.num_child + ticket.num_infant + ticket.num_reduced + ticket.num_senior;
     }
 }

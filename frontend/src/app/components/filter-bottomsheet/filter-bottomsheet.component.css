@@ -16,17 +16,24 @@
 }
 
 #sorting {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     margin: 0% 5% 5% 5%;
 }
 
 #sorting>* {
     width: 100%;
-    border-radius: 4px;
     background-color: var(--mainau-beige);
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+}
+
+#sort-title {
+    border-radius: 4px 4px 0px 0px;
 }
 
 ::ng-deep .mdc-text-field {
@@ -71,7 +78,9 @@ mat-mdc-focus-indicator {
 #date {
     background-color: var(--mainau-beige);
     display: flex;
+    flex-direction: column;
     justify-content: center;
+    align-items: center;
     border-radius: 4px;
     margin: 0% 5% 5% 5%;
 }
@@ -182,4 +191,13 @@ mat-option,
     padding: 10px;
     font-size: 16px;
     /* Weitere Styles für den Text */
+}
+
+::ng-deep .mat-date-range-input-container {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+#dates {
+    font-size: large;
 }

@@ -49,22 +49,20 @@
                 <h2> Deine Bewertung:</h2>
                 <ngx-stars [initialStars]="this.myRating" [color]="'#F7ECD5'" [size]="3" [wholeStars]="true"
                         (ratingOutput)="this.openDialog($event)" #ratingInput></ngx-stars>
-                <!-- Hier dann noch das Fragenfeld?-->
 
                 <hr style="margin-top: 30px;">
-                Kommentare
-                <div class="comment-section">
-                        <textarea class="comment-box" [(ngModel)]="this.comment" [placeholder]="'Kommentar hinzufügen'"
-                                (input)="remainingCharacters()" name="text" cols="41" rows="5"></textarea>
-                        <button class="btn accent post_btn" mat-flat-button color="accent"
-                                (click)="postComment()">Teilen</button>
-                        <!-- <span *ngIf="this.remainingCharacters() >= 0" [innerHTML]="this.remainingCharacters() + ' Zeichen übrig'"></span>  -->
-                        <span style="color:red;" *ngIf="this.remainingCharacters() < 0">{{ -this.remainingCharacters()
-                                }} Zeichen zu viel</span><br>
-                        <mat-slide-toggle disableRipple [checked]="false" (change)="onToggleChange($event)"
-                                id="anonym_toggle" style="margin-left: 0px;">Anonym</mat-slide-toggle>
-                </div>
-
-
+                <h2>Kommentare</h2>
+                <textarea class="comment-box" [(ngModel)]="this.comment" [placeholder]="'Kommentar hinzufügen'"
+                        (input)="remainingCharacters()" name="text" cols="41" rows="5"
+                        style="padding: 8px; border-radius: 10px; resize: none"></textarea>
+                <button class="btn accent post_btn" mat-flat-button color="accent"
+                        (click)="postComment()">Teilen</button>
+                <span *ngIf="this.remainingCharacters() >= 0">{{ this.remainingCharacters() }} Zeichen
+                        übrig</span>
+                <span style="color:red;" *ngIf="this.remainingCharacters() < 0">{{
+                        -this.remainingCharacters()
+                        }} Zeichen zu viel</span><br>
+                <mat-slide-toggle [disableRipple]="true" [checked]="false" (change)="onToggleChange($event)"
+                        id="anonym_toggle" style="margin-left: 0px;">Anonym</mat-slide-toggle>
         </div>
 </div>

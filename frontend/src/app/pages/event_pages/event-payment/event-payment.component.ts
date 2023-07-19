@@ -10,9 +10,10 @@ import { PaymentService } from 'src/app/services/payment.service';
 export class EventPaymentComponent implements OnInit {
   public event = EventError;
   public finished_loading = false;
-  public amount = [1, 0, 0, 0, 0];
+  public amount = [0, 0, 0, 0, 0];
   public message = '&nbsp';
   public tt_message = '';
+  public ratings_info = { total: 0, mean: NaN };
 
   constructor(private payment: PaymentService, private route: ActivatedRoute, public detailsService: DetailsService, private router: Router) { }
 
@@ -30,6 +31,9 @@ export class EventPaymentComponent implements OnInit {
       }
       console.log(this.amount);
     });*/
+
+    this.detailsService.getRating(true, this.event.id, false).subscribe((serverRatingList) => this.ratings_info = this.detailsService.calcRatingsInfo(serverRatingList));
+
     this.detailsService.getEventInfo(this.event.id).subscribe({
       next: (serverInfo) => {
         this.event = JSON.parse(JSON.stringify(serverInfo));
@@ -113,7 +117,7 @@ export class EventPaymentComponent implements OnInit {
         return true;
       }
     }
-    this.message = 'Bitte wählen Sie mindestens ein Ticket aus.';
+    this.message = 'Bitte wähle mindestens ein Ticket aus.';
     return false;
   }
 

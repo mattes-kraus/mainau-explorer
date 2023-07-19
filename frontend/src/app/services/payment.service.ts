@@ -20,7 +20,7 @@ export class PaymentService {
   // wrong swpsafe
   public wrong_code = '';
   // ticket-amount
-  public amount=[1,0,0,0,0];
+  public amount = [0, 0, 0, 0, 0];
 
   constructor(private http: HttpClient) { }
 
@@ -97,14 +97,10 @@ export class PaymentService {
     }
   }
 
-
   public verifyVoucher(discount_code: string, eventID: number, num_adult: number, num_senior: number, num_child: number, num_infant: number,
     num_reduced: number): Observable<JSON> {
     return this.http.post<JSON>('/api/verifyVoucher', {
       discount_code, eventID, num_adult, num_senior, num_child, num_infant, num_reduced
     }).pipe(shareReplay());
   }
-
-
-
 }
