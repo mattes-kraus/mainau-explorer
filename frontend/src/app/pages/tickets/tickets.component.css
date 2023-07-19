@@ -11,6 +11,26 @@
 
 }
 
+.flex-container {
+    width: 100%;
+    margin: 0% 0% 0% 0%;
+    border-style: none;
+    border-radius: 5px;
+    background-color: #F7EBD4;
+    justify-content: center;
+}
+
+#event-image {
+    align-self: center;
+}
+
+.icon {
+    margin: 0% 0% 1% 50%;
+    object-fit: cover;
+    border-style: none !important;
+    align-self: center;
+}
+
 h1 {
     margin-bottom: 0;
     padding-bottom: 0;

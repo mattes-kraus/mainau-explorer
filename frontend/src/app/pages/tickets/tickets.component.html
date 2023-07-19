@@ -12,13 +12,16 @@
         <div class="event-list" *ngFor="let item of infos">
 
             <div class="event" (click)="goToTicketDetail(item)">
-                <img src="/img/events/{{ item['picture'] }}" />
+                <img id="event-image" src="/img/events/{{ item['picture'] }}" />
 
-                <div class="eventContent">
-                    <span id="title" [innerHTML]="detailsService.filterTitle(item['title'])"></span>
-                    <span id="dates"
-                        [innerHTML]="detailsService.formatDateRange(item['start_date'], item['end_date'])"></span>
-                    <span id="dates" [innerHTML]="'Anzahl: ' + calculateAmount(item)"></span>
+                <div class="flex-container">
+                    <div class="eventContent">
+                        <span id="title" [innerHTML]="detailsService.filterTitle(item['title'])"></span>
+                        <span id="dates"
+                            [innerHTML]="detailsService.formatDateRange(item['start_date'], item['end_date'])"></span>
+                        <span id="dates" [innerHTML]="'Anzahl: ' + calculateAmount(item)"></span>
+                    </div>
+                    <img class="icon" src="/assets/icons/arrow_right.png" />
                 </div>
             </div>
         </div>
