@@ -22,9 +22,13 @@ export class DateAndPriceComponent implements DoCheck{
   constructor(public detailsService: DetailsService) { }
 
   ngDoCheck(): void {
-    if (!Number.isNaN(this.ratings.mean)) {
+    if (!Number.isNaN(this.ratings.mean) && this.smallStars !== undefined) {
       this.smallStars.setRating(this.ratings.mean);
     }
+  }
+
+  public displayRating():boolean {
+    return this.ratings.total !== 0 && !Number.isNaN(this.ratings.mean);
   }
 
   public tooltip(): void {

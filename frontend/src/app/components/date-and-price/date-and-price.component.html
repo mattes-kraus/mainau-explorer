@@ -1,6 +1,6 @@
 <div class="date-and-price">
 
-    <ng-container>
+    <ng-container *ngIf="displayRating()">
         <span class="icon-pos" [innerHTML]="ratings.mean.toFixed(1)"></span> 
         <div style="display:flex;">
             <ngx-stars [size]="1" [readonly]="true" [color]="'var(--mainau-beige)'" class="stars" #smallStars></ngx-stars> 
