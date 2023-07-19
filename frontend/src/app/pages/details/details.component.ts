@@ -124,6 +124,7 @@ export class DetailsComponent implements OnInit {
                 this.detailsService.calcRatingsInfo(this.ratings);
                 this.myRating = givenRating['stars'];
                 this.snackBar.open('Deine Bewertung von ' + this.myRating + ' Sternen wurde eingereicht!', undefined, { verticalPosition: 'top', duration: 3000 });
+                this.ratings_info = this.detailsService.calcRatingsInfo(this.ratings);
               });
             }
           });
