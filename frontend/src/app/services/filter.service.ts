@@ -37,7 +37,7 @@ export class FilterService {
         (this.ascending) ? this.events_copy.sort((a, b) => a.price - b.price) :
           this.events_copy.sort((a, b) => b.price - a.price);
         break;
-      case 'Zeitpunkt':
+      case 'Datum':
         (this.ascending) ? this.events_copy.sort((a, b) => a.start_date.getTime() - b.start_date.getTime()) :
           this.events_copy.sort((a, b) => b.start_date.getTime() - a.start_date.getTime());
         break;
@@ -45,7 +45,7 @@ export class FilterService {
         this.events_copy.sort((a, b) => b.stars - a.stars);
     }
     this.last_sorting = this.sorting;
-    this.changed[0] = (this.sorting !== 'Zeitpunkt' || !this.ascending);
+    this.changed[0] = (this.sorting !== 'Datum' || !this.ascending);
 
     this.events.sort((a, b) => this.events_copy.indexOf(a) - this.events_copy.indexOf(b));
   }
@@ -103,14 +103,29 @@ export class FilterService {
     this.price_range.forEach(price => formatted.push(this.detailService.formatPrice(price)));
 
     return (formatted[0] === formatted[1]) ?
-      formatted[0] :
-      formatted[0].replace('€', '') + '-' + formatted[1];
+      formatted[0].replace('.00', '') :
+      formatted[0].replace('.00€', '') + '-' + formatted[1].replace('.00', '');
+  }
+
+  public formatDate(date: Date): string {
+    return date.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: '2-digit' });
   }
 
   public formatDateRange(): string {
-    if (this.date_range[1] !== null)
-      this.last_dates = this.detailService.formatDateRange(this.date_range[0], this.date_range[1]);
-    return this.last_dates;
+    if (this.date_range[1] === null)
+      return this.last_dates;
+    const start_parts = this.formatDate(this.date_range[0]).split('.');
+    const end_parts = this.formatDate(this.date_range[1]).split('.');
+    if (start_parts[2] !== end_parts[2])
+      return start_parts.join('.') + ' - ' + end_parts.join('.');
+    if (start_parts[1] !== end_parts[1])
+      return start_parts.slice(0, 2).join('.') + ' - ' + end_parts.join('.');
+    if (start_parts[0] !== end_parts[0])
+      return start_parts.slice(0, 1) + ' - ' + end_parts.join('.');
+    return end_parts.join('.');
+
+    this.formatDate(this.date_range[0]) + '-' + this.formatDate(this.date_range[1]);
+    return '';
   }
 
   public isDatesEqual(date1: Date, date2: Date): boolean {

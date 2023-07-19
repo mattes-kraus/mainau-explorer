@@ -47,6 +47,15 @@ export class DetailsService {
     } else return of(false);
   }
 
+  /**
+ * Sets amount and mean of ratings
+ */
+  public calcRatingsInfo(ratings: RatingModel[]): { total: number, mean: number } {
+    let sum = 0;
+    ratings.forEach(rating => sum += rating.stars);
+    return { total: ratings.length, mean: sum / ratings.length };
+  }
+
   public filterTitle(title: string): string {
     if (title === undefined) return '';
     const regex = /\((.*?)\)/g;

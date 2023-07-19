@@ -1,13 +1,12 @@
-
-    <h2 mat-dialog-title>Deine Meinung zählt!</h2>
-    <mat-dialog-content>
-        Gib deine Bewertung zu <span [innerHTML]="this.data['name']"></span> ab!
-        <div class="center" style="margin-top: 2em;">
-            <ngx-stars [color]="'#F7ECD5'" [size]="3" [wholeStars]="true" [initialStars]="this.data['initRating']" (ratingOutput)="onRatingSet($event)"></ngx-stars>
-        </div>
-    </mat-dialog-content>
-    <mat-dialog-actions class="center" style="display:grid; grid-template-columns: 50% 50%; justify-content: center;">
-                <mat-slide-toggle [disableRipple]="true" [checked]="false" (change)="onToggleChange($event)" id="anonym_toggle" style="margin-left: 24px;">Anonym</mat-slide-toggle>
-                <button class="btn accent" mat-flat-button color="accent" [mat-dialog-close]="onClosed()" style="margin-right: 24px;">Ok</button>
-    </mat-dialog-actions>
-
+<h2 mat-dialog-title>Deine Meinung zählt!</h2>
+<mat-dialog-content>
+    Gib deine Bewertung zu <span [innerHTML]="this.data['name']"></span> ab!
+    <div class="center" style="margin-top: 2em;">
+        <ngx-stars [color]="'#F7ECD5'" [size]="3" [wholeStars]="true" [initialStars]="this.data['initRating']"
+            (ratingOutput)="onRatingSet($event)"></ngx-stars>
+    </div>
+</mat-dialog-content>
+<mat-dialog-actions class="center" style="display:flex; justify-content: center;">
+    <button class="btn accent" mat-flat-button color="accent" [mat-dialog-close]="onClosed()"
+        style="margin-right: 24px;">Ok</button>
+</mat-dialog-actions>

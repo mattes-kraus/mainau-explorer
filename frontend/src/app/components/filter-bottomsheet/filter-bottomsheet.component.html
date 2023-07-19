@@ -2,6 +2,7 @@
 <div class="flex-container">
 
     <div id="sorting">
+        <span id="sort-title">Sortierung</span>
         <mat-form-field id="select" subscriptSizing="dynamic">
             <mat-select [(ngModel)]="filter.sorting">
                 <mat-select-trigger>
@@ -32,6 +33,7 @@
     </div>
 
     <div id="date">
+        <span>Zeitraum</span>
         <mat-form-field subscriptSizing="dynamic">
             <mat-date-range-input [min]="filter.original_date_range[0]" [max]="filter.original_date_range[1]"
                 [rangePicker]="picker">
@@ -42,6 +44,8 @@
             </mat-date-range-input>
             <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
             <mat-date-range-picker disableRipple #picker></mat-date-range-picker>
+            <span id="dates">{{ filter.date_range[0] | date:'dd.MM.YY' }} - {{ filter.date_range[1] |
+                date:'dd.MM.YY'}}</span>
             <mat-icon class="clear-icon" *ngIf="filter.changed[2] || filter.date_range[1] === null"
                 (click)="updateEvents('reset')">close</mat-icon>
         </mat-form-field>

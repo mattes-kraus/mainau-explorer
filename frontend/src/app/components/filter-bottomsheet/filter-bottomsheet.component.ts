@@ -15,7 +15,7 @@ export class FilterBottomSheetComponent {
     }, public filter: FilterService, public detailService: DetailsService) { }
 
   today = new Date();
-  sort = ['Alphabetisch', 'Preis', 'Zeitpunkt', 'Bewertungen'];
+  sort = ['Alphabetisch', 'Preis', 'Datum', 'Bewertungen'];
 
   public updateEvents(type: string): void {
     if (this.filter.date_range[1] || type === 'reset')
