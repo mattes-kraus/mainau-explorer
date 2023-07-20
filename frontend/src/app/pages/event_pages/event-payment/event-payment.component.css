@@ -9,14 +9,15 @@ td {
     vertical-align: middle;
     text-align: center;
 }
-.mat-icon{
-align-self: center;
-align-items: center;
-text-align: center;
+
+.mat-icon {
+    align-self: center;
+    align-items: center;
+    text-align: center;
 }
 
-.mat-icon :disabled{
-    background-color:#0c45227a;
+.mat-icon :disabled {
+    background-color: #0c45227a;
     text-align: center;
 }
 
@@ -27,7 +28,7 @@ h1 {
 }
 
 .tooltip {
-    position:relative;
+    position: relative;
     top: 0%;
     left: 0;
     background-color: #f1f1f1;
@@ -35,7 +36,7 @@ h1 {
     border-radius: 4px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
     display: block;
-  }
+}
 
 table {
     border-collapse: collapse;
@@ -89,16 +90,16 @@ table {
     margin: 0% 0% 1% 50%;
     object-fit: cover;
     border-style: solid;
-    
+
 }
 
 .minibutton {
-    background-color:var(--mainau-beige);
+    background-color: var(--mainau-beige);
     height: 20px;
-    line-height: 20px;  
+    line-height: 20px;
     width: 20px;
     border: none;
-    color:  #0c4522d4;
+    color: #0c4522d4;
     text-align: center;
     text-decoration: none;
     display: inline-block;
@@ -107,25 +108,25 @@ table {
     text-align: center;
 }
 
-.minibutton:disabled{
-    color:#0c45227a;
+.minibutton:disabled {
+    color: #0c45227a;
     text-align: center;
 }
 
 .remove_circle {
-    text-align: left; 
-    padding-top: 7px; 
+    text-align: left;
+    padding-top: 7px;
     padding-right: 10px;
 }
 
 .add_circle {
-    text-align: left; 
-    padding-top: 7px; 
+    text-align: left;
+    padding-top: 7px;
     padding-right: 10px;
 }
 
 .amount {
-    font-weight: 550; 
-    text-align: center; 
+    font-weight: 550;
+    text-align: center;
     padding-left: 7px;
 }

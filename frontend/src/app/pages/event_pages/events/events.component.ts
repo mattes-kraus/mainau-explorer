@@ -42,7 +42,7 @@ export class EventsComponent implements OnInit {
         // this.events = this.events.sort((a, b) => a.start_date.getTime() - b.start_date.getTime());
         this.events = this.events.filter(event => this.today <= event.end_date);
         this.setVars();
-        this.payment.amount=[0,0,0,0,0];
+        this.payment.amount = [0, 0, 0, 0, 0];
         this.finished_loading = true;
       },
       error: (err) => {
