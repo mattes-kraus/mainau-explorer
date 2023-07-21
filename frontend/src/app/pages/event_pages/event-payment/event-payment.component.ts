@@ -108,7 +108,7 @@ export class EventPaymentComponent implements OnInit {
         return true;
       }
     }
-    this.message = 'Bitte wählen Sie mindestens ein Ticket aus.';
+    this.message = 'Bitte wähle mindestens ein Ticket aus.';
     return false;
   }
 

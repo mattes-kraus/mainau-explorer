@@ -2,202 +2,366 @@
 
 <div class="page-container" *ngIf="finished_loading">
     <app-back-button></app-back-button>
-    <div class="page-container">
-        <h1 [innerHTML]="detailsService.filterTitle(this.event.title)"> </h1>
-        <div class="scrollable-container">
-            <div class="flex-container">
-                <app-date-and-price [event]="event" [ratings]="ratings_info"></app-date-and-price>
+    <h1 [innerHTML]="detailsService.filterTitle(this.event.title)"> </h1>
+    <div class="scrollable-container">
+        <div class="flex-container">
+            <app-date-and-price [event]="event" [ratings]="ratings_info"></app-date-and-price>
 
-            </div>
-            <span class="message" [ngClass]="{'error':message !== 'Bitte wählen Sie mindestens ein Ticket aus.'}"
-                [innerHTML]="message">
-            </span>
-            <div class="flex-container">
+        </div>
+        <span class="message" [ngClass]="{'error':message !== 'Bitte wähle mindestens ein Ticket aus.'}"
+            [innerHTML]="message">
+        </span>
+        <div class="flex-container">
 
-                <div class="border">
-                    <colgroup>
-                        <col width="5%">
-                        <col width="5%">
-                        <col width="5%">
-                        <col width="5%">
-                        <col width="5%">
-                        <col width="5%">
-                        <col width="5%">
-                        <col width="5%">
-                        <col width="5%">
-                        <col width="5%">
-                        <col width="5%">
-                        <col width="5%">
-                        <col width="5%">
-                        <col width="5%">
-                        <col width="5%">
-                        <col width="5%">
-                        <col width="5%">
-                        <col width="5%">
-                        <col width="5%">
-                        <col width="5%">
-                    </colgroup>
-                    <table class="profile" style="width:100%">
-                        <thead class="bottomLine">
-                            <tr>
-                                <th colspan="5">Ticketanzahl</th>
-                            </tr>
-                        </thead>
-                        <tbody class="bottomLine">
-                            <tr>
-                                <td colspan=2 class="remove_circle"><button class="minibutton" (click)="subtract(0)"
-                                        [disabled]="this.amount[0]==0"><mat-icon>remove_circle</mat-icon></button></td>
-                                <td colspan=2 class="amount">
+            <div class="border">
+                <colgroup>
+                    <col width="5%">
+                    <col width="5%">
+                    <col width="5%">
+                    <col width="5%">
+                    <col width="5%">
+                    <col width="5%">
+                    <col width="5%">
+                    <col width="5%">
+                    <col width="5%">
+                    <col width="5%">
+                    <col width="5%">
+                    <col width="5%">
+                    <col width="5%">
+                    <col width="5%">
+                    <col width="5%">
+                    <col width="5%">
+                    <col width="5%">
+                    <col width="5%">
+                    <col width="5%">
+                    <col width="5%">
+                </colgroup>
+                <table class="profile" style="width:100%">
+                    <thead class="bottomLine">
+                        <tr>
+                            <th colspan="5">Ticketanzahl</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bottomLine">
+                        <tr>
+                            <td colspan=2 class="remove_circle"><button class="minibutton" (click)="subtract(0)"
+                                    [disabled]="this.amount[0]==0"><mat-icon>remove_circle</mat-icon></button></td>
+                            <td colspan=2 class="amount">
 
-                                    <span [innerHTML]="this.amount[0]"></span>
+                                <span [innerHTML]="this.amount[0]"></span>
 
-                                </td>
-                                <td colspan=2 class="add_circle"><button class="minibutton" (click)="add(0)"
-                                        [disabled]="this.amount[0]==99"><mat-icon>add_circle</mat-icon></button></td>
-                                <td colspan=7 class="table-text">Erwachsen</td>
-                                <td colspan=2 style="padding-top: 7px"><mat-icon (click)="tooltip(0)">info</mat-icon>
-                                </td>
+                            </td>
+                            <td colspan=2 class="add_circle"><button class="minibutton" (click)="add(0)"
+                                    [disabled]="this.amount[0]==99"><mat-icon>add_circle</mat-icon></button></td>
+                            <td colspan=7 class="table-text">Erwachsen</td>
+                            <td colspan=2 style="padding-top: 7px"><mat-icon (click)="tooltip(0)">info</mat-icon>
+                            </td>
 
-                                <td colspan=5 style="font-weight: 550; text-align: right"
-                                    [innerHTML]="specialPrice(this.event,0.0)+ '€'"></td>
-                            </tr>
-                            <tr>
-                                <td colspan=20 class="table-text">
-                                    <div class="tooltip"
-                                        *ngIf="this.tt_message =='Als Erwachsen gelten alle Personen, die keinen Sonderregularien entsprechen.'">
-                                        Als Erwachsen gelten alle Personen, die keinen Sonderregularien entsprechen.
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td colspan=2 class="remove_circle"><button class="minibutton" (click)="subtract(1)"
-                                        [disabled]="this.amount[1]==0"><mat-icon>remove_circle</mat-icon></button></td>
-                                <td colspan=2 class="amount" style="font-weight: 550">
-
-
-                                    <span [innerHTML]="this.amount[1]"></span>
-
-                                </td>
-                                <td colspan=2 class="add_circle"><button class="minibutton" (click)="add(1)"
-                                        [disabled]="this.amount[1]==99"><mat-icon>add_circle</mat-icon></button></td>
-                                <td colspan=7 class="table-text">Senioren</td>
-                                <td colspan=2 style="padding-top: 7px"><mat-icon (click)="tooltip(1)">info</mat-icon>
-                                </td>
-
-                                <td colspan=5 style="font-weight: 550; text-align: right"
-                                    [innerHTML]="specialPrice(this.event,0.1)+ '€'"></td>
-                            </tr>
-                            <tr>
-                                <td colspan=20 class="table-text">
-                                    <div class="tooltip"
-                                        *ngIf="this.tt_message =='Als Senioren gelten Personen, die in der Rente und/oder über 64 Jahre alt sind.'">
-                                        Als Senioren gelten Personen, die in der Rente und/oder über 64 Jahre alt sind.
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td colspan=2 class="remove_circle"> <button class="minibutton" (click)="subtract(2)"
-                                        [disabled]="this.amount[2]==0"><mat-icon>remove_circle</mat-icon></button></td>
-                                <td colspan=2 class="amount" style="font-weight: 550">
-                                    <span [innerHTML]="this.amount[2]"></span>
-
-                                </td>
-                                <td colspan=2 class="add_circle"><button class="minibutton" (click)="add(2)"
-                                        [disabled]="this.amount[2]==99"><mat-icon>add_circle</mat-icon></button></td>
-                                <td colspan=7 class="table-text">Kinder</td>
-                                <td colspan=2 style="padding-top: 7px"><mat-icon (click)="tooltip(2)">info</mat-icon>
-                                </td>
-
-                                <td colspan=5 style="font-weight: 550; text-align: right"
-                                    [innerHTML]="specialPrice(this.event,0.2)+ '€' "></td>
-                            </tr>
-                            <tr>
-                                <td colspan=20 class="table-text">
-                                    <div class="tooltip"
-                                        *ngIf="this.tt_message =='Als Kind gelten Personen im Alter zwischen 4 und 14 Jahren.'">
-                                        Als Kinder gelten Personen im Alter zwischen 4 und 14 Jahren.</div>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td colspan=2 class="remove_circle"><button class="minibutton" (click)="subtract(3)"
-                                        [disabled]="this.amount[3]==0"><mat-icon>remove_circle</mat-icon></button></td>
-                                <td colspan=2 class="amount" style="font-weight: 550">
-                                    <span [innerHTML]="this.amount[3]"></span>
-
-                                </td>
-                                <td colspan=2 class="add_circle"><button class="minibutton" (click)="add(3)"
-                                        [disabled]="this.amount[3]==99"><mat-icon>add_circle</mat-icon></button></td>
-                                <td colspan=7 class="table-text">Kleinkinder</td>
-                                <td colspan=2 style="padding-top: 7px"><mat-icon (click)="tooltip(3)">info</mat-icon>
-                                </td>
+                            <td colspan=5 style="font-weight: 550; text-align: right"
+                                [innerHTML]="specialPrice(this.event,0.0)+ '€'"></td>
+                        </tr>
+                        <tr>
+                            <td colspan=20 class="table-text">
+                                <div class="tooltip"
+                                    *ngIf="this.tt_message =='Als Erwachsen gelten alle Personen, die keinen Sonderregularien entsprechen.'">
+                                    Als Erwachsen gelten alle Personen, die keinen Sonderregularien entsprechen.
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan=2 class="remove_circle"><button class="minibutton" (click)="subtract(1)"
+                                    [disabled]="this.amount[1]==0"><mat-icon>remove_circle</mat-icon></button></td>
+                            <td colspan=2 class="amount" style="font-weight: 550">
 
 
-                                <td colspan=5 style="font-weight: 550; text-align: right"
-                                    [innerHTML]="specialPrice(this.event,0.3)+ '€'"></td>
-                            </tr>
-                            <tr>
-                                <td colspan=20 class="table-text">
-                                    <div class="tooltip"
-                                        *ngIf="this.tt_message =='Als Kleinkind gelten Personen im Alter zwischen 0 und 3 Jahren.'">
-                                        Als Kleinkinder gelten Personen im Alter zwischen 0 und 3 Jahren.</div>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td colspan=2 class="remove_circle" style="font-weight: 550"><button class="minibutton"
-                                        (click)="subtract(4)"
-                                        [disabled]="this.amount[4]==0"><mat-icon>remove_circle</mat-icon></button></td>
-                                <td colspan=2 class="amount" style="font-weight: 550">
-                                    <span [innerHTML]="this.amount[4]"></span>
-                                </td>
-                                <td colspan=2 class="add_circle" style="font-weight: 550"><button class="minibutton"
-                                        (click)="add(4)"
-                                        [disabled]="this.amount[4]==99"><mat-icon>add_circle</mat-icon></button></td>
-                                <td colspan=7 class="table-text">Ermäßigt</td>
+                                <span [innerHTML]="this.amount[1]"></span>
 
-                                <td colspan=2 style="padding-top: 7px"><mat-icon (click)="tooltip(4)">info</mat-icon>
-                                </td>
+                            </td>
+                            <td colspan=2 class="add_circle"><button class="minibutton" (click)="add(1)"
+                                    [disabled]="this.amount[1]==99"><mat-icon>add_circle</mat-icon></button></td>
+                            <td colspan=7 class="table-text">Senioren</td>
+                            <td colspan=2 style="padding-top: 7px"><mat-icon (click)="tooltip(1)">info</mat-icon>
+                            </td>
 
-                                <td colspan=5 style="font-weight: 550; text-align: right"
-                                    [innerHTML]="specialPrice(this.event,0.15) + '€'"></td>
-                            </tr>
-                            <tr>
-                                <td colspan=20 class="table-text">
-                                    <div class="tooltip"
-                                        *ngIf="this.tt_message =='Als ermäßigte Personen gelten Schüler, Auszubildende, Vollzeitstudierende und Menschen ab einem Grad der Behinderung von 80.'">
-                                        Als ermäßigte Personen gelten Schüler, Auszubildende, Vollzeitstudierende und
-                                        Menschen ab einem Grad der Behinderung von 80.</div>
-                                </td>
-                            </tr>
+                            <td colspan=5 style="font-weight: 550; text-align: right"
+                                [innerHTML]="specialPrice(this.event,0.1)+ '€'"></td>
+                        </tr>
+                        <tr>
+                            <td colspan=20 class="table-text">
+                                <div class="tooltip"
+                                    *ngIf="this.tt_message =='Als Senioren gelten Personen, die in der Rente und/oder über 64 Jahre alt sind.'">
+                                    Als Senioren gelten Personen, die in der Rente und/oder über 64 Jahre alt sind.
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan=2 class="remove_circle"> <button class="minibutton" (click)="subtract(2)"
+                                    [disabled]="this.amount[2]==0"><mat-icon>remove_circle</mat-icon></button></td>
+                            <td colspan=2 class="amount" style="font-weight: 550">
+                                <span [innerHTML]="this.amount[2]"></span>
 
-                        </tbody>
-                        <tfoot>
-                            <tr>
-                                <td style="text-align: left" colspan=4>Gesamtkosten:</td>
-                                <td style="text-align: right" colspan=16 [innerHTML]="calculate(this.event) + '€'"></td>
-                            </tr>
-                        </tfoot>
-                    </table>
-                </div>
-            </div>
+                            </td>
+                            <td colspan=2 class="add_circle"><button class="minibutton" (click)="add(2)"
+                                    [disabled]="this.amount[2]==99"><mat-icon>add_circle</mat-icon></button></td>
+                            <td colspan=7 class="table-text">Kinder</td>
+                            <td colspan=2 style="padding-top: 7px"><mat-icon (click)="tooltip(2)">info</mat-icon>
+                            </td>
 
-            <div class="flex-container">
-                <div class="provider" (click)="goToBachelor(this.event)">
-                    <img class="image" src="/assets/payment/bachelorcard.png" />
-                    <img class="icon" src="/assets/icons/arrow_right.png" />
-                </div>
-            </div>
-            <div class="flex-container">
-                <div class="provider" (click)="goToHci(this.event)">
-                    <img class="image" src="/assets/payment/hcipal.png" />
-                    <img class="icon" src="/assets/icons/arrow_right.png" />
-                </div>
-            </div>
-            <div class="flex-container">
-                <div class="provider" (click)="goToSwp(this.event)">
-                    <img class="image" src="/assets/payment/swpsafe.png" />
-                    <img class="icon" src="/assets/icons/arrow_right.png" />
-                </div>
+                            <td colspan=5 style="font-weight: 550; text-align: right"
+                                [innerHTML]="specialPrice(this.event,0.2)+ '€' "></td>
+                        </tr>
+                        <tr>
+                            <td colspan=20 class="table-text">
+                                <div class="tooltip"
+                                    *ngIf="this.tt_message =='Als Kind gelten Personen im Alter zwischen 4 und 14 Jahren.'">
+                                    Als Kinder gelten Personen im Alter zwischen 4 und 14 Jahren.</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan=2 class="remove_circle"><button class="minibutton" (click)="subtract(3)"
+                                    [disabled]="this.amount[3]==0"><mat-icon>remove_circle</mat-icon></button></td>
+                            <td colspan=2 class="amount" style="font-weight: 550">
+                                <span [innerHTML]="this.amount[3]"></span>
+
+                            </td>
+                            <td colspan=2 class="add_circle"><button class="minibutton" (click)="add(3)"
+                                    [disabled]="this.amount[3]==99"><mat-icon>add_circle</mat-icon></button></td>
+                            <td colspan=7 class="table-text">Kleinkinder</td>
+                            <td colspan=2 style="padding-top: 7px"><mat-icon (click)="tooltip(3)">info</mat-icon>
+                            </td>
+
+
+                            <td colspan=5 style="font-weight: 550; text-align: right"
+                                [innerHTML]="specialPrice(this.event,0.3)+ '€'"></td>
+                        </tr>
+                        <tr>
+                            <td colspan=20 class="table-text">
+                                <div class="tooltip"
+                                    *ngIf="this.tt_message =='Als Kleinkind gelten Personen im Alter zwischen 0 und 3 Jahren.'">
+                                    Als Kleinkinder gelten Personen im Alter zwischen 0 und 3 Jahren.</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan=2 class="remove_circle" style="font-weight: 550"><button class="minibutton"
+                                    (click)="subtract(4)"
+                                    [disabled]="this.amount[4]==0"><mat-icon>remove_circle</mat-icon></button></td>
+                            <td colspan=2 class="amount" style="font-weight: 550">
+                                <span [innerHTML]="this.amount[4]"></span>
+                            </td>
+                            <td colspan=2 class="add_circle" style="font-weight: 550"><button class="minibutton"
+                                    (click)="add(4)"
+                                    [disabled]="this.amount[4]==99"><mat-icon>add_circle</mat-icon></button></td>
+                            <td colspan=7 class="table-text">Ermäßigt</td>
+
+                            <td colspan=2 style="padding-top: 7px"><mat-icon (click)="tooltip(4)">info</mat-icon>
+                            </td>
+
+                            <td colspan=5 style="font-weight: 550; text-align: right"
+                                [innerHTML]="specialPrice(this.event,0.15) + '€'"></td>
+                        </tr>
+                        <tr>
+                            <td colspan=20 class="table-text">
+                                <div class="tooltip"
+                                    *ngIf="this.tt_message =='Als ermäßigte Personen gelten Schüler, Auszubildende, Vollzeitstudierende und Menschen ab einem Grad der Behinderung von 80.'">
+                                    Als ermäßigte Personen gelten Schüler, Auszubildende, Vollzeitstudierende und
+                                    Menschen ab einem Grad der Behinderung von 80.</div>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td style="text-align: left" colspan=4>Gesamtkosten:</td>
+                            <td style="text-align: right" colspan=16 [innerHTML]="calculate(this.event) + '€'"></td>
+                        </tr>
+                    </tfoot>
+                </table>
             </div>
         </div>
+
+        <<<<<<< HEAD <div class="border">
+            <colgroup>
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+            </colgroup>
+            <table class="profile" style="width:100%">
+                <thead class="bottomLine">
+                    <tr>
+                        <th colspan="5">Ticketanzahl</th>
+                    </tr>
+                </thead>
+                <tbody class="bottomLine">
+                    <tr>
+                        <td colspan=2 class="remove_circle"><button class="minibutton" (click)="subtract(0)"
+                                [disabled]="this.amount[0]==0"><mat-icon>remove_circle</mat-icon></button></td>
+                        <td colspan=2 class="amount">
+
+                            <span [innerHTML]="this.amount[0]"></span>
+
+                        </td>
+                        <td colspan=2 class="add_circle"><button class="minibutton" (click)="add(0)"
+                                [disabled]="this.amount[0]==99"><mat-icon>add_circle</mat-icon></button></td>
+                        <td colspan=7 class="table-text">Erwachsen</td>
+                        <td colspan=2 style="padding-top: 7px"><mat-icon (click)="tooltip(0)">info</mat-icon>
+                        </td>
+
+                        <td colspan=5 style="font-weight: 550; text-align: right"
+                            [innerHTML]="specialPrice(this.event,0.0)+ '€'"></td>
+                    </tr>
+                    <tr>
+                        <td colspan=20 class="table-text">
+                            <div class="tooltip"
+                                *ngIf="this.tt_message =='Als Erwachsen gelten alle Personen, die keinen Sonderregularien entsprechen.'">
+                                Als Erwachsen gelten alle Personen, die keinen Sonderregularien entsprechen.
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan=2 class="remove_circle"><button class="minibutton" (click)="subtract(1)"
+                                [disabled]="this.amount[1]==0"><mat-icon>remove_circle</mat-icon></button></td>
+                        <td colspan=2 class="amount" style="font-weight: 550">
+
+
+                            <span [innerHTML]="this.amount[1]"></span>
+
+                        </td>
+                        <td colspan=2 class="add_circle"><button class="minibutton" (click)="add(1)"
+                                [disabled]="this.amount[1]==99"><mat-icon>add_circle</mat-icon></button></td>
+                        <td colspan=7 class="table-text">Senioren</td>
+                        <td colspan=2 style="padding-top: 7px"><mat-icon (click)="tooltip(1)">info</mat-icon>
+                        </td>
+
+                        <td colspan=5 style="font-weight: 550; text-align: right"
+                            [innerHTML]="specialPrice(this.event,0.1)+ '€'"></td>
+                    </tr>
+                    <tr>
+                        <td colspan=20 class="table-text">
+                            <div class="tooltip"
+                                *ngIf="this.tt_message =='Als Senioren gelten Personen, die in der Rente und/oder über 64 Jahre alt sind.'">
+                                Als Senioren gelten Personen, die in der Rente und/oder über 64 Jahre alt sind.
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan=2 class="remove_circle"> <button class="minibutton" (click)="subtract(2)"
+                                [disabled]="this.amount[2]==0"><mat-icon>remove_circle</mat-icon></button></td>
+                        <td colspan=2 class="amount" style="font-weight: 550">
+                            <span [innerHTML]="this.amount[2]"></span>
+
+                        </td>
+                        <td colspan=2 class="add_circle"><button class="minibutton" (click)="add(2)"
+                                [disabled]="this.amount[2]==99"><mat-icon>add_circle</mat-icon></button></td>
+                        <td colspan=7 class="table-text">Kinder</td>
+                        <td colspan=2 style="padding-top: 7px"><mat-icon (click)="tooltip(2)">info</mat-icon>
+                        </td>
+
+                        <td colspan=5 style="font-weight: 550; text-align: right"
+                            [innerHTML]="specialPrice(this.event,0.2)+ '€' "></td>
+                    </tr>
+                    <tr>
+                        <td colspan=20 class="table-text">
+                            <div class="tooltip"
+                                *ngIf="this.tt_message =='Als Kind gelten Personen im Alter zwischen 4 und 14 Jahren.'">
+                                Als Kinder gelten Personen im Alter zwischen 4 und 14 Jahren.</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan=2 class="remove_circle"><button class="minibutton" (click)="subtract(3)"
+                                [disabled]="this.amount[3]==0"><mat-icon>remove_circle</mat-icon></button></td>
+                        <td colspan=2 class="amount" style="font-weight: 550">
+                            <span [innerHTML]="this.amount[3]"></span>
+
+                        </td>
+                        <td colspan=2 class="add_circle"><button class="minibutton" (click)="add(3)"
+                                [disabled]="this.amount[3]==99"><mat-icon>add_circle</mat-icon></button></td>
+                        <td colspan=7 class="table-text">Kleinkinder</td>
+                        <td colspan=2 style="padding-top: 7px"><mat-icon (click)="tooltip(3)">info</mat-icon>
+                        </td>
+
+
+                        <td colspan=5 style="font-weight: 550; text-align: right"
+                            [innerHTML]="specialPrice(this.event,0.3)+ '€'"></td>
+                    </tr>
+                    <tr>
+                        <td colspan=20 class="table-text">
+                            <div class="tooltip"
+                                *ngIf="this.tt_message =='Als Kleinkind gelten Personen im Alter zwischen 0 und 3 Jahren.'">
+                                Als Kleinkinder gelten Personen im Alter zwischen 0 und 3 Jahren.</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan=2 class="remove_circle" style="font-weight: 550"><button class="minibutton"
+                                (click)="subtract(4)"
+                                [disabled]="this.amount[4]==0"><mat-icon>remove_circle</mat-icon></button></td>
+                        <td colspan=2 class="amount" style="font-weight: 550">
+                            <span [innerHTML]="this.amount[4]"></span>
+                        </td>
+                        <td colspan=2 class="add_circle" style="font-weight: 550"><button class="minibutton"
+                                (click)="add(4)"
+                                [disabled]="this.amount[4]==99"><mat-icon>add_circle</mat-icon></button></td>
+                        <td colspan=7 class="table-text">Ermäßigt</td>
+
+                        <td colspan=2 style="padding-top: 7px"><mat-icon (click)="tooltip(4)">info</mat-icon>
+                        </td>
+
+                        <td colspan=5 style="font-weight: 550; text-align: right"
+                            [innerHTML]="specialPrice(this.event,0.15) + '€'"></td>
+                    </tr>
+                    <tr>
+                        <td colspan=20 class="table-text">
+                            <div class="tooltip"
+                                *ngIf="this.tt_message =='Als ermäßigte Personen gelten Schüler, Auszubildende, Vollzeitstudierende und Menschen ab einem Grad der Behinderung von 80.'">
+                                Als ermäßigte Personen gelten Schüler, Auszubildende, Vollzeitstudierende und
+                                Menschen ab einem Grad der Behinderung von 80.</div>
+                        </td>
+                    </tr>
+
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td style="text-align: left" colspan=4>Gesamtkosten:</td>
+                        <td style="text-align: right" colspan=16 [innerHTML]="calculate(this.event) + '€'"></td>
+                    </tr>
+                </tfoot>
+            </table>
     </div>
+    =======
+    <div class="flex-container">
+        <div class="provider" (click)="goToBachelor(this.event)">
+            <img class="image" src="/assets/payment/bachelorcard.png" />
+            <img class="icon" src="/assets/icons/arrow_right.png" />
+            >>>>>>> origin/ticket-team
+        </div>
+    </div>
+    <div class="flex-container">
+        <div class="provider" (click)="goToHci(this.event)">
+            <img class="image" src="/assets/payment/hcipal.png" />
+            <img class="icon" src="/assets/icons/arrow_right.png" />
+        </div>
+    </div>
+    <div class="flex-container">
+        <div class="provider" (click)="goToSwp(this.event)">
+            <img class="image" src="/assets/payment/swpsafe.png" />
+            <img class="icon" src="/assets/icons/arrow_right.png" />
+        </div>
+    </div>
+</div>
 </div>

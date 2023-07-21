@@ -187,7 +187,7 @@ export class EventSystemsComponent implements OnInit {
   public checkSwp(): void {
     this.swp_error = this.paymentService.checkCode(this.code);
     if (this.swp_error)
-      this.message = 'Code muss 12 Zeichen lang sein.';
+      this.message = 'Der Code muss 12 Zeichen lang sein.';
     else if (this.code === '')
       this.message = 'Alle Felder müssen ausgefüllt sein.';
     else if (this.paymentService.checkWrongSwp(this.code)) {
@@ -201,7 +201,7 @@ export class EventSystemsComponent implements OnInit {
   public checkDiscount(): void {
     //Rabatt existiert
     if (this.discount_code === '') {
-      this.discount_message = 'Bitte geben sie ein Rabattcode ein.';
+      this.discount_message = 'Es wurde kein Rabattcode eingegeben.';
       return;
     }
     // Parameters: discount_code, eventID, num_adult, num_senior, num_child, num_infant, num_reduced
@@ -212,7 +212,7 @@ export class EventSystemsComponent implements OnInit {
       this.old_cost = JSON.parse(JSON.stringify(response)).old_price.toFixed(2);
       this.discount_cost = JSON.parse(JSON.stringify(response)).discount.toFixed(2);
     }, error => {
-      this.discount_message = 'Bitte geben sie einen gültigen Rabattcode ein.';
+      this.discount_message = 'Der eingegebene Rabattcode ist leider ungültig.';
     });
 
   }

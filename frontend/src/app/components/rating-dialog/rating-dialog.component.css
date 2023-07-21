@@ -1,0 +1,16 @@
+:host ::ng-deep .stars-line .star:not(.zero-star),
+:host ::ng-deep button.btn {
+    background-color: var(--mainau-gold) !important;
+    color: white !important;
+}
+
+:host,
+:host *,
+.mat-mdc-dialog-container,
+::ng-deep .mat-dialog-container,
+::ng-deep mat-dialog-container,
+::ng-deep .mat-mdc-dialog-container,
+::ng-deep .mdc-dialog__surface {
+    background-color: var(--mainau-beige) !important;
+    color: var(--mainau-green) !important;
+}

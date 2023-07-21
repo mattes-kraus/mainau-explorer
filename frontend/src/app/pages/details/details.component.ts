@@ -110,6 +110,7 @@ export class DetailsComponent implements OnInit {
    */
   public openDialog(init_rating: number): void {
     const dialogRef = this.dialog.open(RatingDialogComponent, {
+      autoFocus: false,
       height: '320px',
       width: '600px',
       data: {
@@ -131,6 +132,7 @@ export class DetailsComponent implements OnInit {
                 this.detailsService.calcRatingsInfo(this.ratings);
                 this.myRating = givenRating['stars'];
                 this.snackBar.open('Deine Bewertung von ' + this.myRating + ' Sternen wurde eingereicht!', undefined, { verticalPosition: 'top', duration: 3000 });
+                this.ratings_info = this.detailsService.calcRatingsInfo(this.ratings);
               });
             }
           });

@@ -22,7 +22,7 @@ export class EventsComponent implements OnInit {
   options = ['sorting', 'price', 'date'];
   selected_options: string[] = [];
   public finished_loading = false;
-  sorting = 'Zeitpunkt';
+  sorting = 'Datum';
   ascending = false;
 
   constructor(public router: Router, public detailsService: DetailsService, private dateAdapter: DateAdapter<Date>,

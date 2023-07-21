@@ -87,11 +87,11 @@ INSERT INTO users VALUES ('t@est.de', '$2b$10$z6VXgVIB3UXzMA8VZxUztufTiKWQdK8kSO
 
 INSERT INTO users VALUES ('max@mail.de', '$2b$10$hkhpY0PD/SBa9mBaM57LeuLVBnDLB1/V56ESJrAaa8ALXntz4tHfC', 'Max', 'Mustermann', 'Musterstrasse', '1a', 'Kn', 78464); -- passwort
 
--- INSERT INTO comments (email, comment, is_event, event_location_id, anonym, inReplyTo) VALUES 
---     ('t@est.de', 'super Event ich freu mich!', true, 1, false, NULL);
+INSERT INTO comments (email, comment, is_event, event_location_id, anonym, inReplyTo) VALUES 
+    ('t@est.de', 'super Event ich freu mich!', true, 1, false, NULL);
 
--- INSERT INTO comments (email, comment, is_event, event_location_id, anonym, inReplyTo) VALUES 
---     ('t@est.de', 'nvm war voll whack...', true, 1, true, 1);
+INSERT INTO comments (email, comment, is_event, event_location_id, anonym, inReplyTo) VALUES 
+    ('t@est.de', 'nvm war voll whack...', true, 1, true, 1);
 
 INSERT INTO bewertungen (email, stars, is_event, event_location_id, anonym) VALUES 
     ('t@est.de', 4, true, 1, true);
