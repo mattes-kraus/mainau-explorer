@@ -1,13 +1,13 @@
 <app-loading-wheel [general]="true" *ngIf="!finished_loading"></app-loading-wheel>
 
 <div class="page-container" *ngIf="finished_loading">
-    <app-back-button><!--(click)="goToSelection(this.event)"--></app-back-button>
+    <app-back-button></app-back-button>
     <h1 [innerHTML]="detailsService.filterTitle(this.event.title)"> </h1>
     <div class="provider">
         <img src="/assets/payment/{{ active }}.png" />
     </div>
     <div class="scrollable-container">
-        <app-date-and-price [event]=this.event></app-date-and-price>
+        <app-date-and-price [event]="event" [ratings]="ratings_info"></app-date-and-price>
 
         <div class="border">
             <colgroup>
@@ -39,31 +39,33 @@
                     </tr>
                 </thead>
                 <tbody class="bottomLine">
-                    <tr>
+                    <tr *ngIf="this.amount[0]>0">
                         <td colspan=2 style="font-weight: 550; text-align: center">
 
                             <span [innerHTML]="this.amount[0]"></span>
 
                         </td>
                         <td colspan=7 class="table-text">Erwachsen</td>
-                        <td colspan=7 style="padding-top: 7px"><mat-icon (click)="tooltip(0)">info</mat-icon></td>
-                        <td colspan=4 style="font-weight: 550; text-align: right"
+                        <td colspan=6 style="padding-top: 7px"><mat-icon (click)="tooltip(0)">info</mat-icon></td>
+                        <td colspan=5 style="font-weight: 550; text-align: right"
                             [innerHTML]="specialPrice(this.event,0.0)+ '€'"></td>
                     </tr>
                     <tr>
                         <td colspan=20 class="table-text">
-                            <div class="tooltip" *ngIf="this.tt_message =='Als Erwachsen gelten alle Personen, die keinen Sonderregularien entsprechen.'">Als Erwachsen gelten alle Personen, die keinen Sonderregularien entsprechen.</div>
+                            <div class="tooltip"
+                                *ngIf="this.tt_message =='Als Erwachsen gelten alle Personen, die keinen Sonderregularien entsprechen.'">
+                                Als Erwachsen gelten alle Personen, die keinen Sonderregularien entsprechen.</div>
                         </td>
                     </tr>
-                    <tr>
+                    <tr *ngIf="this.amount[1]>0">
                         <td colspan=2 style="font-weight: 550; text-align: center">
 
                             <span [innerHTML]="this.amount[1]"></span>
 
                         </td>
                         <td colspan=7 class="table-text">Senioren</td>
-                        <td colspan=7 style="padding-top: 7px"><mat-icon (click)="tooltip(1)">info</mat-icon></td>
-                        <td colspan=4 style="font-weight: 550; text-align: right"
+                        <td colspan=6 style="padding-top: 7px"><mat-icon (click)="tooltip(1)">info</mat-icon></td>
+                        <td colspan=5 style="font-weight: 550; text-align: right"
                             [innerHTML]="specialPrice(this.event,0.1)+ '€'"></td>
                     </tr>
                     <tr>
@@ -73,48 +75,55 @@
                                 Als Senioren gelten Personen, die in der Rente und/oder über 64 Jahre alt sind.</div>
                         </td>
                     </tr>
-                    <tr>
+                    <tr *ngIf="this.amount[2]>0">
                         <td colspan=2 style="font-weight: 550; text-align: center">
                             <span [innerHTML]="this.amount[2]"></span>
 
                         </td>
                         <td colspan=7 class="table-text">Kinder</td>
-                        <td colspan=7 style="padding-top: 7px"><mat-icon (click)="tooltip(2)">info</mat-icon></td>
-                        <td colspan=4 style="font-weight: 550; text-align: right"
+                        <td colspan=6 style="padding-top: 7px"><mat-icon (click)="tooltip(2)">info</mat-icon></td>
+                        <td colspan=5 style="font-weight: 550; text-align: right"
                             [innerHTML]="specialPrice(this.event,0.2)+ '€' "></td>
                     </tr>
                     <tr>
                         <td colspan=20 class="table-text">
-                            <div class="tooltip" *ngIf="this.tt_message =='Als Kind gelten Personen im Alter zwischen 4 und 14 Jahren.'">Als Kinder gelten Personen im Alter zwischen 4 und 14 Jahren.</div>
+                            <div class="tooltip"
+                                *ngIf="this.tt_message =='Als Kind gelten Personen im Alter zwischen 4 und 14 Jahren.'">
+                                Als Kinder gelten Personen im Alter zwischen 4 und 14 Jahren.</div>
                         </td>
                     </tr>
-                    <tr>
+                    <tr *ngIf="this.amount[3]>0">
                         <td colspan=2 style="font-weight: 550; text-align: center">
                             <span [innerHTML]="this.amount[3]"></span>
 
                         </td>
                         <td colspan=7 class="table-text">Kleinkinder</td>
-                        <td colspan=7 style="padding-top: 7px"><mat-icon (click)="tooltip(3)">info</mat-icon></td>
-                        <td colspan=4 style="font-weight: 550; text-align: right"
+                        <td colspan=6 style="padding-top: 7px"><mat-icon (click)="tooltip(3)">info</mat-icon></td>
+                        <td colspan=5 style="font-weight: 550; text-align: right"
                             [innerHTML]="specialPrice(this.event,0.3)+ '€'"></td>
                     </tr>
                     <tr>
                         <td colspan=20 class="table-text">
-                            <div class="tooltip" *ngIf="this.tt_message =='Als Kleinkind gelten Personen im Alter zwischen 0 und 3 Jahren.'">Als Kleinkinder gelten Personen im Alter zwischen 0 und 3 Jahren.</div>
+                            <div class="tooltip"
+                                *ngIf="this.tt_message =='Als Kleinkind gelten Personen im Alter zwischen 0 und 3 Jahren.'">
+                                Als Kleinkinder gelten Personen im Alter zwischen 0 und 3 Jahren.</div>
                         </td>
                     </tr>
-                    <tr>
+                    <tr *ngIf="this.amount[4]>0">
                         <td colspan=2 style="font-weight: 550; text-align: center">
                             <span [innerHTML]="this.amount[4]"></span>
                         </td>
                         <td colspan=7 class="table-text">Ermäßigt</td>
-                        <td colspan=7 style="padding-top: 7px"><mat-icon (click)="tooltip(4)">info</mat-icon></td>
-                        <td colspan=4 style="font-weight: 550; text-align: right"
+                        <td colspan=6 style="padding-top: 7px"><mat-icon (click)="tooltip(4)">info</mat-icon></td>
+                        <td colspan=5 style="font-weight: 550; text-align: right"
                             [innerHTML]="specialPrice(this.event,0.15) + '€'"></td>
                     </tr>
                     <tr>
                         <td colspan=20 class="table-text">
-                            <div class="tooltip" *ngIf="this.tt_message =='Als ermäßigte Personen gelten Schüler, Auszubildende, Vollzeitstudierende und Menschen ab einem Grad der Behinderung von 80.'">Als ermäßigte Personen gelten Schüler, Auszubildende, Vollzeitstudierende und Menschen ab einem Grad der Behinderung von 80.</div>
+                            <div class="tooltip"
+                                *ngIf="this.tt_message =='Als ermäßigte Personen gelten Schüler, Auszubildende, Vollzeitstudierende und Menschen ab einem Grad der Behinderung von 80.'">
+                                Als ermäßigte Personen gelten Schüler, Auszubildende, Vollzeitstudierende und Menschen
+                                ab einem Grad der Behinderung von 80.</div>
                         </td>
                     </tr>
                 </tbody>
@@ -140,9 +149,17 @@
                     </tr>
                 </tbody>
                 <tfoot>
-                    <tr>
-                        <td style="text-align: left; font-weight: 550" colspan=16>Gesamtkosten:</td>
-                        <td style="text-align: right; font-weight: 550" colspan=4 [innerHTML]="this.cost + '€'"></td>
+                    <tr *ngIf="this.hidden">
+                        <td style="text-align: left; font-weight: 550" colspan=4>Gesamtkosten:</td>
+                        <td style="text-align: right; font-weight: 550" colspan=16 [innerHTML]="this.cost + '€'"></td>
+                    </tr>
+                    <tr *ngIf="!this.hidden">
+                        <td style="text-align: left; font-weight: 550" colspan=4>Gesamtkosten:</td>
+                        <td style="text-align: right; font-weight: 550" colspan=16>
+                            <del [innerHTML]="this.old_cost + '€'"></del>
+                            <mat-icon style="vertical-align: middle; margin-left: 5px;">arrow_forward</mat-icon>
+                            <span style="vertical-align: middler;" [innerHTML]="this.cost + '€'"></span>
+                        </td>
                     </tr>
                 </tfoot>
             </table>
@@ -185,8 +202,8 @@
         </ng-container>
 
         <ng-container *ngIf="active === 'swpsafe'">
-            <app-user-input [hasError]="swp_error" [placeholder]="'!m#aiN1aU42%'" style=width:100% label="Code eingeben"
-                type="text" [(text)]="code" (input)="checkSwp()" (click)="checkSwp()"
+            <app-user-input [hasError]="swp_error" [placeholder]="'!m#aiN1aU42%'" style=width:100%
+                label="SWPsafe-Code eingeben" type="text" [(text)]="code" (input)="checkSwp()" (click)="checkSwp()"
                 (keyup.enter)="tryToPay()"></app-user-input>
         </ng-container>
 

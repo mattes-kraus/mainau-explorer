@@ -1,0 +1,142 @@
+<app-loading-wheel [general]="true" *ngIf="!finished_loading"></app-loading-wheel>
+
+<div class="page-container" *ngIf="finished_loading">
+
+    <app-back-button></app-back-button>
+    <h1 [innerHTML]="detailsService.filterTitle(ticket.title)"></h1>
+
+    <div class="scrollable-container">
+
+        <app-date-and-price [event]="event" [ratings]="ratings_info"></app-date-and-price>
+
+
+        <div class="border">
+            <colgroup>
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+                <col width="5%">
+            </colgroup>
+            <table class="profile" style="width:100%">
+                <thead class="bottomLine">
+                    <tr>
+                        <th colspan="20" (click)="this.showQr=!this.showQr">
+                            <qrcode [qrdata]="this.ticketcode" [width]="128" [colorDark]="'#0C4522'"
+                                [colorLight]="'#F7ECD5'" [errorCorrectionLevel]="'M'"></qrcode>
+                            <span [innerHTML]="this.ticketcode"></span>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngIf="this.ticket.num_adult>0">
+                        <td colspan=3 style="font-weight: 550; text-align: center">
+
+                            <span [innerHTML]="this.ticket.num_adult"></span>
+
+                        </td>
+                        <td colspan=14 style="font-weight: 550; text-align: center" class="table-text">Erwachsen</td>
+                        <td colspan=3 style="padding-top: 7px"><mat-icon (click)="tooltip(0)">info</mat-icon></td>
+                    </tr>
+                    <tr *ngIf="this.ticket.num_adult>0">
+                        <td style="font-weight: 550; text-align: left" colspan=20 class="table-text">
+                            <div class="tooltip"
+                                *ngIf="this.tt_message =='Als Erwachsen gelten alle Personen, die keinen Sonderregularien entsprechen.'">
+                                Als Erwachsen gelten alle Personen, die keinen Sonderregularien entsprechen.</div>
+                        </td>
+                    </tr>
+                    <tr *ngIf="this.ticket.num_senior>0">
+                        <td colspan=3 style="font-weight: 550; text-align: center">
+
+                            <span [innerHTML]="this.ticket.num_senior"></span>
+
+                        </td>
+                        <td colspan=14 style="font-weight: 550; text-align: center" class="table-text">Senioren</td>
+                        <td colspan=3 style="padding-top: 7px"><mat-icon (click)="tooltip(1)">info</mat-icon></td>
+                    </tr>
+                    <tr *ngIf="this.ticket.num_senior>0">
+                        <td colspan=20 class="table-text">
+                            <div class="tooltip" style="font-weight: 550; text-align: left"
+                                *ngIf="this.tt_message =='Als Senioren gelten Personen, die in der Rente und/oder über 64 Jahre alt sind.'">
+                                Als Senioren gelten Personen, die in der Rente und/oder über 64 Jahre alt sind.</div>
+                        </td>
+                    </tr>
+                    <tr *ngIf="this.ticket.num_child>0">
+                        <td colspan=3 style="font-weight: 550; text-align: center">
+                            <span [innerHTML]="this.ticket.num_child"></span>
+
+                        </td>
+                        <td colspan=14 style="font-weight: 550; text-align: center" class="table-text">Kinder</td>
+                        <td colspan=3 style="padding-top: 7px"><mat-icon (click)="tooltip(2)">info</mat-icon></td>
+                    </tr>
+                    <tr *ngIf="this.ticket.num_child>0">
+                        <td colspan=20 class="table-text">
+                            <div style="font-weight: 550; text-align: left" class="tooltip"
+                                *ngIf="this.tt_message =='Als Kind gelten Personen im Alter zwischen 4 und 14 Jahren.'">
+                                Als Kinder gelten Personen im Alter zwischen 4 und 14 Jahren.</div>
+                        </td>
+                    </tr>
+                    <tr *ngIf="this.ticket.num_infant>0">
+                        <td colspan=3 style="font-weight: 550; text-align: center">
+                            <span [innerHTML]="this.ticket.num_infant"></span>
+
+                        </td>
+                        <td colspan=14 style="font-weight: 550; text-align: center" class="table-text">Kleinkinder</td>
+                        <td colspan=3 style="padding-top: 7px"><mat-icon (click)="tooltip(3)">info</mat-icon></td>
+                    </tr>
+                    <tr *ngIf="this.ticket.num_infant>0">
+                        <td colspan=20 class="table-text">
+                            <div style="font-weight: 550; text-align: left" class="tooltip"
+                                *ngIf="this.tt_message =='Als Kleinkind gelten Personen im Alter zwischen 0 und 3 Jahren.'">
+                                Als Kleinkinder gelten Personen im Alter zwischen 0 und 3 Jahren.</div>
+                        </td>
+                    </tr>
+                    <tr *ngIf="this.ticket.num_reduced>0">
+                        <td colspan=3 style="font-weight: 550; text-align: center">
+                            <span [innerHTML]="this.ticket.num_reduced"></span>
+                        </td>
+                        <td colspan=14 style="font-weight: 550; text-align: center" class="table-text">Ermäßigt</td>
+                        <td colspan=3 style="padding-top: 7px"><mat-icon (click)="tooltip(4)">info</mat-icon></td>
+                    </tr>
+                    <tr *ngIf="this.ticket.num_reduced>0">
+                        <td colspan=20 class="table-text">
+                            <div style="font-weight: 550; text-align: left" class="tooltip"
+                                *ngIf="this.tt_message =='Als ermäßigte Personen gelten Schüler, Auszubildende, Vollzeitstudierende und Menschen ab einem Grad der Behinderung von 80.'">
+                                Als ermäßigte Personen gelten Schüler, Auszubildende, Vollzeitstudierende und Menschen
+                                ab einem Grad der Behinderung von 80.</div>
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+        <div class="big-tooltip" *ngIf="hasSpecialTickets()" align="left" style="font-weight: 550">
+            Bitte bringen Sie für jede Person ein Personalausweis und/oder weitere Ausweise(z.B. Studentenausweis) mit,
+            die die Spezialtickets rechtfertigen können.
+        </div>
+
+        <!-- <qrcode *ngIf="this.showQr" [colorDark]="'#0C4522'" [colorLight]="'#F7ECD5'" [qrdata]="this.ticketcode" [width]="350" [errorCorrectionLevel]="'H'"></qrcode> -->
+
+
+        <div class="center">
+            <button class="btn" mat-flat-button color="accent" (click)="goToBuy()">Weitere Tickets kaufen</button>
+            <button class="btn" mat-flat-button color="primary" (click)="goToDetails()">Informationen zum Event</button>
+        </div>
+
+    </div>
+</div>

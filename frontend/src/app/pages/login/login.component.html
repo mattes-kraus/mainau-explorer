@@ -1,5 +1,5 @@
 <div class="start">
-    <h1 class="title">Island-Explorer</h1>
+    <h1 class="title">Mainau-Atlas</h1>
 </div>
 
 <div class="scrollable-container">
@@ -13,10 +13,10 @@
             [innerHTML]="message"> </span>
 
         <button class="btn" mat-flat-button color="accent" (click)="login()" [disabled]="message !== '&nbsp'"
-            *ngIf="!this.loading">Login</button>
+            *ngIf="!this.loading">Anmelden</button>
         <app-loading-wheel *ngIf="this.loading"></app-loading-wheel>
 
-        <div class="info">Noch kein Konto? <a routerLink="/register">Hier registrieren</a></div>
+        <div class="info">Noch kein Konto? <a routerLink="/register">Jetzt registrieren</a></div>
 
         <div class="about">Mehr Informationen <a routerLink="/about">über uns</a></div>
     </div>

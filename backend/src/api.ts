@@ -33,7 +33,7 @@ export class ApiController {
       first_name: 'Mattes',
       last_name: 'Kraus',
       semester: 4,
-      course: 'B.Sc. Computer Science',
+      course: 'B.Sc. Informatik',
       email: 'mattes.kraus@uni-konstanz.de'
     });
   }
@@ -44,7 +44,7 @@ export class ApiController {
       first_name: 'Bjarne',
       last_name: 'Klar',
       semester: 6,
-      course: 'B.Sc. Computer Science',
+      course: 'B.Sc. Informatik',
       email: 'leiv.klar@uni-konstanz.de'
     });
   }
@@ -55,7 +55,7 @@ export class ApiController {
       first_name: 'Helen',
       last_name: 'Magel',
       semester: 5,
-      course: 'B.Sc. Computer Science',
+      course: 'B.Sc. Informatik',
       email: 'helen.magel@uni-konstanz.de'
     });
   }
@@ -66,7 +66,7 @@ export class ApiController {
       first_name: 'Annalena',
       last_name: 'Gerweck',
       semester: 4,
-      course: 'B.Sc. Computer Science',
+      course: 'B.Sc. Informatik',
       email: 'annalena.gerweck@uni-konstanz.de'
     });
   }
@@ -77,7 +77,7 @@ export class ApiController {
       first_name: 'Arissa',
       last_name: 'Powell Terao',
       semester: 4,
-      course: 'B.Sc. Computer Science',
+      course: 'B.Sc. Informatik',
       email: 'arissa.powell-terao@uni-konstanz.de'
     });
   }
@@ -158,6 +158,7 @@ export class ApiController {
       response.status(500).json({ valid: false, 'error': { code: 'internal_error', message: 'Interner Fehler, Server hat nicht geantwortet' } });
     }
   }
+
 
   public async postLogout(request: Request, response: Response): Promise<void> {
     try {
@@ -300,8 +301,9 @@ export class ApiController {
     try {
       const db = new MyDatabase();
       const name = request.body.name;
+      const id = request.body.id;
 
-      const locationinfos = await db.getLocationinfos(name);
+      const locationinfos = (name === '' ? await db.getLocationinfosById(id) : await db.getLocationinfos(name));
       if (locationinfos !== null) {
         response.status(200);
         response.send(locationinfos);
@@ -701,6 +703,7 @@ export class ApiController {
               ', "title": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).title) +
               ', "start_date": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).start_date) +
               ', "end_date": ' + JSON.stringify(JSON.parse(JSON.stringify(event)).end_date) +
+              ', "id": ' + JSON.parse(JSON.stringify(userOrders[i])).id +
               ', "num_adult": ' + JSON.parse(JSON.stringify(userOrders[i])).num_adult +
               ', "num_senior": ' + JSON.parse(JSON.stringify(userOrders[i])).num_senior +
               ', "num_child": ' + JSON.parse(JSON.stringify(userOrders[i])).num_child +
@@ -747,7 +750,7 @@ export class ApiController {
       const event_location_id = request.body.event_location_id;
 
       if (await db.validateSessionID(email, s_id)) {
-        const data_list = (want_comment ? await db.getComments(is_event, event_location_id) : await db.getBewertungen(is_event, event_location_id));
+        const data_list = (want_comment ? await db.getCommentbyId(is_event, event_location_id) : await db.getBewertungen(is_event, event_location_id));
         if (data_list !== null) {
           response.status(200);
           response.send(data_list);

@@ -9,7 +9,7 @@
             <h1> Ticketkauf erfolgreich! </h1>
             <div class="center">
                 <button class="btn" mat-flat-button color="accent" routerLink="/events">Andere Events</button>
-                <button class="btn" mat-flat-button color="primary" routerLink="/tickets">Zum Ticket</button>
+                <button class="btn" mat-flat-button color="primary" (click)="this.goToTicket()">Zum Ticket</button>
             </div>
         </div>
     </div>

@@ -20,6 +20,12 @@
     width: 60%;
 }
 
+h1 {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    font-weight: 900;
+}
+
 img {
     width: 60%;
 }

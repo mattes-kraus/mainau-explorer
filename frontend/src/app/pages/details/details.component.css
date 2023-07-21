@@ -17,10 +17,6 @@ img {
     height: 50%;
 }
 
-.transparency-div:hover {
-    background: rgba(255, 255, 255, 0);
-}
-
 .image-container {
     overflow: hidden;
     position: relative;
@@ -28,18 +24,12 @@ img {
 }
 
 .display-rating-container {
-    display: grid; 
+    display: grid;
     grid-template-columns: 2.5em 1fr 1fr;
 }
 
 img:hover {
     opacity: 1.0;
-}
-
-h1 {
-    margin-bottom: 0;
-    padding-bottom: 0;
-    font-weight: 900;
 }
 
 .anonymCheck {
@@ -56,11 +46,137 @@ h1 {
 }
 
 .comment-box {
-    font-size: x-large; 
+    resize: vertical;
+    font-size: x-large;
     font: message-box;
     display: block;
     margin-left: auto;
     margin-right: auto;
-    background: rgba(247, 236, 213, 0.7);
+    width: 100%;
+    background: var(--mainau-beige-trans);
     color: var(--background);
+}
+
+.comment-container {
+    margin-bottom: 5%;
+    width: 100%;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    border-style: solid;
+    border-radius: 5px;
+    background-color: var(--mainau-beige);
+    padding: 8px;
+}
+
+.comment {
+    line-break: auto;
+    width: 100%;
+    display: block;
+    word-wrap: break-word;
+    margin-top: 5px;
+    color: var(--mainau-green);
+    white-space: pre-line;
+}
+
+.username {
+    font-weight: 600;
+    color: var(--mainau-green);
+}
+
+.date {
+    float: right;
+    color: var(--mainau-green);
+}
+
+.comment-container {
+    margin-bottom: 5%;
+    width: 100%;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    border-style: solid;
+    border-radius: 5px;
+    background-color: var(--mainau-beige);
+    padding: 8px;
+}
+
+.comment-hidden {
+    line-break: auto;
+    width: 100%;
+    display: block;
+    word-wrap: break-word;
+    line-height: 1.4em;
+    max-height: 2.8em;
+    overflow: hidden;
+    margin-top: 5px;
+    color: var(--mainau-green);
+    white-space: pre-line;
+}
+
+.comment-expanded {
+    line-break: auto;
+    width: 100%;
+    display: block;
+    word-wrap: break-word;
+    line-height: 1.4em;
+    margin-top: 5px;
+    color: var(--mainau-green);
+    white-space: pre-line;
+}
+
+.username {
+    font-weight: 600;
+    color: var(--mainau-green);
+}
+
+.date {
+    float: right;
+    color: var(--mainau-green);
+}
+
+.more {
+    color: var(--mainau-gold);
+    text-decoration: underline;
+}
+
+.mat-mdc-slide-toggle {
+    --mdc-switch-selected-focus-state-layer-color: var(--mainau-gold);
+    --mdc-switch-selected-handle-color: var(--mainau-gold);
+    --mdc-switch-selected-hover-state-layer-color: var(--mainau-gold);
+    --mdc-switch-selected-pressed-state-layer-color: var(--mainau-gold);
+    --mdc-switch-selected-focus-handle-color: var(--mainau-gold);
+    --mdc-switch-selected-hover-handle-color: var(--mainau-gold);
+    --mdc-switch-selected-pressed-handle-color: var(--mainau-gold);
+    --mdc-switch-selected-focus-track-color: var(--mainau-gold-trans);
+    --mdc-switch-selected-hover-track-color: var(--mainau-gold-trans);
+    --mdc-switch-selected-pressed-track-color: var(--mainau-gold-trans);
+    --mdc-switch-selected-track-color: var(--mainau-gold-trans);
+    --mdc-switch-unselected-focus-state-layer-color: var(--mainau-beige);
+    --mdc-switch-unselected-pressed-state-layer-color: var(--mainau-beige);
+    --mdc-switch-unselected-hover-state-layer-color: var(--mainau-beige);
+    --mdc-switch-unselected-focus-track-color: var(--mainau-beige-trans);
+    --mdc-switch-unselected-hover-track-color: var(--mainau-beige-trans);
+    --mdc-switch-unselected-pressed-track-color: var(--mainau-beige-trans);
+    --mdc-switch-unselected-track-color: var(--mainau-beige-trans);
+    --mdc-switch-unselected-focus-handle-color: var(--mainau-beige);
+    --mdc-switch-unselected-hover-handle-color: var(--mainau-beige);
+    --mdc-switch-unselected-pressed-handle-color: var(--mainau-beige);
+    --mdc-switch-handle-surface-color: var(--mainau-beige);
+    --mdc-switch-unselected-handle-color: var(--mainau-beige);
+    --mdc-switch-selected-icon-color: white;
+    --mdc-switch-unselected-icon-color: black;
+}
+
+::ng-deep .mat-mdc-slide-toggle .mdc-switch.mdc-switch--unselected:enabled:hover:not(:focus) .mdc-switch__ripple::before,
+::ng-deep .mat-mdc-slide-toggle .mdc-switch.mdc-switch--unselected:enabled:hover:not(:focus) .mdc-switch__ripple::after,
+::ng-deep .mat-mdc-slide-toggle .mdc-switch.mdc-switch--selected:enabled:hover:not(:focus) .mdc-switch__ripple::before,
+::ng-deep .mat-mdc-slide-toggle .mdc-switch.mdc-switch--selected:enabled:hover:not(:focus) .mdc-switch__ripple::after,
+::ng-deep .mat-mdc-slide-toggle .mdc-switch.mdc-switch--unselected:enabled:active .mdc-switch__ripple::before,
+::ng-deep .mat-mdc-slide-toggle .mdc-switch.mdc-switch--unselected:enabled:active .mdc-switch__ripple::after,
+::ng-deep .mat-mdc-slide-toggle .mdc-switch.mdc-switch--selected:enabled:focus .mdc-switch__ripple::before,
+::ng-deep .mat-mdc-slide-toggle .mdc-switch.mdc-switch--selected:enabled:focus .mdc-switch__ripple::after,
+::ng-deep .mat-mdc-slide-toggle .mdc-switch.mdc-switch--unselected:enabled:focus .mdc-switch__ripple::before,
+::ng-deep .mat-mdc-slide-toggle .mdc-switch.mdc-switch--unselected:enabled:focus .mdc-switch__ripple::after {
+    background-color: transparent !important;
 }

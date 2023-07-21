@@ -10,12 +10,14 @@ tr {
     margin-top: 0px;
     margin-left: auto;
     top: 50%;
+    background-color: var(--mainau-beige);
 }
 
 .logout {
     margin-top: 40px;
     height: 70px;
     width: 60%;
+    background-color: var(--mainau-beige);
 }
 
 .btn-layout {
@@ -54,17 +56,13 @@ table {
 }
 
 .bottom-line {
-    border-bottom: 1px solid #ccc;
+    border-bottom: 1px solid var(--mainau-beige);
 }
 
 .border {
-    border: 1px solid #ccc;
+    border: 1px solid var(--mainau-beige);
     border-radius: 5px;
     width: 100%;
     padding-left: 20px;
     padding-right: 20px;
-}
-
-.about {
-    bottom: 62px;
 }

@@ -11,18 +11,17 @@
 
         <div class="event-list" *ngFor="let item of infos">
 
-            <div class="event" (click)="goToDetail(item.event_id)">
-                <img src="/img/events/{{ item['picture'] }}" />
+            <div class="event" (click)="goToTicketDetail(item)">
+                <img id="event-image" src="/img/events/{{ item['picture'] }}" />
 
-                <div class="eventContent">
-                    <span id="title" [innerHTML]="detailsService.filterTitle(item['title'])"></span>
-                    <span id="dates"
-                        [innerHTML]="detailsService.formatDateRange(item['start_date'].toString(), item['end_date'].toString())"></span>
-                    <span *ngIf="item['num_adult']>0" id="dates" [innerHTML]="'Erwachsen: ' + item['num_adult']"></span>
-                    <span *ngIf="item['num_senior']>0" id="dates" [innerHTML]="'Senior: ' + item['num_senior']"></span>
-                    <span *ngIf="item['num_child']>0" id="dates" [innerHTML]="'Kind: ' +  item['num_child']"></span>
-                    <span *ngIf="item['num_infant']>0"id="dates" [innerHTML]="'Kleinkind: ' + item['num_infant']"></span>
-                    <span *ngIf="item['num_reduced']>0" id="dates" [innerHTML]="'Ermäßigt: ' + item['num_reduced']"></span>
+                <div class="flex-container">
+                    <div class="eventContent">
+                        <span id="title" [innerHTML]="detailsService.filterTitle(item['title'])"></span>
+                        <span id="dates"
+                            [innerHTML]="detailsService.formatDateRange(item['start_date'], item['end_date'])"></span>
+                        <span id="dates" [innerHTML]="'Anzahl: ' + calculateAmount(item)"></span>
+                    </div>
+                    <img class="icon" src="/assets/icons/arrow_right.png" />
                 </div>
             </div>
         </div>

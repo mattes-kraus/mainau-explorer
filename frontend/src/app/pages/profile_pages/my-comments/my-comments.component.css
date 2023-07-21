@@ -1,0 +1,9 @@
+.show-more {
+    text-align: right;
+}
+
+.more {
+    display: flex;
+    align-items: center;
+    justify-content: right;
+}
