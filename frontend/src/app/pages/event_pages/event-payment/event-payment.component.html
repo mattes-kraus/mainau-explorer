@@ -5,7 +5,7 @@
     <h1 [innerHTML]="detailsService.filterTitle(this.event.title)"> </h1>
     <div class="scrollable-container">
         <div class="flex-container">
-            <app-date-and-price [event]="event" [ratings]="ratings_info"></app-date-and-price>
+            <app-infos [event]="event" [rating_info]="rating_info" [date]="true"></app-infos>
 
         </div>
         <span class="message" [ngClass]="{'error':message !== 'Bitte wähle mindestens ein Ticket aus.'}"

@@ -27,7 +27,7 @@ export class DetailsComponent implements OnInit {
   public location = LocationError;
   public finished_loading = false;
   public ratings!: RatingModel[];
-  public ratings_info = { total: 0, mean: NaN };
+  public rating_info = { total: 0, mean: NaN };
   public email?: string;
   public myRating!: number;
   public comment = '';
@@ -70,7 +70,7 @@ export class DetailsComponent implements OnInit {
     this.detailsService.getRating(this.is_event, (this.is_event ? this.event.id : this.location.id), false).subscribe((serverRatingList) => {
       // initialize rating list containing all ratings
       this.ratings = serverRatingList;
-      this.ratings_info = this.detailsService.calcRatingsInfo(this.ratings);
+      this.rating_info = this.detailsService.calcRatingsInfo(this.ratings);
       // initialize given rating of current email address
       this.profileService.getProfileInfo().subscribe((profile: UserModel) => {
         this.email = profile.email;
@@ -124,7 +124,7 @@ export class DetailsComponent implements OnInit {
                 this.detailsService.calcRatingsInfo(this.ratings);
                 this.myRating = givenRating['stars'];
                 this.snackBar.open('Deine Bewertung von ' + this.myRating + ' Sternen wurde eingereicht!', undefined, { verticalPosition: 'top', duration: 3000 });
-                this.ratings_info = this.detailsService.calcRatingsInfo(this.ratings);
+                this.rating_info = this.detailsService.calcRatingsInfo(this.ratings);
               });
             }
           });

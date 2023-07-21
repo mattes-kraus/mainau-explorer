@@ -13,7 +13,7 @@ export class EventPaymentComponent implements OnInit {
   public amount = [0, 0, 0, 0, 0];
   public message = '&nbsp';
   public tt_message = '';
-  public ratings_info = { total: 0, mean: NaN };
+  public rating_info = { total: 0, mean: NaN };
 
   constructor(private payment: PaymentService, private route: ActivatedRoute, public detailsService: DetailsService, private router: Router) { }
 
@@ -21,18 +21,7 @@ export class EventPaymentComponent implements OnInit {
     this.route.params.subscribe(params => {
       this.event = JSON.parse(JSON.stringify(params));
     });
-    /*Theoretisch für amountzunahme
-    this.route.queryParamMap.subscribe(params => {
-      const amountString = params.get('amount');
-      console.log(amountString);
-      // this.amount = JSON.parse(amountString) as number[];
-      if (amountString) {
-        this.amount = amountString.slice(1, -1).split(',').map((value) => parseInt(value.trim(), 10));
-      }
-      console.log(this.amount);
-    });*/
-
-    this.detailsService.getRating(true, this.event.id, false).subscribe((serverRatingList) => this.ratings_info = this.detailsService.calcRatingsInfo(serverRatingList));
+    this.detailsService.getRating(true, this.event.id, false).subscribe((serverRatingList) => this.rating_info = this.detailsService.calcRatingsInfo(serverRatingList));
 
     this.detailsService.getEventInfo(this.event.id).subscribe({
       next: (serverInfo) => {
@@ -128,7 +117,6 @@ export class EventPaymentComponent implements OnInit {
 
   public goToBachelor(event: EventModel): void {
     if (this.ticketAmount()) {
-      console.log(this.amount);
       const amountString = JSON.stringify(this.amount);
       this.router.navigate(['events', event.id, 'payment', 'bachelorcard'], {
         queryParams: { amount: amountString }

@@ -1,0 +1,27 @@
+<div class="infos">
+
+    <ng-container *ngIf="displayRating() && rating">
+        <fa-icon [icon]="star"></fa-icon>
+        <span>{{rating_info.mean.toFixed(1)}}
+            <ngx-stars [size]="1" [readonly]="true" [color]="'var(--mainau-beige)'" class="stars"
+                #smallStars></ngx-stars>
+            ({{rating_info.total}})</span>
+    </ng-container>
+
+    <ng-container *ngIf="date">
+        <mat-icon>{{(this.event.start_date.getTime() === this.event.end_date.getTime()) ? 'event' :
+            'date_range'}}</mat-icon>
+        <span *ngIf="event">{{ detailsService.formatDateRange(this.event.start_date, this.event.end_date) }}</span>
+    </ng-container>
+
+    <ng-container *ngIf="price">
+        <mat-icon>sell</mat-icon>
+        <span *ngIf="event">{{ this.event.price + '€'}}<mat-icon id="info" (click)="tooltip()">info</mat-icon> </span>
+        <span class="tooltip" *ngIf="this.tt_message"> &nbsp;Der genannte Preis bezieht sich nur auf
+            <br>&nbsp;Erwachsene.
+            Senioren erhalten beim <br>&nbsp;Preis eine Reduzierung von etwa 10%. <br>&nbsp;Kinder erhalten beim Preis
+            eine
+            <br>&nbsp;Reduzierung von etwa 20%. Kleinkinder <br>&nbsp;erhalten eine Reduzierung von etwa 30%.
+            <br>&nbsp;Ermäßigte Personen erhalten eine <br>&nbsp;Reduzierung von etwa 15%.</span>
+    </ng-container>
+</div>

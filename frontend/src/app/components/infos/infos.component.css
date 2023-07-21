@@ -1,25 +1,23 @@
-.date-and-price {
+.infos {
     display: grid;
     grid-template-columns: 3em 1fr;
     justify-content: center;
     align-items: center;
 }
 
-.date-and-price>mat-icon {
-    /* margin-right: 10px; */
+.infos>mat-icon,
+.infos>fa-icon {
     margin-left: 20px;
+}
+
+.infos>span {
+    display: flex;
+    flex-direction: row;
 }
 
 .stars {
     margin-right: 0.25em;
-}
-
-.icon-pos {
-    margin-left: 20px;
-}
-
-#smallStars {
-    margin-right: 0.25em;
+    margin-left: 0.25em;
 }
 
 ::ng-deep .fa-star {
