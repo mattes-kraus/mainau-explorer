@@ -1,6 +1,9 @@
 
 import { v4 as uuidv4 } from 'uuid';
 
+/**
+ * @deprecated The class should not be used anymore
+ */
 export class SessionToken {
     private session_id: string;
     private email: string;
