@@ -109,6 +109,11 @@ export class DetailsComponent implements OnInit {
    * Hier wird der selber-rezensieren Part abgehandelt
    */
   public openDialog(init_rating: number): void {
+    if(init_rating < 1) {
+      init_rating = 1;
+      this.starsInputComponent.setRating(1);
+    }
+
     const dialogRef = this.dialog.open(RatingDialogComponent, {
       autoFocus: false,
       height: '320px',

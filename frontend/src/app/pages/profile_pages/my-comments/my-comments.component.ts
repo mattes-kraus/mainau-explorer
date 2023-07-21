@@ -25,7 +25,6 @@ export class MyCommentsComponent implements OnInit, OnChanges {
    * @param changes 
    */
   ngOnChanges(changes: SimpleChanges) : void{
-    console.log('yeah');
     if (changes['comments'] && changes['comments'].currentValue !== undefined) {
       this.firstTwoComments  = this.comments.reverse().slice(0,2);
       // sort((a,b) => {return a.date.toISOString().localeCompare(b.date.toISOString());})

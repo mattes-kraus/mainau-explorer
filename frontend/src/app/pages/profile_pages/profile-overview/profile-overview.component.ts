@@ -29,7 +29,6 @@ export class ProfileOverviewComponent implements OnInit {
     this.commentService.retrieveComments().subscribe(
       (serverInfo) => {
         this.comments = serverInfo;
-        console.log(this.comments);
     });    
   }
 }
