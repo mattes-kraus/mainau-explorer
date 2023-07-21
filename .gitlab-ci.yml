@@ -9,6 +9,10 @@ stages:
 npm:
   stage: npm
   script:
+    - apt-get update -qy
+    - apt-get install --no-install-recommends -y npm
+    - npm --version
+    - npx --version
     - npm config set registry ${CI_NPM_REGISTRY}
     - npm install
   cache:
