@@ -104,7 +104,7 @@ export class ForumController {
             const email = request.cookies.email;
 
             if (await s.validateSessionID(email, s_id)) {
-                const comment_list = c.getcommentsByEmail(email);
+                const comment_list = await c.getcommentsByEmail(email);
                 if (comment_list !== null) {
                     response.status(200).send(comment_list);
                     return;
