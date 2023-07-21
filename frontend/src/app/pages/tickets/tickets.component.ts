@@ -101,3 +101,4 @@ export class TicketComponent implements OnInit {
         localStorage.setItem('ticket', ticketString);
         this.router.navigate(['tickets', ticket.event_id]);
     }
+}
