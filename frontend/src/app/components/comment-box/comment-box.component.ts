@@ -47,5 +47,13 @@ export class CommentBoxComponent implements OnInit {
     
     return new Date(date).toLocaleString('de-DE', options);
   }
+
+  getName():string {
+    if(this.comment.anonym) {
+      return 'Anonym';
+    } else {
+      return this.userInfos.first_name + ' ' + this.userInfos.last_name;
+    }
+  }
 }
 

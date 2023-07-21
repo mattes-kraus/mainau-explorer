@@ -1,6 +1,6 @@
 import { Sequelize } from 'sequelize';
 
-export const sequelize = new Sequelize('postgres://admin:Gruppe-08@localhost:5432/postgres');
+export const sequelize = new Sequelize('postgres://admin:Gruppe-08@localhost:5432/postgres', {timezone: 'Europe/Berlin'});
 
 
 // test the database connection

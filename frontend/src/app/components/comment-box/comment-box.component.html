@@ -5,6 +5,7 @@
         <img src="/img/locations/{{ this.locationInfos.picture }}" *ngIf="!this.comment.is_event"/>
         <div class="comment-infos">
             <span class="title" [innerHTML]="(this.comment.is_event? detailService.filterTitle(this.eventInfos.title) : this.locationInfos.name)"></span>
+            <span class="text" [innerHTML]="'~' + this.getName()"></span>
             <span class="text" *ngIf="this.comment.date" [innerHTML]="'<i>' + this.formatDate(this.comment.date.toString()) + '</i>'"></span>
         </div>
     </div>
