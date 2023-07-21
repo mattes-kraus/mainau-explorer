@@ -1,5 +1,11 @@
 # .gitlab-ci.yml
 
+image: node:latest
+
+stages:
+  - npm
+  - test
+
 npm:
   stage: npm
   script:
