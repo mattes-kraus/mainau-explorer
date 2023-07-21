@@ -50,8 +50,7 @@ const oc = new OrderController();
 const pc = new PaymentController();
 const sc = new SessionController();
 const uc = new UserController();
-//const api = new ApiController();
-//const db = new MyDatabase();
+
 
 /**
  *  API Routen festlegen
@@ -111,7 +110,6 @@ app.post('/api/pay/verify-country/bachelorcard', pc.postVerifyBachelorcard);
 app.post('/api/pay/hcipal', pc.postHcipal); // accountName, accountPassword, eventID, discount_code, ticketTypes
 app.post('/api/pay/swpsafe', pc.postSwpsafe); // cardCode, eventID, discount_code, ticketTypes
 app.post('/api/pay/bachelorcard', pc.postBachelorcard); // cardNumber, FullName, ecurityCode, expDate, eventID, discount_code, ticketTypes
-//app.post('/api/test', api.test);
 
 /* vouchers */
 app.post('/api/verifyVoucher', pc.postVerifyVoucher); // discount_code, eventID, ticketTypes
