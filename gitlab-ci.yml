@@ -1,15 +1,30 @@
 # .gitlab-ci.yml
 
+image: node:latest
+
 stages:
+  - npm
   - test
-  # build, deploy, ...
+
+npm:
+  stage: npm
+  script:
+    - npm config set registry ${CI_NPM_REGISTRY}
+    - npm install
+  cache:
+    paths:
+      - backend/node_modules/
+  artifacts:
+    expire_in: 1 days
+    when: on_success
+    paths:
+      - backend/node_modules/
 
 test_backend:
   stage: test
-  image: node:latest
+  dependencies:
+    - npm
   before_script:
     - cd backend # backend source folder
-    - npm install # backend project dependencies
-    - cd backend/src
   script:
-    - npm test # Run Jasmine tests
+    - npm test
