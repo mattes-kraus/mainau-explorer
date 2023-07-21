@@ -1,11 +1,5 @@
 # .gitlab-ci.yml
 
-image: node:latest
-
-stages:
-  - npm
-  - test
-
 npm:
   stage: npm
   script:
@@ -13,6 +7,8 @@ npm:
     - npx --version
     - npm config set registry ${CI_NPM_REGISTRY}
     - npm install
+  tags:
+    - swp
   cache:
     paths:
       - backend/node_modules/
@@ -24,6 +20,8 @@ npm:
 
 test_backend:
   stage: test
+  tags:
+    - swp
   dependencies:
     - npm
   before_script:
