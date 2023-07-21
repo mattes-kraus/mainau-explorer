@@ -3,15 +3,16 @@
 image: node:latest
 
 stages:
-  - npm
+  - npm-backend
   - test
 
 npm:
-  stage: npm
+  stage: npm-backend
   script:
     - npm --version
     - npx --version
     - npm config set registry ${CI_NPM_REGISTRY}
+    - cd backend
     - npm install
   tags:
     - swp
