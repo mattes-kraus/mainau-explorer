@@ -82,10 +82,9 @@ export class Session extends Model {
 
     /** check if a valid session exists to that user
      *  
-     * 
      * @param email 
      * @param session_id 
-     * @returns 
+     * @returns true, if valid session exists
      */
     public async validateSessionID(email: string, session_id: string) {
         if (!email) {

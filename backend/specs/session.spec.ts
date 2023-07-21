@@ -1,5 +1,7 @@
 import { Session, SessionAttributes } from '../src/models/session';
 import { v4 as uuidv4 } from 'uuid';
+import { Op } from 'sequelize';
+
 
 
 describe('Session Authentification', () => {
@@ -116,6 +118,70 @@ describe('deleteSessionID', () => {
         const session = new Session();
         const result = await session.deleteSessionID('test@example.com');
         expect(result).toBe(true);
+    });
+
+    describe('validateSessionID', () => {
+        afterEach(() => {
+        });
+
+        it('should return false for invalid email', async () => {
+            const email = '';
+            const session_id = 'valid_session_id';
+            const s = new Session();
+            const result = await s.validateSessionID(email, session_id);
+
+            expect(result).toBe(false);
+        });
+
+        it('should return false when no session exists for the user', async () => {
+            const email = 'test@example.com';
+            const session_id = 'valid_session_id';
+
+            spyOn(Session, 'count').and.returnValue(Promise.resolve(0));
+            const s = new Session();
+            const result = await s.validateSessionID(email, session_id);
+
+            expect(Session.count).toHaveBeenCalledWith({
+                where: {
+                    [Op.and]: [{ email: email.toLowerCase() }, { session_id: session_id }],
+                },
+            });
+            expect(result).toBe(false);
+        });
+
+        it('should return true when a valid session exists for the user', async () => {
+            const email = 'test@example.com';
+            const session_id = 'valid_session_id';
+
+            // Mock the count method to return 1
+            spyOn(Session, 'count').and.returnValue(Promise.resolve(1));
+            const s = new Session();
+            const result = await s.validateSessionID(email, session_id);
+
+            expect(Session.count).toHaveBeenCalledWith({
+                where: {
+                    [Op.and]: [{ email: email.toLowerCase() }, { session_id: session_id }],
+                },
+            });
+            expect(result).toBe(true);
+        });
+
+        // it('should handle errors and return false', async () => {
+        //     const email = 'test@example.com';
+        //     const session_id = 'valid_session_id';
+            
+        //     // throw error
+        //     spyOn(Session, 'count').and.throwError('Database error');
+        //     const s = new Session();
+        //     const result = await s.validateSessionID(email, session_id);
+
+        //     expect(Session.count).toHaveBeenCalledWith({
+        //         where: {
+        //             [Op.and]: [{ email: email.toLowerCase() }, { session_id: session_id }],
+        //         },
+        //     });
+        //     expect(result).toBe(false);
+        // });
     });
 
 });
