@@ -48,7 +48,7 @@ import { AddressInputComponent } from './components/input_components/address-inp
 import { LoginInputComponent } from './components/input_components/login-input/login-input.component';
 import { BackButtonComponent } from './components/back-button/back-button.component';
 import { AboutUsComponent } from './components/about-us/about-us.component';
-import { DateAndPriceComponent } from './components/date-and-price/date-and-price.component';
+import { InfosComponent } from './components/infos/infos.component';
 import { LocationMapComponent } from './components/location-map/location-map.component';
 import { LoadingWheelComponent } from './components/loading-wheel/loading-wheel.component';
 import { CheckboxInputComponent } from './components/input_components/checkbox-input/checkbox-input.component';
@@ -157,7 +157,7 @@ const routes: Routes = [
         LoginInputComponent,
         BackButtonComponent,
         AboutUsComponent,
-        DateAndPriceComponent,
+        InfosComponent,
         LocationMapComponent,
         LoadingWheelComponent,
         NameInputComponent,

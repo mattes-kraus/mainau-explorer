@@ -37,7 +37,7 @@ export class EventSystemsComponent implements OnInit {
   public code = '';
   public swp_error = false;
   public finished_loading = false;
-  public ratings_info = { total: 0, mean: NaN };
+  public rating_info = { total: 0, mean: NaN };
 
   constructor(private route: ActivatedRoute, public detailsService: DetailsService, private paymentService: PaymentService, private router: Router) { }
 
@@ -48,12 +48,9 @@ export class EventSystemsComponent implements OnInit {
     });
     this.route.queryParamMap.subscribe(params => {
       const amountString = params.get('amount');
-      console.log(amountString);
-      // this.amount = JSON.parse(amountString) as number[];
       if (amountString) {
         this.amount = amountString.slice(1, -1).split(',').map((value) => parseInt(value.trim(), 10));
       }
-      console.log(this.amount);
     });
     this.detailsService.getEventInfo(this.event.id).subscribe({
       next: (serverInfo) => {
@@ -63,7 +60,7 @@ export class EventSystemsComponent implements OnInit {
         this.finished_loading = true;
         this.cost = String(this.calculate(this.event));
 
-        this.detailsService.getRating(true, this.event.id, false).subscribe((serverRatingList) => this.ratings_info = this.detailsService.calcRatingsInfo(serverRatingList));
+        this.detailsService.getRating(true, this.event.id, false).subscribe((serverRatingList) => this.rating_info = this.detailsService.calcRatingsInfo(serverRatingList));
       },
       error: (err) => {
         console.error(err);

@@ -14,21 +14,12 @@
 
         <!-- Overview -->
         <hr *ngIf="is_event">
-        <app-date-and-price [event]="this.event" [ratings]="ratings_info" *ngIf="is_event"></app-date-and-price>
+        <app-infos [event]="this.event" [rating_info]="rating_info" [rating]="true" [date]="is_event"
+            [price]="is_event"></app-infos>
         <div class="center" *ngIf="is_event">
             <button class="btn" mat-flat-button color="accent" routerLink="payment">Ticket
                 buchen</button>
         </div>
-
-        <!-- Display Current Rating
-                <hr *ngIf="this.n_ratings > 0">
-                <div class="display-rating-container" *ngIf="this.n_ratings > 0"
-                        (click)="this.openDialog(this.myRating)">
-                        <span style="margin-left: 10px;">{{ this.ratingMean.toFixed(1) }}</span>
-                        <ngx-stars [readonly]="true" [color]="'#F7ECD5'" [initialStars]="this.ratingMean" [size]="3"
-                                #ratingOutput></ngx-stars>
-                        ({{ this.n_ratings }})
-                </div> -->
         <hr>
 
         <!-- Description  -->
