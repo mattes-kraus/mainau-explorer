@@ -15,11 +15,12 @@
     border-radius: 50%;
     height: 36px;
     width: 36px;
+    padding: 0%;
     background-color: var(--mainau-beige);
 }
 
 .filter-icon {
-    transform: translate(-10%, 5%);
+    transform: translate(0%, 4%);
     margin: 0; 
     padding: 0;
     display: inline-block; 
