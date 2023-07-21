@@ -14,7 +14,7 @@ export class TicketsDetailsComponent implements OnInit {
   public tt_message = '';
   public ticketcode = '';
   public showQr = false;
-  public ratings_info = { total: 0, mean: NaN };
+  public rating_info = { total: 0, mean: NaN };
 
   constructor(private router: Router, public detailsService: DetailsService) { }
 
@@ -26,7 +26,7 @@ export class TicketsDetailsComponent implements OnInit {
         this.event.start_date = this.formatDate(new Date(this.event.start_date));
         this.event.end_date = this.formatDate(new Date(this.event.end_date));
         this.ticketcode = this.generateTicketcode();
-        this.detailsService.getRating(true, this.event.id, false).subscribe((serverRatingList) => this.ratings_info = this.detailsService.calcRatingsInfo(serverRatingList));
+        this.detailsService.getRating(true, this.event.id, false).subscribe((serverRatingList) => this.rating_info = this.detailsService.calcRatingsInfo(serverRatingList));
         this.finished_loading = true;
       },
       error: (err) => {
