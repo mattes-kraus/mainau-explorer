@@ -8,15 +8,21 @@
 }
 
 .filter-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     margin-right: 6%;
     border-radius: 50%;
-    /* height: 36px;
+    height: 36px;
     width: 36px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-content: center; */
     background-color: var(--mainau-beige);
+}
+
+.filter-icon {
+    transform: translate(-10%, 5%);
+    margin: 0; 
+    padding: 0;
+    display: inline-block; 
 }
 
 ::ng-deep .mdc-text-field {
