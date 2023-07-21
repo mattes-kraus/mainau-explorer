@@ -2,6 +2,8 @@ import { Request, Response } from 'express';
 
 export class NameController {
 
+  // getters for satic information like names
+
   public getInfo(request: Request, response: Response): void {
     response.status(200);
     response.send('ok');

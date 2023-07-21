@@ -4,7 +4,7 @@ import { User } from '../models/user';
 
 export class UserController {
 
-    /**
+  /**
    * Man holt sich alle daten mit getUserInfo
    * dann updated man den datensatz mit der gegebenen email adresse
    * alle alten werte === null bleiben gleich, die anderen werden überschrieben
@@ -35,8 +35,11 @@ export class UserController {
         }
     }
 
-    /*
-     * gibt einfach json aus der db zurück
+    /**
+     * returns a JSON from the User model
+     * @param request 
+     * @param response 
+     * @returns 
      */
     public async getUserInfo(request: Request, response: Response): Promise<void> {
         try {
@@ -67,6 +70,12 @@ export class UserController {
         }
     }
 
+    /**
+     * handles the user registration
+     * @param request 
+     * @param response 
+     * @returns 
+     */
     public async postRegisterUser(request: Request, response: Response): Promise<void> {
         const email = request.body.email;
         const password = request.body.password;
@@ -96,6 +105,12 @@ export class UserController {
         }
     }
 
+    /**
+     * handles password correctness checking
+     * @param request 
+     * @param response 
+     * @returns 
+     */
     public async postVerifyPassword(request: Request, response: Response): Promise<boolean> {
         try {
             const u = new User();

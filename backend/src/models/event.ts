@@ -15,7 +15,7 @@ export interface EventAttributes {
     description_html: string;
 }
 
-export class Event extends Model { 
+export class Event extends Model {
     // functions
 
     /**
@@ -153,7 +153,7 @@ Event.init({
         allowNull: false,
     },
     price: {
-        type: DataTypes.DECIMAL(10, 2),
+        type: DataTypes.DECIMAL(10, 2), // or DataTypes.MONEY if supported by the database dialect
         allowNull: false,
     },
     description: {

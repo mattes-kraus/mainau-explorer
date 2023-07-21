@@ -8,6 +8,12 @@ import { Order } from '../models/order';
 
 export class PaymentController {
 
+    /**
+     * handles the payment with HciPal
+     * @param request 
+     * @param response 
+     * @returns 
+     */
     public async postHcipal(request: Request, response: Response): Promise<void> {
         try {
             const s = new Session();
@@ -89,7 +95,12 @@ export class PaymentController {
         }
     }
 
-
+    /**
+     * handles the payment with SWPsafe
+     * @param request 
+     * @param response 
+     * @returns 
+     */
     public async postSwpsafe(request: Request, response: Response): Promise<void> {
         try {
             const s = new Session();
@@ -171,6 +182,12 @@ export class PaymentController {
         }
     }
 
+    /**
+     * handles the payment with BachelorCard
+     * @param request 
+     * @param response 
+     * @returns 
+     */
     public async postBachelorcard(request: Request, response: Response): Promise<void> {
         try {
             const s = new Session();
@@ -255,6 +272,12 @@ export class PaymentController {
         }
     }
 
+    /**
+     * verifies the country with HciPal
+     * @param request 
+     * @param response 
+     * @returns 
+     */
     public async postVerifyHcipal(request: Request, response: Response): Promise<void> {
         try {
             const s = new Session();
@@ -289,6 +312,12 @@ export class PaymentController {
         }
     }
 
+    /**
+     * verifies the country with SWPsafe
+     * @param request 
+     * @param response 
+     * @returns 
+     */
     public async postVerifySwpsafe(request: Request, response: Response): Promise<void> {
         try {
             const s = new Session();
@@ -322,6 +351,12 @@ export class PaymentController {
         }
     }
 
+    /**
+     * verifies the country with BachelorCard
+     * @param request 
+     * @param response 
+     * @returns 
+     */
     public async postVerifyBachelorcard(request: Request, response: Response): Promise<void> {
         try {
             const s = new Session();
@@ -355,6 +390,12 @@ export class PaymentController {
         }
     }
 
+    /**
+     * check if a voucher exists and how much it subracts from price
+     * @param request 
+     * @param response 
+     * @returns 
+     */
     public async postVerifyVoucher(request: Request, response: Response): Promise<void> {
         try {
             const s = new Session();

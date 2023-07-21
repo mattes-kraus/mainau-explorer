@@ -23,7 +23,7 @@ export class Session extends Model {
             return null;
         }
         const email_cf = email.toLowerCase();
-        let  ret = null;
+        let ret = null;
         try {
             // create session if valid session with that email doesnt already exist
             const count_of_tokens = await Session.count({
@@ -114,6 +114,9 @@ Session.init({
     session_id: {
         type: DataTypes.UUIDV4,
         allowNull: false,
+        // validate: {
+        //     isUUID: 4
+        // }
     },
     email: {
         type: DataTypes.STRING,

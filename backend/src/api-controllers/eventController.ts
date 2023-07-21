@@ -6,8 +6,11 @@ import { Session } from '../models/session';
 
 export class EventController {
 
-    /*
-     * gibt einfach json aus der db zurück
+    /**
+     * returns location info as JSON from the Location Model
+     * @param request 
+     * @param response 
+     * @returns 
      */
     public async getLocationInfo(request: Request, response: Response): Promise<void> {
         try {
@@ -30,8 +33,11 @@ export class EventController {
         }
     }
 
-    /*
-     * gibt einfach json aus der db zurück
+    /**
+     * returns event info as JSON from the Event Model
+     * @param request 
+     * @param response 
+     * @returns 
      */
     public async getEventInfo(request: Request, response: Response): Promise<void> {
         try {
@@ -72,6 +78,12 @@ export class EventController {
         }
     }
 
+    /**
+     * retieves list of events and their average ration from db and returns a JSON[]
+     * @param request 
+     * @param response 
+     * @returns 
+     */
     public async postGetEventsAndAvgStars(request: Request, response: Response) {
         try {
             const e = new Event();

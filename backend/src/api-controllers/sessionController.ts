@@ -5,6 +5,12 @@ import { User } from '../models/user';
 
 export class SessionController {
 
+    /**
+     * handle the deletion of the sessionID for logout
+     * @param request 
+     * @param response 
+     * @returns 
+     */
     public async postLogout(request: Request, response: Response): Promise<void> {
         try {
             const s = new Session();
@@ -34,8 +40,11 @@ export class SessionController {
     }
 
     /**
- * versucht sich einzuloggen und gibt bei erfolg einen session token zurück
- */
+     * checks the login info and returns a Session token as a cookie
+     * @param request 
+     * @param response 
+     * @returns 
+     */
     public async postLoginInfo(request: Request, response: Response): Promise<void> {
         try {
             const s = new Session();
@@ -71,6 +80,12 @@ export class SessionController {
         }
     }
 
+    /**
+     * verifies that a session is valid
+     * @param request 
+     * @param response 
+     * @returns 
+     */
     public async getVerifySession(request: Request, response: Response): Promise<void> {
         try {
             const s = new Session();

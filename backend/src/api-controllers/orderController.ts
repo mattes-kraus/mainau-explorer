@@ -5,8 +5,13 @@ import { Order } from '../models/order';
 
 export class OrderController {
 
-    // Returns a list of orders the user made in the form of tickets; 
-    // Multiple orders of the same event are separate
+    /**
+     * Returns a list of orders the user made in the form of tickets; 
+     * Multiple orders of the same event are separate
+     * @param request 
+     * @param response 
+     * @returns 
+     */
     public async getUserTickets(request: Request, response: Response): Promise<void> {
         try {
             const s = new Session();
