@@ -34,10 +34,11 @@ describe('Session Authentification', () => {
 
     it('should delete the old session and generate a new session ID if a valid session already exists', async () => {
         // Arrange
+        const s = new Session();
         const email = 'test@example.com';
         spyOn(Session, 'count').and.returnValue(Promise.resolve(1)); // Mock the count method to return 1
         // Setup: Mock the deleteSessionID method to return a resolved Promise
-        const deleteSpy = spyOn<typeof Session, any>(Session, 'deleteSessionID').and.callFake(async (email: string) => {
+        const deleteSpy = spyOn<Session, any>(s, 'deleteSessionID').and.callFake(async (email: string) => {
             // Provide a custom implementation to simulate successful deletion
             return Promise.resolve(true);
         });
@@ -53,13 +54,12 @@ describe('Session Authentification', () => {
         });
 
         // Act
-        const s = new Session();
         const result = await s.generateNewSessionID(email);
 
         // Assert
         expect(result).toBeTruthy(); // Ensure a valid result is returned
-        expect(Session.count).toHaveBeenCalledWith({ where: { email: email.toLowerCase() } }); // Ensure the count method is called with the correct parameters
-        expect(s.deleteSessionID).toHaveBeenCalledWith(email.toLowerCase()); // Ensure the deleteSessionID method is called with the correct email
+        expect(Session.count).toHaveBeenCalledWith({ where: { email: email.toLowerCase() } }); 
+        expect(s.deleteSessionID).toHaveBeenCalledWith(email.toLowerCase()); 
         expect(createSpy).toHaveBeenCalled(); // Ensure the create method is called
         expect(deleteSpy).toHaveBeenCalled();
     });
