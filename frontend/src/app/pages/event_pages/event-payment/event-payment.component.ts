@@ -11,7 +11,7 @@ export class EventPaymentComponent implements OnInit {
   public event = EventError;
   public finished_loading = false;
   public amount = [0, 0, 0, 0, 0];
-  public message = '&nbsp';
+  public message = 'Bitte wähle mindestens ein Ticket aus.';
   public tt_message = '';
   public rating_info = { total: 0, mean: NaN };
 

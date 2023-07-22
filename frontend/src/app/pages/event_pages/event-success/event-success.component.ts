@@ -42,6 +42,9 @@ export class EventSuccessComponent implements OnInit {
         let child_count = parsed_tickets[0].num_child;
         let infant_count = parsed_tickets[0].num_infant;
         let reduced_count = parsed_tickets[0].num_reduced;
+        if(parsed_tickets.length===1){
+          this.ticket=parsed_tickets[0];
+        }
         for (let i = 1; i < parsed_tickets.length; i++) {
           if (parsed_tickets[i].event_id !== prev_id && prev_id === this.event.id) {
             this.ticket = {
@@ -57,7 +60,6 @@ export class EventSuccessComponent implements OnInit {
               num_infant: infant_count,
               num_reduced: reduced_count
             };
-            console.log('HERE' + this.ticket.id);
             break;
           }
           else if (parsed_tickets[i].event_id === prev_id && prev_id === this.event.id && i < parsed_tickets.length - 1) {
@@ -89,12 +91,10 @@ export class EventSuccessComponent implements OnInit {
               num_infant: infant_count + parsed_tickets[i].num_infant,
               num_reduced: reduced_count + parsed_tickets[i].num_reduced
             };
-            console.log('HERE' + this.ticket.id);
             break;
           }
           else if (i === parsed_tickets.length - 1 && parsed_tickets[i].event_id === this.event.id) {
             this.ticket = parsed_tickets[i];
-            console.log('HERE' + this.ticket.id);
             break;
           }
         }

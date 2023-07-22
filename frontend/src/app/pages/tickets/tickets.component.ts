@@ -34,7 +34,6 @@ export class TicketComponent implements OnInit {
         this.infos = Array(0);
         parsed_tickets = parsed_tickets.sort((a, b) => a.event_id - b.event_id);
         let prev_id = parsed_tickets[0].event_id;
-        let t_id = parsed_tickets[0].id;
         let adult_count = parsed_tickets[0].num_adult;
         let senior_count = parsed_tickets[0].num_senior;
         let child_count = parsed_tickets[0].num_child;
@@ -48,14 +47,13 @@ export class TicketComponent implements OnInit {
                     title: parsed_tickets[i - 1].title,
                     start_date: parsed_tickets[i - 1].start_date,
                     end_date: parsed_tickets[i - 1].end_date,
-                    id: t_id,
+                    id: parsed_tickets[i - 1].id,
                     num_adult: adult_count,
                     num_senior: senior_count,
                     num_child: child_count,
                     num_infant: infant_count,
                     num_reduced: reduced_count
                 });
-                t_id = parsed_tickets[i].id;
                 prev_id = parsed_tickets[i].event_id;
                 adult_count = 0;
                 senior_count = 0;
@@ -75,7 +73,7 @@ export class TicketComponent implements OnInit {
             title: parsed_tickets[parsed_tickets.length - 1].title,
             start_date: parsed_tickets[parsed_tickets.length - 1].start_date,
             end_date: parsed_tickets[parsed_tickets.length - 1].end_date,
-            id: t_id,
+            id: parsed_tickets[parsed_tickets.length - 1].id,
             num_adult: adult_count,
             num_senior: senior_count,
             num_child: child_count,
