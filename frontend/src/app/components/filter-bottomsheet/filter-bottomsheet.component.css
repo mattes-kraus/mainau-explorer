@@ -1,5 +1,5 @@
 ::ng-deep .mat-bottom-sheet-container {
-    padding: 5% 0% 62px 0%;
+    padding: 5% 0% calc(5% + 62px) 0%;
     background-color: var(--mainau-green);
 }
 
