@@ -14,3 +14,7 @@
     background-color: var(--mainau-beige) !important;
     color: var(--mainau-green) !important;
 }
+
+.mdc-dialog__title {
+    display: flex;
+}
