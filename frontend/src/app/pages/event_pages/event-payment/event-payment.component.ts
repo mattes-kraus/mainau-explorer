@@ -11,7 +11,7 @@ export class EventPaymentComponent implements OnInit {
   public event = EventError;
   public finished_loading = false;
   public amount = [0, 0, 0, 0, 0];
-  public message = 'Bitte wähle mindestens ein Ticket aus.';
+  public message = '';
   public tt_message = '';
   public rating_info = { total: 0, mean: NaN };
 
@@ -36,10 +36,16 @@ export class EventPaymentComponent implements OnInit {
       }
     });
 
-    if (this.payment.amount !== this.amount) {
+    if (this.payment.amount !== this.amount)
       this.amount = this.payment.amount;
-    }
 
+    let selection = false;
+    for (const i of this.amount) {
+      if (Number(i) > 0)
+        selection = true;
+    }
+    selection ? this.message = '&nbsp' :
+      this.message = 'Bitte wähle mindestens ein Ticket aus.';
   }
 
   public formatDate(date: Date): Date {
