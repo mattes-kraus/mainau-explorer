@@ -8,7 +8,7 @@
 .eventContent {
     display: flex;
     flex-direction: column;
-
+    width:100%;
 }
 
 .flex-container {
@@ -22,12 +22,19 @@
 
 #event-image {
     align-self: center;
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-style: solid;
+    border-radius: 10px;
+    margin: 0% 20px 4px 0%;
 }
 
 .icon {
-    margin: 0% 0% 1% 50%;
+
+    margin: 0% 0% 0% 0%;
     object-fit: cover;
-    border-style: none !important;
+    border-style: none;
     align-self: center;
 }
 
@@ -58,13 +65,4 @@
     display: flex;
     flex-direction: column;
     width: 100%;
-}
-
-.event img {
-    width: 80px;
-    height: 80px;
-    object-fit: cover;
-    border-style: solid;
-    border-radius: 10px;
-    margin: 0% 20px 4px 0%;
 }

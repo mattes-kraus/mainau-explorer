@@ -7,7 +7,7 @@
     <app-comment-box [comment]="comment" [userInfos]="this.profile_info" (click)="this.goToComments(comment)"></app-comment-box>
 </div>
 
-<div  class="center"><i [hidden]="firstTwoComments">
+<div  class="center"><i [hidden]="firstTwoComments.length>0">
     Hier werden deine Kommentare stehen!
 </i></div>
 

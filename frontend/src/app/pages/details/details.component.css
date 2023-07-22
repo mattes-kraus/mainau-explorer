@@ -47,7 +47,7 @@ img:hover {
 
 .comment-box {
     resize: vertical;
-    font-size: x-large;
+    font-size: 13pt !important;
     font: message-box;
     display: block;
     margin-left: auto;

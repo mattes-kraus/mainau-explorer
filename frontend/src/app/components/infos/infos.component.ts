@@ -3,32 +3,35 @@ import { DetailsService, EventModel } from 'src/app/services/details.service';
 import { faStar } from '@fortawesome/free-regular-svg-icons';
 import { NgxStarsComponent } from 'ngx-stars';
 @Component({
-  selector: 'app-date-and-price',
-  templateUrl: './date-and-price.component.html',
-  styleUrls: ['./date-and-price.component.css']
+  selector: 'app-infos',
+  templateUrl: './infos.component.html',
+  styleUrls: ['./infos.component.css']
 })
 
-export class DateAndPriceComponent implements DoCheck{
+export class InfosComponent implements DoCheck {
   public star = faStar;
   public tt_message = false;
   public formatted_stars = '';
 
   @ViewChild('smallStars')
   smallStars!: NgxStarsComponent;
-  
+
   @Input() event!: EventModel;
-  @Input() ratings!: { total: number, mean: number };
+  @Input() rating_info!: { total: number, mean: number };
+  @Input() rating = false;
+  @Input() date = false;
+  @Input() price = false;
 
   constructor(public detailsService: DetailsService) { }
 
   ngDoCheck(): void {
-    if (!Number.isNaN(this.ratings.mean) && this.smallStars !== undefined) {
-      this.smallStars.setRating(this.ratings.mean);
+    if (!Number.isNaN(this.rating_info.mean) && this.smallStars !== undefined) {
+      this.smallStars.setRating(this.rating_info.mean);
     }
   }
 
-  public displayRating():boolean {
-    return this.ratings.total !== 0 && !Number.isNaN(this.ratings.mean);
+  public displayRating(): boolean {
+    return this.rating_info.total !== 0 && !Number.isNaN(this.rating_info.mean);
   }
 
   public tooltip(): void {

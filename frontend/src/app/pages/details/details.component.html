@@ -14,21 +14,12 @@
 
         <!-- Overview -->
         <hr *ngIf="is_event">
-        <app-date-and-price [event]="this.event" [ratings]="ratings_info" *ngIf="is_event"></app-date-and-price>
+        <app-infos [event]="this.event" [rating_info]="rating_info" [rating]="true" [date]="is_event"
+            [price]="is_event"></app-infos>
         <div class="center" *ngIf="is_event">
             <button class="btn" mat-flat-button color="accent" routerLink="payment">Ticket
                 buchen</button>
         </div>
-
-        <!-- Display Current Rating
-                <hr *ngIf="this.n_ratings > 0">
-                <div class="display-rating-container" *ngIf="this.n_ratings > 0"
-                        (click)="this.openDialog(this.myRating)">
-                        <span style="margin-left: 10px;">{{ this.ratingMean.toFixed(1) }}</span>
-                        <ngx-stars [readonly]="true" [color]="'#F7ECD5'" [initialStars]="this.ratingMean" [size]="3"
-                                #ratingOutput></ngx-stars>
-                        ({{ this.n_ratings }})
-                </div> -->
         <hr>
 
         <!-- Description  -->
@@ -70,7 +61,7 @@
                 <div *ngIf="firstCommentExists" style="margin-top: 30px">
                     <div class="comment-container">
                         <span class="username">{{ this.comment1?.commenter_name }}</span>
-                        <span class="date">{{ comment1?.date?.toLocaleString()?.slice(0, -3)
+                        <span class="date">{{ comment1?.date?.toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })
                             }}</span><br>
                         <div class="comment-div">
                             <span class="comment-expanded" #comment_ref [innerHTML]="comment1?.comment"></span>
@@ -83,7 +74,7 @@
                 <div *ngIf="secondCommentExists">
                     <div class="comment-container">
                         <span class="username">{{ this.comment2?.commenter_name }}</span>
-                        <span class="date">{{ comment2?.date?.toLocaleString()?.slice(0, -3)
+                        <span class="date">{{ comment2?.date?.toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })
                             }}</span><br>
                         <div class="comment-div">
                             <span class="comment-expanded" #comment_ref [innerHTML]="comment2?.comment"></span>
