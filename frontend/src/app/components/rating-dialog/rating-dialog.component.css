@@ -17,4 +17,15 @@
 
 .mdc-dialog__title {
     display: flex;
+    margin-bottom: 0%;
+    margin-top: 40px;
+    padding: 0%;
+}
+
+::ng-deep .mdc-dialog .mdc-dialog__content {
+    padding: 0%;
+}
+
+.mdc-dialog__title::before {
+    height: 0%;
 }

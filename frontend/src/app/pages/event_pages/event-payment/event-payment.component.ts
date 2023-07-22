@@ -126,7 +126,6 @@ export class EventPaymentComponent implements OnInit {
 
   public goToHci(event: EventModel): void {
     if (this.ticketAmount()) {
-      console.log(this.amount);
       const amountString = JSON.stringify(this.amount);
       this.router.navigate(['events', event.id, 'payment', 'hcipal'], {
         queryParams: { amount: amountString }
