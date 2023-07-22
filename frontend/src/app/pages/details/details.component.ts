@@ -109,15 +109,15 @@ export class DetailsComponent implements OnInit {
    * Hier wird der selber-rezensieren Part abgehandelt
    */
   public openDialog(init_rating: number): void {
-    if(init_rating < 1) {
+    if (init_rating < 1) {
       init_rating = 1;
       this.starsInputComponent.setRating(1);
     }
 
     const dialogRef = this.dialog.open(RatingDialogComponent, {
+      height: '30%',
+      width: '85%',
       autoFocus: false,
-      height: '320px',
-      width: '600px',
       data: {
         name: (this.is_event ? this.detailsService.filterTitle(this.event.title) : this.location.name),
         initRating: init_rating,
@@ -136,7 +136,7 @@ export class DetailsComponent implements OnInit {
                 this.ratings = serverInfo;
                 this.detailsService.calcRatingsInfo(this.ratings);
                 this.myRating = givenRating['stars'];
-                this.snackBar.open('Deine Bewertung von ' + this.myRating + ' Sternen wurde eingereicht!', undefined, { verticalPosition: 'top', duration: 3000 });
+                this.snackBar.open('Deine Bewertung von ' + this.myRating + ((this.myRating === 1) ? ' Stern' : ' Sternen') + ' wurde eingereicht!', undefined, { verticalPosition: 'top', duration: 3000 });
                 this.rating_info = this.detailsService.calcRatingsInfo(this.ratings);
               });
             }
