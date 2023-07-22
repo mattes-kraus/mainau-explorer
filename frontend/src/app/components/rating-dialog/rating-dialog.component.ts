@@ -19,6 +19,10 @@ export class RatingDialogComponent {
   
 
   onRatingSet(rating: number): void {
+    if(rating < 1) {
+      rating = 1;
+      this.starsComponent.setRating(1);
+    }
     this.stars = rating;
     console.log(this.stars);
     this.data['inputComponent'].setRating(rating);
