@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, shareReplay } from 'rxjs';
 import isEmail from 'validator/lib/isEmail';
+import { EventModel } from '../models/event';
 
 @Injectable({
   providedIn: 'root'
@@ -104,5 +105,50 @@ export class PaymentService {
     return this.http.post<JSON>('/api/verifyVoucher', {
       discount_code, event_ID, num_adult, num_senior, num_child, num_infant, num_reduced
     }).pipe(shareReplay());
+  }
+
+  public specialPrice(event: EventModel, percent: number): String {
+    const special_price = (event.price - (event.price * percent)).toFixed(2);
+    return special_price;
+  }
+
+  public calculate(event: EventModel): String {
+    const cost = (this.amount[0] * Number(this.specialPrice(event, 0)) + this.amount[1] * Number(this.specialPrice(event, 0.1)) + this.amount[2] * Number(this.specialPrice(event, 0.2)) + this.amount[3] * Number(this.specialPrice(event, 0.3)) + this.amount[4] * Number(this.specialPrice(event, 0.15))).toFixed(2);
+    return cost;
+  }
+
+  public tooltip(id: number, tt_message: string): string {
+    let tmp = '';
+
+    switch (id) {
+      case 0:
+        tmp = 'Als Erwachsen gelten alle Personen, die keinen Sonderregularien entsprechen.';
+        break;
+      case 1:
+        tmp = 'Als Senioren gelten Personen, die in der Rente und/oder über 64 Jahre alt sind.';
+        break;
+      case 2:
+        tmp = 'Als Kind gelten Personen im Alter zwischen 4 und 14 Jahren.';
+        break;
+      case 3:
+        tmp = 'Als Kleinkind gelten Personen im Alter zwischen 0 und 3 Jahren.';
+        break;
+      case 4:
+        tmp = 'Als ermäßigte Personen gelten Schüler, Auszubildende, Vollzeitstudierende und Menschen ab einem Grad der Behinderung von 80.';
+        break;
+      default:
+        tt_message = '';
+        break;
+    }
+
+    if (tt_message === tmp) {
+      tt_message = '';
+      return tt_message;
+    }
+    else {
+      tt_message = tmp;
+      return tt_message;
+    }
+
   }
 }
