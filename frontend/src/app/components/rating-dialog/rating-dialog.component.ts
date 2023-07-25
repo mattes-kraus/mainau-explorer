@@ -1,7 +1,6 @@
-import { Component, Inject, OnInit, ViewChild } from '@angular/core';
+import { Component, Inject, ViewChild } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatSlideToggleChange } from '@angular/material/slide-toggle';
-import { ActivatedRoute } from '@angular/router';
 import { NgxStarsComponent } from 'ngx-stars';
 
 @Component({
@@ -9,16 +8,13 @@ import { NgxStarsComponent } from 'ngx-stars';
   templateUrl: './rating-dialog.component.html',
   styleUrls: ['./rating-dialog.component.css']
 })
-export class RatingDialogComponent implements OnInit {
+export class RatingDialogComponent {
   public stars = this.data.initRating;
   public anonym = false;
 
   @ViewChild(NgxStarsComponent) starsComponent!: NgxStarsComponent;
 
-  constructor(@Inject(MAT_DIALOG_DATA) public data: { name: string, initRating: number, inputComponent: NgxStarsComponent }, private route: ActivatedRoute) { }
-
-  ngOnInit(): void {
-  }
+  constructor(@Inject(MAT_DIALOG_DATA) public data: { name: string, initRating: number, inputComponent: NgxStarsComponent }) { }
 
   /**
    * This is so the user can't rate with 0 stars
