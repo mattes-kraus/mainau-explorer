@@ -1,8 +1,8 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommentModel } from 'src/app/models/comment';
 import { LoginService, UserModel } from 'src/app/services/login.service';
-import { UserError } from 'src/app/services/profile.service';
+import { ProfileService, UserError } from 'src/app/services/profile.service';
 
 @Component({
   selector: 'app-profile-component',
@@ -10,7 +10,7 @@ import { UserError } from 'src/app/services/profile.service';
   styleUrls: ['./profile.component.css']
 })
 export class ProfileComponent implements OnChanges {
-  
+
   @Input() user_info!: UserModel;
   @Input() comments: CommentModel[] = [];
   @Output() user_infoChange = new EventEmitter<UserModel>();
@@ -18,18 +18,21 @@ export class ProfileComponent implements OnChanges {
   public censoredPw = '•'.repeat(8);
   public finished_loading = false;
 
-  constructor(private router: Router, private loginService: LoginService) { }
+  constructor(private router: Router, private loginService: LoginService, private profileService: ProfileService) { }
 
-    ngOnChanges() : void{
-      if ((this.comments && this.comments !== undefined) &&
+  ngOnChanges(): void {
+    if ((this.comments && this.comments !== undefined) &&
       (this.user_info && this.user_info !== undefined)) {
-        this.finished_loading = true;
+      this.finished_loading = true;
+    }
+  }
+
+  public logout(): void {
+    this.loginService.logout().subscribe({
+      next: () => {
+        this.profileService.profile_info = UserError;
+        this.router.navigateByUrl('/login');
       }
-    }   
-    
-    public logout(): void {
-      this.loginService.logout().subscribe({
-        next: () => this.router.navigateByUrl('/login')
-      });
-    } 
+    });
+  }
 }
