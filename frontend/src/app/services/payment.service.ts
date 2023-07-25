@@ -9,18 +9,18 @@ import { EventModel } from '../models/event';
 })
 
 export class PaymentService {
-  // Remembers last tried
-  // wrong bachelorcard
+  // Remembers last tried to display the corresponding error message
+  // Wrong bachelorcard
   public wrong_name = '';
   public wrong_card_number = '';
   public wrong_security = '';
   public wrong_exp_date = '';
-  // wrong hcipal
+  // Wrong hcipal
   public wrong_email = '';
   public wrong_password = '';
-  // wrong swpsafe
+  // Wrong swpsafe
   public wrong_code = '';
-  // ticket-amount
+  // Ticket amounts for the different categories
   public amount = [0, 0, 0, 0, 0];
 
   constructor(private http: HttpClient) { }
@@ -30,6 +30,9 @@ export class PaymentService {
     return this.http.post<JSON>('/api/pay/bachelorcard', { full_name, card_number, security, exp_date, event_ID, num_adult, num_senior, num_child, num_infant, num_reduced, discount_code }).pipe(shareReplay());
   }
 
+  /**
+   * Checks if input is first and last name
+   */
   public checkName(name: string): boolean {
     const name_regex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+ [a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð,.'-]+$/u;
     return (!name_regex.test(name) || (name.length > 60)) && name !== '';

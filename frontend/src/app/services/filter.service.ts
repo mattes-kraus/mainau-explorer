@@ -23,6 +23,10 @@ export class FilterService {
 
   constructor(private detailService: DetailsService) { }
 
+  /**
+   * Here the events are sorted depending on the chosen sorting
+   * and if it is ascending or descending
+   */
   public changeSort(): void {
     (this.last_sorting === this.sorting) ?
       this.ascending = !this.ascending :
@@ -50,6 +54,10 @@ export class FilterService {
     this.events.sort((a, b) => this.events_copy.indexOf(a) - this.events_copy.indexOf(b));
   }
 
+  /**
+   * Filters out event that aren't in the selected price range, then
+   * date is also checked to combine the filters (changed array is used to avoid looping)
+   */
   public changePrice(): void {
     if (!this.changing) {
       this.changing = true;
@@ -75,6 +83,10 @@ export class FilterService {
     this.changing = false;
   }
 
+  /**
+ * Filters out event that aren't in the selected date range, then
+ * price is also checked to combine the filters (changed array is used to avoid looping)
+ */
   public changeDate(): void {
     if (!this.changing) {
       this.changing = true;
@@ -98,6 +110,11 @@ export class FilterService {
     this.changing = false;
   }
 
+  /**
+ * Price range is compressed to avoid cluttering with the chips
+ * If there is only one price selected, just that is shown
+ * If there are two selected only the last price gets the euro symbol
+ */
   public formatPriceRange(): string {
     const formatted: string[] = [];
     this.price_range.forEach(price => formatted.push(this.detailService.formatPrice(price)));
@@ -107,6 +124,10 @@ export class FilterService {
       formatted[0].replace('.00€', '') + '-' + formatted[1].replace('.00', '');
   }
 
+  /**
+   * 
+   * Date range visual is more compressed for the chips to avoid cluttering (2 digit)
+   */
   public formatDate(date: Date): string {
     return date.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: '2-digit' });
   }

@@ -39,7 +39,6 @@ export class EventsComponent implements OnInit {
           event.start_date = this.formatDate(new Date(event.start_date));
           event.end_date = this.formatDate(new Date(event.end_date));
         });
-        // this.events = this.events.sort((a, b) => a.start_date.getTime() - b.start_date.getTime());
         this.events = this.events.filter(event => this.today <= event.end_date);
         this.setVars();
         this.payment.amount = [0, 0, 0, 0, 0];
@@ -51,6 +50,10 @@ export class EventsComponent implements OnInit {
     });
   }
 
+  /**
+   * Here we set all the starting values for the service, so they can then be used
+   * by both the bottom sheet and the events component
+   */
   public setVars(): void {
     let min_price = Number(this.events[0].price);
     let max_price = 0.00;
@@ -94,6 +97,10 @@ export class EventsComponent implements OnInit {
     this.filter.date_range = [min_date, max_date];
   }
 
+  /**
+   * This is done because the events from the database always initialized as 2am, which
+   * made filtering by date impossible (calendar gives 12am, same day is not counted as possible end date)
+   */
   public formatDate(date: Date): Date {
     const year = date.getFullYear();
     const month = date.getMonth();
@@ -124,8 +131,15 @@ export class EventsComponent implements OnInit {
         callback: this.receiveValueFromBottomSheet.bind(this), close: this.closeBottomsheet.bind(this)
       }
     });
+    this.router.events.subscribe(() => {
+      this.bottomSheet.dismiss();
+    });
   }
 
+  /**
+   * The bottom sheet lets the event component know which category was changed, so the service can
+   * then act accordingly
+   */
   receiveValueFromBottomSheet(type: string): void {
     let changed = false;
     switch (type) {
@@ -160,6 +174,10 @@ export class EventsComponent implements OnInit {
     this.bottomSheet.dismiss();
   }
 
+  /**
+   * Each chip can be removed, here it is then set back to its original value
+   * (max and min coming out of the database)
+   */
   remove(option: string): void {
     switch (option) {
       case 'sorting':

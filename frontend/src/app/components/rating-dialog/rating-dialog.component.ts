@@ -1,6 +1,7 @@
-import { Component, Inject, ViewChild } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { Component, Inject, OnInit, ViewChild } from '@angular/core';
+import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatSlideToggleChange } from '@angular/material/slide-toggle';
+import { ActivatedRoute } from '@angular/router';
 import { NgxStarsComponent } from 'ngx-stars';
 
 @Component({
@@ -8,14 +9,21 @@ import { NgxStarsComponent } from 'ngx-stars';
   templateUrl: './rating-dialog.component.html',
   styleUrls: ['./rating-dialog.component.css']
 })
-export class RatingDialogComponent {
+export class RatingDialogComponent implements OnInit {
   public stars = this.data.initRating;
   public anonym = false;
 
   @ViewChild(NgxStarsComponent) starsComponent!: NgxStarsComponent;
 
-  constructor(@Inject(MAT_DIALOG_DATA) public data: { name: string, initRating: number, inputComponent: NgxStarsComponent }, private dialogRef: MatDialogRef<RatingDialogComponent>) { }
+  constructor(@Inject(MAT_DIALOG_DATA) public data: { name: string, initRating: number, inputComponent: NgxStarsComponent }, private route: ActivatedRoute) { }
 
+  ngOnInit(): void {
+  }
+
+  /**
+   * This is so the user can't rate with 0 stars
+   * The rating is also transferred to the page
+   */
   onRatingSet(rating: number): void {
     if (rating < 1) {
       rating = 1;

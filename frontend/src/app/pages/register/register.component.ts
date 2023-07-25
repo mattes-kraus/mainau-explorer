@@ -64,7 +64,8 @@ export class RegisterComponent {
 
   /**
    * With this we can assign priority to the components:
-   * Show name errors first, then address errors, then login errors.
+   * Show name errors first, then address errors, then login errors
+   * Email address taken is the most important error
    */
   public handleMessages(): void {
     if (this.login_message === 'Emailadresse bereits vergeben. Anmelden?')

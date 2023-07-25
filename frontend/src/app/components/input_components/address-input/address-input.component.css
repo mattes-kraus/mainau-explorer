@@ -1,0 +1,15 @@
+#street {
+    width: 74%;
+}
+
+#house-number {
+    width: 24%;
+}
+
+#postal-number {
+    width: 29%;
+}
+
+#city {
+    width: 69%;
+}

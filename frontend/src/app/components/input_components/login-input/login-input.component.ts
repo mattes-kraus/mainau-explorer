@@ -4,7 +4,8 @@ import { InputService } from 'src/app/services/input.service';
 
 @Component({
   selector: 'app-login-input',
-  templateUrl: './login-input.component.html'
+  templateUrl: './login-input.component.html',
+  styleUrls: ['./login-input.component.css']
 })
 
 export class LoginInputComponent implements OnInit {
@@ -32,10 +33,12 @@ export class LoginInputComponent implements OnInit {
     this.route.url.subscribe(urlSegments => {
       this.active = urlSegments[urlSegments.length - 1].path;
     });
+    // This are the values that login and register share if either was unsuccessful
     if (this.active === 'login' || this.active === 'register') {
       this.email = this.inputService.last_email;
       this.password = this.inputService.last_password;
 
+      // It is then removed so it doesn't bounce back and forth
       this.inputService.last_email = '';
       this.inputService.last_password = '';
     }

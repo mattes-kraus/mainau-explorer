@@ -26,13 +26,17 @@ img {
     line-height: 21px;
 }
 
+#comment-text {
+    padding: 8px;
+}
+
 .text {
     color: var(--mainau-green);
     font-size: 16px;
     line-height: 21px;
 }
 
-.comment-infos{
+.comment-infos {
     display: grid;
     grid-template-columns: 1fr;
 }

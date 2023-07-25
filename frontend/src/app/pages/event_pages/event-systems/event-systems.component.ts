@@ -72,6 +72,9 @@ export class EventSystemsComponent implements OnInit {
     return new Date(year, month, day, 0, 0, 0, 0);
   }
 
+  /**
+   * Here we check which provider is needed
+   */
   public tryToPay(): void {
     if (this.message === '&nbsp' || this.message === 'Der Server antwortet nicht.') {
       switch (this.active) {
@@ -88,6 +91,9 @@ export class EventSystemsComponent implements OnInit {
     }
   }
 
+  /**
+   * If paying is unsuccessful the wrong values are saved in a service
+   */
   private payBachelor(): void {
     console.log('trying to pay....');
     this.loading = true;
@@ -106,6 +112,9 @@ export class EventSystemsComponent implements OnInit {
       });
   }
 
+  /**
+   * Here we check if paying is possible; if values match the wanted schemes
+   */
   public checkBachelor(): void {
     this.bachelor_errors[0] = this.paymentService.checkName(this.name);
     this.bachelor_errors[1] = this.paymentService.checkCardNumber(this.card_number);
@@ -133,6 +142,9 @@ export class EventSystemsComponent implements OnInit {
       this.message = '&nbsp';
   }
 
+  /**
+* If paying is unsuccessful the wrong values are saved in a service
+*/
   private payHci(): void {
     console.log('trying to pay....');
     this.loading = true;
@@ -149,6 +161,9 @@ export class EventSystemsComponent implements OnInit {
       });
   }
 
+  /**
+   * Here we check if paying is possible; if values match the wanted schemes
+   */
   public checkHci(): void {
     this.hci_errors[0] = this.paymentService.checkEmail(this.email);
     this.hci_errors[1] = this.paymentService.checkPassword(this.password);
@@ -169,6 +184,9 @@ export class EventSystemsComponent implements OnInit {
       this.message = '&nbsp';
   }
 
+  /**
+* If paying is unsuccessful the wrong values are saved in a service
+*/
   private paySwp(): void {
     console.log('trying to pay....');
     this.loading = true;
@@ -184,6 +202,9 @@ export class EventSystemsComponent implements OnInit {
       });
   }
 
+  /**
+   * Here we check if paying is possible; if values match the wanted schemes
+   */
   public checkSwp(): void {
     this.swp_error = this.paymentService.checkCode(this.code);
     if (this.swp_error)
@@ -224,6 +245,9 @@ export class EventSystemsComponent implements OnInit {
     });
   }
 
+  /**
+* This is so the user doesn't try the same wrong discount code twice in a row
+*/
   public checkLastDiscount(): void {
     (this.discount_code === this.last_discount && this.last_discount !== '') ?
       this.discount_message = 'Der eingegebene Rabattcode ist leider ungültig.' :
@@ -240,6 +264,4 @@ export class EventSystemsComponent implements OnInit {
   public tooltip(id: number): void {
     this.tt_message = this.paymentService.tooltip(id, this.tt_message);
   }
-
-
 }
