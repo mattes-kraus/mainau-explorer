@@ -66,15 +66,20 @@ export class RegisterComponent {
    * Show name errors first, then address errors, then login errors.
    */
   public handleMessages(): void {
-    const messages = [this.name_message, this.address_message, this.login_message];
-    const error_messages = messages.filter(mess => mess !== 'Alle Felder müssen ausgefüllt sein.'
-      && mess !== '&nbsp');
+    if (this.login_message === 'Emailadresse bereits vergeben. Anmelden?')
+      this.message = 'Emailadresse bereits vergeben. Anmelden?';
 
-    if (error_messages[0] !== undefined)
-      this.message = error_messages[0];
-    else if (messages.includes('Alle Felder müssen ausgefüllt sein.'))
-      this.message = 'Alle Felder müssen ausgefüllt sein.';
-    else
-      this.message = '&nbsp';
+    else {
+      const messages = [this.name_message, this.address_message, this.login_message];
+      const error_messages = messages.filter(mess => mess !== 'Alle Felder müssen ausgefüllt sein.'
+        && mess !== '&nbsp');
+
+      if (error_messages[0] !== undefined)
+        this.message = error_messages[0];
+      else if (messages.includes('Alle Felder müssen ausgefüllt sein.'))
+        this.message = 'Alle Felder müssen ausgefüllt sein.';
+      else
+        this.message = '&nbsp';
+    }
   }
 }

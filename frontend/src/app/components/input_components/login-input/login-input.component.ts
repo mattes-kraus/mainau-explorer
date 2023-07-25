@@ -35,8 +35,6 @@ export class LoginInputComponent implements OnInit {
     if (this.active === 'login' || this.active === 'register') {
       this.email = this.inputService.last_email;
       this.password = this.inputService.last_password;
-      // if (this.active === 'register')
-      this.password_again = this.password;
 
       this.inputService.last_email = '';
       this.inputService.last_password = '';
@@ -72,6 +70,9 @@ export class LoginInputComponent implements OnInit {
     this.errors[2] = this.inputService.checkPassword(this.password);
     // Only login has one password field, the others have repeat
     if (this.active !== 'login') {
+      // Has to be checked in case it changes from passwords are the same to
+      // new passwords aren't matching
+      this.errors[1] = this.inputService.checkPassword(this.old_password);
       this.errors[3] = this.inputService.checkPassword(this.password_again);
       // Passwords not matching
       this.special_errors[3] = this.inputService.comparePasswords(this.password, this.password_again);
