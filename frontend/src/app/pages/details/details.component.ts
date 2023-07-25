@@ -121,7 +121,11 @@ export class DetailsComponent implements OnInit, AfterViewChecked {
         name: (this.is_event ? this.detailsService.filterTitle(this.event.title) : this.location.name),
         initRating: init_rating,
         inputComponent: this.starsInputComponent
-      },
+      }
+    });
+
+    this.router.events.subscribe(() => {
+      dialog_ref.close();
     });
 
     dialog_ref.afterClosed().subscribe((result: { stars: number, anonym: boolean } | undefined = undefined) => {

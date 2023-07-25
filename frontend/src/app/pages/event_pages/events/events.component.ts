@@ -131,6 +131,9 @@ export class EventsComponent implements OnInit {
         callback: this.receiveValueFromBottomSheet.bind(this), close: this.closeBottomsheet.bind(this)
       }
     });
+    this.router.events.subscribe(() => {
+      this.bottomSheet.dismiss();
+    });
   }
 
   /**

@@ -24,6 +24,7 @@
 
 ::ng-deep .mdc-dialog .mdc-dialog__content {
     padding: 0%;
+    padding-top: 5%;
 }
 
 .mdc-dialog__title::before {

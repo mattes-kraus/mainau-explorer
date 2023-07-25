@@ -11,11 +11,8 @@
                 [innerHTML]="'<i>' + this.formatDate(this.comment.date.toString()) + '</i>'"></span>
         </div>
     </div>
-    <!-- <hr style="border-color: var(--mainau-gold)"> -->
-    <div style="padding: 8px 8px 8px 8px;">
+    <div id="comment-text">
         <span class="text" [innerHTML]="this.comment.comment"></span>
     </div>
 
 </div>
-
-<!-- <app-loading-wheel *ngIf="!this.finishedLoading"></app-loading-wheel> -->

@@ -5,7 +5,8 @@ import { ProfileService } from 'src/app/services/profile.service';
 
 @Component({
   selector: 'app-address-input',
-  templateUrl: './address-input.component.html'
+  templateUrl: './address-input.component.html',
+  styleUrls: ['./address-input.component.css']
 })
 
 export class AddressInputComponent implements OnInit {

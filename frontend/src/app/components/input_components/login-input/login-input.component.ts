@@ -4,7 +4,8 @@ import { InputService } from 'src/app/services/input.service';
 
 @Component({
   selector: 'app-login-input',
-  templateUrl: './login-input.component.html'
+  templateUrl: './login-input.component.html',
+  styleUrls: ['./login-input.component.css']
 })
 
 export class LoginInputComponent implements OnInit {
