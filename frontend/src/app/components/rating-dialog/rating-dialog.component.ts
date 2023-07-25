@@ -16,6 +16,10 @@ export class RatingDialogComponent {
 
   constructor(@Inject(MAT_DIALOG_DATA) public data: { name: string, initRating: number, inputComponent: NgxStarsComponent }, private dialogRef: MatDialogRef<RatingDialogComponent>) { }
 
+  /**
+   * This is so the user can't rate with 0 stars
+   * The rating is also transferred to the page
+   */
   onRatingSet(rating: number): void {
     if (rating < 1) {
       rating = 1;

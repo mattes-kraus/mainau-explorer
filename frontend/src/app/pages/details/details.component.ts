@@ -105,7 +105,7 @@ export class DetailsComponent implements OnInit, AfterViewChecked {
   }
 
   /**
-   * Hier wird der selber-rezensieren Part abgehandelt
+   * This is for the pop up where the user can rate the event/location
    */
   public openDialog(init_rating: number): void {
     if (init_rating < 1) {

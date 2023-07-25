@@ -17,6 +17,9 @@ export class FilterBottomSheetComponent {
   },
     public filter: FilterService, public detailService: DetailsService) { }
 
+  /**
+   * Bottom sheet lets event component know what was changed
+   */
   public updateEvents(type: string): void {
     if (this.filter.date_range[1] || type === 'reset')
       this.data.callback(type);

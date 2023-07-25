@@ -32,6 +32,7 @@ export class AddressInputComponent implements OnInit {
     this.route.url.subscribe(urlSegments => {
       this.active = urlSegments[urlSegments.length - 1].path;
     });
+    // We only want to get the existing user values if we are in edit profile
     if (this.active === 'address') {
       const { street, house_number, postal_number, city } = this.profileService.profile_info;
       this.street = street;

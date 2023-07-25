@@ -30,6 +30,7 @@ export class NameInputComponent implements OnInit {
     this.route.url.subscribe(urlSegments => {
       this.active = urlSegments[urlSegments.length - 1].path;
     });
+    // We only want to get the existing user values if we are in edit profile
     if (this.active === 'name') {
       const { first_name, last_name } = this.profileService.profile_info;
       this.first_name = first_name;
