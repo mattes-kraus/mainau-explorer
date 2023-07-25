@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { AfterViewChecked, Component, OnInit, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { DetailsService, EventError, LocationError } from 'src/app/services/details.service';
@@ -18,7 +18,7 @@ import { CommentModel } from 'src/app/models/comment';
   styleUrls: ['./details.component.css']
 })
 
-export class DetailsComponent implements OnInit {
+export class DetailsComponent implements OnInit, AfterViewChecked {
   @ViewChild('ratingInput')
   starsInputComponent!: NgxStarsComponent;
 
@@ -125,7 +125,8 @@ export class DetailsComponent implements OnInit {
       },
     });
 
-    dialogRef.afterClosed().subscribe((result: any) => {
+    dialogRef.afterClosed().subscribe((result: { stars: number, anonym: boolean } | undefined = undefined) => {
+      console.log(result);
       const givenRating = result;
       if (givenRating === undefined) this.starsInputComponent.setRating(this.myRating);
       else {

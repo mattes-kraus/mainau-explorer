@@ -203,18 +203,20 @@ export class EventSystemsComponent implements OnInit {
       return;
     }
     // Parameters: discount_code, eventID, num_adult, num_senior, num_child, num_infant, num_reduced
-    this.paymentService.verifyVoucher(this.discount_code, this.event.id, this.amount[0], this.amount[1], this.amount[2], this.amount[3], this.amount[4]).subscribe(response => {
-      this.last_discount = '';
-      this.hidden = false;
-      this.discount_message = '&nbsp';
-      this.cost = JSON.parse(JSON.stringify(response)).new_price.toFixed(2);
-      this.old_cost = JSON.parse(JSON.stringify(response)).old_price.toFixed(2);
-      this.discount_cost = JSON.parse(JSON.stringify(response)).discount.toFixed(2);
-    }, error => {
-      this.last_discount = this.discount_code;
-      this.discount_message = 'Der eingegebene Rabattcode ist leider ungültig.';
+    this.paymentService.verifyVoucher(this.discount_code, this.event.id, this.amount[0], this.amount[1], this.amount[2], this.amount[3], this.amount[4]).subscribe({
+      next: (response) => {
+        this.last_discount = '';
+        this.hidden = false;
+        this.discount_message = '&nbsp';
+        this.cost = JSON.parse(JSON.stringify(response)).new_price.toFixed(2);
+        this.old_cost = JSON.parse(JSON.stringify(response)).old_price.toFixed(2);
+        this.discount_cost = JSON.parse(JSON.stringify(response)).discount.toFixed(2);
+      },
+      error: () => {
+        this.last_discount = this.discount_code;
+        this.discount_message = 'Der eingegebene Rabattcode ist leider ungültig.';
+      }
     });
-
   }
 
   public checkLastDiscount(): void {

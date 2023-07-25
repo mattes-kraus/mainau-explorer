@@ -11,7 +11,7 @@ import { FilterService } from 'src/app/services/filter.service';
 export class FilterBottomSheetComponent {
   constructor(
     @Inject(MAT_BOTTOM_SHEET_DATA) public data: {
-      callback: (value: any) => void, close: () => void
+      callback: (type: string) => void, close: () => void
     }, public filter: FilterService, public detailService: DetailsService) { }
 
   today = new Date();

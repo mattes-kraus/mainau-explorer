@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommentModel } from 'src/app/models/comment';
-import { UserError, UserModel } from 'src/app/models/user';
+import { UserModel } from 'src/app/models/user';
 import { CommentService } from 'src/app/services/comment.service';
 import { ProfileService } from 'src/app/services/profile.service';
 
@@ -29,6 +29,6 @@ export class ProfileOverviewComponent implements OnInit {
     this.commentService.retrieveComments().subscribe(
       (serverInfo) => {
         this.comments = serverInfo;
-    });    
+      });
   }
 }
