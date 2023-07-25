@@ -45,8 +45,10 @@ img:hover {
     display: block;
 }
 
-.comment-box {
-    resize: vertical;
+#comment-box {
+    padding: 8px;
+    border-radius: 10px;
+    resize: none;
     font-size: 13pt !important;
     font: message-box;
     display: block;
@@ -179,4 +181,26 @@ img:hover {
 ::ng-deep .mat-mdc-slide-toggle .mdc-switch.mdc-switch--unselected:enabled:focus .mdc-switch__ripple::before,
 ::ng-deep .mat-mdc-slide-toggle .mdc-switch.mdc-switch--unselected:enabled:focus .mdc-switch__ripple::after {
     background-color: transparent !important;
+}
+
+.scrollable-container {
+    padding-bottom: 180px;
+}
+
+#view-comments {
+    margin-top: 30px;
+}
+
+.comment-message {
+    margin-top: 30px;
+    font-size: medium;
+    padding-bottom: 5%;
+}
+
+#more-comments {
+    text-decoration: underline;
+}
+
+#no-comments {
+    font-style: italic;
 }

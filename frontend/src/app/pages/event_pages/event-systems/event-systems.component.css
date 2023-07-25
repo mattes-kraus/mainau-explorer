@@ -93,3 +93,7 @@ h1 {
 #arrow {
     padding-top: 5px;
 }
+
+#discount-error {
+    text-align: center;
+}

@@ -4,7 +4,7 @@
     <app-back-button #backButton></app-back-button>
     <h1>Profil bearbeiten</h1>
 
-    <div class="scrollable-container" style="padding-bottom: 170px">
+    <div class="scrollable-container">
         <ng-container *ngIf="active === 'name'">
             <app-name-input #nameInput (messageChange)="message = $event" (keyup.enter)="save()"></app-name-input>
         </ng-container>

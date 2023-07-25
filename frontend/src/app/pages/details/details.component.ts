@@ -40,6 +40,7 @@ export class DetailsComponent implements OnInit, AfterViewChecked {
   public more_comments_exist = false;
   public post_clicked = false;
   private modified_comments = false;
+  public negative = false;
 
   @ViewChild('ratingInput') starsInputComponent!: NgxStarsComponent;
 
@@ -202,7 +203,9 @@ export class DetailsComponent implements OnInit, AfterViewChecked {
   }
 
   public remainingCharacters(): number {
-    return this.max_comment_length - this.comment.length;
+    const remaining = this.max_comment_length - this.comment.length;
+    this.negative = remaining < 0;
+    return Math.abs(remaining);
   }
 
   public loadFirstComments(): void {

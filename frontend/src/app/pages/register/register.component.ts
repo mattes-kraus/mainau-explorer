@@ -7,7 +7,8 @@ import { InputService } from 'src/app/services/input.service';
 import { LoginService, UserError } from 'src/app/services/login.service';
 
 @Component({
-  templateUrl: './register.component.html'
+  templateUrl: './register.component.html',
+  styleUrls: ['./register.component.css'],
 })
 
 export class RegisterComponent {

@@ -7,7 +7,8 @@ import { AddressInputComponent } from 'src/app/components/input_components/addre
 import { LoginInputComponent } from 'src/app/components/input_components/login-input/login-input.component';
 import { BackButtonComponent } from 'src/app/components/back-button/back-button.component';
 @Component({
-  templateUrl: './edit-profile.component.html'
+  templateUrl: './edit-profile.component.html',
+  styleUrls: ['./edit-profile.component.css']
 })
 
 export class EditProfileComponent implements OnInit {

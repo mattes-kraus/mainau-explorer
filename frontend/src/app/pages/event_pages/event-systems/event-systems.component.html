@@ -173,7 +173,7 @@
 
 
 
-        <div style="text-align: center">
+        <div id="discount-error">
             <span class="message" [ngClass]="{'error': discount_message !== '&nbsp'}" [innerHTML]="discount_message">
             </span>
             <ng-template #elseBlock>
@@ -184,14 +184,14 @@
         <ng-container *ngIf="active === 'bachelorcard'">
             <app-user-input [error]="bachelor_errors[0]" [placeholder]="'Max Mustermann'" label="Name" [(text)]="name"
                 (input)="checkBachelor()" (click)="checkBachelor()" (keyup.enter)="tryToPay()"></app-user-input>
-            <app-user-input [error]="bachelor_errors[1]" [placeholder]="'1111-2222-3333-4444'" style=width:100%
-                label="Kartennummer" type="text" [(text)]="card_number" (input)="checkBachelor()"
-                (click)="checkBachelor()" (keyup.enter)="tryToPay()"></app-user-input>
-            <app-user-input [error]="bachelor_errors[2]" [placeholder]="'123'" style=width:100% label="Prüfziffer"
-                type="text" [(text)]="security" (input)="checkBachelor()" (click)="checkBachelor()"
+            <app-user-input [error]="bachelor_errors[1]" [placeholder]="'1111-2222-3333-4444'" label="Kartennummer"
+                type="text" [(text)]="card_number" (input)="checkBachelor()" (click)="checkBachelor()"
                 (keyup.enter)="tryToPay()"></app-user-input>
-            <app-user-input [error]="bachelor_errors[3]" [placeholder]="'MM/JJ'" style=width:100% label="Ablaufdatum"
-                type="text" [(text)]="exp_date" (input)="checkBachelor()" (click)="checkBachelor()"
+            <app-user-input [error]="bachelor_errors[2]" [placeholder]="'123'" label="Prüfziffer" type="text"
+                [(text)]="security" (input)="checkBachelor()" (click)="checkBachelor()"
+                (keyup.enter)="tryToPay()"></app-user-input>
+            <app-user-input [error]="bachelor_errors[3]" [placeholder]="'MM/JJ'" label="Ablaufdatum" type="text"
+                [(text)]="exp_date" (input)="checkBachelor()" (click)="checkBachelor()"
                 (keyup.enter)="tryToPay()"></app-user-input>
         </ng-container>
 
@@ -204,9 +204,8 @@
         </ng-container>
 
         <ng-container *ngIf="active === 'swpsafe'">
-            <app-user-input [error]="swp_error" [placeholder]="'!m#aiN1aU42%'" style=width:100%
-                label="SWPsafe-Code eingeben" type="text" [(text)]="code" (input)="checkSwp()" (click)="checkSwp()"
-                (keyup.enter)="tryToPay()"></app-user-input>
+            <app-user-input [error]="swp_error" [placeholder]="'!m#aiN1aU42%'" label="SWPsafe-Code eingeben" type="text"
+                [(text)]="code" (input)="checkSwp()" (click)="checkSwp()" (keyup.enter)="tryToPay()"></app-user-input>
         </ng-container>
 
         <div class="center">

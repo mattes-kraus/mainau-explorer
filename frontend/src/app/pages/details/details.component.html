@@ -27,8 +27,7 @@
             [innerHTML]="safeHtml(is_event ? this.event['description_html'] : this.location['description_html'])">
         </div>
         <div class="center" *ngIf="is_event">
-            <button class="btn" mat-flat-button color="accent" routerLink="payment"
-                styles="border:1px solid #000000;">Ticket buchen</button>
+            <button class="btn" mat-flat-button color="accent" routerLink="payment">Ticket buchen</button>
         </div>
 
         <!-- Location -->
@@ -40,36 +39,32 @@
         <ngx-stars [initialStars]="this.my_rating" [color]="'#F7ECD5'" [size]="3" [wholeStars]="true"
             (ratingOutput)="this.openDialog($event)" #ratingInput></ngx-stars>
 
-        <hr style="margin-top: 30px;">
+        <hr>
         <h2>Kommentare</h2>
         <div class="comment-section">
             <div class="post-comments">
-                <textarea class="comment-box" [(ngModel)]="this.comment" [placeholder]="'Kommentar hinzufügen'"
-                    (input)="remainingCharacters()" name="text" cols="42" rows="5"
-                    style="padding: 8px; border-radius: 10px; resize: none"></textarea>
+                <textarea id="comment-box" [(ngModel)]="this.comment" [placeholder]="'Kommentar hinzufügen'"
+                    (input)="remainingCharacters()" name="text" cols="42" rows="5"></textarea>
                 <button class="btn accent post_btn" mat-flat-button color="accent" [disabled]="this.post_clicked"
                     (click)="postComment()">Teilen</button>
-                <span *ngIf="this.remainingCharacters() >= 0">{{ this.remainingCharacters() }} Zeichen
-                    übrig</span>
-                <span style="color:red;" *ngIf="this.remainingCharacters() < 0">{{
-                    -this.remainingCharacters()
-                    }} Zeichen zu viel</span><br>
+
+                <span class="message" [ngClass]="{'error': this.negative}">{{this.remainingCharacters()}}
+                    {{(this.negative) ? 'Zeichen zu viel' : 'Zeichen übrig' }}</span>
+                <br>
                 <mat-slide-toggle [disableRipple]="true" [checked]="false" (change)="onToggleChange($event)"
-                    id="anonym_toggle" style="margin-left: 0px;">Anonym</mat-slide-toggle>
+                    id="anonym_toggle">Anonym</mat-slide-toggle>
             </div>
-            <div class="view-comments">
-                <div *ngIf="first_comment_exists" style="margin-top: 30px">
-                    <div class="comment-container">
-                        <span class="username">{{ this.first_comment?.commenter_name }}</span>
-                        <span class="date">{{ first_comment?.date?.toLocaleString('de-DE', { dateStyle: 'short',
-                            timeStyle:
-                            'short' })
-                            }}</span><br>
-                        <div class="comment-div">
-                            <span class="comment-expanded" #comment_ref [innerHTML]="first_comment?.comment"></span>
-                            <span class="more" #more_ref (click)="this.expand(more_ref, comment_ref)">mehr
-                                anzeigen...</span>
-                        </div>
+            <div id="view-comments">
+                <div class="comment-container" *ngIf="first_comment_exists">
+                    <span class="username">{{ this.first_comment?.commenter_name }}</span>
+                    <span class="date">{{ first_comment?.date?.toLocaleString('de-DE', { dateStyle: 'short',
+                        timeStyle:
+                        'short' })
+                        }}</span><br>
+                    <div class="comment-div">
+                        <span class="comment-expanded" #comment_ref [innerHTML]="first_comment?.comment"></span>
+                        <span class="more" #more_ref (click)="this.expand(more_ref, comment_ref)">mehr
+                            anzeigen...</span>
                     </div>
                 </div>
 
@@ -87,20 +82,16 @@
                         </div>
                     </div>
                 </div>
-                <div class="center" *ngIf="more_comments_exist"
-                    style="margin-top: 30px; font-size: medium;padding-bottom: 5%;">
-                    <span style="text-decoration: underline;" (click)="goToComments()">Alle
+                <div class="center comment-message" *ngIf="more_comments_exist">
+                    <span id="more-comments" (click)="goToComments()">Alle
                         Kommentare anzeigen</span>
                 </div>
-                <div class="center" *ngIf="!first_comment_exists"
-                    style="margin-top: 30px; font-size: medium;padding-bottom: 5%;">
-                    <span style="font-style: italic;">Es existieren noch keine Kommentare</span>
+                <div class="center comment-message" *ngIf="!first_comment_exists">
+                    <span id="no-comments">Es existieren noch keine Kommentare</span>
                 </div>
-
+                <!-- This is so the bottom margin is the same for all three cases -->
+                <span id="less-than-three" *ngIf="!more_comments_exist && first_comment_exists">&nbsp;</span>
             </div>
-
         </div>
-
-
     </div>
 </div>

@@ -10,7 +10,8 @@ import * as Leaflet from 'leaflet';
 import { DetailsService } from 'src/app/services/details.service';
 
 @Component({
-  templateUrl: './map.component.html'
+  templateUrl: './map.component.html',
+  styleUrls: ['./map.component.css']
 })
 
 export class MapComponent implements OnInit {

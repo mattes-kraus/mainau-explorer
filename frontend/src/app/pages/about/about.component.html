@@ -4,6 +4,7 @@
         <app-back-button></app-back-button>
         <h1>Über uns</h1>
 
+        <!-- When the user is logged in extra space is needed for the navigation bar -->
         <div class="scrollable-container" [ngStyle]="{'padding-bottom': !loginService.logged_in ? '110px' : '172px'}">
                 <h2>Unser Team</h2>
                 <app-about-us [info]="mattes_info"></app-about-us>
