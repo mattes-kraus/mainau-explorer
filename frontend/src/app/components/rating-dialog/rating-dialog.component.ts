@@ -9,14 +9,12 @@ import { NgxStarsComponent } from 'ngx-stars';
   styleUrls: ['./rating-dialog.component.css']
 })
 export class RatingDialogComponent {
-  constructor(@Inject(MAT_DIALOG_DATA) public data: { name: string, initRating: number, inputComponent: NgxStarsComponent }, private dialogRef: MatDialogRef<RatingDialogComponent>) { }
-
-  @ViewChild(NgxStarsComponent)
-  starsComponent!: NgxStarsComponent;
-
   public stars = this.data.initRating;
   public anonym = false;
 
+  @ViewChild(NgxStarsComponent) starsComponent!: NgxStarsComponent;
+
+  constructor(@Inject(MAT_DIALOG_DATA) public data: { name: string, initRating: number, inputComponent: NgxStarsComponent }, private dialogRef: MatDialogRef<RatingDialogComponent>) { }
 
   onRatingSet(rating: number): void {
     if (rating < 1) {

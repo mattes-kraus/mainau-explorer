@@ -15,7 +15,7 @@ import { PaymentService } from 'src/app/services/payment.service';
 
 export class EventsComponent implements OnInit {
   public star = faStar;
-  today = new Date();
+  public today = new Date();
   public search = '';
   public events: EventModel[] = [];
   best: EventModel[] = [];

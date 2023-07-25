@@ -15,7 +15,7 @@ import { CommentModel } from 'src/app/models/comment';
 })
 
 export class CommentsComponent implements OnInit, AfterViewChecked {
-    private numberRegex = /^[0-9]+$/;
+    private number_regex = /^[0-9]+$/;
     private modify_comments = false;
     public is_event = false;
     public event = EventError;
@@ -30,7 +30,7 @@ export class CommentsComponent implements OnInit, AfterViewChecked {
 
     public async ngOnInit(): Promise<void> {
         this.route.url.subscribe(urlSegments => {
-            this.is_event = this.numberRegex.test(urlSegments[urlSegments.length - 2].path);
+            this.is_event = this.number_regex.test(urlSegments[urlSegments.length - 2].path);
         });
 
         if (this.is_event) {
@@ -62,12 +62,12 @@ export class CommentsComponent implements OnInit, AfterViewChecked {
 
         for (let i = 0; i < comment_divs.length; i++) {
             comment_divs[i].children[0].className = 'comment-expanded';
-            const computedStyle = getComputedStyle(comment_divs[i].children[0]);
-            const lineHeight = parseFloat(computedStyle.lineHeight);
-            const height = parseFloat(computedStyle.height);
-            const numberOfLines = Math.round(height / lineHeight);
+            const computed_style = getComputedStyle(comment_divs[i].children[0]);
+            const line_height = parseFloat(computed_style.lineHeight);
+            const height = parseFloat(computed_style.height);
+            const amount_lines = Math.round(height / line_height);
             const more_element = comment_divs[i].children[1] as HTMLElement;
-            if (numberOfLines > 2) {
+            if (amount_lines > 2) {
                 comment_divs[i].children[0].className = 'comment-hidden';
                 more_element.style.display = 'block';
             } else {

@@ -7,6 +7,7 @@ import { ProfileService } from 'src/app/services/profile.service';
   selector: 'app-name-input',
   templateUrl: './name-input.component.html'
 })
+
 export class NameInputComponent implements OnInit {
   private active = '';
   public errors = [false, false];

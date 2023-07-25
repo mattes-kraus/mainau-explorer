@@ -9,13 +9,13 @@ import { FilterService } from 'src/app/services/filter.service';
   styleUrls: ['./filter-bottomsheet.component.css']
 })
 export class FilterBottomSheetComponent {
-  constructor(
-    @Inject(MAT_BOTTOM_SHEET_DATA) public data: {
-      callback: (type: string) => void, close: () => void
-    }, public filter: FilterService, public detailService: DetailsService) { }
-
   today = new Date();
   sort = ['Alphabetisch', 'Preis', 'Datum', 'Bewertungen'];
+
+  constructor(@Inject(MAT_BOTTOM_SHEET_DATA) public data: {
+    callback: (type: string) => void, close: () => void
+  },
+    public filter: FilterService, public detailService: DetailsService) { }
 
   public updateEvents(type: string): void {
     if (this.filter.date_range[1] || type === 'reset')

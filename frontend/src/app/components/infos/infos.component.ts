@@ -13,8 +13,7 @@ export class InfosComponent implements DoCheck {
   public tt_message = false;
   public formatted_stars = '';
 
-  @ViewChild('smallStars')
-  smallStars!: NgxStarsComponent;
+  @ViewChild('smallStars') smallStars!: NgxStarsComponent;
 
   @Input() event!: EventModel;
   @Input() rating_info!: { total: number, mean: number };

@@ -123,16 +123,5 @@ export class FilterService {
     if (start_parts[0] !== end_parts[0])
       return start_parts.slice(0, 1) + ' - ' + end_parts.join('.');
     return end_parts.join('.');
-
-    this.formatDate(this.date_range[0]) + '-' + this.formatDate(this.date_range[1]);
-    return '';
-  }
-
-  public isDatesEqual(date1: Date, date2: Date): boolean {
-    return (
-      date1.getFullYear() === date2.getFullYear() &&
-      date1.getMonth() === date2.getMonth() &&
-      date1.getDate() === date2.getDate()
-    );
   }
 }

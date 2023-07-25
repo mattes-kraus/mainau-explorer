@@ -19,7 +19,7 @@ export class LoginInputComponent implements OnInit {
   public old_password = '';
   public password = '';
   public password_again = '';
-  public pw = '•'.repeat(8);
+  public censored_pw = '•'.repeat(8);
   public message = '';
 
   @Output() messageChange = new EventEmitter<string>();

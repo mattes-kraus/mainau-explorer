@@ -6,24 +6,24 @@ import { NameInputComponent } from 'src/app/components/input_components/name-inp
 import { AddressInputComponent } from 'src/app/components/input_components/address-input/address-input.component';
 import { LoginInputComponent } from 'src/app/components/input_components/login-input/login-input.component';
 import { BackButtonComponent } from 'src/app/components/back-button/back-button.component';
-
 @Component({
   templateUrl: './edit-profile.component.html'
 })
+
 export class EditProfileComponent implements OnInit {
-  @ViewChild('backButton', { static: false }) backButton!: BackButtonComponent;
-  @ViewChild('nameInput', { static: false }) nameInput!: NameInputComponent;
-  @ViewChild('addressInput', { static: false }) addressInput!: AddressInputComponent;
-  @ViewChild('loginInput', { static: false }) loginInput!: LoginInputComponent;
   public active = '';
   public error = false;
   public message = 'Bitte eine Änderung eingeben.';
   public profile_info = UserError;
-  private errorRegex = /^Error occurred while trying to proxy/;
+  private error_regex = /^Error occurred while trying to proxy/;
   public finished_loading = false;
 
-  constructor(private route: ActivatedRoute, private profileService: ProfileService, private inputService: InputService) { }
+  @ViewChild('backButton', { static: false }) backButton!: BackButtonComponent;
+  @ViewChild('nameInput', { static: false }) nameInput!: NameInputComponent;
+  @ViewChild('addressInput', { static: false }) addressInput!: AddressInputComponent;
+  @ViewChild('loginInput', { static: false }) loginInput!: LoginInputComponent;
 
+  constructor(private route: ActivatedRoute, private profileService: ProfileService, private inputService: InputService) { }
 
   public async ngOnInit(): Promise<void> {
     await this.profileService.addProfileInfo();
@@ -56,7 +56,7 @@ export class EditProfileComponent implements OnInit {
     this.profileService.updateLastName(this.nameInput.last_name).subscribe({
       next: () => this.backButton.back(),
       error: (err) => {
-        if (this.errorRegex.test(err.error))
+        if (this.error_regex.test(err.error))
           this.message = 'Backend error.';
         else
           this.message = 'Unerwarteter Fehler.';
@@ -71,7 +71,7 @@ export class EditProfileComponent implements OnInit {
     this.profileService.updateCity(this.addressInput.city).subscribe({
       next: () => this.backButton.back(),
       error: (err) => {
-        if (this.errorRegex.test(err.error))
+        if (this.error_regex.test(err.error))
           this.message = 'Backend error.';
         else
           this.message = 'Unerwarteter Fehler.';
@@ -87,7 +87,7 @@ export class EditProfileComponent implements OnInit {
         this.backButton.back();
       },
       error: (err) => {
-        if (this.errorRegex.test(err.error)) {
+        if (this.error_regex.test(err.error)) {
           this.message = 'Backend error.';
         }
         else {

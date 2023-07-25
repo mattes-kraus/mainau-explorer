@@ -9,33 +9,28 @@ import { DetailsService } from 'src/app/services/details.service';
   templateUrl: './my-comments.component.html',
   styleUrls: ['./my-comments.component.css']
 })
-export class MyCommentsComponent implements OnInit, OnChanges {
-  
-  constructor(private route: Router, private detailService: DetailsService) {}
 
-  ngOnInit(): void {
-    this.firstTwoComments = [];  
-  }
+export class MyCommentsComponent implements OnChanges {
+  public show_more = false;
+  public first_two: CommentModel[] = [];
 
   @Input() comments!: CommentModel[];
   @Input() profile_info!: UserModel;
-  
+
+  constructor(private route: Router, private detailService: DetailsService) { }
+
   /**
    * stellt sicher, dass die input variablen geladen sind
    * @param changes 
    */
-  ngOnChanges(changes: SimpleChanges) : void{
+  ngOnChanges(changes: SimpleChanges): void {
     if (changes['comments'] && changes['comments'].currentValue !== undefined) {
-      this.firstTwoComments  = this.comments.reverse().slice(0,2);
-      // sort((a,b) => {return a.date.toISOString().localeCompare(b.date.toISOString());})
+      this.first_two = this.comments.reverse().slice(0, 2);
     }
   }
 
-  public showMore = false;
-  public firstTwoComments! : CommentModel[];
-  
   public goToComments(comment: CommentModel): void {
-    if(comment.is_event) {
+    if (comment.is_event) {
       this.route.navigate(['events/' + comment.event_location_id + '/comments']);
     } else {
       this.detailService.getLocationInfo('', comment.event_location_id).subscribe((serverInfo) => {

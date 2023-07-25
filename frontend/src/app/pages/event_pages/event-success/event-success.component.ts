@@ -17,7 +17,7 @@ export class EventSuccessComponent implements OnInit {
   public event = EventError;
   public finished_loading = false;
   public ticket = TicketError;
-  public infosEmpty = false;
+  public empty = false;
 
   constructor(private payment: PaymentService, private router: Router, private loginService: LoginService, private ticketService: TicketService, private route: ActivatedRoute, private detailsService: DetailsService) { }
 
@@ -32,7 +32,7 @@ export class EventSuccessComponent implements OnInit {
         const tickets = await firstValueFrom(this.ticketService.getUserTickets());
         if (JSON.parse(JSON.stringify(tickets))[0] === undefined) {
           console.log('serverInfo undefined');
-          this.infosEmpty = true;
+          this.empty = true;
         }
         let parsed_tickets: TicketModel[] = JSON.parse(JSON.stringify(tickets));
         parsed_tickets = parsed_tickets.sort((a, b) => a.event_id - b.event_id);
@@ -42,8 +42,8 @@ export class EventSuccessComponent implements OnInit {
         let child_count = parsed_tickets[0].num_child;
         let infant_count = parsed_tickets[0].num_infant;
         let reduced_count = parsed_tickets[0].num_reduced;
-        if(parsed_tickets.length===1){
-          this.ticket=parsed_tickets[0];
+        if (parsed_tickets.length === 1) {
+          this.ticket = parsed_tickets[0];
         }
         for (let i = 1; i < parsed_tickets.length; i++) {
           if (parsed_tickets[i].event_id !== prev_id && prev_id === this.event.id) {
@@ -108,8 +108,8 @@ export class EventSuccessComponent implements OnInit {
   }
 
   public goToTicket(): void {
-    const ticketString = JSON.stringify(this.ticket);
-    localStorage.setItem('ticket', ticketString);
+    const ticket_string = JSON.stringify(this.ticket);
+    localStorage.setItem('ticket', ticket_string);
     this.router.navigate(['tickets', this.ticket.event_id]);
   }
 }

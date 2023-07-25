@@ -11,9 +11,6 @@ import { LoginService, UserError } from 'src/app/services/login.service';
 })
 
 export class RegisterComponent {
-  @ViewChild('nameInput', { static: false }) nameInput!: NameInputComponent;
-  @ViewChild('addressInput', { static: false }) addressInput!: AddressInputComponent;
-  @ViewChild('loginInput', { static: false }) loginInput!: LoginInputComponent;
   private user = UserError;
   public any_error = false;
   public message = 'Alle Felder müssen ausgefüllt sein.';
@@ -21,6 +18,10 @@ export class RegisterComponent {
   public address_message = 'Alle Felder müssen ausgefüllt sein.';
   public login_message = 'Alle Felder müssen ausgefüllt sein.';
   public password_message = 'Alle Felder müssen ausgefüllt sein.';
+
+  @ViewChild('nameInput', { static: false }) nameInput!: NameInputComponent;
+  @ViewChild('addressInput', { static: false }) addressInput!: AddressInputComponent;
+  @ViewChild('loginInput', { static: false }) loginInput!: LoginInputComponent;
 
   constructor(private router: Router, private loginService: LoginService, private inputService: InputService) { }
 

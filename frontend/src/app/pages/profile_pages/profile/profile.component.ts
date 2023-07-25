@@ -9,14 +9,14 @@ import { ProfileService, UserError } from 'src/app/services/profile.service';
   templateUrl: './profile.component.html',
   styleUrls: ['./profile.component.css']
 })
+
 export class ProfileComponent implements OnChanges {
+  public censored_pw = '•'.repeat(8);
+  public finished_loading = false;
 
   @Input() user_info!: UserModel;
   @Input() comments: CommentModel[] = [];
   @Output() user_infoChange = new EventEmitter<UserModel>();
-
-  public censoredPw = '•'.repeat(8);
-  public finished_loading = false;
 
   constructor(private router: Router, private loginService: LoginService, private profileService: ProfileService) { }
 

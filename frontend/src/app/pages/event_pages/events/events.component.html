@@ -5,7 +5,7 @@
 
     <div class="flex-container">
         <div class="search">
-            <app-user-input [hasError]="events.length === 0" [placeholder]="'Suche'" [(text)]="search"
+            <app-user-input [error]="events.length === 0" [placeholder]="'Suche'" [(text)]="search"
                 (input)="searchEvents()" (click)="searchEvents()"></app-user-input>
         </div>
 

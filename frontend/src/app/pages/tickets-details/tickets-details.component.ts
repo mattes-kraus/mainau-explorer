@@ -12,8 +12,8 @@ export class TicketsDetailsComponent implements OnInit {
   public ticket = TicketError;
   public event = EventError;
   public tt_message = '';
-  public ticketcode = '';
-  public showQr = false;
+  public ticket_code = '';
+  public show_qr = false;
   public rating_info = { total: 0, mean: NaN };
 
   constructor(private router: Router, public detailsService: DetailsService) { }
@@ -25,7 +25,7 @@ export class TicketsDetailsComponent implements OnInit {
         this.event = JSON.parse(JSON.stringify(serverInfo));
         this.event.start_date = this.formatDate(new Date(this.event.start_date));
         this.event.end_date = this.formatDate(new Date(this.event.end_date));
-        this.ticketcode = this.generateTicketcode();
+        this.ticket_code = this.generateTicketCode();
         this.detailsService.getRating(true, this.event.id, false).subscribe((serverRatingList) => this.rating_info = this.detailsService.calcRatingsInfo(serverRatingList));
         this.finished_loading = true;
       },
@@ -90,28 +90,28 @@ export class TicketsDetailsComponent implements OnInit {
     return this.ticket.num_senior > 0 || this.ticket.num_child > 0 || this.ticket.num_infant > 0 || this.ticket.num_reduced > 0;
   }
 
-  public generateTicketcode(): string {
+  public generateTicketCode(): string {
     let code;
 
     let tmp = this.ticket.id * 17;
-    code = this.makePartialTicketcode(tmp, 0);
+    code = this.makePartialTicketCode(tmp, 0);
 
     tmp = this.ticket.id * 13;
-    code += this.makePartialTicketcode(tmp, 1);
+    code += this.makePartialTicketCode(tmp, 1);
 
     tmp = this.ticket.id * 19;
-    code += this.makePartialTicketcode(tmp, 2);
+    code += this.makePartialTicketCode(tmp, 2);
 
     tmp = this.ticket.id * 29;
-    code += this.makePartialTicketcode(tmp, 3);
+    code += this.makePartialTicketCode(tmp, 3);
 
     tmp = this.ticket.id * 23;
-    code += this.makePartialTicketcode(tmp, 4);
+    code += this.makePartialTicketCode(tmp, 4);
 
     return code;
   }
 
-  public makePartialTicketcode(number: number, position: number): string {
+  public makePartialTicketCode(number: number, position: number): string {
     if (number < 100 && position === 0) {
       return '0' + number + '-';
     }

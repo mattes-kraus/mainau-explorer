@@ -104,8 +104,8 @@ export class DetailsService {
     return this.http.post<LocationModel>('/api/locationGetInfo', { name: name, id: id }).pipe(shareReplay());
   }
 
-  public postComment(email: string, comment: string, is_event: boolean, event_location_id: number, anonym: boolean, inreplyto: number | null, want_comment: boolean): Observable<CommentModel> {
-    return this.http.post<CommentModel>('/api/insertForumData', { email: email, comment: comment, is_event: is_event, event_location_id: event_location_id, anonym: anonym, inreplyto: inreplyto, want_comment: want_comment });
+  public postComment(email: string, comment: string, is_event: boolean, event_location_id: number, anonym: boolean, in_reply_to: number | null, want_comment: boolean): Observable<CommentModel> {
+    return this.http.post<CommentModel>('/api/insertForumData', { email: email, comment: comment, is_event: is_event, event_location_id: event_location_id, anonym: anonym, in_reply_to: in_reply_to, want_comment: want_comment });
   }
 
   public getComment(is_event: boolean, event_location_id: number, want_comment: boolean): Observable<CommentModel[]> {

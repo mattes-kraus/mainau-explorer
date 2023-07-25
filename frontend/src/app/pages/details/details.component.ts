@@ -19,10 +19,7 @@ import { CommentModel } from 'src/app/models/comment';
 })
 
 export class DetailsComponent implements OnInit, AfterViewChecked {
-  @ViewChild('ratingInput')
-  starsInputComponent!: NgxStarsComponent;
-
-  private numberRegex = /^[0-9]+$/;
+  private number_regex = /^[0-9]+$/;
   public is_event = false;
   public event = EventError;
   public location = LocationError;
@@ -30,19 +27,21 @@ export class DetailsComponent implements OnInit, AfterViewChecked {
   public ratings!: RatingModel[];
   public rating_info = { total: 0, mean: NaN };
   public email?: string;
-  public myRating!: number;
+  public my_rating!: number;
   public comment = '';
   public profile_info = UserError;
-  public anonymCheck = false;
-  public maxCommentLength = 300;
+  public anonym_check = false;
+  public max_comment_length = 300;
   public comments?: CommentModel[] = [];
-  public comment1?: CommentModel;
-  public comment2?: CommentModel;
-  public firstCommentExists = false;
-  public secondCommentExists = false;
-  public moreCommentsExist = false;
-  public postClicked = false;
+  public first_comment?: CommentModel;
+  public second_comment?: CommentModel;
+  public first_comment_exists = false;
+  public second_comment_exists = false;
+  public more_comments_exist = false;
+  public post_clicked = false;
   private modified_comments = false;
+
+  @ViewChild('ratingInput') starsInputComponent!: NgxStarsComponent;
 
   constructor(private route: ActivatedRoute, public detailsService: DetailsService, public profileService: ProfileService, private sanitizer: DomSanitizer,
     public dialog: MatDialog, public snackBar: MatSnackBar, public router: Router) { }
@@ -56,7 +55,7 @@ export class DetailsComponent implements OnInit, AfterViewChecked {
    */
   public async ngOnInit(): Promise<void> {
     this.route.url.subscribe(urlSegments => {
-      this.is_event = this.numberRegex.test(urlSegments[urlSegments.length - 1].path);
+      this.is_event = this.number_regex.test(urlSegments[urlSegments.length - 1].path);
     });
 
     if (this.is_event) {
@@ -84,7 +83,7 @@ export class DetailsComponent implements OnInit, AfterViewChecked {
       this.profileService.getProfileInfo().subscribe((profile: UserModel) => {
         this.email = profile.email;
         this.updateOwnRating();
-        this.starsInputComponent.setRating(this.myRating);
+        this.starsInputComponent.setRating(this.my_rating);
       });
     });
     this.loadFirstComments();
@@ -114,7 +113,7 @@ export class DetailsComponent implements OnInit, AfterViewChecked {
       this.starsInputComponent.setRating(1);
     }
 
-    const dialogRef = this.dialog.open(RatingDialogComponent, {
+    const dialog_ref = this.dialog.open(RatingDialogComponent, {
       height: '30%',
       width: '85%',
       autoFocus: false,
@@ -125,10 +124,10 @@ export class DetailsComponent implements OnInit, AfterViewChecked {
       },
     });
 
-    dialogRef.afterClosed().subscribe((result: { stars: number, anonym: boolean } | undefined = undefined) => {
+    dialog_ref.afterClosed().subscribe((result: { stars: number, anonym: boolean } | undefined = undefined) => {
       console.log(result);
       const givenRating = result;
-      if (givenRating === undefined) this.starsInputComponent.setRating(this.myRating);
+      if (givenRating === undefined) this.starsInputComponent.setRating(this.my_rating);
       else {
         this.detailsService.insertRating(this.is_event, (this.is_event ? this.event.id : this.location.id), false, givenRating['stars'], givenRating['anonym']).subscribe(
           (response) => {
@@ -136,8 +135,8 @@ export class DetailsComponent implements OnInit, AfterViewChecked {
               this.detailsService.getRating(this.is_event, (this.is_event ? this.event.id : this.location.id), false).subscribe((serverInfo) => {
                 this.ratings = serverInfo;
                 this.detailsService.calcRatingsInfo(this.ratings);
-                this.myRating = givenRating['stars'];
-                this.snackBar.open('Deine Bewertung von ' + this.myRating + ((this.myRating === 1) ? ' Stern' : ' Sternen') + ' wurde eingereicht!', undefined, { verticalPosition: 'top', duration: 3000 });
+                this.my_rating = givenRating['stars'];
+                this.snackBar.open('Deine Bewertung von ' + this.my_rating + ((this.my_rating === 1) ? ' Stern' : ' Sternen') + ' wurde eingereicht!', undefined, { verticalPosition: 'top', duration: 3000 });
                 this.rating_info = this.detailsService.calcRatingsInfo(this.ratings);
               });
             }
@@ -149,16 +148,16 @@ export class DetailsComponent implements OnInit, AfterViewChecked {
   public updateOwnRating(): void {
     this.ratings.forEach(rating => {
       if (rating.email === this.email && rating.is_event === this.is_event && rating.event_location_id === (this.is_event ? this.event.id : this.location.id)) {
-        this.myRating = rating.stars;
+        this.my_rating = rating.stars;
       }
     });
-    if (this.myRating === undefined) {
-      this.myRating = 0;
+    if (this.my_rating === undefined) {
+      this.my_rating = 0;
     }
   }
 
   public async postComment(): Promise<void> {
-    this.postClicked = true;
+    this.post_clicked = true;
     if (this.isValid(this.comment)) {
       console.log('Trying to post comment...');
       try {
@@ -169,37 +168,37 @@ export class DetailsComponent implements OnInit, AfterViewChecked {
       }
       // inreplyto is null, because this comment is not a reply to another comment
       const trimmedComment = this.comment.trim();
-      this.detailsService.postComment(this.profile_info.email, trimmedComment, this.is_event, this.is_event ? this.event.id : this.location.id, this.anonymCheck, null, true).subscribe({
+      this.detailsService.postComment(this.profile_info.email, trimmedComment, this.is_event, this.is_event ? this.event.id : this.location.id, this.anonym_check, null, true).subscribe({
         next: () => {
           this.comment = '';
           console.log('comment posted successfully');
           this.snackBar.open('Dein Kommentar wurde erfolgreich geteilt!', undefined, { verticalPosition: 'top', duration: 3000 });
           this.loadFirstComments(); // Comments should be refreshed
-          this.postClicked = false;
+          this.post_clicked = false;
         },
         error: (err) => {
           console.log(err);
-          this.postClicked = false;
+          this.post_clicked = false;
         }
       });
     }
     else {
-      this.postClicked = false;
+      this.post_clicked = false;
       this.snackBar.open('Bitte gib einen validen Kommentar ein!', undefined, { verticalPosition: 'top', duration: 3000 });
     }
   }
 
   public isValid(comment: string): boolean {
     const whiteSpaceRegex = /.*\S.*/;
-    return comment !== '' && whiteSpaceRegex.test(comment) && comment.length <= this.maxCommentLength;  // [TODO] display remaining characters
+    return comment !== '' && whiteSpaceRegex.test(comment) && comment.length <= this.max_comment_length;  // [TODO] display remaining characters
   }
 
   public onToggleChange(value: MatSlideToggleChange): void {
-    this.anonymCheck = value.checked;
+    this.anonym_check = value.checked;
   }
 
   public remainingCharacters(): number {
-    return this.maxCommentLength - this.comment.length;
+    return this.max_comment_length - this.comment.length;
   }
 
   public loadFirstComments(): void {
@@ -208,18 +207,18 @@ export class DetailsComponent implements OnInit, AfterViewChecked {
       this.comments.sort((a, b) => a.date < b.date ? 1 : (a.date > b.date ? -1 : 0));
       if (this.comments) {
         if (this.comments.length > 0) {
-          this.firstCommentExists = true;
-          this.comment1 = this.comments[0];
-          this.comment1.date = new Date(this.comment1.date);
+          this.first_comment_exists = true;
+          this.first_comment = this.comments[0];
+          this.first_comment.date = new Date(this.first_comment.date);
         }
         if (this.comments.length > 1) {
-          this.secondCommentExists = true;
-          this.comment2 = this.comments[1];
+          this.second_comment_exists = true;
+          this.second_comment = this.comments[1];
 
-          this.comment2.date = new Date(this.comment2.date);
+          this.second_comment.date = new Date(this.second_comment.date);
         }
         if (this.comments.length > 2) {
-          this.moreCommentsExist = true;
+          this.more_comments_exist = true;
         }
       }
       this.modified_comments = false;
@@ -239,12 +238,12 @@ export class DetailsComponent implements OnInit, AfterViewChecked {
 
     for (let i = 0; i < comment_divs.length; i++) {
       comment_divs[i].children[0].className = 'comment-expanded';
-      const computedStyle = getComputedStyle(comment_divs[i].children[0]);
-      const lineHeight = parseFloat(computedStyle.lineHeight);
-      const height = parseFloat(computedStyle.height);
-      const numberOfLines = Math.round(height / lineHeight);
+      const computed_style = getComputedStyle(comment_divs[i].children[0]);
+      const line_height = parseFloat(computed_style.lineHeight);
+      const height = parseFloat(computed_style.height);
+      const amount_lines = Math.round(height / line_height);
       const more_element = comment_divs[i].children[1] as HTMLElement;
-      if (numberOfLines > 2) {
+      if (amount_lines > 2) {
         comment_divs[i].children[0].className = 'comment-hidden';
         more_element.style.display = 'block';
       } else {

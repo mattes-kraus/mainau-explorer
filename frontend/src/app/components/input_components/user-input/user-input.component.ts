@@ -71,7 +71,15 @@ export class UserInputComponent {
    */
   @Input()
   text = '';
+  @Input()
+  error = false;
+  @Input()
+  hidden = false;
+  @Input()
+  placeholder = '';
 
+  @Output()
+  errorChange = new EventEmitter<boolean>();
   @Output()
   textChange = new EventEmitter<string>();
   /**                             ↑  */
@@ -94,21 +102,9 @@ export class UserInputComponent {
     this.textChange.emit(this.text);
   }
 
-  @Input()
-  hasError = false;
-
-  @Output()
-  hasErrorChange = new EventEmitter<boolean>();
-
-  onHasErrorChange(): void {
-    this.hasErrorChange.emit(this.hasError);
+  onErrorChange(): void {
+    this.errorChange.emit(this.error);
   }
-
-  @Input()
-  hidden = false;
-
-  @Input()
-  placeholder = '';
 
   clearInput(): void {
     this.text = '';

@@ -1,4 +1,3 @@
-
 <div class="page-container">
     <div style="justify-content: center; align-items: center;">
         <app-loading-wheel *ngIf="!finished_loading"></app-loading-wheel>
@@ -56,7 +55,7 @@
                 </tr>
                 <tr>
                     <td class="highlight" colspan=6>Passwort</td>
-                    <td colspan=11>{{ censoredPw }}</td>
+                    <td colspan=11>{{ censored_pw }}</td>
                     <td colspan=3>
                         <button class="btn edit" routerLink="password">
                             <mat-icon>edit</mat-icon>

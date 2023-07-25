@@ -48,9 +48,9 @@ export class EventSystemsComponent implements OnInit {
       this.event = JSON.parse(JSON.stringify(params));
     });
     this.route.queryParamMap.subscribe(params => {
-      const amountString = params.get('amount');
-      if (amountString) {
-        this.amount = amountString.slice(1, -1).split(',').map((value) => parseInt(value.trim(), 10));
+      const amount_string = params.get('amount');
+      if (amount_string) {
+        this.amount = amount_string.slice(1, -1).split(',').map((value) => parseInt(value.trim(), 10));
       }
     });
     this.detailsService.getEventInfo(this.event.id).subscribe({
@@ -77,7 +77,7 @@ export class EventSystemsComponent implements OnInit {
   }
 
   public tryToPay(): void {
-    if (this.message === '&nbsp') {
+    if (this.message === '&nbsp' || this.message === 'Der Server antwortet nicht.') {
       switch (this.active) {
         case 'bachelorcard':
           this.payBachelor();
@@ -100,11 +100,11 @@ export class EventSystemsComponent implements OnInit {
         next: () => this.router.navigate(['events', this.event.id, 'payment', 'success']),
         error: (err) => {
           this.error_message = this.paymentService.translateError(JSON.parse(JSON.stringify(err)).error.error);
+          this.message = this.error_message;
           this.paymentService.wrong_name = this.name;
           this.paymentService.wrong_card_number = this.card_number;
           this.paymentService.wrong_security = this.security;
           this.paymentService.wrong_exp_date = this.exp_date;
-          this.checkBachelor();
           this.loading = false;
         }
       });
@@ -126,6 +126,9 @@ export class EventSystemsComponent implements OnInit {
     else if (this.name === '' || (this.card_number === '') || (this.security === '')
       || (this.exp_date === ''))
       this.message = 'Alle Felder müssen ausgefüllt sein.';
+    else if (this.error_message === 'Der Server antwortet nicht.') {
+      this.message = '&nbsp';
+    }
     else if (this.paymentService.checkWrongBachelor(this.name, this.card_number, this.security, this.exp_date)) {
       this.message = this.error_message;
       this.bachelor_errors.fill(true);
@@ -142,9 +145,9 @@ export class EventSystemsComponent implements OnInit {
         next: () => this.router.navigate(['events', this.event.id, 'payment', 'success']),
         error: (err) => {
           this.error_message = this.paymentService.translateError(JSON.parse(JSON.stringify(err)).error.error);
+          this.message = this.error_message;
           this.paymentService.wrong_email = this.email;
           this.paymentService.wrong_password = this.password;
-          this.checkHci();
           this.loading = false;
         }
       });
@@ -159,6 +162,9 @@ export class EventSystemsComponent implements OnInit {
       this.message = 'Passwortlänge muss zwischen 20 und 60 sein.';
     else if (this.email === '' || (this.password === ''))
       this.message = 'Alle Felder müssen ausgefüllt sein.';
+    else if (this.error_message === 'Der Server antwortet nicht.') {
+      this.message = '&nbsp';
+    }
     else if (this.paymentService.checkWrongHci(this.email, this.password)) {
       this.hci_errors[0] = this.hci_errors[1] = true;
       this.message = this.error_message;
@@ -175,8 +181,8 @@ export class EventSystemsComponent implements OnInit {
         next: () => this.router.navigate(['events', this.event.id, 'payment', 'success']),
         error: (err) => {
           this.error_message = this.paymentService.translateError(JSON.parse(JSON.stringify(err)).error.error);
+          this.message = this.error_message;
           this.paymentService.wrong_code = this.code;
-          this.checkSwp();
           this.loading = false;
         }
       });
@@ -188,6 +194,9 @@ export class EventSystemsComponent implements OnInit {
       this.message = 'Der Code muss 12 Zeichen lang sein.';
     else if (this.code === '')
       this.message = 'Alle Felder müssen ausgefüllt sein.';
+    else if (this.error_message === 'Der Server antwortet nicht.') {
+      this.message = '&nbsp';
+    }
     else if (this.paymentService.checkWrongSwp(this.code)) {
       this.swp_error = true;
       this.message = this.error_message;
@@ -233,7 +242,6 @@ export class EventSystemsComponent implements OnInit {
   }
 
   public specialPrice(event: EventModel, percent: number): String {
-    //const special_price= this.event.price*percent/100;
     const special_price = (this.event.price - (this.event.price * percent)).toFixed(2);
     return special_price;
   }

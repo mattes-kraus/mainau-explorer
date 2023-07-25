@@ -20,7 +20,7 @@ export class LocationMapComponent implements OnInit {
     zoomControl: true,
     scrollWheelZoom: false
   };
-  public isLoaded = false;
+  public is_loaded = false;
 
   @Input()
   location = LocationError;
@@ -34,7 +34,7 @@ export class LocationMapComponent implements OnInit {
     this.layers.push(marker);
     this.options.center = new Leaflet.LatLng(this.location.coordinates_lat, this.location.coordinates_lng);
     // guarantees everything is loaded
-    this.isLoaded = true;
+    this.is_loaded = true;
   }
 
   /**

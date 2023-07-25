@@ -14,20 +14,20 @@ export class InputService {
   public wrong_email = '';
   public wrong_password = '';
 
-  public checkEmail(value: string): boolean {
-    return (!isEmail(value) || value.length > 60) && value !== '';
+  public checkEmail(email: string): boolean {
+    return (!isEmail(email) || email.length > 60) && email !== '';
   }
 
-  public checkWrongEmail(value: string): boolean {
-    return value === this.wrong_email && value !== '';
+  public checkWrongEmail(email: string): boolean {
+    return email === this.wrong_email && email !== '';
   }
 
-  public checkPassword(value: string): boolean {
-    return (value.length < 8 || value.length > 60) && value !== '';
+  public checkPassword(password: string): boolean {
+    return (password.length < 8 || password.length > 60) && password !== '';
   }
 
-  public checkWrongPassword(value: string): boolean {
-    return value === this.wrong_password && value !== '';
+  public checkWrongPassword(password: string): boolean {
+    return password === this.wrong_password && password !== '';
   }
 
   public comparePasswords(first: string, second: string): boolean {
@@ -40,23 +40,23 @@ export class InputService {
       && first !== '';
   }
 
-  public checkName(value: string): boolean {
-    const first_nameRegex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
-    return (!first_nameRegex.test(value) || value.length > 60) && !(value.length === 0);
+  public checkName(name: string): boolean {
+    const first_name_regex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
+    return (!first_name_regex.test(name) || name.length > 60) && name !== '';
   }
 
-  public checkStreet(value: string): boolean {
-    const streetRegex = /^[a-zA-Z0-9àáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
-    return (!streetRegex.test(value) || value.length > 60) && !(value.length === 0);
+  public checkStreet(street: string): boolean {
+    const street_regex = /^[a-zA-Z0-9àáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+$/u;
+    return (!street_regex.test(street) || street.length > 60) && street !== '';
   }
 
-  public checkHouseNumber(value: string): boolean {
-    const houseNumberRegex = /^[1-9][a-zA-Z0-9]*$/;
-    return (!houseNumberRegex.test(value) || value.length > 60) && !(value.length === 0);
+  public checkHouseNumber(house_number: string): boolean {
+    const house_number_regex = /^[1-9][a-zA-Z0-9]*$/;
+    return (!house_number_regex.test(house_number) || house_number.length > 60) && house_number !== '';
   }
 
-  public checkPostalNumber(value: string): boolean {
-    const postalNumberRegex = /^[0-9]{5}$/;
-    return !postalNumberRegex.test(value) && !(value.length === 0);
+  public checkPostalNumber(postal_number: string): boolean {
+    const postal_number_regex = /^[0-9]{5}$/;
+    return !postal_number_regex.test(postal_number) && postal_number !== '';
   }
 }

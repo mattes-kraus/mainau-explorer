@@ -36,10 +36,10 @@
             <table class="profile" style="width:100%">
                 <thead class="bottomLine">
                     <tr>
-                        <th colspan="20" (click)="this.showQr=!this.showQr">
-                            <qrcode [qrdata]="this.ticketcode" [width]="128" [colorDark]="'#0C4522'"
+                        <th colspan="20" (click)="this.show_qr=!this.show_qr">
+                            <qrcode [qrdata]="this.ticket_code" [width]="128" [colorDark]="'#0C4522'"
                                 [colorLight]="'#F7ECD5'" [errorCorrectionLevel]="'M'"></qrcode>
-                            <span [innerHTML]="this.ticketcode"></span>
+                            <span [innerHTML]="this.ticket_code"></span>
                         </th>
                     </tr>
                 </thead>
@@ -129,9 +129,6 @@
             Bitte bringen Sie für jede Person ein Personalausweis und/oder weitere Ausweise(z.B. Studentenausweis) mit,
             die die Spezialtickets rechtfertigen können.
         </div>
-
-        <!-- <qrcode *ngIf="this.showQr" [colorDark]="'#0C4522'" [colorLight]="'#F7ECD5'" [qrdata]="this.ticketcode" [width]="350" [errorCorrectionLevel]="'H'"></qrcode> -->
-
 
         <div class="center">
             <button class="btn" mat-flat-button color="accent" (click)="goToBuy()">Weitere Tickets kaufen</button>

@@ -24,19 +24,19 @@ export class PaymentService {
 
   constructor(private http: HttpClient) { }
 
-  public postBuyEventBachelorcard(fullname: string, cardnumber: string, security: string, expdate: string, eventID: number,
+  public postBuyEventBachelorcard(full_name: string, card_number: string, security: string, exp_date: string, event_ID: number,
     num_adult: number, num_senior: number, num_child: number, num_infant: number, num_reduced: number, discount_code: string): Observable<JSON> {
-    return this.http.post<JSON>('/api/pay/bachelorcard', { fullname, cardnumber, security, expdate, eventID, num_adult, num_senior, num_child, num_infant, num_reduced, discount_code }).pipe(shareReplay());
+    return this.http.post<JSON>('/api/pay/bachelorcard', { full_name, card_number, security, exp_date, event_ID, num_adult, num_senior, num_child, num_infant, num_reduced, discount_code }).pipe(shareReplay());
   }
 
   public checkName(name: string): boolean {
-    const nameRegex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+ [a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð,.'-]+$/u;
-    return (!nameRegex.test(name) || (name.length > 60)) && name !== '';
+    const name_regex = /^[a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð ,.'-]+ [a-zA-ZàáâäãåąčćęèéêëėįìíîïłńòóôöõøùúûüųūÿýżźñçčšžÀÁÂÄÃÅĄĆČĖĘÈÉÊËÌÍÎÏĮŁŃÒÓÔÖÕØÙÚÛÜŲŪŸÝŻŹÑßÇŒÆČŠŽ∂ð,.'-]+$/u;
+    return (!name_regex.test(name) || (name.length > 60)) && name !== '';
   }
 
   public checkCardNumber(card_number: string): boolean {
-    const cardNumberRegex = /^(([0-9]{4})-){3}[0-9]{4}$/;
-    return (!cardNumberRegex.test(card_number) || (card_number.length > 60)) && card_number !== '';
+    const card_number_regex = /^(([0-9]{4})-){3}[0-9]{4}$/;
+    return (!card_number_regex.test(card_number) || (card_number.length > 60)) && card_number !== '';
   }
 
   public checkSecurity(security: string): boolean {
@@ -44,8 +44,8 @@ export class PaymentService {
   }
 
   public checkExpDate(exp_date: string): boolean {
-    const dateRegex = /^(0?[1-9]|1[0-2])\/([0-9]{2})$/;
-    return !dateRegex.test(exp_date) && exp_date !== '';
+    const date_regex = /^(0?[1-9]|1[0-2])\/([0-9]{2})$/;
+    return !date_regex.test(exp_date) && exp_date !== '';
   }
 
   public checkWrongBachelor(name: string, card_number: string, security: string, exp_date: string): boolean {
@@ -53,9 +53,9 @@ export class PaymentService {
       security === this.wrong_security && security !== '' && exp_date === this.wrong_exp_date && exp_date !== '';
   }
 
-  public postBuyEventHcipal(email: string, eventID: number, password: string,
+  public postBuyEventHcipal(email: string, event_ID: number, password: string,
     num_adult: number, num_senior: number, num_child: number, num_infant: number, num_reduced: number, discount_code: string): Observable<JSON> {
-    return this.http.post<JSON>('/api/pay/hcipal', { email, eventID, password, num_adult, num_senior, num_child, num_infant, num_reduced, discount_code }).pipe(shareReplay());
+    return this.http.post<JSON>('/api/pay/hcipal', { email, event_ID, password, num_adult, num_senior, num_child, num_infant, num_reduced, discount_code }).pipe(shareReplay());
   }
 
   public checkEmail(email: string): boolean {
@@ -70,8 +70,8 @@ export class PaymentService {
     return email === this.wrong_email && email !== '' && password === this.wrong_password && password !== '';
   }
 
-  public postBuyEventSwpsafe(code: string, eventID: number, num_adult: number, num_senior: number, num_child: number, num_infant: number, num_reduced: number, discount_code: string): Observable<JSON> {
-    return this.http.post<JSON>('/api/pay/swpsafe', { code, eventID, num_adult, num_senior, num_child, num_infant, num_reduced, discount_code }).pipe(shareReplay());
+  public postBuyEventSwpsafe(code: string, event_ID: number, num_adult: number, num_senior: number, num_child: number, num_infant: number, num_reduced: number, discount_code: string): Observable<JSON> {
+    return this.http.post<JSON>('/api/pay/swpsafe', { code, event_ID, num_adult, num_senior, num_child, num_infant, num_reduced, discount_code }).pipe(shareReplay());
   }
 
   public checkCode(code: string): boolean {
@@ -92,15 +92,17 @@ export class PaymentService {
         return 'Nicht genug Guthaben vorhanden.';
       case 'Bachelorcard is expired':
         return 'Bachelorcard ist abgelaufen.';
+      case 'Internal error, server didn\'t respond.':
+        return 'Der Server antwortet nicht.';
       default:
         return message;
     }
   }
 
-  public verifyVoucher(discount_code: string, eventID: number, num_adult: number, num_senior: number, num_child: number, num_infant: number,
+  public verifyVoucher(discount_code: string, event_ID: number, num_adult: number, num_senior: number, num_child: number, num_infant: number,
     num_reduced: number): Observable<JSON> {
     return this.http.post<JSON>('/api/verifyVoucher', {
-      discount_code, eventID, num_adult, num_senior, num_child, num_infant, num_reduced
+      discount_code, event_ID, num_adult, num_senior, num_child, num_infant, num_reduced
     }).pipe(shareReplay());
   }
 }

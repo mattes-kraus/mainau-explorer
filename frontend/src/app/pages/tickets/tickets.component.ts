@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { DetailsService } from 'src/app/services/details.service';
-import { LoginService } from 'src/app/services/login.service';
 import { TicketService, TicketModel } from 'src/app/services/tickets.service';
 
 @Component({
@@ -12,17 +11,17 @@ import { TicketService, TicketModel } from 'src/app/services/tickets.service';
 
 export class TicketComponent implements OnInit {
     public infos?: TicketModel[];
-    public infosEmpty = false;
+    public empty = false;
     public finished_loading = false;
 
-    constructor(private router: Router, private loginService: LoginService, private ticketService: TicketService,
+    constructor(private router: Router, private ticketService: TicketService,
         public detailsService: DetailsService) { }
 
     public async ngOnInit(): Promise<void> {
         const tickets = await firstValueFrom(this.ticketService.getUserTickets());
         if (JSON.parse(JSON.stringify(tickets))[0] === undefined) {
             console.log('serverInfo undefined');
-            this.infosEmpty = true;
+            this.empty = true;
             this.finished_loading = true;
             return;
         }
@@ -95,8 +94,8 @@ export class TicketComponent implements OnInit {
     }
 
     public goToTicketDetail(ticket: TicketModel): void {
-        const ticketString = JSON.stringify(ticket);
-        localStorage.setItem('ticket', ticketString);
+        const ticket_string = JSON.stringify(ticket);
+        localStorage.setItem('ticket', ticket_string);
         this.router.navigate(['tickets', ticket.event_id]);
     }
 }

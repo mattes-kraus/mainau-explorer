@@ -7,22 +7,17 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 })
 
 export class CheckboxInputComponent {
-
     @Input()
     label = '';
-
-    @Input()
-    isChecked = false;
-
-    @Output()
-    isCheckedChange = new EventEmitter<boolean>();
-
-    onIsCheckedChange(): void {
-        this.isCheckedChange.emit(this.isChecked);
-    }
-
-
     @Input()
     hidden = false;
+    @Input()
+    checked = false;
 
+    @Output()
+    checkedChange = new EventEmitter<boolean>();
+
+    onCheckedChange(): void {
+        this.checkedChange.emit(this.checked);
+    }
 }

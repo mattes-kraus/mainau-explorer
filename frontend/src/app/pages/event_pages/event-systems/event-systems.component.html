@@ -182,30 +182,29 @@
         </div>
 
         <ng-container *ngIf="active === 'bachelorcard'">
-            <app-user-input [hasError]="bachelor_errors[0]" [placeholder]="'Max Mustermann'" label="Name"
-                [(text)]="name" (input)="checkBachelor()" (click)="checkBachelor()"
-                (keyup.enter)="tryToPay()"></app-user-input>
-            <app-user-input [hasError]="bachelor_errors[1]" [placeholder]="'1111-2222-3333-4444'" style=width:100%
+            <app-user-input [error]="bachelor_errors[0]" [placeholder]="'Max Mustermann'" label="Name" [(text)]="name"
+                (input)="checkBachelor()" (click)="checkBachelor()" (keyup.enter)="tryToPay()"></app-user-input>
+            <app-user-input [error]="bachelor_errors[1]" [placeholder]="'1111-2222-3333-4444'" style=width:100%
                 label="Kartennummer" type="text" [(text)]="card_number" (input)="checkBachelor()"
                 (click)="checkBachelor()" (keyup.enter)="tryToPay()"></app-user-input>
-            <app-user-input [hasError]="bachelor_errors[2]" [placeholder]="'123'" style=width:100% label="Prüfziffer"
+            <app-user-input [error]="bachelor_errors[2]" [placeholder]="'123'" style=width:100% label="Prüfziffer"
                 type="text" [(text)]="security" (input)="checkBachelor()" (click)="checkBachelor()"
                 (keyup.enter)="tryToPay()"></app-user-input>
-            <app-user-input [hasError]="bachelor_errors[3]" [placeholder]="'MM/JJ'" style=width:100% label="Ablaufdatum"
+            <app-user-input [error]="bachelor_errors[3]" [placeholder]="'MM/JJ'" style=width:100% label="Ablaufdatum"
                 type="text" [(text)]="exp_date" (input)="checkBachelor()" (click)="checkBachelor()"
                 (keyup.enter)="tryToPay()"></app-user-input>
         </ng-container>
 
         <ng-container *ngIf="active === 'hcipal'">
-            <app-user-input [hasError]="hci_errors[0]" [placeholder]="'muster@mainau.de'" label="Email" [(text)]="email"
+            <app-user-input [error]="hci_errors[0]" [placeholder]="'muster@mainau.de'" label="Email" [(text)]="email"
                 (input)="checkHci()" (click)="checkHci()" (keyup.enter)="tryToPay()"></app-user-input>
-            <app-user-input [hasError]="hci_errors[1]" [placeholder]="'•'.repeat(8)" label="Passwort" type="password"
+            <app-user-input [error]="hci_errors[1]" [placeholder]="'•'.repeat(8)" label="Passwort" type="password"
                 [(text)]="password" (input)="checkHci()" (click)="checkHci()"
                 (keyup.enter)="tryToPay()"></app-user-input>
         </ng-container>
 
         <ng-container *ngIf="active === 'swpsafe'">
-            <app-user-input [hasError]="swp_error" [placeholder]="'!m#aiN1aU42%'" style=width:100%
+            <app-user-input [error]="swp_error" [placeholder]="'!m#aiN1aU42%'" style=width:100%
                 label="SWPsafe-Code eingeben" type="text" [(text)]="code" (input)="checkSwp()" (click)="checkSwp()"
                 (keyup.enter)="tryToPay()"></app-user-input>
         </ng-container>
@@ -214,7 +213,8 @@
             <span class="message" [ngClass]="{'error': message !== 'Alle Felder müssen ausgefüllt sein.'}"
                 [innerHTML]="message"> </span>
 
-            <button class="btn" mat-flat-button color="accent" (click)="tryToPay()" [disabled]="message !== '&nbsp'"
+            <button class="btn" mat-flat-button color="accent" (click)="tryToPay()"
+                [disabled]="message !== '&nbsp' && message !== 'Der Server antwortet nicht.'"
                 *ngIf="!this.loading; else elseBlock">Jetzt Kaufen</button>
             <ng-template #elseBlock>
                 <app-loading-wheel></app-loading-wheel>

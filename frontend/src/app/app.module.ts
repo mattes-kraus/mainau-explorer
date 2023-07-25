@@ -36,7 +36,6 @@ import { EventSystemsComponent } from './pages/event_pages/event-systems/event-s
 import { EventSuccessComponent } from './pages/event_pages/event-success/event-success.component';
 import { TicketComponent } from './pages/tickets/tickets.component';
 import { CommentsComponent } from './pages/comments/comments.component';
-import { TodoComponent } from './pages/todo/todo.component';
 import { ProfileOverviewComponent } from './pages/profile_pages/profile-overview/profile-overview.component';
 import { MyCommentsComponent } from './pages/profile_pages/my-comments/my-comments.component';
 import { TicketsDetailsComponent } from './pages/tickets-details/tickets-details.component';
@@ -150,7 +149,6 @@ const routes: Routes = [
         EventPaymentComponent,
         EventSuccessComponent,
         TicketComponent,
-        TodoComponent,
         NavigationBarComponent,
         UserInputComponent,
         AddressInputComponent,

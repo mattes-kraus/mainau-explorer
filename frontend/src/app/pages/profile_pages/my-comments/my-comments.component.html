@@ -1,24 +1,25 @@
 <!-- Geschriebene Kommentare -->
-<div *ngFor="let comment of comments" [hidden]="!showMore" (click)="this.goToComments(comment)">
-    <app-comment-box [comment]="comment" [userInfos]="this.profile_info"></app-comment-box>
+<div *ngFor="let comment of comments" [hidden]="!show_more" (click)="this.goToComments(comment)">
+    <app-comment-box [comment]="comment" [user_infos]="this.profile_info"></app-comment-box>
 </div>
 
-<div *ngFor="let comment of firstTwoComments" [hidden]="showMore">
-    <app-comment-box [comment]="comment" [userInfos]="this.profile_info" (click)="this.goToComments(comment)"></app-comment-box>
+<div *ngFor="let comment of first_two" [hidden]="show_more">
+    <app-comment-box [comment]="comment" [user_infos]="this.profile_info"
+        (click)="this.goToComments(comment)"></app-comment-box>
 </div>
 
-<div  class="center"><i [hidden]="firstTwoComments.length>0">
-    Hier werden deine Kommentare stehen!
-</i></div>
+<div class="center"><i [hidden]="first_two.length>0">
+        Hier werden deine Kommentare stehen!
+    </i></div>
 
-<div class="show-more" (click)="this.showMore = !this.showMore;" *ngIf="this.comments.length > 2">
-    <div *ngIf="!showMore" class="more">
-        <span [innerHTML]="(this.comments.length - this.firstTwoComments.length)"></span>
-        <mat-icon>expand_more</mat-icon> 
+<div class="show-more" (click)="this.show_more = !this.show_more;" *ngIf="this.comments.length > 2">
+    <div *ngIf="!show_more" class="more">
+        <span [innerHTML]="(this.comments.length - this.first_two.length)"></span>
+        <mat-icon>expand_more</mat-icon>
     </div>
-    
-    <div *ngIf="showMore" class="more">
-        <span [innerHTML]="'-' + (this.comments.length - this.firstTwoComments.length)"></span>
+
+    <div *ngIf="show_more" class="more">
+        <span [innerHTML]="'-' + (this.comments.length - this.first_two.length)"></span>
         <mat-icon>expand_less</mat-icon>
     </div>
 </div>

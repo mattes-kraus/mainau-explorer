@@ -89,7 +89,6 @@ export class EventPaymentComponent implements OnInit {
   }
 
   public specialPrice(event: EventModel, percent: number): String {
-    //const special_price= this.event.price*percent/100;
     const special_price = (this.event.price - (this.event.price * percent)).toFixed(2);
     return special_price;
   }
@@ -124,18 +123,18 @@ export class EventPaymentComponent implements OnInit {
 
   public goToBachelor(event: EventModel): void {
     if (this.ticketAmount()) {
-      const amountString = JSON.stringify(this.amount);
+      const amount_string = JSON.stringify(this.amount);
       this.router.navigate(['events', event.id, 'payment', 'bachelorcard'], {
-        queryParams: { amount: amountString }
+        queryParams: { amount: amount_string }
       });
     }
   }
 
   public goToHci(event: EventModel): void {
     if (this.ticketAmount()) {
-      const amountString = JSON.stringify(this.amount);
+      const amount_string = JSON.stringify(this.amount);
       this.router.navigate(['events', event.id, 'payment', 'hcipal'], {
-        queryParams: { amount: amountString }
+        queryParams: { amount: amount_string }
       });
     }
   }
@@ -143,9 +142,9 @@ export class EventPaymentComponent implements OnInit {
   public goToSwp(event: EventModel): void {
     if (this.ticketAmount()) {
       console.log(this.amount);
-      const amountString = JSON.stringify(this.amount);
+      const amount_string = JSON.stringify(this.amount);
       this.router.navigate(['events', event.id, 'payment', 'swpsafe'], {
-        queryParams: { amount: amountString }
+        queryParams: { amount: amount_string }
       });
     }
   }

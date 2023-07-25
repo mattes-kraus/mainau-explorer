@@ -9,8 +9,8 @@ import { ProfileService } from 'src/app/services/profile.service';
   templateUrl: './profile-overview.component.html',
   styleUrls: ['./profile-overview.component.css']
 })
-export class ProfileOverviewComponent implements OnInit {
 
+export class ProfileOverviewComponent implements OnInit {
   public profile_info!: UserModel;
   public comments: CommentModel[] = [];
 

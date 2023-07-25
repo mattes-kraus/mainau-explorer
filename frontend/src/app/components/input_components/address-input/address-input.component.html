@@ -1,17 +1,17 @@
 <input type="hidden" [(ngModel)]="message" (ngModelChange)="onMessageChange()">
 
 <div class="flex-container">
-    <app-user-input [hasError]="errors[0]" [placeholder]="'Frühlingsallee'" style="width: 74%" label="Straße"
+    <app-user-input [error]="errors[0]" [placeholder]="'Frühlingsallee'" style="width: 74%" label="Straße"
         [(text)]="street" (input)="checkStreet()" (click)="checkStreet()"></app-user-input>
 
-    <app-user-input [hasError]="errors[1]" [placeholder]="'1'" style="width: 24%" label="Nummer" [(text)]="house_number"
+    <app-user-input [error]="errors[1]" [placeholder]="'1'" style="width: 24%" label="Nummer" [(text)]="house_number"
         (input)="checkHouseNumber()" (click)="checkHouseNumber()"></app-user-input>
 </div>
 
 <div class="flex-container">
-    <app-user-input [hasError]="errors[2]" [placeholder]="'78465'" style="width: 29%" label="Postleitzahl"
+    <app-user-input [error]="errors[2]" [placeholder]="'78465'" style="width: 29%" label="Postleitzahl"
         [(text)]="postal_number" (input)="checkPostalNumber()" (click)="checkPostalNumber()"></app-user-input>
 
-    <app-user-input [hasError]="errors[3]" [placeholder]="'Insel Mainau'" style="width: 69%" label="Ort" [(text)]="city"
+    <app-user-input [error]="errors[3]" [placeholder]="'Insel Mainau'" style="width: 69%" label="Ort" [(text)]="city"
         (input)="checkCity()" (click)="checkCity()"></app-user-input>
 </div>
