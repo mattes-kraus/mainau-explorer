@@ -52,7 +52,6 @@ export class MapComponent implements OnInit {
   /**
    * Navigating to the details page of the wanted location
    * Current location is set, URL is modified
-   * @param location
    */
   public goToDetail(location: LocationModel): void {
     this.router.navigate(['map', location.name.replace(/ /g, '_').replace(/&quot;/g, '\'')]);

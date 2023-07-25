@@ -16,7 +16,6 @@ export class DetailsService {
 
   /**
    * This gets us all available events from the database
-   * @returns Array of events
    */
   public retrieveEvents(): Observable<EventModel[]> {
     return this.http.post<EventModel[]>('/api/events', {}).pipe(shareReplay());
@@ -24,8 +23,6 @@ export class DetailsService {
 
   /**
    * This gets us the matching event to the id from the database
-   * @param id 
-   * @returns Matching Event
    */
   public getEventInfo(id: number): Observable<EventModel> {
     return this.http.post<EventModel>('/api/eventGetInfo', { id: id }).pipe(shareReplay());
@@ -89,7 +86,6 @@ export class DetailsService {
 
   /**
  * This gets us all available locations from the database
- * @returns Array of Locations
  */
   public retrieveLocations(): Observable<LocationModel[]> {
     return this.http.post<LocationModel[]>('/api/locations', {}).pipe(shareReplay());
@@ -97,8 +93,6 @@ export class DetailsService {
 
   /**
    * This gets us the matching location to the name from the database
-   * @param name 
-   * @returns Matching location
    */
   public getLocationInfo(name: string, id: number): Observable<LocationModel> {
     return this.http.post<LocationModel>('/api/locationGetInfo', { name: name, id: id }).pipe(shareReplay());
@@ -111,7 +105,6 @@ export class DetailsService {
   public getComment(is_event: boolean, event_location_id: number, want_comment: boolean): Observable<CommentModel[]> {
     return this.http.post<CommentModel[]>('/api/getForumData', { is_event: is_event, event_location_id: event_location_id, want_comment: want_comment }).pipe(shareReplay());
   }
-
 }
 
 export { EventModel, EventError, LocationModel, LocationError };
