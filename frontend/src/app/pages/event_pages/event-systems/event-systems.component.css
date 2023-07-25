@@ -59,12 +59,10 @@ table {
 }
 
 
-.icon {
-    margin: 20% 0% 1% 40%;
-    object-fit: cover;
-    width: 45px;
-    height: 35px;
-    vertical-align: middle;
+.discount-icon {
+    margin-top: 10px;
+    margin-left: 70%;
+    transform: scale(1.5);
 }
 
 .small-icon {
@@ -90,4 +88,8 @@ h1 {
     border-radius: 4px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
     display: block;
+}
+
+#arrow {
+    padding-top: 5px;
 }

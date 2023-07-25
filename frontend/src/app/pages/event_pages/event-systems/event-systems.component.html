@@ -129,22 +129,25 @@
                 </tbody>
                 <tbody class="bottomLine">
                     <tr>
-                        <td *ngIf="this.hidden"
-                            style="text-align: left; padding-top: 10px; padding-bottom: 10px; padding-right: 40px"
-                            colspan=16><app-user-input [placeholder]="'Rabattcode'"
-                                [(text)]="discount_code"></app-user-input></td>
+                        <td *ngIf="this.hidden" style="text-align: left; padding-top: 10px; padding-bottom: 10px"
+                            colspan=16>
+                            <app-user-input id="discount-input" [placeholder]="'Rabattcode'" [(text)]="discount_code"
+                                (keyup.enter)="checkDiscount()" (input)="checkLastDiscount()"
+                                (click)="checkLastDiscount()"></app-user-input>
+                        </td>
 
-                        <td *ngIf="!this.hidden"
-                            style="text-align: left; padding-top: 10px; padding-bottom: 10px; padding-right: 45px"
-                            colspan=16>Code: {{ discount_code }} ({{ discount_cost }}€)</td>
+                        <td *ngIf="!this.hidden" style="text-align: left; padding-top: 10px; padding-bottom: 10px"
+                            colspan=16>{{ discount_code }} ({{ discount_cost }}€)
+                        </td>
 
-                        <td *ngIf="!this.hidden" colspan=4 style="padding-right: 35px; padding-bottom: 9px"><img
-                                class="small-icon" src="/assets/icons/x_remove_dark.png" (click)="removeDiscount()" />
+                        <td *ngIf="!this.hidden" colspan=4>
+                            <mat-icon class="discount-icon" (click)="removeDiscount()">close</mat-icon>
                         </td>
 
 
-                        <td *ngIf="this.hidden" colspan=4 style="padding-right: 20px; padding-bottom: 10px"><img
-                                class="icon" src="/assets/icons/arrow_right.png" (click)="checkDiscount()" /></td>
+                        <td *ngIf="this.hidden" colspan=4>
+                            <mat-icon class="discount-icon" (click)="checkDiscount()">arrow_forward_ios</mat-icon>
+                        </td>
 
                     </tr>
                 </tbody>
@@ -156,9 +159,9 @@
                     <tr *ngIf="!this.hidden">
                         <td style="text-align: left; font-weight: 550" colspan=4>Gesamtkosten:</td>
                         <td style="text-align: right; font-weight: 550" colspan=16>
-                            <del [innerHTML]="this.old_cost + '€'"></del>
-                            <mat-icon style="vertical-align: middle; margin-left: 5px;">arrow_forward</mat-icon>
-                            <span style="vertical-align: middler;" [innerHTML]="this.cost + '€'"></span>
+                            <del>{{this.old_cost}}€</del>
+                            <mat-icon id="arrow">arrow_forward</mat-icon>
+                            <span>{{this.cost}}€</span>
                         </td>
                     </tr>
                 </tfoot>
