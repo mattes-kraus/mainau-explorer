@@ -13,7 +13,6 @@ export class TicketsDetailsComponent implements OnInit {
   public event = EventError;
   public tt_message = '';
   public ticket_code = '';
-  public show_qr = false;
   public rating_info = { total: 0, mean: NaN };
 
   constructor(private router: Router, public detailsService: DetailsService) { }

@@ -36,7 +36,7 @@
             <table class="profile" style="width:100%">
                 <thead class="bottomLine">
                     <tr>
-                        <th colspan="20" (click)="this.show_qr=!this.show_qr">
+                        <th colspan="20">
                             <qrcode [qrdata]="this.ticket_code" [width]="128" [colorDark]="'#0C4522'"
                                 [colorLight]="'#F7ECD5'" [errorCorrectionLevel]="'M'"></qrcode>
                             <span [innerHTML]="this.ticket_code"></span>
