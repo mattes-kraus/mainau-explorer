@@ -4,6 +4,9 @@ import { CommentModel } from 'src/app/models/comment';
 import { UserModel } from 'src/app/models/user';
 import { DetailsService } from 'src/app/services/details.service';
 
+/**
+ * component for displaying all comments the logged user wrote. parent is @type {ProfileOverviewComponent}
+ */
 @Component({
   selector: 'app-my-comments',
   templateUrl: './my-comments.component.html',

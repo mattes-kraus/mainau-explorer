@@ -10,6 +10,9 @@ import { ProfileService, UserError } from 'src/app/services/profile.service';
   styleUrls: ['./profile.component.css']
 })
 
+/**
+ * component for displaying user infos on profile page. parent is @type {ProfileOverviewComponent} 
+ */
 export class ProfileComponent implements OnChanges {
   public censored_pw = '•'.repeat(8);
   public finished_loading = false;

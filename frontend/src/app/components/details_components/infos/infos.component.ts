@@ -8,6 +8,9 @@ import { NgxStarsComponent } from 'ngx-stars';
   styleUrls: ['./infos.component.css']
 })
 
+/**
+ * Small Infobox which informs user about event rating, date and price
+ */
 export class InfosComponent implements DoCheck {
   public star = faStar;
   public tt_message = false;

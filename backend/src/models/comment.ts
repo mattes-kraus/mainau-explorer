@@ -8,8 +8,8 @@ export interface CommentAttributes {
     id: number;
     email: string;
     comment: string;
-    is_event: boolean;
-    event_location_id: number;
+    is_event: boolean;          // one rating model for events and locations 
+    event_location_id: number;  // event or location id, dependent on is_event-flag above
     anonym: boolean;
     in_reply_to?: number;
     date?: Date;

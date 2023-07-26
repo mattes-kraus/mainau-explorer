@@ -8,6 +8,9 @@ import { faStar } from '@fortawesome/free-solid-svg-icons';
 import { FilterService } from 'src/app/services/filter.service';
 import { PaymentService } from 'src/app/services/payment.service';
 
+/**
+ * This is the event list
+ */
 @Component({
   templateUrl: './events.component.html',
   styleUrls: ['./events.component.css'],

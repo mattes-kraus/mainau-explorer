@@ -8,20 +8,29 @@ import { FilterService } from 'src/app/services/filter.service';
   templateUrl: './filter-bottomsheet.component.html',
   styleUrls: ['./filter-bottomsheet.component.css']
 })
+
+/**
+ * Bottomsheet on Sorting Page
+ */
 export class FilterBottomSheetComponent {
   today = new Date();
   sort = ['Alphabetisch', 'Preis', 'Datum', 'Bewertungen'];
 
+  /**
+   * @param data Injected from the event list; is for communication between bottomsheet and eventlist  
+   * @param filterservice provides function for price filtering
+   * @param detailService here mainly used for string formatting functions
+   */
   constructor(@Inject(MAT_BOTTOM_SHEET_DATA) public data: {
     callback: (type: string) => void, close: () => void
   },
-    public filter: FilterService, public detailService: DetailsService) { }
+    public filterservice: FilterService, public detailService: DetailsService) { }
 
   /**
    * Bottom sheet lets event component know what was changed
    */
   public updateEvents(type: string): void {
-    if (this.filter.date_range[1] || type === 'reset')
+    if (this.filterservice.date_range[1] || type === 'reset')
       this.data.callback(type);
   }
 }

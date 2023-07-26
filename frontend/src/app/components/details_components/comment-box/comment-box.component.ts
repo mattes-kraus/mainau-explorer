@@ -9,6 +9,9 @@ import { DetailsService, EventModel, LocationModel } from 'src/app/services/deta
   styleUrls: ['./comment-box.component.css']
 })
 
+/**
+ * This is the Component on the myProfile > myComments Page
+ */
 export class CommentBoxComponent implements OnInit {
   public event_infos!: EventModel;
   public location_infos!: LocationModel;
@@ -39,11 +42,11 @@ export class CommentBoxComponent implements OnInit {
 
   formatDate(date: string): string {
     const options: Intl.DateTimeFormatOptions = {
-      weekday: 'long', // Tag der Woche (z.B. Montag)
-      year: 'numeric', // Jahr (z.B. 2023)
-      month: 'long', // Monat (z.B. Januar)
-      day: 'numeric', // Tag des Monats (z.B. 1)
-      hour: 'numeric', // Stunde (z.B. 13)
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+      hour: 'numeric',
       minute: 'numeric',
     };
 
