@@ -11,7 +11,7 @@ export interface CommentAttributes {
     is_event: boolean;          // one rating model for events and locations 
     event_location_id: number;  // event or location id, dependent on is_event-flag above
     anonym: boolean;
-    in_reply_to?: number;
+    in_reply_to?: number;       // not used yet but nice, if you want to implement a forum-feature
     date?: Date;
 }
 
