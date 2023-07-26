@@ -6,7 +6,7 @@ import { firstValueFrom } from 'rxjs';
 import { NgxStarsComponent } from 'ngx-stars';
 import { MatDialog } from '@angular/material/dialog';
 import { RatingModel } from 'src/app/models/rating';
-import { RatingDialogComponent } from 'src/app/components/rating-dialog/rating-dialog.component';
+import { RatingDialogComponent } from 'src/app/components/details_components/rating-dialog/rating-dialog.component';
 import { ProfileService, UserModel, UserError } from 'src/app/services/profile.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatSlideToggleChange } from '@angular/material/slide-toggle';
