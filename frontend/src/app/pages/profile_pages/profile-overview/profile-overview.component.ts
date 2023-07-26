@@ -10,10 +10,20 @@ import { ProfileService } from 'src/app/services/profile.service';
   styleUrls: ['./profile-overview.component.css']
 })
 
+/**
+ * this is the parent component for the profile page. it gets all the user and comment
+ * information the child need so we don't call the api twice. the childs are 
+ * @type {ProfileComponent} and @type {MyCommentsComponent}.
+ */
 export class ProfileOverviewComponent implements OnInit {
   public profile_info!: UserModel;
   public comments: CommentModel[] = [];
 
+  /**
+   * 
+   * @param profileService 
+   * @param commentService 
+   */
   constructor(private profileService: ProfileService, private commentService: CommentService) { }
 
   public async ngOnInit(): Promise<void> {

@@ -14,6 +14,10 @@ export class RatingDialogComponent {
 
   @ViewChild(NgxStarsComponent) starsComponent!: NgxStarsComponent;
 
+  /**
+   * @param data for commuication between detail page and dialog window
+   * data.inputComponent allows us to synchronize clicked stars in popup and on the detail page
+   */
   constructor(@Inject(MAT_DIALOG_DATA) public data: { name: string, initRating: number, inputComponent: NgxStarsComponent }) { }
 
   /**
