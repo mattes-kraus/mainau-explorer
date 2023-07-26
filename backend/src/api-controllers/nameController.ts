@@ -2,8 +2,23 @@ import { Request, Response } from 'express';
 
 export class NameController {
 
-  // getters for satic information like names
+  private static _instance: NameController;
 
+  // private constructor
+  private constructor() { }
+
+  /**
+   * getter for the controller instance
+   * @returns 
+   */
+  public static getInstance(): NameController {
+    if (!NameController._instance) {
+      NameController._instance = new NameController();
+    }
+    return NameController._instance;
+  }
+
+  // getters for satic information like names
   public getInfo(request: Request, response: Response): void {
     response.status(200);
     response.send('ok');

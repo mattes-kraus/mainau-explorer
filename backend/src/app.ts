@@ -43,13 +43,13 @@ app.use(cookieParser());
  *  init controllers
  */
 
-const ec = new EventController();
-const fc = new ForumController();
-const nc = new NameController();
-const oc = new OrderController();
-const pc = new PaymentController();
-const sc = new SessionController();
-const uc = new UserController();
+const ec = EventController.getInstance();
+const fc = ForumController.getInstance();
+const nc = NameController.getInstance();
+const oc = OrderController.getInstance();
+const pc = PaymentController.getInstance();
+const sc = SessionController.getInstance();
+const uc = UserController.getInstance();
 
 
 /**

@@ -4,13 +4,29 @@ import { User } from '../models/user';
 
 export class UserController {
 
-  /**
-   * Man holt sich alle daten mit getUserInfo
-   * dann updated man den datensatz mit der gegebenen email adresse
-   * alle alten werte === null bleiben gleich, die anderen werden überschrieben
-   * @param request
-   * @param response 
-   */
+    private static _instance: UserController;
+
+    // private constructor
+    private constructor() { }
+
+    /**
+     * getter for the controller instance
+     * @returns 
+     */
+    public static getInstance(): UserController {
+        if (!UserController._instance) {
+            UserController._instance = new UserController();
+        }
+        return UserController._instance;
+    }
+
+    /**
+     * Man holt sich alle daten mit getUserInfo
+     * dann updated man den datensatz mit der gegebenen email adresse
+     * alle alten werte === null bleiben gleich, die anderen werden überschrieben
+     * @param request
+     * @param response 
+     */
     public async updateUserInfo(request: Request, response: Response): Promise<void> {
         try {
             // validate session

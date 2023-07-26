@@ -1,4 +1,4 @@
-import { DataTypes, Op, Model } from 'sequelize';
+import { DataTypes, Model } from 'sequelize';
 import { sequelize } from '../database';
 
 
@@ -19,7 +19,7 @@ export class Location extends Model {
      * fetches all locations from the db
      * @returns List of Location
      */
-    public async getLocations() {
+    public async getLocations(): Promise<Location[]> {
         try {
             const locations = await Location.findAll();
             return locations;
@@ -33,7 +33,7 @@ export class Location extends Model {
      * @param name 
      * @returns JSON
      */
-    public async getLocationinfos(name: string) {
+    public async getLocationinfos(name: string): Promise<Location> {
         try {
             const location = await Location.findByPk(name);
             return location;
@@ -43,7 +43,7 @@ export class Location extends Model {
         }
     }
 
-    public async getLocationinfosById(id: number) {
+    public async getLocationinfosById(id: number): Promise<Location> {
         try {
             const location = await Location.findOne({where : {id: id}});
             return location;
