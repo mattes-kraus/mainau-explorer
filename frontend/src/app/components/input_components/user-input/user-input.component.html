@@ -1,7 +1,6 @@
 <ng-container *ngIf="!hidden">
     <div class="container">
         <p [ngClass]="{'error': error}" class="label" *ngIf="label">{{ label }}</p>
-        <!-- ng model change macht event wenn sich der text ändert, allgemein sind diese () für events-->
         <div class="clear">
             <input [ngClass]="{'error': error}" [type]="type" [(ngModel)]="text" (ngModelChange)="onTextChange()"
                 width="size" placeholder="{{placeholder}}">

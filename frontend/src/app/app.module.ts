@@ -62,7 +62,6 @@ import { TicketTooltipComponent } from './components/ticket-tooltip/ticket-toolt
  * This Login Guard checks if user is authenticated, if not it tries to get them authenticated
  * If everything fails, pages having the Login Guard can't be accessed
  * -> Navigating to login page
- * @returns boolean
  */
 const loginGuard = async (): Promise<boolean> => {
     const loginService = inject(LoginService);
@@ -85,7 +84,6 @@ const loginGuard = async (): Promise<boolean> => {
  * This Not-Logged-In Guard checks if user is authenticated, if not it tries to get them authenticated
  * If anything works, pages having the Not-Logged-In Guard can't be accessed
  * -> Navigating to map page
- * @returns boolean
  */
 const notlogged_inGuard = async (): Promise<boolean> => {
     const loginService = inject(LoginService);

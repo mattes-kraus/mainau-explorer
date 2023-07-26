@@ -48,7 +48,7 @@ export class DetailsComponent implements OnInit, AfterViewChecked {
     public dialog: MatDialog, public snackBar: MatSnackBar, public router: Router) { }
 
   /**
-   * Here we use the parameter we recieve to determine if it is an event or location
+   * Here we use the parameter we receive to determine if it is an event or location
    * If it is an event (id) we use it to access the whole event object and the
    * corresponding location
    * Then we use the location name to get the location

@@ -224,7 +224,7 @@ export class EventSystemsComponent implements OnInit {
   }
 
   public checkDiscount(): void {
-    //Rabatt existiert
+    // No discount possible with empty input
     if (this.discount_code === '') {
       this.discount_message = 'Es wurde kein Rabattcode eingegeben.';
       return;

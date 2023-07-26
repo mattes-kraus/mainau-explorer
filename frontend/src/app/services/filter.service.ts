@@ -6,7 +6,7 @@ import { DetailsService } from './details.service';
   providedIn: 'root'
 })
 
-export class FilterService {
+export class filterService {
   today = new Date();
   events_copy: EventModel[] = [];
   events: EventModel[] = [];
@@ -125,7 +125,6 @@ export class FilterService {
   }
 
   /**
-   * 
    * Date range visual is more compressed for the chips to avoid cluttering (2 digit)
    */
   public formatDate(date: Date): string {

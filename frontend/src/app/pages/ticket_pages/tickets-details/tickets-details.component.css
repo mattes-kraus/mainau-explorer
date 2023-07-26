@@ -69,4 +69,5 @@ table {
     color: var(--mainau-green);
     background-color: var(--mainau-beige);
     margin-bottom: 5%;
+    font-weight: 550;
 }
