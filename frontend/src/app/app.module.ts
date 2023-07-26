@@ -26,19 +26,19 @@ import { RootComponent } from './pages/root/root.component';
 import { LoginComponent } from './pages/login/login.component';
 import { RegisterComponent } from './pages/register/register.component';
 import { AboutComponent } from './pages/about/about.component';
-import { ProfileComponent } from './pages/profile_pages//profile/profile.component';
+import { ProfileComponent } from './components/profile_components/profile/profile.component';
 import { EditProfileComponent } from './pages/profile_pages/edit-profile/edit-profile.component';
 import { MapComponent } from './pages/map/map.component';
 import { EventsComponent } from './pages/event_pages/events/events.component';
-import { DetailsComponent } from './pages/details/details.component';
+import { DetailsComponent } from './pages/details_pages/details/details.component';
 import { EventPaymentComponent } from './pages/event_pages/event-payment/event-payment.component';
 import { EventSystemsComponent } from './pages/event_pages/event-systems/event-systems.component';
 import { EventSuccessComponent } from './pages/event_pages/event-success/event-success.component';
-import { TicketComponent } from './pages/tickets/tickets.component';
-import { CommentsComponent } from './pages/comments/comments.component';
+import { TicketComponent } from './pages/ticket_pages/tickets/tickets.component';
+import { CommentsComponent } from './pages/details_pages/comments/comments.component';
 import { ProfileOverviewComponent } from './pages/profile_pages/profile-overview/profile-overview.component';
-import { MyCommentsComponent } from './pages/profile_pages/my-comments/my-comments.component';
-import { TicketsDetailsComponent } from './pages/tickets-details/tickets-details.component';
+import { MyCommentsComponent } from './components/profile_components/my-comments/my-comments.component';
+import { TicketsDetailsComponent } from './pages/ticket_pages/tickets-details/tickets-details.component';
 
 import { NavigationBarComponent } from './components/navigation-bar/navigation-bar.component';
 import { UserInputComponent } from './components/input_components/user-input/user-input.component';
@@ -47,13 +47,13 @@ import { AddressInputComponent } from './components/input_components/address-inp
 import { LoginInputComponent } from './components/input_components/login-input/login-input.component';
 import { BackButtonComponent } from './components/back-button/back-button.component';
 import { AboutUsComponent } from './components/about-us/about-us.component';
-import { InfosComponent } from './components/infos/infos.component';
-import { LocationMapComponent } from './components/location-map/location-map.component';
+import { InfosComponent } from './components/details_components/infos/infos.component';
+import { LocationMapComponent } from './components/details_components/location-map/location-map.component';
 import { LoadingWheelComponent } from './components/loading-wheel/loading-wheel.component';
 import { CheckboxInputComponent } from './components/input_components/checkbox-input/checkbox-input.component';
-import { RatingDialogComponent } from './components/rating-dialog/rating-dialog.component';
+import { RatingDialogComponent } from './components/details_components/rating-dialog/rating-dialog.component';
 import { FilterBottomSheetComponent } from './components/filter-bottomsheet/filter-bottomsheet.component';
-import { CommentBoxComponent } from './components/comment-box/comment-box.component';
+import { CommentBoxComponent } from './components/details_components/comment-box/comment-box.component';
 
 import { LoginService } from './services/login.service';
 
