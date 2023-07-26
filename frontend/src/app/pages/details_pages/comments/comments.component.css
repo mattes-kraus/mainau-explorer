@@ -13,12 +13,6 @@ img {
     position: relative;
 }
 
-h1 {
-    margin-bottom: 0;
-    padding-bottom: 0;
-    font-weight: 900;
-}
-
 .transparency-div {
     position: absolute;
     left: 0;
@@ -42,9 +36,9 @@ h1 {
 }
 
 .comment-hidden {
-    line-break: auto; 
-    width: 100%; 
-    display: block; 
+    line-break: auto;
+    width: 100%;
+    display: block;
     word-wrap: break-word;
     line-height: 1.4em;
     max-height: 2.8em;
@@ -55,9 +49,9 @@ h1 {
 }
 
 .comment-expanded {
-    line-break: auto; 
-    width: 100%; 
-    display: block; 
+    line-break: auto;
+    width: 100%;
+    display: block;
     word-wrap: break-word;
     line-height: 1.4em;
     margin-top: 5px;
@@ -66,7 +60,7 @@ h1 {
 }
 
 .username {
-    font-weight: 600; 
+    font-weight: 600;
     color: var(--mainau-green);
 }
 
@@ -76,6 +70,6 @@ h1 {
 }
 
 .more {
-    color: var(--mainau-gold); 
+    color: var(--mainau-gold);
     text-decoration: underline;
 }

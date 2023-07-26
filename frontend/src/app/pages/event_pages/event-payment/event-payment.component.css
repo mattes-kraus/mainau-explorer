@@ -5,7 +5,7 @@
 }
 
 td {
-    color: #0C4522;
+    color: var(--mainau-green);
     vertical-align: middle;
     text-align: center;
 }
@@ -14,17 +14,6 @@ td {
     align-self: center;
     align-items: center;
     text-align: center;
-}
-
-.mat-icon :disabled {
-    background-color: #0c45227a;
-    text-align: center;
-}
-
-h1 {
-    margin-bottom: 0;
-    padding-bottom: 0;
-    font-weight: 900;
 }
 
 .tooltip {

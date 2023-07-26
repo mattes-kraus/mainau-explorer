@@ -73,12 +73,6 @@ table {
     vertical-align: middle;
 }
 
-h1 {
-    margin-bottom: 0;
-    padding-bottom: 0;
-    font-weight: 900;
-}
-
 .tooltip {
     position: relative;
     top: 0%;

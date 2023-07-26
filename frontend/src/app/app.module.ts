@@ -58,7 +58,7 @@ import { CommentBoxComponent } from './components/details_components/comment-box
 import { LoginService } from './services/login.service';
 
 /**
- * This Login Guard checks if user is authentificated, if not it tries to get them authenticated
+ * This Login Guard checks if user is authenticated, if not it tries to get them authenticated
  * If everything fails, pages having the Login Guard can't be accessed
  * -> Navigating to login page
  * @returns boolean
@@ -81,7 +81,7 @@ const loginGuard = async (): Promise<boolean> => {
 };
 
 /**
- * This Not-Logged-In Guard checks if user is authentificated, if not it tries to get them authenticated
+ * This Not-Logged-In Guard checks if user is authenticated, if not it tries to get them authenticated
  * If anything works, pages having the Not-Logged-In Guard can't be accessed
  * -> Navigating to map page
  * @returns boolean

@@ -23,7 +23,7 @@ export class PaymentController {
             const email = request.cookies.email;
             const session_id = request.cookies.session_id;
             const pay_email = request.body.email;
-            const eventID = request.body.eventID;
+            const event_ID = request.body.event_ID;
             const password = request.body.password;
             const dcode = request.body.discount_code;
 
@@ -42,7 +42,7 @@ export class PaymentController {
                 if (await s.validateSessionID(email, session_id)) {
                     // valid session -> proceed with payment
                     // first fetch amount from db
-                    const amount = await e.getPrice(eventID);
+                    const amount = await e.getPrice(event_ID);
                     if (!amount) {
                         response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
                         return;
@@ -72,7 +72,7 @@ export class PaymentController {
                     if (resp.success) {
                         const resp_pay = await hci.pay(resp.token);
                         if (resp_pay.success) {
-                            await o.insertOrder(email, eventID, infant, child, adult, senior, reduced);
+                            await o.insertOrder(email, event_ID, infant, child, adult, senior, reduced);
                         } else {
                             response.status(resp_pay.status).json({ success: false, status: resp_pay.status, error: resp_pay.error });
                             return;
@@ -110,7 +110,7 @@ export class PaymentController {
             const email = request.cookies.email;
             const session_id = request.cookies.session_id;
 
-            const eventID = request.body.eventID;
+            const event_ID = request.body.event_ID;
             const code = request.body.code;
             const dcode = request.body.discount_code;
 
@@ -129,7 +129,7 @@ export class PaymentController {
                 if (await s.validateSessionID(email, session_id)) {
                     // valid session -> proceed with payment
                     // first fetch amount from db
-                    const amount = await e.getPrice(eventID);
+                    const amount = await e.getPrice(event_ID);
                     if (!amount) {
                         response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
                         return;
@@ -159,7 +159,7 @@ export class PaymentController {
                     if (resp.success) {
                         const resp_pay = await swp.pay(resp.token);
                         if (resp_pay.success) {
-                            await o.insertOrder(email, eventID, infant, child, adult, senior, reduced);
+                            await o.insertOrder(email, event_ID, infant, child, adult, senior, reduced);
                         } else {
                             response.status(resp_pay.status).json({ success: false, status: resp_pay.status, error: resp_pay.error });
                             return;
@@ -197,11 +197,11 @@ export class PaymentController {
             const email = request.cookies.email;
             const session_id = request.cookies.session_id;
 
-            const eventID = request.body.eventID;
-            const fullname = request.body.fullname;
-            const cardnumber = request.body.cardnumber;
+            const event_ID = request.body.event_ID;
+            const full_name = request.body.full_name;
+            const card_number = request.body.card_number;
             const security = request.body.security;
-            const expdate = request.body.expdate;
+            const exp_date = request.body.exp_date;
             const dcode = request.body.discount_code;
 
             //ticket types
@@ -219,7 +219,7 @@ export class PaymentController {
                 if (await s.validateSessionID(email, session_id)) {
                     // valid session -> proceed with payment
                     // first fetch amount from db
-                    const amount = await e.getPrice(eventID);
+                    const amount = await e.getPrice(event_ID);
                     if (!amount) {
                         response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
                         return;
@@ -239,7 +239,7 @@ export class PaymentController {
                         // no code
                         new_amount = calculateTotalPrice(amount, undefined, infant, child, adult, senior, reduced);
                     }
-                    const blc = new Bachelorcard(fullname, cardnumber, security, expdate, new_amount);
+                    const blc = new Bachelorcard(full_name, card_number, security, exp_date, new_amount);
                     if (await blc.getCountry() !== 'de') {
                         response.status(400).json({ success: false, status: '400', error: 'Only german payments are accepted.' });
                         return;
@@ -249,7 +249,7 @@ export class PaymentController {
                     if (resp.success) {
                         const resp_pay = await blc.pay(resp.token);
                         if (resp_pay.success) {
-                            await o.insertOrder(email, eventID, infant, child, adult, senior, reduced);
+                            await o.insertOrder(email, event_ID, infant, child, adult, senior, reduced);
                         } else {
                             response.status(resp_pay.status).json({ success: false, status: resp_pay.status, error: resp_pay.error });
                             return;
@@ -362,7 +362,7 @@ export class PaymentController {
             const s = new Session();
             const email = request.cookies.email;
             const session_id = request.cookies.session_id;
-            const cnumber = request.body.cardnumber;
+            const cnumber = request.body.card_number;
 
             if (!email && !session_id) {
                 // mail & id are not passed to request -> cannot do anything
@@ -404,7 +404,7 @@ export class PaymentController {
             const email = request.cookies.email;
             const session_id = request.cookies.session_id;
             const dcode = request.body.discount_code;
-            const eventID = request.body.eventID;
+            const event_ID = request.body.event_ID;
 
             //ticket types
             const infant = Math.abs(request.body.num_infant);
@@ -421,7 +421,7 @@ export class PaymentController {
                 if (await s.validateSessionID(email, session_id)) {
                     // valid session -> proceed with discount code check
                     // first fetch amount from db
-                    const amount = await e.getPrice(eventID);
+                    const amount = await e.getPrice(event_ID);
                     if (!amount) {
                         response.status(500).json({ success: false, status: '500', error: 'Internal error, server didn\'t respond.' });
                         return;

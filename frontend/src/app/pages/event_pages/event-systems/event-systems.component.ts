@@ -228,7 +228,7 @@ export class EventSystemsComponent implements OnInit {
       this.discount_message = 'Es wurde kein Rabattcode eingegeben.';
       return;
     }
-    // Parameters: discount_code, eventID, num_adult, num_senior, num_child, num_infant, num_reduced
+    // Parameters: discount_code, event_ID, num_adult, num_senior, num_child, num_infant, num_reduced
     this.paymentService.verifyVoucher(this.discount_code, this.event.id, this.paymentService.amount[0], this.paymentService.amount[1], this.paymentService.amount[2], this.paymentService.amount[3], this.paymentService.amount[4]).subscribe({
       next: (response) => {
         this.last_discount = '';

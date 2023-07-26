@@ -107,12 +107,12 @@ app.post('/api/getAllComments', fc.getCommentsByEmail);
 app.post('/api/pay/verify-country/hcipal', pc.postVerifyHcipal);
 app.post('/api/pay/verify-country/swpsafe', pc.postVerifySwpsafe);
 app.post('/api/pay/verify-country/bachelorcard', pc.postVerifyBachelorcard);
-app.post('/api/pay/hcipal', pc.postHcipal); // accountName, accountPassword, eventID, discount_code, ticketTypes
-app.post('/api/pay/swpsafe', pc.postSwpsafe); // cardCode, eventID, discount_code, ticketTypes
-app.post('/api/pay/bachelorcard', pc.postBachelorcard); // cardNumber, FullName, ecurityCode, expDate, eventID, discount_code, ticketTypes
+app.post('/api/pay/hcipal', pc.postHcipal); // accountName, accountPassword, event_ID, discount_code, ticketTypes
+app.post('/api/pay/swpsafe', pc.postSwpsafe); // cardCode, event_ID, discount_code, ticketTypes
+app.post('/api/pay/bachelorcard', pc.postBachelorcard); // card_number, full_name, ecurityCode, exp_date, event_ID, discount_code, ticketTypes
 
 /* vouchers */
-app.post('/api/verifyVoucher', pc.postVerifyVoucher); // discount_code, eventID, ticketTypes
+app.post('/api/verifyVoucher', pc.postVerifyVoucher); // discount_code, event_ID, ticketTypes
 
 
 // Falls ein Fehler auftritt, gib den Stack trace aus

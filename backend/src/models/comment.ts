@@ -11,7 +11,7 @@ export interface CommentAttributes {
     is_event: boolean;
     event_location_id: number;
     anonym: boolean;
-    inreplyto?: number;
+    in_reply_to?: number;
     date?: Date;
 }
 
@@ -45,10 +45,10 @@ export class Comment extends Model {
      * @param is_event boolean
      * @param event_location_id number
      * @param anonym boolean
-     * @param inreplyto 
+     * @param in_reply_to 
      * @returns true, if successful
      */
-    public async insertComment(email: string, comment: string, is_event: boolean, event_location_id: number, anonym: boolean, inreplyto: number | null): Promise<boolean> {
+    public async insertComment(email: string, comment: string, is_event: boolean, event_location_id: number, anonym: boolean, in_reply_to: number | null): Promise<boolean> {
         if (!email) {
             return false;
         }
@@ -61,7 +61,7 @@ export class Comment extends Model {
                 is_event: is_event,
                 event_location_id: event_location_id,
                 anonym: anonym,
-                inreplyto: inreplyto,
+                in_reply_to: in_reply_to,
                 date: cur_date
             });
             return true;
@@ -112,7 +112,7 @@ export class Comment extends Model {
         const email_cf = email.toLowerCase();
 
         try {
-            const comments = await Comment.findAll({where: {email: email_cf}});
+            const comments = await Comment.findAll({ where: { email: email_cf } });
             return comments;
         } catch (error) {
             console.error('db konnte nicht erreicht werden:', error);
@@ -154,7 +154,7 @@ Comment.init({
         type: DataTypes.BOOLEAN,
         allowNull: false,
     },
-    inreplyto: {
+    in_reply_to: {
         type: DataTypes.NUMBER,
         allowNull: true,
         references: {
