@@ -13,16 +13,6 @@ img {
     position: relative;
 }
 
-.transparency-div {
-    position: absolute;
-    left: 0;
-    top: 50%;
-    background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(12, 69, 34, 100));
-    border-radius: 20px;
-    width: 100%;
-    height: 50%;
-}
-
 .comment-container {
     margin-bottom: 5%;
     width: 100%;

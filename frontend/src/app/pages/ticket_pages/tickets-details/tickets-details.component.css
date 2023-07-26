@@ -20,7 +20,7 @@ table {
 .border {
     border: 1px solid var(--mainau-beige);
     background-color: var(--mainau-beige);
-    color: #0C4522;
+    color: var(--mainau-green);
     border-radius: 5px;
     width: 100%;
     padding-left: 20px;
@@ -65,27 +65,8 @@ table {
     width: 80%;
 }
 
-.tooltip {
-    position: relative;
-    top: 0%;
-    left: 0;
-    color: var(--mainau-green);
-    background-color: var(--tooltip);
-    padding: 8px;
-    border-radius: 4px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-    display: block;
-}
-
 .big-tooltip {
-    position: relative;
-    top: 0%;
-    left: 0;
     color: var(--mainau-green);
     background-color: var(--mainau-beige);
-    padding: 8px;
-    border-radius: 4px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-    display: block;
     margin-bottom: 5%;
 }

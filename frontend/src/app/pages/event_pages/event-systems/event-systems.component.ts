@@ -40,9 +40,10 @@ export class EventSystemsComponent implements OnInit {
   public finished_loading = false;
   public rating_info = { total: 0, mean: NaN };
 
-  constructor(private route: ActivatedRoute, public detailsService: DetailsService, public paymentService: PaymentService, private router: Router) { }
+  constructor(private route: ActivatedRoute, public detailsService: DetailsService, public payment: PaymentService, private router: Router) { }
 
   public ngOnInit(): void {
+    this.payment.current_tooltip = Array(5).fill(false);
     this.route.url.subscribe(urlSegments => this.active = urlSegments[urlSegments.length - 1].path);
     this.route.params.subscribe(params => {
       this.event = JSON.parse(JSON.stringify(params));
@@ -55,7 +56,7 @@ export class EventSystemsComponent implements OnInit {
         this.event.start_date = this.formatDate(new Date(this.event.start_date));
         this.event.end_date = this.formatDate(new Date(this.event.end_date));
         this.finished_loading = true;
-        this.cost = String(this.paymentService.calculate(this.event));
+        this.cost = String(this.payment.calculate(this.event));
 
         this.detailsService.getRating(true, this.event.id, false).subscribe((serverRatingList) => this.rating_info = this.detailsService.calcRatingsInfo(serverRatingList));
       },
@@ -97,16 +98,16 @@ export class EventSystemsComponent implements OnInit {
   private payBachelor(): void {
     console.log('trying to pay....');
     this.loading = true;
-    this.paymentService.postBuyEventBachelorcard(this.name, this.card_number, this.security, this.exp_date, this.event.id,
-      this.paymentService.amount[0], this.paymentService.amount[1], this.paymentService.amount[2], this.paymentService.amount[3], this.paymentService.amount[4], this.discount_code).subscribe({
+    this.payment.postBuyEventBachelorcard(this.name, this.card_number, this.security, this.exp_date, this.event.id,
+      this.payment.amount[0], this.payment.amount[1], this.payment.amount[2], this.payment.amount[3], this.payment.amount[4], this.discount_code).subscribe({
         next: () => this.router.navigate(['events', this.event.id, 'payment', 'success']),
         error: (err) => {
-          this.error_message = this.paymentService.translateError(JSON.parse(JSON.stringify(err)).error.error);
+          this.error_message = this.payment.translateError(JSON.parse(JSON.stringify(err)).error.error);
           this.message = this.error_message;
-          this.paymentService.wrong_name = this.name;
-          this.paymentService.wrong_card_number = this.card_number;
-          this.paymentService.wrong_security = this.security;
-          this.paymentService.wrong_exp_date = this.exp_date;
+          this.payment.wrong_name = this.name;
+          this.payment.wrong_card_number = this.card_number;
+          this.payment.wrong_security = this.security;
+          this.payment.wrong_exp_date = this.exp_date;
           this.loading = false;
         }
       });
@@ -116,10 +117,10 @@ export class EventSystemsComponent implements OnInit {
    * Here we check if paying is possible; if values match the wanted schemes
    */
   public checkBachelor(): void {
-    this.bachelor_errors[0] = this.paymentService.checkName(this.name);
-    this.bachelor_errors[1] = this.paymentService.checkCardNumber(this.card_number);
-    this.bachelor_errors[2] = this.paymentService.checkSecurity(this.security);
-    this.bachelor_errors[3] = this.paymentService.checkExpDate(this.exp_date);
+    this.bachelor_errors[0] = this.payment.checkName(this.name);
+    this.bachelor_errors[1] = this.payment.checkCardNumber(this.card_number);
+    this.bachelor_errors[2] = this.payment.checkSecurity(this.security);
+    this.bachelor_errors[3] = this.payment.checkExpDate(this.exp_date);
     if (this.bachelor_errors[0])
       this.message = 'Name nicht valide.';
     else if (this.bachelor_errors[1])
@@ -134,7 +135,7 @@ export class EventSystemsComponent implements OnInit {
     else if (this.error_message === 'Der Server antwortet nicht.') {
       this.message = '&nbsp';
     }
-    else if (this.paymentService.checkWrongBachelor(this.name, this.card_number, this.security, this.exp_date)) {
+    else if (this.payment.checkWrongBachelor(this.name, this.card_number, this.security, this.exp_date)) {
       this.message = this.error_message;
       this.bachelor_errors.fill(true);
     }
@@ -148,14 +149,14 @@ export class EventSystemsComponent implements OnInit {
   private payHci(): void {
     console.log('trying to pay....');
     this.loading = true;
-    this.paymentService.postBuyEventHcipal(this.email, this.event.id, this.password,
-      this.paymentService.amount[0], this.paymentService.amount[1], this.paymentService.amount[2], this.paymentService.amount[3], this.paymentService.amount[4], this.discount_code).subscribe({
+    this.payment.postBuyEventHcipal(this.email, this.event.id, this.password,
+      this.payment.amount[0], this.payment.amount[1], this.payment.amount[2], this.payment.amount[3], this.payment.amount[4], this.discount_code).subscribe({
         next: () => this.router.navigate(['events', this.event.id, 'payment', 'success']),
         error: (err) => {
-          this.error_message = this.paymentService.translateError(JSON.parse(JSON.stringify(err)).error.error);
+          this.error_message = this.payment.translateError(JSON.parse(JSON.stringify(err)).error.error);
           this.message = this.error_message;
-          this.paymentService.wrong_email = this.email;
-          this.paymentService.wrong_password = this.password;
+          this.payment.wrong_email = this.email;
+          this.payment.wrong_password = this.password;
           this.loading = false;
         }
       });
@@ -165,8 +166,8 @@ export class EventSystemsComponent implements OnInit {
    * Here we check if paying is possible; if values match the wanted schemes
    */
   public checkHci(): void {
-    this.hci_errors[0] = this.paymentService.checkEmail(this.email);
-    this.hci_errors[1] = this.paymentService.checkPassword(this.password);
+    this.hci_errors[0] = this.payment.checkEmail(this.email);
+    this.hci_errors[1] = this.payment.checkPassword(this.password);
     if (this.hci_errors[0])
       this.message = 'Email nicht valide.';
     else if (this.hci_errors[1])
@@ -176,7 +177,7 @@ export class EventSystemsComponent implements OnInit {
     else if (this.error_message === 'Der Server antwortet nicht.') {
       this.message = '&nbsp';
     }
-    else if (this.paymentService.checkWrongHci(this.email, this.password)) {
+    else if (this.payment.checkWrongHci(this.email, this.password)) {
       this.hci_errors[0] = this.hci_errors[1] = true;
       this.message = this.error_message;
     }
@@ -190,13 +191,13 @@ export class EventSystemsComponent implements OnInit {
   private paySwp(): void {
     console.log('trying to pay....');
     this.loading = true;
-    this.paymentService.postBuyEventSwpsafe(this.code, this.event.id,
-      this.paymentService.amount[0], this.paymentService.amount[1], this.paymentService.amount[2], this.paymentService.amount[3], this.paymentService.amount[4], this.discount_code).subscribe({
+    this.payment.postBuyEventSwpsafe(this.code, this.event.id,
+      this.payment.amount[0], this.payment.amount[1], this.payment.amount[2], this.payment.amount[3], this.payment.amount[4], this.discount_code).subscribe({
         next: () => this.router.navigate(['events', this.event.id, 'payment', 'success']),
         error: (err) => {
-          this.error_message = this.paymentService.translateError(JSON.parse(JSON.stringify(err)).error.error);
+          this.error_message = this.payment.translateError(JSON.parse(JSON.stringify(err)).error.error);
           this.message = this.error_message;
-          this.paymentService.wrong_code = this.code;
+          this.payment.wrong_code = this.code;
           this.loading = false;
         }
       });
@@ -206,7 +207,7 @@ export class EventSystemsComponent implements OnInit {
    * Here we check if paying is possible; if values match the wanted schemes
    */
   public checkSwp(): void {
-    this.swp_error = this.paymentService.checkCode(this.code);
+    this.swp_error = this.payment.checkCode(this.code);
     if (this.swp_error)
       this.message = 'Der Code muss 12 Zeichen lang sein.';
     else if (this.code === '')
@@ -214,7 +215,7 @@ export class EventSystemsComponent implements OnInit {
     else if (this.error_message === 'Der Server antwortet nicht.') {
       this.message = '&nbsp';
     }
-    else if (this.paymentService.checkWrongSwp(this.code)) {
+    else if (this.payment.checkWrongSwp(this.code)) {
       this.swp_error = true;
       this.message = this.error_message;
     }
@@ -229,7 +230,7 @@ export class EventSystemsComponent implements OnInit {
       return;
     }
     // Parameters: discount_code, event_ID, num_adult, num_senior, num_child, num_infant, num_reduced
-    this.paymentService.verifyVoucher(this.discount_code, this.event.id, this.paymentService.amount[0], this.paymentService.amount[1], this.paymentService.amount[2], this.paymentService.amount[3], this.paymentService.amount[4]).subscribe({
+    this.payment.verifyVoucher(this.discount_code, this.event.id, this.payment.amount[0], this.payment.amount[1], this.payment.amount[2], this.payment.amount[3], this.payment.amount[4]).subscribe({
       next: (response) => {
         this.last_discount = '';
         this.hidden = false;
@@ -256,12 +257,8 @@ export class EventSystemsComponent implements OnInit {
   }
 
   public removeDiscount(): void {
-    this.cost = String(this.paymentService.calculate(this.event));
+    this.cost = String(this.payment.calculate(this.event));
     this.discount_code = '';
     this.hidden = true;
-  }
-
-  public tooltip(id: number): void {
-    this.tt_message = this.paymentService.tooltip(id, this.tt_message);
   }
 }

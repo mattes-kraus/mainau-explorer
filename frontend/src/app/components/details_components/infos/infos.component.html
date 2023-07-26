@@ -3,8 +3,7 @@
     <ng-container *ngIf="displayRating() && rating">
         <fa-icon [icon]="star"></fa-icon>
         <span>{{rating_info.mean.toFixed(1)}}
-            <ngx-stars [size]="1" [readonly]="true" [color]="'var(--mainau-beige)'" class="stars"
-                #smallStars></ngx-stars>
+            <ngx-stars [size]="1" [readonly]="true" class="stars" #smallStars></ngx-stars>
             ({{rating_info.total}})</span>
     </ng-container>
 

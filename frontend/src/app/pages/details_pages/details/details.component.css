@@ -1,3 +1,7 @@
+:host ::ng-deep .stars-line .star:not(.zero-star) {
+    background-color: var(--mainau-beige) !important;
+}
+
 img {
     width: 100%;
     height: auto;
@@ -5,16 +9,6 @@ img {
     border-style: none;
     border-radius: 20px;
     position: relative;
-}
-
-.transparency-div {
-    position: absolute;
-    left: 0;
-    top: 50%;
-    background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(12, 69, 34, 100));
-    border-radius: 20px;
-    width: 100%;
-    height: 50%;
 }
 
 .image-container {

@@ -1,3 +1,7 @@
+:host ::ng-deep .stars-line .star:not(.zero-star) {
+    background-color: var(--mainau-beige) !important;
+}
+
 .infos {
     display: grid;
     grid-template-columns: 3em 1fr;
@@ -33,13 +37,8 @@
     align-self: center;
     align-items: center;
     align-content: center;
-    position: relative;
-    top: 0%;
     padding-right: 350px;
     background-color: var(--mainau-beige);
-    border-radius: 4px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-    display: block;
     color: var(--mainau-green);
     white-space: nowrap;
     font-weight: 550;

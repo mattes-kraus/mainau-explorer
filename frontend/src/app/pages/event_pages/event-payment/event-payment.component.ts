@@ -14,9 +14,11 @@ export class EventPaymentComponent implements OnInit {
   public tt_message = '';
   public rating_info = { total: 0, mean: NaN };
 
+
   constructor(public payment: PaymentService, private route: ActivatedRoute, public detailsService: DetailsService, private router: Router) { }
 
   public ngOnInit(): void {
+    this.payment.current_tooltip = Array(5).fill(false);
     this.route.params.subscribe(params => {
       this.event = JSON.parse(JSON.stringify(params));
       console.log(this.event);
@@ -44,11 +46,6 @@ export class EventPaymentComponent implements OnInit {
     const day = date.getDate();
     return new Date(year, month, day, 0, 0, 0, 0);
   }
-
-  public tooltip(id: number): void {
-    this.tt_message = this.payment.tooltip(id, this.tt_message);
-  }
-
 
   public subtract(id: number): void {
     this.payment.amount[id] -= 1;
@@ -89,5 +86,4 @@ export class EventPaymentComponent implements OnInit {
       this.router.navigate(['events', event.id, 'payment', 'swpsafe']);
     }
   }
-
 }

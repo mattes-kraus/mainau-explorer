@@ -21,7 +21,9 @@ export class PaymentService {
   // Wrong swpsafe
   public wrong_code = '';
   // Ticket amounts for the different categories
-  public amount = [0, 0, 0, 0, 0];
+  public amount = Array(5).fill(0);
+  // Handles which tooltip is currently active for the ticket types
+  public current_tooltip = Array(5).fill(false);
 
   constructor(private http: HttpClient) { }
 
@@ -120,38 +122,11 @@ export class PaymentService {
     return cost;
   }
 
-  public tooltip(id: number, tt_message: string): string {
-    let tmp = '';
-
-    switch (id) {
-      case 0:
-        tmp = 'Als Erwachsen gelten alle Personen, die keinen Sonderregularien entsprechen.';
-        break;
-      case 1:
-        tmp = 'Als Senioren gelten Personen, die in der Rente und/oder über 64 Jahre alt sind.';
-        break;
-      case 2:
-        tmp = 'Als Kind gelten Personen im Alter zwischen 4 und 14 Jahren.';
-        break;
-      case 3:
-        tmp = 'Als Kleinkind gelten Personen im Alter zwischen 0 und 3 Jahren.';
-        break;
-      case 4:
-        tmp = 'Als ermäßigte Personen gelten Schüler, Auszubildende, Vollzeitstudierende und Menschen ab einem Grad der Behinderung von 80.';
-        break;
-      default:
-        tt_message = '';
-        break;
-    }
-
-    if (tt_message === tmp) {
-      tt_message = '';
-      return tt_message;
-    }
-    else {
-      tt_message = tmp;
-      return tt_message;
-    }
-
+  public selectTooltip(id: number): void {
+    console.log(id);
+    this.current_tooltip.forEach((d, i) => {
+      this.current_tooltip[i] = (i === id) ? !d : false;
+    });
+    console.log(this.current_tooltip);
   }
 }
