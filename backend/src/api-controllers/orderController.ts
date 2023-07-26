@@ -5,6 +5,22 @@ import { Order } from '../models/order';
 
 export class OrderController {
 
+    private static _instance: OrderController;
+
+    // private constructor
+    private constructor() { }
+
+    /**
+     * getter for the controller instance
+     * @returns 
+     */
+    public static getInstance(): OrderController {
+        if (!OrderController._instance) {
+            OrderController._instance = new OrderController();
+        }
+        return OrderController._instance;
+    }
+
     /**
      * Returns a list of orders the user made in the form of tickets; 
      * Multiple orders of the same event are separate

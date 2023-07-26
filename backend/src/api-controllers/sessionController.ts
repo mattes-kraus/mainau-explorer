@@ -5,6 +5,22 @@ import { User } from '../models/user';
 
 export class SessionController {
 
+    private static _instance: SessionController;
+
+    // private constructor
+    private constructor() { }
+
+    /**
+     * getter for the controller instance
+     * @returns 
+     */
+    public static getInstance(): SessionController {
+        if (!SessionController._instance) {
+            SessionController._instance = new SessionController();
+        }
+        return SessionController._instance;
+    }
+
     /**
      * handle the deletion of the sessionID for logout
      * @param request 

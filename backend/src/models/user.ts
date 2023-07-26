@@ -1,4 +1,4 @@
-import { DataTypes, Sequelize, Model, BuildOptions } from 'sequelize';
+import { DataTypes, Model } from 'sequelize';
 import { sequelize } from '../database';
 import bcrypt from 'bcrypt';
 
@@ -31,7 +31,7 @@ export class User extends Model {
      * @param password 
      * @returns boolean
      */
-    public async validateLogin(email: string, password: string) {
+    public async validateLogin(email: string, password: string): Promise<boolean> {
         if (!email) {
             return false;
         }
@@ -67,7 +67,7 @@ export class User extends Model {
      * @returns true, if successful
      */
     public async insertUser(email: string, pw: string, f_name: string, l_name: string,
-        street: string, house_number: string, city: string, postal_number: number) {
+        street: string, house_number: string, city: string, postal_number: number): Promise<boolean> {
 
         if (!email || !this.passwordChecker(pw)) {
             return false; // dont insert if password is invalid
@@ -114,7 +114,7 @@ export class User extends Model {
      * @param data data die dort reinegschrieben werden soll
      * @returns true wenn update durchgeführt wurde. Bei 0 datensätzen bei where trzdm true. 
      */
-    public async updateUserfield<T>(email: string, key: keyof T, data: any) {
+    public async updateUserfield<T>(email: string, key: keyof T, data: any): Promise<boolean> {
         if (!email) {
             return false;
         }

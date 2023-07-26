@@ -18,7 +18,7 @@ export class Session extends Model {
      * @param email 
      * @returns Session
      */
-    public async generateNewSessionID(email: string) {
+    public async generateNewSessionID(email: string): Promise<Session> {
         if (!email) {
             return null;
         }
@@ -52,7 +52,7 @@ export class Session extends Model {
      * @param email 
      * @returns true, if successful
      */
-    public async deleteSessionID(email: string) {
+    public async deleteSessionID(email: string): Promise<boolean> {
         if (!email) {
             return false;
         }
@@ -86,7 +86,7 @@ export class Session extends Model {
      * @param session_id 
      * @returns true, if valid session exists
      */
-    public async validateSessionID(email: string, session_id: string) {
+    public async validateSessionID(email: string, session_id: string): Promise<boolean> {
         if (!email) {
             return false;
         }

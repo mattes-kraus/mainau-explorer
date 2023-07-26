@@ -1,4 +1,4 @@
-import { DataTypes, Op, Model, BuildOptions } from 'sequelize';
+import { DataTypes, Op, Model } from 'sequelize';
 import { sequelize } from '../database';
 
 
@@ -62,7 +62,7 @@ export class Order extends Model {
      * @param email 
      * @returns List of Order
      */
-    public async getUserOrders(email: string) {
+    public async getUserOrders(email: string): Promise<Order[]> {
         try {
             const email_cf = email.toLowerCase();
             const orders = await Order.findAll({

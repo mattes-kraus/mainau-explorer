@@ -1,12 +1,28 @@
 import { Request, Response } from 'express';
 import { Hcipal, Bachelorcard, Swpsafe } from '../payment';
-import { calculateDiscountedPrice, calculateFlatPrice, applyVoucher, calculateTotalPrice } from '../utils';
+import { calculateTotalPrice } from '../utils';
 import { Session } from '../models/session';
 import { Event } from '../models/event';
 import { Voucher } from '../models/voucher';
 import { Order } from '../models/order';
 
 export class PaymentController {
+
+    private static _instance: PaymentController;
+
+    // private constructor
+    private constructor() { }
+
+    /**
+     * getter for the controller instance
+     * @returns 
+     */
+    public static getInstance(): PaymentController {
+        if (!PaymentController._instance) {
+            PaymentController._instance = new PaymentController();
+        }
+        return PaymentController._instance;
+    }
 
     /**
      * handles the payment with HciPal

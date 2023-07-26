@@ -1,6 +1,5 @@
-import { DataTypes, Op, Model, where } from 'sequelize';
+import { DataTypes, Model } from 'sequelize';
 import { sequelize } from '../database';
-import { Where } from 'sequelize/types/utils';
 import { User } from './user';
 
 
@@ -24,7 +23,7 @@ export class Comment extends Model {
      * @param event_location_id number
      * @returns List of Comment
      */
-    public async getComments(is_event: boolean, event_location_id: number) {
+    public async getComments(is_event: boolean, event_location_id: number): Promise<Comment[]> {
         try {
             const comments = await Comment.findAll({
                 where: {
@@ -72,7 +71,7 @@ export class Comment extends Model {
         }
     }
 
-    public async getCommentbyId(is_event: boolean, event_location_id: number) {
+    public async getCommentbyId(is_event: boolean, event_location_id: number): Promise<any[]> {
         try {
             const comments = await Comment.findAll({
                 where: {
@@ -105,7 +104,7 @@ export class Comment extends Model {
         }
     }
 
-    public async getcommentsByEmail(email: string) {
+    public async getcommentsByEmail(email: string): Promise<Comment[]> {
         if (!email) {
             return null;
         }
