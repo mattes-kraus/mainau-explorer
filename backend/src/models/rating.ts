@@ -7,9 +7,9 @@ export interface RatingAttributes {
     id: number;
     email: string;
     stars: number;
-    is_event: boolean;
-    event_location_id: number;
-    anonym: boolean;
+    is_event: boolean;          // one rating model for events and locations 
+    event_location_id: number;  // event or location id, dependent on is_event-flag above
+    anonym: boolean;            // not used yet but nice to have if you would implement a feature with people who rated
 }
 
 
