@@ -1,4 +1,4 @@
-import { DataTypes, Sequelize, Model, BuildOptions } from 'sequelize';
+import { DataTypes, Model } from 'sequelize';
 import { Rating } from './rating';
 import { sequelize } from '../database';
 
@@ -22,7 +22,7 @@ export class Event extends Model {
      *  fetches all events
      * @returns events
      */
-    public async getEvents() {
+    public async getEvents(): Promise<Event[]> {
         try {
             const events = await Event.findAll();
             //console.log(events);
@@ -36,7 +36,7 @@ export class Event extends Model {
      * fetches all events and their ratings
      * @returns events with ratings
      */
-    public async getEventsAndAvgStars() {
+    public async getEventsAndAvgStars(): Promise<Event[]> {
         try {
             const events = await Event.findAll({
                 attributes: [
@@ -93,7 +93,7 @@ export class Event extends Model {
      * @param id 
      * @returns Event
      */
-    public async getEventinfos(id: number) {
+    public async getEventinfos(id: number): Promise<Event> {
         try {
             const event = await Event.findByPk(id);
             return event;   //.toJSON();

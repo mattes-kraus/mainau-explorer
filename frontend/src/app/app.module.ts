@@ -50,18 +50,18 @@ import { AboutUsComponent } from './components/about-us/about-us.component';
 import { InfosComponent } from './components/details_components/infos/infos.component';
 import { LocationMapComponent } from './components/details_components/location-map/location-map.component';
 import { LoadingWheelComponent } from './components/loading-wheel/loading-wheel.component';
-import { CheckboxInputComponent } from './components/input_components/checkbox-input/checkbox-input.component';
 import { RatingDialogComponent } from './components/details_components/rating-dialog/rating-dialog.component';
 import { FilterBottomSheetComponent } from './components/filter-bottomsheet/filter-bottomsheet.component';
 import { CommentBoxComponent } from './components/details_components/comment-box/comment-box.component';
 
 import { LoginService } from './services/login.service';
+import { GradientVisualComponent } from './components/details_components/gradient-visual/gradient-visual.component';
+import { TicketTooltipComponent } from './components/ticket-tooltip/ticket-tooltip.component';
 
 /**
- * This Login Guard checks if user is authentificated, if not it tries to get them authenticated
+ * This Login Guard checks if user is authenticated, if not it tries to get them authenticated
  * If everything fails, pages having the Login Guard can't be accessed
  * -> Navigating to login page
- * @returns boolean
  */
 const loginGuard = async (): Promise<boolean> => {
     const loginService = inject(LoginService);
@@ -81,10 +81,9 @@ const loginGuard = async (): Promise<boolean> => {
 };
 
 /**
- * This Not-Logged-In Guard checks if user is authentificated, if not it tries to get them authenticated
+ * This Not-Logged-In Guard checks if user is authenticated, if not it tries to get them authenticated
  * If anything works, pages having the Not-Logged-In Guard can't be accessed
  * -> Navigating to map page
- * @returns boolean
  */
 const notlogged_inGuard = async (): Promise<boolean> => {
     const loginService = inject(LoginService);
@@ -163,13 +162,14 @@ const routes: Routes = [
         EventSystemsComponent,
         DetailsComponent,
         CommentsComponent,
-        CheckboxInputComponent,
         RatingDialogComponent,
         FilterBottomSheetComponent,
         CommentBoxComponent,
         ProfileOverviewComponent,
         MyCommentsComponent,
-        TicketsDetailsComponent
+        TicketsDetailsComponent,
+        GradientVisualComponent,
+        TicketTooltipComponent
     ],
     imports: [
         RouterModule.forRoot(routes),

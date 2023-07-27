@@ -6,18 +6,19 @@
     <h1>Kommentare zu:
         <h1 [innerHTML]="is_event ? detailsService.filterTitle(this.event.title) : this.location['name']"></h1>
     </h1>
-    
+
 
     <div class="scrollable-container">
 
         <div class="image-container">
             <img src="/img/{{ is_event ? 'events/' + this.event.picture : 'locations/' + this.location.picture }}" />
-            <div class="transparency-div"></div>
+            <app-gradient-visual></app-gradient-visual>
         </div>
 
         <div class="comment-container" *ngFor="let item of comments; index as i">
             <span class="username">{{ item.commenter_name }}</span>
-            <span class="date">{{ item.date.toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }) }}</span><br>
+            <span class="date">{{ item.date.toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })
+                }}</span><br>
             <div class="comment-div">
                 <span class="comment-expanded" #comment_ref [innerHTML]="item['comment']"></span>
                 <span class="more" #more_ref (click)="this.expand(more_ref, comment_ref)">mehr anzeigen...</span>

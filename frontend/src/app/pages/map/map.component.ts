@@ -1,11 +1,6 @@
 import { Component, OnInit, NgZone } from '@angular/core';
 import { Router } from '@angular/router';
 import { LocationModel } from 'src/app/models/location';
-/**
- * Typescript erlaub es uns, auch einen ganzen Namespace zu importieren statt einzelne Komponenten.
- * Die "Komponenten" (Klassen, Methoden, ...) des Namespace können dann via "Leaflet.Komponente"
- * aufgerufen werden, z.B. "Leaflet.LeafletMouseEvent" (siehe unten)
- */
 import * as Leaflet from 'leaflet';
 import { DetailsService } from 'src/app/services/details.service';
 

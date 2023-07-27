@@ -5,11 +5,12 @@ body {
 
     /* Mittels dem -- Prefix können wir in CSS auch Variablen definieren, wie z.B. die Hauptfarben der App */
     /* Da die 'styles.css' global gültig ist, können die hier definierten Variablen in allen Komponenten verwendet werden */
-    --mainau-green: rgb(12, 69, 34);
+    --mainau-green: #0c4522;
+    --mainau-green-light: #165c25;
     --mainau-green-trans: rgba(12, 69, 34, 0.3);
-    --mainau-gold: rgb(164, 125, 17);
+    --mainau-gold: #a47d11;
     --mainau-gold-trans: rgba(164, 125, 17, 0.7);
-    --mainau-beige: rgb(247, 236, 213);
+    --mainau-beige: #f7ecd5;
     --mainau-beige-trans: rgba(247, 236, 213, 0.7);
 
     /* Die definierten Variablen können dann durch die "var()" Funktion eingesetzt werden */
@@ -17,6 +18,7 @@ body {
     --background: var(--mainau-green);
     --accent: rgb(17, 123, 132);
     --accent-trans: rgba(17, 123, 132, 0.7);
+    --tooltip: rgb(241, 241, 241);
 
     background: var(--background);
     color: var(--foreground);
@@ -113,18 +115,11 @@ h1 {
     font-weight: 600;
     font-size: 16px;
     line-height: 21px;
-    /* border-style: solid !important; 
-    border-color: black !important;
-    border-width: 1px !important; */
 }
 
 .mat-accent {
     color: rgba(255, 255, 255, 0.7) !important;
 }
-
-/* .accent {
-    color: rgba(255, 255, 255, 0.7) !important;
-} */
 
 button .icon {
     transform: scale(3);
@@ -162,4 +157,15 @@ hr {
     font-weight: 900;
     text-align: center;
     width: 100%;
+}
+
+.tooltip {
+    position: relative;
+    top: 0%;
+    left: 0;
+    background-color: var(--tooltip);
+    padding: 8px;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    display: block;
 }

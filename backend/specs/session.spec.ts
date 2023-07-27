@@ -1,8 +1,7 @@
-import { Session, SessionAttributes } from '../src/models/session';
-import { v4 as uuidv4 } from 'uuid';
+import { Session } from '../src/models/session';
 import { Op } from 'sequelize';
 
-
+// run unit tests with npm test according to triple-A: Arrange, Act and Assert scheme
 
 describe('Session Authentification', () => {
     beforeEach(() => {
@@ -40,6 +39,7 @@ describe('Session Authentification', () => {
         // Setup: Mock the deleteSessionID method to return a resolved Promise
         const deleteSpy = spyOn<Session, any>(s, 'deleteSessionID').and.callFake(async (email: string) => {
             // Provide a custom implementation to simulate successful deletion
+            email;
             return Promise.resolve(true);
         });
 
@@ -99,20 +99,10 @@ describe('deleteSessionID', () => {
     });
 
     it('should delete the session when it exists and return true', async () => {
-        const createSpy = spyOn<typeof Session, any>(Session, 'create').and.callFake((values: any) => {
-            // mock
-            return Promise.resolve({
-                session_id: 'fake_session_id',
-                email: 'test@example.com',
-                start_date: new Date(),
-                end_date: new Date(),
-            });
-        });
-
-        // Mock the count method to return 1
+        // mock the count method to return 1
         spyOn(Session, 'count').and.returnValue(Promise.resolve(1));
 
-        // Mock the destroy method
+        // mock the destroy method
         spyOn(Session, 'destroy').and.returnValue(Promise.resolve(1));
 
         const session = new Session();
@@ -121,8 +111,8 @@ describe('deleteSessionID', () => {
     });
 
     describe('validateSessionID', () => {
-        afterEach(() => {
-        });
+        // afterEach(() => {
+        // });
 
         it('should return false for invalid email', async () => {
             const email = '';
@@ -166,22 +156,26 @@ describe('deleteSessionID', () => {
             expect(result).toBe(true);
         });
 
-        // it('should handle errors and return false', async () => {
-        //     const email = 'test@example.com';
-        //     const session_id = 'valid_session_id';
-            
-        //     // throw error
-        //     spyOn(Session, 'count').and.throwError('Database error');
-        //     const s = new Session();
-        //     const result = await s.validateSessionID(email, session_id);
-
-        //     expect(Session.count).toHaveBeenCalledWith({
-        //         where: {
-        //             [Op.and]: [{ email: email.toLowerCase() }, { session_id: session_id }],
-        //         },
-        //     });
-        //     expect(result).toBe(false);
-        // });
+        it('should handle errors gracefully, print them and then return false', async () => {
+            const email = 'test@example.com';
+            const session_id = 'valid_session_id';
+            let result = null;
+            // throw error
+            try {
+            spyOn(Session, 'count').and.throwError('Expected database error');
+            const s = new Session();
+            result = await s.validateSessionID(email, session_id);
+            } catch (error) {
+                // error should have been thrown and printed
+                expect(error).toBe('Expected database error');
+            }
+            expect(Session.count).toHaveBeenCalledWith({
+                where: {
+                    [Op.and]: [{ email: email.toLowerCase() }, { session_id: session_id }],
+                },
+            });
+            expect(result).toBe(false);
+        });
     });
 
 });

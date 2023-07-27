@@ -6,6 +6,22 @@ import { Session } from '../models/session';
 
 export class EventController {
 
+    private static _instance: EventController;
+
+    // private constructor
+    private constructor() { }
+
+    /**
+     * getter for the controller instance
+     * @returns 
+     */
+    public static getInstance(): EventController {
+        if (!EventController._instance) {
+            EventController._instance = new EventController();
+        }
+        return EventController._instance;
+    }
+
     /**
      * returns location info as JSON from the Location Model
      * @param request 
@@ -64,7 +80,7 @@ export class EventController {
      * @param request 
      * @param response 
      */
-    public async postGetLocations(request: Request, response: Response) {
+    public async postGetLocations(request: Request, response: Response): Promise<void> {
         try {
             const l = new Location();
             const locations = await l.getLocations();
@@ -84,7 +100,7 @@ export class EventController {
      * @param response 
      * @returns 
      */
-    public async postGetEventsAndAvgStars(request: Request, response: Response) {
+    public async postGetEventsAndAvgStars(request: Request, response: Response): Promise<void> {
         try {
             const e = new Event();
             const s = new Session();

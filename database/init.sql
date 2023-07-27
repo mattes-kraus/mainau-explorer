@@ -57,7 +57,7 @@ CREATE TABLE comments (
     is_event bool NOT NULL,
     event_location_id int NOT NULL,
     anonym bool NOT NULL,
-    inReplyTo int REFERENCES public.comments (id),
+    in_reply_to int REFERENCES public.comments (id),
     date TIMESTAMP
 );
 
@@ -92,7 +92,7 @@ INSERT INTO users VALUES
 ('tris.wag@yahoo.net', '$2b$10$hkhpY1PD/SBa9mBaM57LeuLVBnDLB1/V56EFJrAla8ALXntz4tHfC', 'Tristan', 'Wagner', 'Straße des 17.Juni', '108a', 'Berlin', 10623),
 ('p.ebert@gmail.net', '$2b$10$hkhpY1PD/PBa9mBaM57LeuLVBnDLB1/V56EFJrAaa8ALXntz4tHfC', 'Paula', 'Ebert', 'Simensstraße', '4', 'Neu-Ulm', 89233);
 
-INSERT INTO comments (email, comment, is_event, event_location_id, anonym, inReplyTo, date) VALUES 
+INSERT INTO comments (email, comment, is_event, event_location_id, anonym, in_reply_to, date) VALUES 
 -- Events
     ('t@est.de', 'Ich fand die Ausstellung höchst interessant und bezaubernd. Egal wo man hinsieht, man wird überreascht und bleibt die ganze Zeit fasziniert.', true, 1, false, NULL, '07-25-2023, 08:47:42'),
     ('max@mail.de', 'Kann man die Ausstellung auch in einem Rollstuhl gut betrachten?', true, 1, true, 1, '07-26-2023, 12:23:23'),

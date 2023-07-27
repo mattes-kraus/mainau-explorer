@@ -5,6 +5,22 @@ import { Comment } from '../models/comment';
 
 export class ForumController {
 
+    private static _instance: ForumController;
+
+    // private constructor
+    private constructor() { }
+
+    /**
+     * getter for the controller instance
+     * @returns 
+     */
+    public static getInstance(): ForumController {
+        if (!ForumController._instance) {
+            ForumController._instance = new ForumController();
+        }
+        return ForumController._instance;
+    }
+
     // Returns a list of comments or ratings to a given event
     // sample request body:
     //  {
@@ -66,7 +82,7 @@ export class ForumController {
                 let resp_status: boolean;
                 if (request.body.want_comment) {
                     resp_status = await c.insertComment(email, request.body.comment,
-                        request.body.is_event, request.body.event_location_id, request.body.anonym, request.body.inreplyto);
+                        request.body.is_event, request.body.event_location_id, request.body.anonym, request.body.in_reply_to);
                 } else {
                     resp_status = await r.insertBewertung(
                         email, request.body.stars, request.body.is_event, request.body.event_location_id, request.body.anonym);
@@ -96,7 +112,7 @@ export class ForumController {
      * @param response 
      * @returns 
      */
-    public async getCommentsByEmail(request: Request, response: Response) {
+    public async getCommentsByEmail(request: Request, response: Response): Promise<void> {
         try {
             const s = new Session();
             const c = new Comment();

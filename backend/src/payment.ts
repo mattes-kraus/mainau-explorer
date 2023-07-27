@@ -287,27 +287,27 @@ export class Swpsafe {
 }
 
 export class Bachelorcard {
-    private fullname: string;
-    private cardnumber: string;
+    private full_name: string;
+    private card_number: string;
     private security: string;
-    private expdate: string;
+    private exp_date: string;
     private amount: number;
     private country: string;
 
-    constructor(fullname: string, cardnumber: string, security: string, expdate: string, amount: number) {
-        this.fullname = fullname;
-        this.cardnumber = cardnumber;
+    constructor(full_name: string, card_number: string, security: string, exp_date: string, amount: number) {
+        this.full_name = full_name;
+        this.card_number = card_number;
         this.security = security;
-        this.expdate = expdate;
+        this.exp_date = exp_date;
         this.amount = amount;
     }
 
     public getFullname(): string {
-        return this.fullname;
+        return this.full_name;
     }
 
     public getCardNumber(): string {
-        return this.cardnumber;
+        return this.card_number;
     }
 
     public getSecurity(): string {
@@ -315,7 +315,7 @@ export class Bachelorcard {
     }
 
     public getExpiryDate(): string {
-        return this.expdate;
+        return this.exp_date;
     }
 
     public getAmount(): number {
@@ -331,7 +331,7 @@ export class Bachelorcard {
                     merchantInfo: {
                         name: 'swp23-g08',
                     },
-                    cardNumber: this.cardnumber,
+                    cardNumber: this.card_number,
                 },
             }).end({ prettyPrint: true });
 
@@ -366,10 +366,10 @@ export class Bachelorcard {
                     payment: {
                         '@type': 'bachelorcard',
                         paymentDetails: {
-                            cardNumber: this.cardnumber,
-                            name: this.fullname,
+                            cardNumber: this.card_number,
+                            name: this.full_name,
                             securityCode: this.security,
-                            expirationDate: this.expdate
+                            expirationDate: this.exp_date
                         },
                         dueDetails: {
                             amount: this.amount,

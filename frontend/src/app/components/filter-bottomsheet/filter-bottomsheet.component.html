@@ -3,16 +3,18 @@
     <div id="sorting">
         <span id="sorting-title">Sortierung</span>
         <mat-form-field id="select" subscriptSizing="dynamic">
-            <mat-select [(ngModel)]="filterservice.sorting">
+            <mat-select [(ngModel)]="filterService.sorting">
                 <mat-select-trigger>
-                    {{filterservice.sorting}}
-                    <mat-icon>{{ (!filterservice.ascending || filterservice.sorting === 'Bewertungen') ? 'arrow_downward' :
+                    {{filterService.sorting}}
+                    <mat-icon>{{ (!filterService.ascending || filterService.sorting === 'Bewertungen') ?
+                        'arrow_downward' :
                         'arrow_upward' }}</mat-icon>
                 </mat-select-trigger>
                 <mat-option [value]="option" *ngFor="let option of sort"
-                    (click)="filterservice.sorting = option; updateEvents('sorting')">
+                    (click)="filterService.sorting = option; updateEvents('sorting')">
                     {{option}}
-                    <mat-icon>{{ ((option === filterservice.sorting && filterservice.ascending) || option === 'Bewertungen') ?
+                    <mat-icon>{{ ((option === filterService.sorting && filterService.ascending) || option ===
+                        'Bewertungen') ?
                         'arrow_downward' :
                         'arrow_upward'}}</mat-icon>
                 </mat-option>
@@ -22,30 +24,30 @@
 
     <div id="filter">
         <span>Preisspanne</span>
-        <mat-slider id="slider" [disableRipple]="true" step="5" [min]="filterservice.original_price_range[0]"
-            [max]="filterservice.original_price_range[1]" [discrete]="true" [displayWith]="detailService.formatPrice">
-            <input matSliderStartThumb [value]="filterservice.price_range[0]"
-                (valueChange)="filterservice.price_range[0] = $event; updateEvents('price')">
-            <input matSliderEndThumb [value]="filterservice.price_range[1]"
-                (valueChange)="filterservice.price_range[1] = $event; updateEvents('price')">
+        <mat-slider id="slider" [disableRipple]="true" step="5" [min]="filterService.original_price_range[0]"
+            [max]="filterService.original_price_range[1]" [discrete]="true" [displayWith]="detailService.formatPrice">
+            <input matSliderStartThumb [value]="filterService.price_range[0]"
+                (valueChange)="filterService.price_range[0] = $event; updateEvents('price')">
+            <input matSliderEndThumb [value]="filterService.price_range[1]"
+                (valueChange)="filterService.price_range[1] = $event; updateEvents('price')">
         </mat-slider>
     </div>
 
     <div id="date">
         <span>Zeitraum</span>
         <mat-form-field subscriptSizing="dynamic">
-            <mat-date-range-input [min]="filterservice.original_date_range[0]" [max]="filterservice.original_date_range[1]"
-                [rangePicker]="picker">
-                <input matStartDate [readOnly]="true" [value]="filterservice.date_range[0]"
-                    (dateChange)="filterservice.date_range[0] = $event.value">
-                <input matEndDate [readOnly]="true" [value]="filterservice.date_range[1]"
-                    (dateChange)="filterservice.date_range[1] = $event.value; updateEvents('date')">
+            <mat-date-range-input [min]="filterService.original_date_range[0]"
+                [max]="filterService.original_date_range[1]" [rangePicker]="picker">
+                <input matStartDate [readOnly]="true" [value]="filterService.date_range[0]"
+                    (dateChange)="filterService.date_range[0] = $event.value">
+                <input matEndDate [readOnly]="true" [value]="filterService.date_range[1]"
+                    (dateChange)="filterService.date_range[1] = $event.value; updateEvents('date')">
             </mat-date-range-input>
             <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
             <mat-date-range-picker disableRipple #picker></mat-date-range-picker>
-            <span id="dates">{{ filterservice.date_range[0] | date:'dd.MM.YY' }} - {{ filterservice.date_range[1] |
+            <span id="dates">{{ filterService.date_range[0] | date:'dd.MM.YY' }} - {{ filterService.date_range[1] |
                 date:'dd.MM.YY'}}</span>
-            <mat-icon class="clear-icon" *ngIf="filterservice.changed[2] || filterservice.date_range[1] === null"
+            <mat-icon class="clear-icon" *ngIf="filterService.changed[2] || filterService.date_range[1] === null"
                 (click)="updateEvents('reset')">close</mat-icon>
         </mat-form-field>
     </div>

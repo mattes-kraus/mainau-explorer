@@ -3,7 +3,7 @@
 }
 
 td {
-    color: #0C4522;
+    color: var(--mainau-green);
     vertical-align: middle;
 }
 
@@ -14,13 +14,13 @@ table {
 }
 
 .bottomLine {
-    border-bottom: 1px solid #0C4522;
+    border-bottom: 1px solid var(--mainau-green);
 }
 
 .border {
-    border: 1px solid #F7EBD4;
-    background-color: #F7EBD4;
-    color: #0C4522;
+    border: 1px solid var(--mainau-beige);
+    background-color: var(--mainau-beige);
+    color: var(--mainau-green);
     border-radius: 5px;
     width: 100%;
     padding-left: 20px;
@@ -65,33 +65,9 @@ table {
     width: 80%;
 }
 
-.tooltip {
-    position: relative;
-    top: 0%;
-    left: 0;
-    color: var(--mainau-green);
-    background-color: #f1f1f1;
-    padding: 8px;
-    border-radius: 4px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-    display: block;
-}
-
 .big-tooltip {
-    position: relative;
-    top: 0%;
-    left: 0;
     color: var(--mainau-green);
-    background-color: #F7EBD4;
-    padding: 8px;
-    border-radius: 4px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-    display: block;
+    background-color: var(--mainau-beige);
     margin-bottom: 5%;
-}
-
-h1 {
-    margin-bottom: 0;
-    padding-bottom: 0;
-    font-weight: 900;
+    font-weight: 550;
 }

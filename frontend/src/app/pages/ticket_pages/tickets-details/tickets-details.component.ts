@@ -1,12 +1,14 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { TicketError } from 'src/app/models/ticket';
 import { DetailsService, EventError, EventModel } from 'src/app/services/details.service';
+import { PaymentService } from 'src/app/services/payment.service';
 
 @Component({
   templateUrl: './tickets-details.component.html',
   styleUrls: ['./tickets-details.component.css']
 })
+
 export class TicketsDetailsComponent implements OnInit {
   public finished_loading = false;
   public ticket = TicketError;
@@ -14,10 +16,16 @@ export class TicketsDetailsComponent implements OnInit {
   public tt_message = '';
   public ticket_code = '';
   public rating_info = { total: 0, mean: NaN };
+  mainau_beige = '';
+  mainau_green = '';
 
-  constructor(private router: Router, public detailsService: DetailsService) { }
+  constructor(public payment: PaymentService, private router: Router, public detailsService: DetailsService, private elementRef: ElementRef) { }
 
   public ngOnInit(): void {
+    this.payment.current_tooltip = Array(5).fill(false);
+    // This is a bit of a weird solution, but it guarantees that the variables can be changed in styles.css and also apply here
+    this.mainau_beige = getComputedStyle(this.elementRef.nativeElement).getPropertyValue('--mainau-beige');
+    this.mainau_green = getComputedStyle(this.elementRef.nativeElement).getPropertyValue('--mainau-green');
     this.ticket = JSON.parse(localStorage.getItem('ticket') as string);
     this.detailsService.getEventInfo(this.ticket.event_id).subscribe({
       next: (serverInfo) => {
@@ -50,39 +58,6 @@ export class TicketsDetailsComponent implements OnInit {
   public calculate(event: EventModel): String {
     const cost = (this.ticket.num_adult * Number(this.specialPrice(event, 0)) + this.ticket.num_senior * Number(this.specialPrice(event, 0.1)) + this.ticket.num_child * Number(this.specialPrice(event, 0.2)) + this.ticket.num_infant * Number(this.specialPrice(event, 0.3)) + this.ticket.num_reduced * Number(this.specialPrice(event, 0.15))).toFixed(2);
     return cost;
-  }
-
-  public tooltip(id: number): void {
-    let tmp = '';
-
-    switch (id) {
-      case 0:
-        tmp = 'Als Erwachsen gelten alle Personen, die keinen Sonderregularien entsprechen.';
-        break;
-      case 1:
-        tmp = 'Als Senioren gelten Personen, die in der Rente und/oder über 64 Jahre alt sind.';
-        break;
-      case 2:
-        tmp = 'Als Kind gelten Personen im Alter zwischen 4 und 14 Jahren.';
-        break;
-      case 3:
-        tmp = 'Als Kleinkind gelten Personen im Alter zwischen 0 und 3 Jahren.';
-        break;
-      case 4:
-        tmp = 'Als ermäßigte Personen gelten Schüler, Auszubildende, Vollzeitstudierende und Menschen ab einem Grad der Behinderung von 80.';
-        break;
-      default:
-        this.tt_message = '';
-        break;
-    }
-
-    if (this.tt_message === tmp) {
-      this.tt_message = '';
-    }
-    else {
-      this.tt_message = tmp;
-    }
-
   }
 
   public hasSpecialTickets(): boolean {
@@ -146,7 +121,6 @@ export class TicketsDetailsComponent implements OnInit {
       number /= 25;
     }
     return letters[Math.floor(number)];
-
   }
 
   public toHex(number: number): string {
@@ -160,5 +134,4 @@ export class TicketsDetailsComponent implements OnInit {
   public goToDetails(): void {
     this.router.navigate(['events', this.event.id]);
   }
-
 }

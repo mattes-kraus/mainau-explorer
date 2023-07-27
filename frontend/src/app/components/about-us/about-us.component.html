@@ -1,19 +1,15 @@
 <div class="about-me">
     <div class="picture">
-        <img class="picture" *ngIf="info.first_name" src="/assets/about_us/{{ info.first_name }}.png">
+        <img class="picture" src="/assets/about_us/{{ info.first_name }}.png">
     </div>
 
-    <div>
-        <span class="name-tag" *ngIf="info.first_name">{{ info.first_name }} <ng-container *ngIf="info.last_name">
-            </ng-container>{{ info.last_name }}</span>
+    <div class="infos">
+        <span id="name-tag">{{ info.first_name }} {{ info.last_name }}</span>
         <br>
-        <span class="developer-text" *ngIf="info.semester">{{ info.semester }}. Semester <br *ngIf="info.course"> {{
-            info.course }} </span>
+        <span id="developer-text">{{ info.semester }}. Semester <br> {{ info.course }} </span>
         <br>
-        <span class="caption">
-            <a *ngIf="info.email" href="mailto:{{ info.email }}" target="_blank" rel="noopener noreferrer">{{ info.email
-                }}
-            </a>
+        <span id="caption">
+            <a href="mailto:{{ info.email }}" target="_blank" rel="noopener noreferrer">{{ info.email }}</a>
         </span>
     </div>
 </div>

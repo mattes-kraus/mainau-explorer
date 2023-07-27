@@ -1,7 +1,7 @@
 <h2 class="center" mat-dialog-title>Deine Meinung zählt!</h2>
 <mat-dialog-content>
     <div class="center">
-        <ngx-stars [color]="'#F7ECD5'" [size]="3" [wholeStars]="true" [initialStars]="this.data['initRating']"
+        <ngx-stars [size]="3" [wholeStars]="true" [initialStars]="this.data['initRating']"
             (ratingOutput)="onRatingSet($event)"></ngx-stars>
     </div>
 </mat-dialog-content>

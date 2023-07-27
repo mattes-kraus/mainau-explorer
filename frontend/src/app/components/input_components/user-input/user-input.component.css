@@ -16,7 +16,6 @@ input {
     padding-right: 24px;
 }
 
-/* Remove outline when input is selected */
 input:focus {
     outline: none;
 }

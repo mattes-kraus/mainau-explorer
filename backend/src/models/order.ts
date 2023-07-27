@@ -1,4 +1,4 @@
-import { DataTypes, Op, Model, BuildOptions } from 'sequelize';
+import { DataTypes, Op, Model } from 'sequelize';
 import { sequelize } from '../database';
 
 
@@ -16,11 +16,11 @@ export interface OrderAttributes {
 
 
 export class Order extends Model {
-    
+
     /**
      * inserts a new order in the db
      * @param email 
-     * @param eventID 
+     * @param event_ID 
      * @param infant 
      * @param child 
      * @param adult 
@@ -28,8 +28,8 @@ export class Order extends Model {
      * @param reduced 
      * @returns true, if successful
      */
-    public async insertOrder(email: string, eventID: number, infant: number, child: number, adult: number, senior: number, reduced: number): Promise<boolean> {
-        if (!email || !eventID) {
+    public async insertOrder(email: string, event_ID: number, infant: number, child: number, adult: number, senior: number, reduced: number): Promise<boolean> {
+        if (!email || !event_ID) {
             console.log('inserting didn\'t work out because email or event is null');
             return false;
         }
@@ -39,7 +39,7 @@ export class Order extends Model {
         try {
             const out = await Order.create({
                 email: email_cf,
-                event_id: eventID,
+                event_id: event_ID,
                 date: cur_date,
                 num_infant: infant,
                 num_child: child,
@@ -62,7 +62,7 @@ export class Order extends Model {
      * @param email 
      * @returns List of Order
      */
-    public async getUserOrders(email: string) {
+    public async getUserOrders(email: string): Promise<Order[]> {
         try {
             const email_cf = email.toLowerCase();
             const orders = await Order.findAll({

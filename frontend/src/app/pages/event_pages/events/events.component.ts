@@ -5,7 +5,7 @@ import { DateAdapter } from '@angular/material/core';
 import { FilterBottomSheetComponent } from 'src/app/components/filter-bottomsheet/filter-bottomsheet.component';
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
 import { faStar } from '@fortawesome/free-solid-svg-icons';
-import { FilterService } from 'src/app/services/filter.service';
+import { filterService } from 'src/app/services/filter.service';
 import { PaymentService } from 'src/app/services/payment.service';
 
 /**
@@ -29,7 +29,7 @@ export class EventsComponent implements OnInit {
   ascending = false;
 
   constructor(public router: Router, public detailsService: DetailsService, private dateAdapter: DateAdapter<Date>,
-    public filter: FilterService, private bottomSheet: MatBottomSheet, private payment: PaymentService) { }
+    public filter: filterService, private bottomSheet: MatBottomSheet, private payment: PaymentService) { }
 
   public ngOnInit(): void {
     this.dateAdapter.setLocale('de-DE');

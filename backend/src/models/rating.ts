@@ -1,5 +1,5 @@
-import { DataTypes, Op, Model } from 'sequelize';
-import { Event } from './event';
+import { DataTypes, Model } from 'sequelize';
+//import { Event } from './event'; // rating - event link is not used currently
 import { sequelize } from '../database';
 
 
@@ -21,7 +21,7 @@ export class Rating extends Model {
      * @param event_location_id number
      * @returns List of Rating
      */
-    public async getBewertungen(is_event: boolean, event_location_id: number) {
+    public async getBewertungen(is_event: boolean, event_location_id: number): Promise<Rating[]> {
         try {
             const ratings = await Rating.findAll({
                 where: {
@@ -45,7 +45,7 @@ export class Rating extends Model {
      * @param anonym boolean
      * @returns true, if successful
      */
-    public async insertBewertung(email: string, stars: number, is_event: boolean, event_location_id: number, anonym: boolean) {
+    public async insertBewertung(email: string, stars: number, is_event: boolean, event_location_id: number, anonym: boolean): Promise<boolean> {
         if (!email) {
             return false;
         }

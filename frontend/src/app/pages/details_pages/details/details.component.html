@@ -9,7 +9,7 @@
         <!-- Image -->
         <div class="image-container">
             <img src="/img/{{ is_event ? 'events/' + this.event.picture : 'locations/' + this.location.picture }}" />
-            <div class="transparency-div"></div>
+            <app-gradient-visual></app-gradient-visual>
         </div>
 
         <!-- Overview -->
@@ -36,7 +36,7 @@
         <!-- Rezension -->
         <hr>
         <h2> Deine Bewertung:</h2>
-        <ngx-stars [initialStars]="this.my_rating" [color]="'#F7ECD5'" [size]="3" [wholeStars]="true"
+        <ngx-stars [initialStars]="this.my_rating" [size]="3" [wholeStars]="true"
             (ratingOutput)="this.openDialog($event)" #ratingInput></ngx-stars>
 
         <hr>

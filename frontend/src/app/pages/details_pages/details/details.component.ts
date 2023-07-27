@@ -48,7 +48,7 @@ export class DetailsComponent implements OnInit, AfterViewChecked {
     public dialog: MatDialog, public snackBar: MatSnackBar, public router: Router) { }
 
   /**
-   * Here we use the parameter we recieve to determine if it is an event or location
+   * Here we use the parameter we receive to determine if it is an event or location
    * If it is an event (id) we use it to access the whole event object and the
    * corresponding location
    * Then we use the location name to get the location
@@ -171,7 +171,7 @@ export class DetailsComponent implements OnInit, AfterViewChecked {
       } catch (error) {
         console.error('Error retrieving profile information:', error);
       }
-      // inreplyto is null, because this comment is not a reply to another comment
+      // in_reply_to is null, because this comment is not a reply to another comment
       const trimmedComment = this.comment.trim();
       this.detailsService.postComment(this.profile_info.email, trimmedComment, this.is_event, this.is_event ? this.event.id : this.location.id, this.anonym_check, null, true).subscribe({
         next: () => {
@@ -209,26 +209,28 @@ export class DetailsComponent implements OnInit, AfterViewChecked {
   }
 
   public loadFirstComments(): void {
-    this.detailsService.getComment(this.is_event, (this.is_event ? this.event.id : this.location.id), true).subscribe((serverComments) => {
-      this.comments = serverComments;
-      this.comments.sort((a, b) => a.date < b.date ? 1 : (a.date > b.date ? -1 : 0));
-      if (this.comments) {
-        if (this.comments.length > 0) {
-          this.first_comment_exists = true;
-          this.first_comment = this.comments[0];
-          this.first_comment.date = new Date(this.first_comment.date);
-        }
-        if (this.comments.length > 1) {
-          this.second_comment_exists = true;
-          this.second_comment = this.comments[1];
+    this.detailsService.getComment(this.is_event, (this.is_event ? this.event.id : this.location.id), true).subscribe({
+      next: (serverComments) => {
+        this.comments = serverComments;
+        this.comments.sort((a, b) => a.date < b.date ? 1 : (a.date > b.date ? -1 : 0));
+        if (this.comments) {
+          if (this.comments.length > 0) {
+            this.first_comment_exists = true;
+            this.first_comment = this.comments[0];
+            this.first_comment.date = new Date(this.first_comment.date);
+          }
+          if (this.comments.length > 1) {
+            this.second_comment_exists = true;
+            this.second_comment = this.comments[1];
 
-          this.second_comment.date = new Date(this.second_comment.date);
+            this.second_comment.date = new Date(this.second_comment.date);
+          }
+          if (this.comments.length > 2) {
+            this.more_comments_exist = true;
+          }
         }
-        if (this.comments.length > 2) {
-          this.more_comments_exist = true;
-        }
+        this.modified_comments = false;
       }
-      this.modified_comments = false;
     });
   }
 
@@ -271,6 +273,4 @@ export class DetailsComponent implements OnInit, AfterViewChecked {
     more_ref.style.display = 'none';
     comment_ref.className = 'comment-expanded';
   }
-
-
 }
