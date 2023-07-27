@@ -3,21 +3,23 @@
 </div>
 
 <div class="scrollable-container">
+    <!-- <img src="/assets/start.jpg" /> -->
+    <img src="/assets/cover.jpg" />
 
-    <img src="/assets/start.jpg" />
+    <div class="content">
+        <app-login-input #loginInput (messageChange)="message = $event" (keyup.enter)="login()"></app-login-input>
 
-    <app-login-input #loginInput (messageChange)="message = $event" (keyup.enter)="login()"></app-login-input>
+        <div class="center">
+            <span class="message" [ngClass]="{'error':message !== 'Alle Felder müssen ausgefüllt sein.'}"
+                [innerHTML]="message"> </span>
 
-    <div class="center">
-        <span class="message" [ngClass]="{'error':message !== 'Alle Felder müssen ausgefüllt sein.'}"
-            [innerHTML]="message"> </span>
+            <button class="btn" mat-flat-button color="accent" (click)="login()" [disabled]="message !== '&nbsp'"
+                *ngIf="!this.loading">Anmelden</button>
+            <app-loading-wheel *ngIf="this.loading"></app-loading-wheel>
 
-        <button class="btn" mat-flat-button color="accent" (click)="login()" [disabled]="message !== '&nbsp'"
-            *ngIf="!this.loading">Anmelden</button>
-        <app-loading-wheel *ngIf="this.loading"></app-loading-wheel>
+            <div class="info">Noch kein Konto? <a routerLink="/register">Jetzt registrieren</a></div>
 
-        <div class="info">Noch kein Konto? <a routerLink="/register">Jetzt registrieren</a></div>
-
-        <div class="about">Mehr Informationen <a routerLink="/about">über uns</a></div>
+            <div class="about">Mehr Informationen <a routerLink="/about">über uns</a></div>
+        </div>
     </div>
-</div>
+    </div>
