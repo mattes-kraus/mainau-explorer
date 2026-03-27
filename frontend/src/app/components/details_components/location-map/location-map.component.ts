@@ -11,9 +11,10 @@ import { LocationError, LocationModel } from 'src/app/models/location';
 
 export class LocationMapComponent implements OnInit {
   public layers: Leaflet.Marker[] = [];
+
   public options: Leaflet.MapOptions = {
     layers: [new Leaflet.TileLayer(
-      'http://konstrates.uni-konstanz.de:8080/tile/{z}/{x}/{y}.png', { minZoom: 14 }),
+      'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { minZoom: 14 }),
     ],
     zoom: 18,
     attributionControl: false,

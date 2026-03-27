@@ -12,11 +12,16 @@ import { DetailsService } from 'src/app/services/details.service';
 export class MapComponent implements OnInit {
   public layers: Leaflet.Marker[] = [];
   public options: Leaflet.MapOptions = {
-    layers: [new Leaflet.TileLayer('http://konstrates.uni-konstanz.de:8080/tile/{z}/{x}/{y}.png')],
+    layers: [
+      new Leaflet.TileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+      })
+    ],
     minZoom: 14,
     zoom: 16,
-    center: new Leaflet.LatLng(47.70475111537479, 9.195249855100897),
-    attributionControl: false
+    center: new Leaflet.LatLng(47.70475111537479, 9.195249855100897), // Bleibt auf der Uni Konstanz zentriert
+    attributionControl: true // Auf true gesetzt, da OSM eine Quellenangabe verlangt
   };
   public finished_loading = false;
 
