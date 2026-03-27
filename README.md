@@ -11,7 +11,11 @@ Dieses Projekt entstand im Rahmen des Kurses "Software-Projekt" an der Universit
 
 ## Screenshots
 
-
+| Startseite | Location Details | Bewertungssystem |
+| :---: | :---: | :---: |
+| <img src="https://github.com/user-attachments/assets/20acc864-e780-4038-875e-c0f3d62827bc" width="250" alt="Startseite" /> | <img src="https://github.com/user-attachments/assets/ee3e86d3-a4c3-4be6-abee-487d3cce747d" width="250" alt="Ansicht einer Location" /> | <img src="https://github.com/user-attachments/assets/ea012fc4-04ab-4424-969f-1d027219a33f" width="250" alt="Bewertungssystem" /> |
+| **Events auf der Mainau** | **Buchungssystem (Schritt 1)** | **Buchungssystem (Schritt 2)** |
+| <img src="https://github.com/user-attachments/assets/bb711061-6037-4a63-9955-847cf010cfa2" width="250" alt="Events auf der Mainau" /> | <img src="https://github.com/user-attachments/assets/8d7daf8b-5543-47e6-918d-6862f9e832e1" width="250" alt="Mit Buchungssystem 1" /> | <img src="https://github.com/user-attachments/assets/15f7cd60-00aa-49e2-9a44-2b47e005ed58" width="250" alt="Mit Buchungssystem 2" /> |
 
 ---
 
@@ -54,7 +58,7 @@ npm install
 npm run start
 ```
 
-*(Das Backend läuft standardmäßig auf Port 3000 oder 8080 - siehe Konsolenausgabe).*
+*(Das Backend läuft standardmäßig auf 80).*
 
 ### 3. Frontend (Angular) starten
 Zuletzt wird das Frontend kompiliert und gestartet. Öffne ein weiteres Terminal:
@@ -65,7 +69,7 @@ npm install
 ng serve
 ```
 
-Sobald der Build-Prozess abgeschlossen ist, kannst du die Anwendung in deinem Browser unter **`http://localhost:4200`** öffnen.
+Sobald der Build-Prozess abgeschlossen ist, kannst du die Anwendung in deinem Browser unter **`http://localhost:4200`** öffnen. Getestet auf Google Chrome.
 
 ---
 
